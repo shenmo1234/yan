@@ -1009,8 +1009,20 @@ self.addEventListener('message', (e) => {
     // 否则「预取到的仍是边缘吐回来的上一版」会把这一条救命的通道也一起废掉。
     // saveNav 同时写 / 与 /index.html 两键，所以不用再拉第二遍。
     let man = null;
-    const wantFromPage = verNum(run.want);
-    // 清单：目标版号已知（新版页面会带 want）时可先问镜像（快）；镜像分支缓存落后于目标版＝不认它、回源。
+    let wantRaw = run.want || '';
+    let wantFromPage = verNum(run.want);
+    // 旧页面不带 want：先问线上 version.json（20 字节·最便宜的一发）补出目标版号——
+    // 这样清单与入口都能走镜像，不必再等原站那份 asset-manifest（#4980 续）。
+    if (!wantFromPage) {
+      try {
+        const vf = await fetchBufSafe('./version.json', 8000);
+        if (vf && vf.buf) {
+          const vj = JSON.parse(new TextDecoder('utf-8').decode(vf.buf));
+          if (vj && verNum(vj.ver)) { wantRaw = String(vj.ver); wantFromPage = verNum(vj.ver); }
+        }
+      } catch (x) {}
+    }
+    // 清单：目标版号已知（新版页面会带 want，旧页面从 version.json 补）时可先问镜像（快）；镜像分支缓存落后于目标版＝不认它、回源。
     const parseMan = async (buf) => {
       try { const m = await new Response(buf).json(); return (m && Array.isArray(m.files)) ? m : null; } catch (x) { return null; }
     };
@@ -1034,8 +1046,8 @@ self.addEventListener('message', (e) => {
     }
     let coreList = (man && Array.isArray(man.files)) ? man.files.slice() : [];
     // 清单两路都拿不到而目标版号已知：按站点固定形制补核心两件（app.<ver>.css／js），别让更新变成「只换了入口页」。
-    if (!coreList.length && /^v?\d+\.\d+\.\d+$/.test(run.want)) {
-      const wv = run.want.charAt(0) === 'v' ? run.want : ('v' + run.want);
+    if (!coreList.length && /^v?\d+\.\d+\.\d+$/.test(wantRaw)) {
+      const wv = wantRaw.charAt(0) === 'v' ? wantRaw : ('v' + wantRaw);
       coreList = ['dist/app.' + wv + '.css', 'dist/app.' + wv + '.js'];
     }
     const coreTargets = coreList.map((f) => base + f);

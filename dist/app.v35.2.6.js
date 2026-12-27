@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.2.4.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.2.4.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.2.4.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.2.4.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.2.4.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.2.4.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.2.4.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.2.4.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.2.4.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.2.4.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.2.4.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.2.4.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.2.4.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.2.4.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.2.4.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.2.4.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.2.4.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.2.4.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.2.4.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.2.4.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.2.4.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.2.4.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.2.4.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.2.4.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.2.4.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.2.4.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.2.4.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.2.6.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.2.6.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.2.6.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.2.6.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.2.6.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.2.6.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.2.6.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.2.6.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.2.6.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.2.6.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.2.6.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.2.6.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.2.6.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.2.6.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.2.6.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.2.6.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.2.6.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.2.6.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.2.6.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.2.6.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.2.6.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.2.6.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.2.6.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.2.6.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.2.6.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.2.6.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.2.6.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -13962,10 +13962,13 @@ let _lzPending = false;
 function _lzSweepPass() {
 let left = 0;
 const visH = window.innerHeight || 0;
+const activeView = document.querySelector('.view.active');
 document.querySelectorAll('img[data-lazy-img="true"]:not([src]):not([data-lz-out="1"])').forEach(img => {
 if (!img.isConnected || img.dataset.imgFail === '1') return;
+const hv = img.closest ? img.closest('.view') : null;
+if (hv && hv !== activeView) return;
 const r = img.getBoundingClientRect();
-if (!r.width && !r.height) { left++; return; }
+if (!r.width && !r.height) return;
 if (r.bottom < -visH * 0.5 || r.top > visH * 1.5) { left++; return; }
 _lzReveal(img);
 left++;
@@ -21672,12 +21675,19 @@ _chatInputGrow();
 }
 try { _chatInputGrow(); } catch (e) {}
 let _chatDraftTimer = null;
-$('#messageInput').addEventListener('input', () => {
+let _chatInputComposing = false;
+const _chatInputCommit = () => {
 _chatInputGrow();
-const _dv = $('#messageInput').value;
-data.chatDraft = _dv.trim() ? _dv : '';
+const dv = $('#messageInput').value;
+data.chatDraft = dv.trim() ? dv : '';
 clearTimeout(_chatDraftTimer);
 _chatDraftTimer = setTimeout(() => { try { saveSettingsSnap(); } catch (e) {} }, 500);
+};
+$('#messageInput').addEventListener('compositionstart', () => { _chatInputComposing = true; });
+$('#messageInput').addEventListener('compositionend', () => { _chatInputComposing = false; _chatInputCommit(); });
+$('#messageInput').addEventListener('input', ev => {
+if (_chatInputComposing || (ev && ev.isComposing)) return;
+_chatInputCommit();
 });
 const _scrollBtn = $('#scrollBottomBtn');
 $('#messageInput').addEventListener('keydown', e => {
@@ -46627,6 +46637,8 @@ return CSS.supports('backdrop-filter', 'blur(2px)') || CSS.supports('-webkit-bac
 const _cardA = _cardBlurOk ? g.cardAlpha : Math.max(g.cardAlpha, 82);
 rs.setProperty('--desk-card-a', (_cardA / 100).toFixed(3));
 rs.setProperty('--desk-card-blur', (_cardBlurOk ? g.cardBlur : 0) + 'px');
+const _pageA = _cardBlurOk ? Math.max(g.cardAlpha, 70) : Math.max(g.cardAlpha, 86);
+rs.setProperty('--desk-page-a', (_pageA / 100).toFixed(3));
 document.body.dataset.apDeskCard = g.cardStyle;
 if (g.bg) {
 if (typeof _warmBgImage === 'function') _warmBgImage(g.bg);
@@ -52271,8 +52283,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.2.4';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.2.4' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v35.2.6';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.2.6' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
