@@ -168,7 +168,7 @@ async function precacheAll() {
     if (!f) f = await fetchBufSafe(navUrl, 15000);
     if (!f) return;
     try {
-      const r0 = new Response(f.buf, { status: 200, headers: _cleanCodeHeaders(f.res) });
+      const r0 = new Response(f.buf, { status: 200, headers: _navHeaders(f.res) });
       await Promise.all(navKeys.map((u) => cache.put(u, r0.clone())));
     } catch (e) {}
   })();
@@ -183,7 +183,7 @@ async function precacheAll() {
     }
     if (!f) f = await fetchBufSafe(abs, 15000);
     if (!f) return;
-    try { await cache.put(abs, new Response(f.buf, { status: 200, headers: _cleanCodeHeaders(f.res) })); } catch (e) {}
+    try { await cache.put(abs, new Response(f.buf, { status: 200, headers: _typedHeaders(f.res, abs) })); } catch (e) {}
   }));
   await Promise.all([putNav, putRest]);
 }
@@ -410,9 +410,9 @@ async function navWithBundle(event) {
   // Content-Encoding:gzip／压缩后 Content-Length」那枚假头响应（与 #4903/#4915 代码件同族）。
   // Chromium 宽容，老 WebKit/Safari 会当截断件打不开＝白屏；读侧就地重新拼成干净响应并回写，
   // 离线也能自愈。静态素材的 cache-first 读侧同样净化（见 cacheFirst／networkFirst）。
-  if (cached && _codeHeadersDirty(cached) && ctext) {
+  if (cached && (_codeHeadersDirty(cached) || _navTypeDirty(cached)) && ctext) {
     try {
-      const cleanCached = new Response(ctext, { status: 200, statusText: 'OK', headers: _cleanCodeHeaders(cached) });
+      const cleanCached = new Response(ctext, { status: 200, statusText: 'OK', headers: _navHeaders(cached) });
       await navVerSave(nav, key, cleanCached, ctext);
       cached = cleanCached;
     } catch (e) {}
@@ -540,7 +540,14 @@ function _swCleanResp(res) {
 // 返回 Promise 由 navVerSave await；其它调用方都经 navVerSave，不受影响。
 function saveNav(nav, key, res) {
   try {
-    const out = _swCleanResp(res);
+    // 先 clone 再取 body：saveNav 不能把调用方手里那份响应的正文流锁死（navWithBundle 自愈后还要把
+    // 同一枚 cleanCached 交给页面）。
+    const src = (res && typeof res.clone === 'function') ? res.clone() : res;
+    const out = new Response(src.body, {
+      status: (res && res.status) || 200,
+      statusText: (res && res.statusText) || '',
+      headers: _navHeaders(res)
+    });
     return Promise.all([nav.put(key, out.clone()), nav.put(navSibling(key), out.clone())]).catch(() => {});
   } catch (e) { return Promise.resolve(); }
 }
@@ -660,6 +667,50 @@ function _cleanCodeHeaders(res) {
   ['content-encoding', 'content-length', 'transfer-encoding'].forEach(function (k) { try { h.delete(k); } catch (e) {} });
   return h;
 }
+// 2026-12-27（用户「更新之后有人开屏莫名其妙变成纯代码了」）：jsDelivr 镜像对 .html 回的是
+// Content-Type: text/plain; charset=utf-8 ＋ X-Content-Type-Options: nosniff（raw.githubusercontent 同族）——
+// 原样落进导航账本后，SW 拿它回导航请求时浏览器把整页当纯文本渲染＝开屏满屏源码。凡落账/回屏的
+// 导航页一律改回 text/html 并摘掉 nosniff/attachment；其余静态件按扩展名校正。读侧发现账本里
+// 躺着错类型的旧页也当场重拼回写（老设备自愈，不用用户清缓存）。
+function _typedHeaders(res, url) {
+  var h = _cleanCodeHeaders(res);
+  try {
+    var p = '';
+    try { p = decodeURIComponent(new URL(url, self.registration.scope).pathname).toLowerCase(); } catch (e) {}
+    var ct = '';
+    if (/\.html?$/.test(p) || /\/$/.test(p)) ct = 'text/html; charset=utf-8';
+    else if (/\.css$/.test(p)) ct = 'text/css; charset=utf-8';
+    else if (/\.m?js$/.test(p)) ct = 'application/javascript; charset=utf-8';
+    else if (/\.json$/.test(p)) ct = 'application/json; charset=utf-8';
+    else if (/\.svg$/.test(p)) ct = 'image/svg+xml';
+    else if (/\.png$/.test(p)) ct = 'image/png';
+    else if (/\.webp$/.test(p)) ct = 'image/webp';
+    else if (/\.gif$/.test(p)) ct = 'image/gif';
+    else if (/\.jpe?g$/.test(p)) ct = 'image/jpeg';
+    if (ct) h.set('content-type', ct);
+    if (ct === 'text/html; charset=utf-8') {
+      h.delete('x-content-type-options');
+      h.delete('content-disposition');
+    }
+  } catch (e) {}
+  return h;
+}
+function _navHeaders(res) {
+  var h = _cleanCodeHeaders(res);
+  try {
+    h.set('content-type', 'text/html; charset=utf-8');
+    h.delete('x-content-type-options');
+    h.delete('content-disposition');
+  } catch (e) {}
+  return h;
+}
+function _navTypeDirty(res) {
+  try {
+    if (!res || !res.headers) return true;
+    var ct = String(res.headers.get('content-type') || '').toLowerCase();
+    return ct.indexOf('text/html') !== 0;
+  } catch (e) { return true; }
+}
 function _bufHasBootMark(buf) {
   if (!buf || typeof buf.byteLength !== 'number') return false;
   var u8 = (buf instanceof Uint8Array) ? buf : new Uint8Array(buf);
@@ -676,11 +727,11 @@ function _completeCodeBuf(key, buf, minLen) {
   if (!buf || buf.byteLength < minLen) return false;
   return !needsBootMark(key) || _bufHasBootMark(buf);
 }
-function _codeResponseFromBuf(buf, res) {
+function _codeResponseFromBuf(buf, res, url) {
   return new Response(buf, {
     status: (res && res.status) || 200,
     statusText: (res && res.statusText) || '',
-    headers: _cleanCodeHeaders(res)
+    headers: url ? _typedHeaders(res, url) : _cleanCodeHeaders(res)
   });
 }
 // 2026-12-16 二批：旧 SW（#4884 流式透传那一代）写进 ordinal-code 的缓存响应，头里还留着
@@ -699,9 +750,9 @@ async function codeSanitizeCached(code, key, cached, minLen) {
   try { buf = await cached.arrayBuffer(); } catch (e) { buf = null; }
   if (buf && _completeCodeBuf(key, buf, minLen)) {
     try {
-      await code.put(key, _codeResponseFromBuf(buf, cached));
+      await code.put(key, _codeResponseFromBuf(buf, cached, key));
       await codeMetaPut(key);
-      return _codeResponseFromBuf(buf, cached);
+      return _codeResponseFromBuf(buf, cached, key);
     } catch (e) {}
   }
   try { await code.delete(key); } catch (e) {}
@@ -747,7 +798,7 @@ function streamValidatePut(code, key, res, minLen) {
           return Promise.resolve(codeMetaDel(key)).catch(function () {}).then(function () { return false; });
         });
       }
-      return code.put(key, _codeResponseFromBuf(buf, res)).then(function () {
+      return code.put(key, _codeResponseFromBuf(buf, res, key)).then(function () {
         return codeMetaPut(key).then(function () { return true; });
       });
     });
@@ -793,7 +844,7 @@ async function codeCacheFirst(request, event) {
               arrayBuffer: function () { return Promise.resolve(mb); } };
             const jobM = streamValidatePut(code, key, carrierM, minLen);
             if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(jobM); } catch (e) {} }
-            return pageGuardResponse(_codeResponseFromBuf(mb, rm), key, minLen);
+            return pageGuardResponse(_codeResponseFromBuf(mb, rm, key), key, minLen);
           }
         }
       } catch (e) {}
@@ -809,7 +860,7 @@ async function codeCacheFirst(request, event) {
           arrayBuffer: function () { return Promise.resolve(buf); } };
         const job = streamValidatePut(code, key, carrier, minLen);
         if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(job); } catch (e) {} }
-        const res = _codeResponseFromBuf(buf, res0);
+        const res = _codeResponseFromBuf(buf, res0, key);
         return pageGuardResponse(res, key, minLen);
       }
       try { await code.delete(key); } catch (e) {}
@@ -841,7 +892,10 @@ function revLater(request) {
   const mu = updMirrorUrl(k, 'img');
   fetch(mu || request, { cache: 'no-cache' }).then((response) => {
     if (response.ok) {
-      const out = _swCleanResp(response);
+      const out = new Response(response.body, {
+        status: response.status || 200, statusText: response.statusText || '',
+        headers: _typedHeaders(response, request.url)
+      });
       caches.open(STATIC_CACHE).then((cache) => cache.put(request, out));
     }
   }).catch(() => {});
@@ -866,7 +920,10 @@ async function cacheFirst(request) {
     }
     if (!response) response = await fetch(request, { cache: 'no-cache' });
     if (response.ok) {
-      const out = _swCleanResp(response);
+      const out = new Response(response.body, {
+        status: response.status || 200, statusText: response.statusText || '',
+        headers: _typedHeaders(response, request.url)
+      });
       const cache = await caches.open(STATIC_CACHE);
       cache.put(request, out.clone());
       return out;
