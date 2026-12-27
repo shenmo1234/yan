@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.2.6.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.2.6.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.2.6.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.2.6.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.2.6.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.2.6.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.2.6.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.2.6.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.2.6.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.2.6.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.2.6.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.2.6.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.2.6.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.2.6.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.2.6.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.2.6.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.2.6.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.2.6.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.2.6.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.2.6.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.2.6.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.2.6.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.2.6.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.2.6.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.2.6.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.2.6.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.2.6.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.2.7.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.2.7.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.2.7.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.2.7.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.2.7.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.2.7.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.2.7.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.2.7.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.2.7.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.2.7.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.2.7.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.2.7.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.2.7.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.2.7.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.2.7.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.2.7.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.2.7.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.2.7.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.2.7.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.2.7.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.2.7.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.2.7.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.2.7.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.2.7.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.2.7.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.2.7.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.2.7.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -13963,6 +13963,7 @@ function _lzSweepPass() {
 let left = 0;
 const visH = window.innerHeight || 0;
 const activeView = document.querySelector('.view.active');
+const reveal = [];
 document.querySelectorAll('img[data-lazy-img="true"]:not([src]):not([data-lz-out="1"])').forEach(img => {
 if (!img.isConnected || img.dataset.imgFail === '1') return;
 const hv = img.closest ? img.closest('.view') : null;
@@ -13970,9 +13971,10 @@ if (hv && hv !== activeView) return;
 const r = img.getBoundingClientRect();
 if (!r.width && !r.height) return;
 if (r.bottom < -visH * 0.5 || r.top > visH * 1.5) { left++; return; }
-_lzReveal(img);
+reveal.push(img);
 left++;
 });
+for (let i = 0; i < reveal.length; i++) _lzReveal(reveal[i]);
 if (!left) _lzPending = false;
 return left;
 }
@@ -13999,12 +14001,12 @@ img.style.height = '';
 if (_lzOutN > 0) _lzOutN--;
 if (_lazyObserver) { try { _lazyObserver.unobserve(img); } catch (e) {} }
 }
-function _lzUnload(img) {
+function _lzUnload(img, rect) {
 if (!img || img.dataset.lzOut === '1') return false;
 if (img.dataset.imgFail === '1') return false;
 if (!img.getAttribute('src')) return false;
 if (!img.getAttribute('data-src')) return false;
-const r = img.getBoundingClientRect();
+const r = rect || img.getBoundingClientRect();
 if (!r.width || !r.height) return false;
 img.style.width = r.width + 'px';
 img.style.height = r.height + 'px';
@@ -14027,15 +14029,16 @@ const box = list.getBoundingClientRect();
 if (!box.height) return 0;
 const keep = list.clientHeight * _LZ_KEEP_SCREENS;
 let n = 0;
-const back = [];
+const back = [], farList = [];
 list.querySelectorAll('img[data-lazy-img="true"]').forEach(img => {
 if (!img.isConnected) return;
 const r = img.getBoundingClientRect();
 if (!r.width && !r.height) return;
 const far = (r.bottom < box.top - keep) || (r.top > box.bottom + keep);
-if (far) { if (_lzUnload(img)) n++; }
+if (far) farList.push([img, r]);
 else if (img.dataset.lzOut === '1') back.push(img);
 });
+for (let i = 0; i < farList.length; i++) { if (_lzUnload(farList[i][0], farList[i][1])) n++; }
 for (let i = 0; i < back.length; i++) _lzRelease(back[i]);
 return n;
 }
@@ -14060,12 +14063,14 @@ if (!box.height) return;
 const keep = list.clientHeight * _LZ_KEEP_SCREENS;
 const imgs = list.querySelectorAll('img[data-lazy-img="true"][data-lz-out="1"]');
 if (!imgs.length) { _lzOutN = 0; return; }
+const back = [];
 imgs.forEach(img => {
 if (!img.isConnected) return;
 const r = img.getBoundingClientRect();
 if (!r.width && !r.height) return;
-if (r.bottom >= box.top - keep && r.top <= box.bottom + keep) _lzRelease(img);
+if (r.bottom >= box.top - keep && r.top <= box.bottom + keep) back.push(img);
 });
+for (let i = 0; i < back.length; i++) _lzRelease(back[i]);
 }
 let _lzMoveAt = 0;
 function _lzOnScreenMove() {
@@ -52283,8 +52288,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.2.6';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.2.6' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v35.2.7';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.2.7' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
