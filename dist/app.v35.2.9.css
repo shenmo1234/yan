@@ -12516,6 +12516,13 @@ html body *{-webkit-overflow-scrolling:auto !important}
 #sysCardList .card-item,
 #xnTable .xn-dc{content-visibility:visible !important}
 }
+html.ios-pin .settings-list>.setting-card,
+html.ios-pin .upd-list>.upd-card,
+html.ios-pin .hub-list>*,
+html.ios-pin .mate-body .setting-card:not(.ap-pvc),
+html.ios-pin #groupList .card-item,
+html.ios-pin #sysCardList .card-item,
+html.ios-pin #xnTable .xn-dc{content-visibility:visible !important}
 .wide-split{display:none}
 @media (min-width:740px){
 body:not([data-ap-phonefit=on]):not([data-ap-widepane=off]) .app-shell{
