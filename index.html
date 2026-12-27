@@ -147,8 +147,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.1.8.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.1.8.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v35.2.4.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.2.4.js" fetchpriority="high"></script>
 
    
   <script>
@@ -434,7 +434,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.1.8.css','dist/app.v35.1.8.js'];
+      var BOOT_FILES = ['dist/app.v35.2.4.css','dist/app.v35.2.4.js'];
 
 
 
@@ -1605,6 +1605,11 @@
         <div class="fs-sheet-body">
           <div class="cd-set-host" id="connectDrawCard">
             <div class="ap-row"><span>开屏自动抽一手<small class="cd-sub">关＝开屏不抽牌、不播放抽卡动画、也不发送连接留言</small></span><input type="checkbox" id="cdOn" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="cd-prob">
+              <div class="cd-prob-hd"><span>自动抽一手的概率</span><i id="cdProbOut">50%</i></div>
+              <input type="range" id="cdProb" min="0" max="100" step="5" value="50" aria-label="开屏自动抽一手的概率">
+              <small class="cd-sub">出厂 50%：每次打开开屏按这个概率决定要不要自动抽一手并播放动画，没掷中就不抽、不投递、也不显示重播钮；0＝不自动抽，100＝每次必抽。</small>
+            </div>
             <div class="ap-row"><span>抽字卡<small class="cd-sub">从主字卡里抽 2~5 张</small></span><input type="checkbox" id="cdWord" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
             <div class="ap-row"><span>抽塔罗牌 / 雷诺曼<small class="cd-sub">按这位 TA 的牌面设置抽，与聊天里的「TA 发牌面」开关互不影响</small></span><input type="checkbox" id="cdDv" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
           </div>

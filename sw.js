@@ -141,7 +141,31 @@ async function precacheAll() {
   const navUrl = new URL('./index.html', scope).href;
   const navKeys = [new URL('./', scope).href, navUrl];
   const putNav = (async () => {
-    const f = await fetchBufSafe(navUrl, 15000);
+    // #4979 续：镜像先取入口（用线上 version.json 现算目标版号，校验镜像入口引的合并件版号 ≥ 它，
+    // 镜像落后就不收）；镜像没用上才走原站 15s。旧写法换版时新 SW 被慢 github.io 拖满 15 秒才
+    // activate，那段时间更新消息还归没有镜像的旧 SW 接＝用户一点照样超时。
+    let f = null;
+    const mu = updMirrorUrl(navUrl, false);
+    if (mu) {
+      try {
+        const mf = await fetchBufSafe(mu, 12000);
+        if (mf && mf.buf && mf.buf.byteLength > 0) {
+          let text = '';
+          try { text = new TextDecoder('utf-8').decode(mf.buf); } catch (e) { text = ''; }
+          let want = 0;
+          try {
+            const vf = await fetchBufSafe('./version.json', 8000);
+            if (vf && vf.buf) {
+              const vj = JSON.parse(new TextDecoder('utf-8').decode(vf.buf));
+              want = verNum(vj && vj.ver);
+            }
+          } catch (e) { want = 0; }
+          const hv = htmlVer(text);
+          if (text && text.length > 20000 && /<\/html>\s*$/i.test(text.trim()) && (!want || (hv && hv >= want))) f = mf;
+        }
+      } catch (e) {}
+    }
+    if (!f) f = await fetchBufSafe(navUrl, 15000);
     if (!f) return;
     try {
       const r0 = new Response(f.buf, { status: 200, headers: _cleanCodeHeaders(f.res) });
@@ -152,7 +176,12 @@ async function precacheAll() {
   const putRest = Promise.all(rest.map(async (u) => {
     const abs = new URL(u, scope).href;
     try { if (await cache.match(abs)) return; } catch (e) {}
-    const f = await fetchBufSafe(abs, 15000);
+    let f = null;
+    const mu = updMirrorUrl(abs, false);
+    if (mu) {
+      try { const mf = await fetchBufSafe(mu, 10000); if (mf && mf.buf && mf.buf.byteLength > 0) f = mf; } catch (e) {}
+    }
+    if (!f) f = await fetchBufSafe(abs, 15000);
     if (!f) return;
     try { await cache.put(abs, new Response(f.buf, { status: 200, headers: _cleanCodeHeaders(f.res) })); } catch (e) {}
   }));
@@ -809,7 +838,8 @@ function revLater(request) {
   try { img = /\.(webp|png|jpe?g|gif|svg)$/i.test(new URL(k).pathname); } catch (e) {}
   if (Date.now() - (_revAt.get(k) || 0) < (img ? REV_TTL_IMG : REV_TTL)) return;
   _revAt.set(k, Date.now());
-  fetch(request, { cache: 'no-cache' }).then((response) => {
+  const mu = updMirrorUrl(k, 'img');
+  fetch(mu || request, { cache: 'no-cache' }).then((response) => {
     if (response.ok) {
       const out = _swCleanResp(response);
       caches.open(STATIC_CACHE).then((cache) => cache.put(request, out));
@@ -828,7 +858,13 @@ async function cacheFirst(request) {
     return out;
   }
   try {
-    const response = await fetch(request, { cache: 'no-cache' });
+    // #4979 续：牌面/场景等 img 素材同族慢源——镜像先取，失败回源（缓存键仍是同源原地址）。
+    let response = null;
+    const mu = updMirrorUrl(request.url, 'img');
+    if (mu) {
+      try { const rm = await fetch(mu, { cache: 'no-cache' }); if (rm && rm.ok) response = rm; } catch (e) {}
+    }
+    if (!response) response = await fetch(request, { cache: 'no-cache' });
     if (response.ok) {
       const out = _swCleanResp(response);
       const cache = await caches.open(STATIC_CACHE);
@@ -895,7 +931,7 @@ const UPD_MIRROR_BASE = (function () {
     return 'https://cdn.jsdelivr.net/gh/yanxu233/jinzhierchuanyanzika@main/';
   } catch (e) { return ''; }
 })();
-function updMirrorUrl(u, distOnly) {
+function updMirrorUrl(u, kind) {
   if (!UPD_MIRROR_BASE) return '';
   try {
     const x = new URL(u, self.registration.scope);
@@ -904,7 +940,8 @@ function updMirrorUrl(u, distOnly) {
     if (x.pathname.indexOf(base.pathname) !== 0) return '';
     let rel = x.pathname.slice(base.pathname.length);
     if (!rel) rel = 'index.html';
-    if (distOnly && !/^dist\/(?:app|lazy)\.v[0-9.]+(?:\.[a-z0-9-]+)?\.(?:css|js)$/.test(rel)) return '';
+    if (kind === 'img' && !/^img\//.test(rel)) return '';
+    if (kind === true && !/^dist\/(?:app|lazy)\.v[0-9.]+(?:\.[a-z0-9-]+)?\.(?:css|js)$/.test(rel)) return '';
     return UPD_MIRROR_BASE + rel;
   } catch (e) { return ''; }
 }

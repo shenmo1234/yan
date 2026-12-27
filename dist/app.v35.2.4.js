@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.1.8.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.1.8.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.1.8.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.1.8.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.1.8.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.1.8.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.1.8.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.1.8.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.1.8.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.1.8.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.1.8.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.1.8.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.1.8.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.1.8.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.1.8.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.1.8.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.1.8.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.1.8.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.1.8.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.1.8.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.1.8.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.1.8.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.1.8.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.1.8.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.1.8.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.1.8.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.1.8.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.2.4.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.2.4.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.2.4.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.2.4.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.2.4.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.2.4.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.2.4.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.2.4.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.2.4.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.2.4.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.2.4.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.2.4.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.2.4.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.2.4.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.2.4.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.2.4.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.2.4.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.2.4.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.2.4.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.2.4.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.2.4.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.2.4.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.2.4.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.2.4.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.2.4.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.2.4.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.2.4.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -1821,7 +1821,7 @@ dvTaBy: {},
 dlTaBy: {},
 dvAutoSend: false,
 dvSendTo: [],
-connectDraw: { on: true, word: true, dv: true },
+connectDraw: { on: true, word: true, dv: true, prob: 50 },
 lyricOn: true,
 emotion: { mode: 'mixed', probMood: 70, probHeart: 40, probIntent: 40, tagGroup: false, tagStyle: 'plain', rcReplaceProb: 0, rcAppendProb: 20 },
 emotionBy: {},
@@ -6041,6 +6041,71 @@ if (!/Android/i.test(_ua) && !CE_FORCE) return;
 window.__ceOn = true;
 window.__ceStat = { handoverRetry: 0, rescued: 0, repaired: 0 };
 try { document.documentElement.classList.add('ce-on'); document.body.classList.add('ce-on'); } catch (e) {}
+var _ceLastBox = null, _ceResumeAt = 0, _ceRetryBox = null;
+function _ceKbLikelyOpen() {
+try {
+if (document.body && document.body.dataset && document.body.dataset.kb === 'on') return true;
+if (typeof window.__kbAutoOvOn === 'function' && window.__kbAutoOvOn()) return true;
+var bs = (typeof window.__kbBase === 'function') ? window.__kbBase() : null;
+var vv = window.visualViewport;
+if (bs && ((bs.vh > 0 && vv && (bs.vh - Math.round(vv.height)) > 80) ||
+(bs.lh > 0 && (bs.lh - Math.round(window.innerHeight || 0)) > 80))) return true;
+} catch (e) {}
+return false;
+}
+function _ceResetBox(box) {
+try { if (box && box.__ceReset) box.__ceReset(); } catch (e) {}
+}
+function _ceBlurOnHide() {
+try {
+var a = document.activeElement;
+if (!a || a === document.body || a === document.documentElement) return;
+var box = (a.classList && a.classList.contains('ce-box')) ? a : (a.__ceBox || null);
+var isText = a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable === true;
+if (!box && !isText) return;
+if (box) _ceResetBox(box);
+_ceResetBox(_ceLastBox);
+try { if (typeof a.blur === 'function') a.blur(); } catch (e) {}
+} catch (e) {}
+}
+function _ceUnstickOnTap(e) {
+try {
+if (!_ceResumeAt) return;
+var recent = (Date.now() - _ceResumeAt) <= 8000;
+_ceResumeAt = 0;
+if (!recent) return;
+var box = _ceLastBox;
+if (!box || !box.isConnected) return;
+if (document.activeElement !== box || _ceKbLikelyOpen()) return;
+_ceRetryBox = box;
+try { box.blur(); } catch (err) {}
+} catch (e) {}
+}
+function _ceRetryFocusOnUp(e) {
+try {
+var box = _ceRetryBox;
+if (!box) return;
+_ceRetryBox = null;
+if (document.activeElement === box) return;
+var t = e && e.target;
+if (!t || !t.closest || t.closest('.ce-box') !== box) return;
+var inp = box.__ceInp;
+if (!inp) return;
+_ceRepair(inp);
+_ceHandover(inp, box, 0);
+} catch (e) {}
+}
+try {
+document.addEventListener('visibilitychange', function () {
+if (document.hidden) { _ceBlurOnHide(); return; }
+_ceResumeAt = Date.now();
+});
+window.addEventListener('pagehide', _ceBlurOnHide);
+document.addEventListener('pointerdown', _ceUnstickOnTap, true);
+document.addEventListener('touchstart', _ceUnstickOnTap, { capture: true, passive: true });
+document.addEventListener('pointerup', _ceRetryFocusOnUp, true);
+document.addEventListener('touchend', _ceRetryFocusOnUp, true);
+} catch (e) {}
 var _valDesc = {};
 try { _valDesc.INPUT = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'); } catch (e) {}
 try { _valDesc.TEXTAREA = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value'); } catch (e) {}
@@ -6174,7 +6239,10 @@ s.removeAllRanges(); s.addRange(r);
 }
 function _ceSyncEmpty(inp, box) {
 var empty = !(box.textContent || '').length;
-try { inp.classList.toggle('ce-empty', empty); box.classList.toggle('ce-empty', empty); } catch (e) {}
+try {
+if (inp.classList.contains('ce-empty') !== empty) inp.classList.toggle('ce-empty', empty);
+if (box.classList.contains('ce-empty') !== empty) box.classList.toggle('ce-empty', empty);
+} catch (e) {}
 }
 function ceConvert(inp) {
 if (_ceSkip(inp)) {
@@ -6261,17 +6329,13 @@ box.addEventListener('compositionend', clamp);
 if (!isMulti) box.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
 Object.defineProperty(inp, 'value', {
 get: function () {
-if (isMulti) {
+var tc = box.textContent || '';
 if (!(box.textContent || '').length) return '';
-try {
-var itTxt = box.innerText || '';
-var walkTxt = ceMultiText(box);
-var itN = (itTxt.match(/\n/g) || []).length;
-var wkN = (walkTxt.match(/\n/g) || []).length;
-return wkN > itN ? walkTxt : (itTxt || walkTxt || box.textContent || '');
-} catch (e) {}
+if (isMulti) {
+if (!box.firstElementChild) return tc;
+try { return ceMultiText(box) || tc; } catch (e) {}
 }
-return box.textContent || '';
+return tc;
 },
 set: function (v) {
 box.textContent = (v == null ? '' : String(v));
@@ -6346,7 +6410,10 @@ if (e.data !== undefined) clone.data = e.data;
 if (ev === 'keydown' || ev === 'keyup') {
 clone.key = e.key; clone.keyCode = e.keyCode; clone.isComposing = e.isComposing;
 }
-if (ev === 'input' && e.inputType !== undefined) clone.inputType = e.inputType;
+if (ev === 'input') {
+if (e.inputType !== undefined) clone.inputType = e.inputType;
+clone.isComposing = !!e.isComposing;
+}
 try { inp.dispatchEvent(clone); } catch (err) {}
 if (ev === 'keydown' && clone.defaultPrevented) {
 try { e.preventDefault(); } catch (err2) {}
@@ -6367,7 +6434,11 @@ try { e.preventDefault(); } catch (e2) {}
 });
 box.addEventListener('input', function () { _ceCleanSwallowedNL(); _ceSyncEmpty(inp, box); });
 var changeVal = null;
-box.addEventListener('focus', function () { changeVal = box.textContent || ''; _ceChangeFired = false; });
+box.addEventListener('focus', function () { changeVal = box.textContent || ''; _ceChangeFired = false; _ceLastBox = box; });
+box.__ceReset = function () {
+_ceComposing = false; _clampPending = false; _ceSwallowNL = false;
+if (_ceSwallowNLTimer) { try { clearTimeout(_ceSwallowNLTimer); } catch (e) {} _ceSwallowNLTimer = 0; }
+};
 box.addEventListener('blur', function () {
 try {
 if (changeVal !== null && (box.textContent || '') !== changeVal) {
@@ -9213,8 +9284,10 @@ else delete raw.wishBackBy[cid];
 });
 if (!Array.isArray(raw.dvSendTo)) raw.dvSendTo = [];
 raw.dvSendTo = [...new Set(raw.dvSendTo.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()))].slice(0, 50);
-if (!raw.connectDraw || typeof raw.connectDraw !== 'object' || Array.isArray(raw.connectDraw)) raw.connectDraw = { on: true, word: true, dv: true };
+if (!raw.connectDraw || typeof raw.connectDraw !== 'object' || Array.isArray(raw.connectDraw)) raw.connectDraw = { on: true, word: true, dv: true, prob: 50 };
 ['on', 'word', 'dv'].forEach(k => { if (typeof raw.connectDraw[k] !== 'boolean') raw.connectDraw[k] = true; });
+if (typeof raw.connectDraw.prob !== 'number' || !isFinite(raw.connectDraw.prob)) raw.connectDraw.prob = 50;
+raw.connectDraw.prob = Math.max(0, Math.min(100, Math.round(raw.connectDraw.prob)));
 if (!Array.isArray(raw.cardFit?.slots)) raw.cardFit = { slots: JSON.parse(JSON.stringify(def.cardFit.slots)) };
 else {
 const out = [], seenK = new Set();
@@ -19544,16 +19617,18 @@ const disp = (typeof memberDisplayName === 'function') ? memberDisplayName(n, c.
 return t.indexOf('@' + n) >= 0 || (!!disp && t.indexOf('@' + disp) >= 0);
 });
 }
-function _atClose() { const el = $('#atPick'); if (el) el.hidden = true; }
+function _atClose() { const el = $('#atPick'); if (el && !el.hidden) el.hidden = true; }
 function _atScan() {
 const input = $('#messageInput'), el = $('#atPick'), list = $('#atPickList');
 if (!input || !el || !list) return;
 const c = (typeof currentContact === 'function') ? currentContact() : null;
+if (!c || c.kind !== 'group') { _atClose(); return; }
 const v = input.value;
+if (v.indexOf('@') < 0) { _atClose(); return; }
 const caret = (typeof input.selectionStart === 'number') ? input.selectionStart : v.length;
 const at = v.lastIndexOf('@', Math.max(0, caret - 1));
 const seg = at < 0 ? null : v.slice(at + 1, caret);
-if (!c || c.kind !== 'group' || at < 0 || /\s/.test(seg)) { _atClose(); return; }
+if (at < 0 || /\s/.test(seg)) { _atClose(); return; }
 const dn = n => ((typeof memberDisplayName === 'function') ? memberDisplayName(n, c.id) : n);
 const hit = ((c.members || []).filter(n => n && (!seg || dn(n).indexOf(seg) === 0 || n.indexOf(seg) === 0))).slice(0, 8);
 if (!hit.length) { _atClose(); return; }
@@ -39160,12 +39235,17 @@ if (typeof showToast === 'function') showToast('浏览器没给安装入口：�
 }
 };
 }
+function _cdProbClamp(v) {
+const n = (v === undefined || v === null || v === '') ? NaN : Number(v);
+return isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 50;
+}
 function _cdCfg() {
 if (typeof data === 'undefined' || !data) return null;
 if (!data.connectDraw || typeof data.connectDraw !== 'object' || Array.isArray(data.connectDraw)) {
-data.connectDraw = { on: true, word: true, dv: true };
+data.connectDraw = { on: true, word: true, dv: true, prob: 50 };
 }
 ['on', 'word', 'dv'].forEach(k => { if (typeof data.connectDraw[k] !== 'boolean') data.connectDraw[k] = true; });
+data.connectDraw.prob = _cdProbClamp(data.connectDraw.prob);
 return data.connectDraw;
 }
 function renderConnectDrawSet() {
@@ -39174,6 +39254,8 @@ if (!c) return;
 const on = $('#cdOn'); if (on) on.checked = c.on !== false;
 const w = $('#cdWord'); if (w) w.checked = c.word !== false;
 const d = $('#cdDv'); if (d) d.checked = c.dv !== false;
+const p = $('#cdProb'); if (p) p.value = String(c.prob);
+const po = $('#cdProbOut'); if (po) po.textContent = c.prob + '%';
 }
 function openConnectDrawSet() {
 renderConnectDrawSet();
@@ -39195,15 +39277,25 @@ const m = $('#cdSetMask');
 if (m && e.target === m) closeConnectDrawSet();
 });
 })();
+document.addEventListener('input', e => {
+const t = e.target;
+if (!t || t.id !== 'cdProb') return;
+const c = _cdCfg();
+if (!c) return;
+c.prob = _cdProbClamp(t.value);
+const po = $('#cdProbOut'); if (po) po.textContent = c.prob + '%';
+try { if (typeof save === 'function') save(); } catch (eCd) {}
+});
 document.addEventListener('change', e => {
 const t = e.target;
 if (!t || !t.id) return;
-if (t.id !== 'cdOn' && t.id !== 'cdWord' && t.id !== 'cdDv') return;
+if (t.id !== 'cdOn' && t.id !== 'cdWord' && t.id !== 'cdDv' && t.id !== 'cdProb') return;
 const c = _cdCfg();
 if (!c) return;
 if (t.id === 'cdOn') c.on = !!t.checked;
 else if (t.id === 'cdWord') c.word = !!t.checked;
-else c.dv = !!t.checked;
+else if (t.id === 'cdDv') c.dv = !!t.checked;
+else c.prob = _cdProbClamp(t.value);
 try { if (typeof save === 'function') save(); } catch (eCd) {}
 renderConnectDrawSet();
 if (typeof autoSaveToast === 'function') autoSaveToast('开屏连接留言设置已保存');
@@ -49248,7 +49340,11 @@ var _agDrawIv = 0;
 var _agToastT = 0;
 function _agDrawCfg() {
 var c = (typeof data !== 'undefined' && data && data.connectDraw && typeof data.connectDraw === 'object' && !Array.isArray(data.connectDraw)) ? data.connectDraw : {};
-return { on: c.on !== false, word: c.word !== false, dv: c.dv !== false };
+var rawP = c.prob;
+var p = (rawP === undefined || rawP === null || rawP === '') ? 50 : Number(rawP);
+if (!isFinite(p)) p = 50;
+p = Math.max(0, Math.min(100, Math.round(p)));
+return { on: c.on !== false, word: c.word !== false, dv: c.dv !== false, prob: p };
 }
 function _agDvAllowed(cand) {
 if (!_agDrawCfg().dv) return false;
@@ -49757,8 +49853,8 @@ if (!g || !box) return _agDrawBail('没有 #agDraw 宿主（打包件不是这�
 if (_ageGateEntered || g.classList.contains('gone')) return _agDrawBail('公告已放行');
 if (document.hidden) return _agDrawBail('页面在后台');
 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return _agDrawBail('系统开了减少动效');
-var AG_DRAW_P = 1;
-if (Math.random() > AG_DRAW_P) return _agDrawBail('没掷中（AG_DRAW_P=' + AG_DRAW_P + '）');
+var AG_DRAW_P = _cfg0.prob / 100;
+if (!(AG_DRAW_P > 0) || Math.random() >= AG_DRAW_P) return _agDrawBail('没掷中（' + _cfg0.prob + '%）');
 var askYou = Math.random() < AG_ASK_P;
 if (typeof data === 'undefined' || !data || !data.contacts || !data.chats) return _agDrawBail('data 还没就位');
 var go = function () {
@@ -50232,19 +50328,58 @@ function _dzNightNow() { const h = new Date().getHours(); return typeof apSwapNi
 function _dzEmojiPNG(e) {
 if (_DZ_EMI[e]) return _DZ_EMI[e];
 try {
+const OUT = 128, SRC = 256, PAD = 6;
+const src = document.createElement('canvas');
+src.width = SRC; src.height = SRC;
+const sx = src.getContext('2d', { willReadFrequently: true });
+sx.clearRect(0, 0, SRC, SRC);
+sx.textAlign = 'center';
+sx.textBaseline = 'middle';
+sx.font = '104px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+sx.fillText(e, SRC / 2, SRC / 2);
+const d = sx.getImageData(0, 0, SRC, SRC).data;
+let x0 = SRC, y0 = SRC, x1 = -1, y1 = -1;
+let px = 0, py = 0;
+for (let i = 3; i < d.length; i += 4) {
+if (d[i]) {
+if (px < x0) x0 = px;
+if (px > x1) x1 = px;
+if (py < y0) y0 = py;
+if (py > y1) y1 = py;
+}
+if (++px === SRC) { px = 0; py++; }
+}
+if (x1 < x0 || y1 < y0) throw new Error('no-pixels');
+const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+const k = Math.min(1, (OUT - PAD * 2) / bw, (OUT - PAD * 2) / bh);
+const dw = bw * k, dh = bh * k;
+const c = document.createElement('canvas');
+c.width = OUT; c.height = OUT;
+const x = c.getContext('2d');
+x.clearRect(0, 0, OUT, OUT);
+x.imageSmoothingEnabled = true;
+x.imageSmoothingQuality = 'high';
+x.drawImage(src, x0, y0, bw, bh, (OUT - dw) / 2, (OUT - dh) / 2, dw, dh);
+const u = c.toDataURL('image/png');
+if (!u || u.length < 200) return '';
+_DZ_EMI[e] = u;
+return u;
+} catch (err) {
+try {
 const c = document.createElement('canvas');
 c.width = 128; c.height = 128;
 const x = c.getContext('2d');
 x.clearRect(0, 0, 128, 128);
 x.textAlign = 'center';
 x.textBaseline = 'middle';
-x.font = '104px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-x.fillText(e, 64, 70);
+x.font = '88px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+x.fillText(e, 64, 64);
 const u = c.toDataURL('image/png');
 if (!u || u.length < 200) return '';
 _DZ_EMI[e] = u;
 return u;
-} catch (err) { return ''; }
+} catch (e2) { return ''; }
+}
 }
 function dzTplOf(key) {
 for (let i = 0; i < DZ_TPL.length; i++) if (DZ_TPL[i].key === key) return DZ_TPL[i];
@@ -52136,8 +52271,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.1.8';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.1.8' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v35.2.4';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.2.4' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

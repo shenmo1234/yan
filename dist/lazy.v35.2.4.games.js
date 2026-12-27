@@ -152,7 +152,7 @@ if (rd) rd.hidden = on;
 _gamesRenderReady();
 _gSyncFull();
 if (!on) return;
-if (_gSkillMode(data.games.tab) === 'vs' && !_gLive[data.games.tab]) _gTaLiveStart(data.games.tab);
+if (_gSkillMode(data.games.tab) === 'vs') _gTaLiveStart(data.games.tab);
 _gamesRenderTaLine(data.games.tab);
 _gFitBoards(tab);
 if (data.games.tab === 'merge') { gMergeBoot(); _gMergeApplyMode(); gMergeLoopKick(); if (_gMergeMode() === 'vs') _gamesEnsureChallenge('merge'); }
@@ -285,7 +285,7 @@ const L = _gLive[game];
 let right = '–', cap = '挑战', note = '正在想一个数……', hot = false, num = null;
 if (L && L.playing) {
 num = L.score; cap = '实时'; hot = true;
-note = '正在和你同时玩 · 挑战 ' + (sc.ta > 0 ? sc.ta : '–');
+note = (L.act ? '刚' + L.act : '准备开局') + ' · 挑战 ' + (sc.ta > 0 ? sc.ta : '–');
 } else if (L && L.done) {
 if (last && last.taScore != null) {
 num = last.taScore; cap = '终局'; hot = !last.win;
@@ -307,13 +307,14 @@ else if (L && L.done && !(last && last.taScore != null)) cap = '已完 · ' + lv
 else if (L && L.done && last && last.taScore != null) cap = '终局 · ' + lv;
 else cap = '挑战 · ' + lv;
 }
-if (L && L.playing) note = '正在和你同时闯关 · 挑战 ' + (sc.ta > 0 ? '第' + _popLvlOfScore(sc.ta) + '关' : '–');
+if (L && L.playing) note = (L.act ? '刚' + L.act : '准备开局') + ' · 挑战 ' + (sc.ta > 0 ? '第' + _popLvlOfScore(sc.ta) + '关' : '–');
 else if (!(L && L.done) && sc.ta > 0) note = last && last.beaten ? '「行，这把我认了」' : '「先过了我第' + _popLvlOfScore(sc.ta) + '关再说」';
 } else if (num != null) right = num;
 box.className = 'ta-line' + (last && (last.beaten || last.win) ? ' done' : '');
+const hit = !!(L && L.playing && L.actAt && Date.now() - L.actAt < 1000);
 box.innerHTML = `<span class="avatar">${avatarHTML(c.avatar)}</span>`
-+ `<div class="ta-tt"><b>${escapeHTML(_gName(data.games.with))}</b><span>${note}</span></div>`
-+ `<div class="ta-score${hot ? ' live' : ''}"><b>${right}</b><span>${cap}</span></div>`;
++ `<div class="ta-tt"><b>${escapeHTML(_gName(data.games.with))}</b><span>${escapeHTML(note)}</span></div>`
++ `<div class="ta-score${hot ? ' live' : ''}"><b${hit ? ' class="hit"' : ''}>${right}</b><span>${cap}</span></div>`;
 }
 function _gamesSetTab(g) {
 if (!G_PANE[g]) return;
@@ -355,12 +356,6 @@ return !!(typeof data !== 'undefined' && data && data.games &&
 document.body && document.body.dataset.view === 'games' &&
 (!game || data.games.tab === game));
 }
-function _gLivePauseLeft() {
-for (let i = 0; i < G_SKILLS.length; i++) {
-const game = G_SKILLS[i], L = _gLive[game];
-if (L && L.playing && !_gLiveInForeground(game)) { L.playing = false; L.done = true; }
-}
-}
 function _gLiveAnyPlaying() {
 for (let i = 0; i < G_SKILLS.length; i++) {
 const game = G_SKILLS[i], L = _gLive[game];
@@ -378,15 +373,104 @@ if (_gLiveAnyPlaying() && !_gLiveRaf && typeof requestAnimationFrame === 'functi
 function _gLiveArmPump() {
 if (!_gLiveRaf && typeof requestAnimationFrame === 'function') _gLiveRaf = requestAnimationFrame(_gLivePump);
 }
+function _gTaSimNew(game) {
+if (game === 'g2048') {
+const g = new Array(16).fill(0);
+[0, 1, 2, 3, 4, 5, 6, 7].forEach(i => { g[i] = [2, 2, 4, 4, 8, 8, 16, 16][i]; });
+return { grid: g };
+}
+if (game === 'merge') return { counts: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], peak: 0 };
+if (game === 'pop') return { lvl: 1, lvlScore: 0 };
+if (game === 'link') return { left: 80 };
+return {};
+}
+function _gTaStep2048(L) {
+const sim = L.sim || (L.sim = _gTaSimNew('g2048'));
+const g0 = sim.grid;
+const legal = [];
+for (const dir of ['left', 'right', 'up', 'down']) {
+const r = _g2048Sim(g0, dir);
+if (r.moved) legal.push({ dir, g: r.g, gain: r.gain, v: _g2048Eval(r.g, r.gain) });
+}
+if (!legal.length) return { delta: 0, act: '推不动了，这局收手', stop: true };
+let pick;
+if (Math.random() < 0.12) pick = legal[Math.floor(Math.random() * legal.length)];
+else {
+legal.sort((a, b) => b.v - a.v);
+const near = legal.filter(x => legal[0].v - x.v <= 1200);
+pick = near[Math.floor(Math.random() * near.length)];
+}
+sim.grid = pick.g;
+const empty = [];
+for (let i = 0; i < 16; i++) if (!sim.grid[i]) empty.push(i);
+if (empty.length) sim.grid[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
+return { delta: pick.gain, act: '往' + (G2048_DIR_CN[pick.dir] || '') + '推了一手' + (pick.gain ? ' +' + pick.gain : '') };
+}
+function _gTaStepMerge(L) {
+const sim = L.sim || (L.sim = _gTaSimNew('merge'));
+let t = Math.floor(Math.random() * 4);
+if (!sim.counts[t]) sim.counts[t] = 1;
+sim.counts[t]++;
+if (sim.counts[t] >= 2 && t < 10) {
+sim.counts[t] -= 2;
+const nt = t + 1;
+sim.counts[nt] = (sim.counts[nt] || 0) + 1;
+if (nt > sim.peak) sim.peak = nt;
+const gain = G_MERGE_VAL[nt];
+return { delta: gain, act: '合出了 ' + G_FRUITS[nt].n + ' +' + gain };
+}
+return { delta: 0, act: '丢下一颗 ' + G_FRUITS[t].n };
+}
+function _gTaStepPop(L) {
+const sim = L.sim || (L.sim = _gTaSimNew('pop'));
+const n = 2 + Math.floor(Math.random() * 6);
+const gain = n * n * 5;
+sim.lvlScore += gain;
+let act = '消掉 ' + n + ' 颗星 +' + gain;
+let delta = gain;
+if (sim.lvlScore >= POP_LVL_T(sim.lvl)) {
+sim.lvl++;
+sim.lvlScore = 0;
+delta += 100;
+act += ' · 进了第 ' + sim.lvl + ' 关';
+}
+return { delta, act };
+}
+function _gTaStepLink(L) {
+const sim = L.sim || (L.sim = _gTaSimNew('link'));
+const pairs = 1 + Math.floor(Math.random() * 2);
+let gain = pairs * LINK_PAIR_PT + (Math.random() < 0.35 ? LINK_COMBO_PT : 0);
+sim.left -= pairs * 2;
+let act = '连走 ' + pairs + ' 对 +' + gain;
+if (sim.left <= 0) {
+sim.left = 80;
+gain += LINK_CLEAR_PT;
+act += ' · 连完整盘 +' + LINK_CLEAR_PT;
+}
+return { delta: gain, act };
+}
+function _gTaLiveStep(game, L) {
+if (game === 'g2048') return _gTaStep2048(L);
+if (game === 'merge') return _gTaStepMerge(L);
+if (game === 'pop') return _gTaStepPop(L);
+if (game === 'link') return _gTaStepLink(L);
+return { delta: 0, act: '' };
+}
 function _gTaLiveStart(game) {
 if (typeof featOff === 'function' && featOff('games')) return;
 const L = _gLive[game];
-if (L && L.playing) return;
-_gLive[game] = { score: 0, target: _gTaTarget(game), playing: true, done: false, note: '', t: 0 };
+if (L && L.playing) {
 if (!_gLiveTimer) _gLiveTimer = setInterval(_gLiveTick, 1000);
 _gLiveStamp = Date.now();
 _gLiveArmPump();
-if (document.body.dataset.view === 'games' && data.games.tab === game) _gamesRenderTaLine(game);
+if (_gLiveInForeground(game)) _gamesRenderTaLine(game);
+return;
+}
+_gLive[game] = { score: 0, target: _gTaTarget(game), playing: true, done: false, note: '', act: '', actAt: 0, t: 0, sim: _gTaSimNew(game) };
+if (!_gLiveTimer) _gLiveTimer = setInterval(_gLiveTick, 1000);
+_gLiveStamp = Date.now();
+_gLiveArmPump();
+if (_gLiveInForeground(game)) _gamesRenderTaLine(game);
 }
 function _gLiveTick() {
 _gLiveStamp = Date.now();
@@ -394,20 +478,18 @@ if (typeof featOff === 'function' && featOff('games')) {
 if (_gLiveTimer) { clearInterval(_gLiveTimer); _gLiveTimer = 0; }
 return;
 }
-_gLivePauseLeft();
 let any = false;
 for (const game of G_SKILLS) {
 const L = _gLive[game];
 if (!L || !L.playing) continue;
+if (!_gLiveInForeground(game)) continue;
 any = true;
 L.t++;
-if (L.score >= L.target) {
-L.score += 1 + Math.floor(Math.random() * 3);
-} else {
-L.score += game === 'g2048' ? 6 + Math.floor(Math.random() * 16) : game === 'pop' ? 16 + Math.floor(Math.random() * 38) : game === 'link' ? 8 + Math.floor(Math.random() * 20) : 3 + Math.floor(Math.random() * 9);
-if (Math.random() < 0.1) L.score += 24 + Math.floor(Math.random() * 40);
-}
-if (document.body.dataset.view === 'games' && data.games.tab === game) _gamesRenderTaLine(game);
+const r = _gTaLiveStep(game, L);
+if (r.delta) L.score += r.delta;
+if (r.act) { L.act = r.act; L.actAt = Date.now(); L.note = r.act; }
+if (r.stop) { L.playing = false; L.done = true; }
+_gamesRenderTaLine(game);
 }
 if (!any && _gLiveTimer) { clearInterval(_gLiveTimer); _gLiveTimer = 0; }
 if (any) _gLiveArmPump();
