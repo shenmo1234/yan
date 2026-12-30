@@ -273,6 +273,47 @@ if (mode === 'solo') { const w = $('#gamesWho'); if (w) w.hidden = true; }
 _gEnsureFullBtn(game);
 return mode;
 }
+function _taBoardHTML(game, L) {
+if (!L || !(L.playing || L.done)) return '';
+if (game === 'g2048') {
+const sim = L.sim || _gTaSimNew('g2048');
+const g = sim.grid || [];
+let h = '<div class="ta-bd"><span class="ta-bd-lab">TA 盘面</span><div class="ta-bd-2048">';
+for (let i = 0; i < 16; i++) {
+const v = Number(g[i]) || 0;
+let lv = 0, x = v;
+while (x > 1) { x /= 2; lv++; }
+const al = v ? Math.min(.84, .10 + lv * .085).toFixed(2) : '';
+h += v ? `<i style="background:rgba(var(--ink-rgb),${al});color:${lv >= 4 ? 'var(--on-ink)' : 'var(--ink)'}">${v}</i>` : '<i></i>';
+}
+return h + '</div></div>';
+}
+if (game === 'merge') {
+const sim = L.sim || _gTaSimNew('merge');
+const c = sim.counts || [];
+let h = '<div class="ta-bd"><span class="ta-bd-lab">TA 合成</span><div class="ta-bd-merge">';
+for (let i = 0; i < 11; i++) {
+const n = Number(c[i]) || 0;
+const f = G_FRUITS[i] || G_FRUITS[0];
+h += `<i class="${n ? 'has' : ''}"${n ? ` style="background:${f.c[0]};border-color:${f.c[1]}" title="${f.n} ×${n}"` : ''}>${n > 1 ? n : ''}</i>`;
+}
+return h + '</div></div>';
+}
+if (game === 'pop') {
+const sim = L.sim || _gTaSimNew('pop');
+const lvl = sim.lvl || 1, cur = sim.lvlScore || 0, goal = POP_LVL_T(lvl);
+const pct = Math.max(0, Math.min(100, Math.round(cur / goal * 100)));
+return `<div class="ta-bd ta-bd-bar"><span>TA · 第 ${lvl} 关</span><b><i style="width:${pct}%"></i></b><em>${cur}/${goal}</em></div>`;
+}
+if (game === 'link') {
+const sim = L.sim || _gTaSimNew('link');
+const left = Math.max(0, sim.left == null ? 80 : sim.left);
+const done = Math.max(0, 80 - left);
+const pct = Math.round(done / 80 * 100);
+return `<div class="ta-bd ta-bd-bar"><span>TA · 已连 ${done} 对</span><b><i style="width:${pct}%"></i></b><em>剩 ${left} 张</em></div>`;
+}
+return '';
+}
 function _gamesRenderTaLine(game) {
 _gModeChrome(game);
 if (_gSkillMode(game) !== 'vs') return;
@@ -314,7 +355,8 @@ box.className = 'ta-line' + (last && (last.beaten || last.win) ? ' done' : '');
 const hit = !!(L && L.playing && L.actAt && Date.now() - L.actAt < 1000);
 box.innerHTML = `<span class="avatar">${avatarHTML(c.avatar)}</span>`
 + `<div class="ta-tt"><b>${escapeHTML(_gName(data.games.with))}</b><span>${escapeHTML(note)}</span></div>`
-+ `<div class="ta-score${hot ? ' live' : ''}"><b${hit ? ' class="hit"' : ''}>${right}</b><span>${cap}</span></div>`;
++ `<div class="ta-score${hot ? ' live' : ''}"><b${hit ? ' class="hit"' : ''}>${right}</b><span>${cap}</span></div>`
++ _taBoardHTML(game, L);
 }
 function _gamesSetTab(g) {
 if (!G_PANE[g]) return;
@@ -659,13 +701,13 @@ const pg = _gEffPG(G2048_PAD, G2048_GAP), PAD = pg[0], GAP = pg[1];
 const cw = (W - PAD * 2 - GAP * 3) / 4;
 const ch = (H - PAD * 2 - GAP * 3) / 4;
 _gSetCellVars(box, PAD, GAP, cw, ch);
-const posOf = t => `translate(${Math.round(t.c * (cw + GAP))}px,${Math.round(t.r * (ch + GAP))}px)`;
+const posSet = (el, t) => { const _x = Math.round(t.c * (cw + GAP)), _y = Math.round(t.r * (ch + GAP)); try { el.style.setProperty('--gtx', _x + 'px'); el.style.setProperty('--gty', _y + 'px'); } catch (e0) {} return `translate(${_x}px,${_y}px)`; };
 const els = _g2048._els;
 const alive = new Set();
 for (const t of _g2048.tiles) {
 if (t.dead) {
 const el = els.get(t.id);
-if (el) { el.style.transform = posOf(t); els.delete(t.id); setTimeout(() => el.remove(), 220); }
+if (el) { el.style.transform = posSet(el, t); els.delete(t.id); setTimeout(() => el.remove(), 220); }
 continue;
 }
 let el = els.get(t.id);
@@ -680,7 +722,7 @@ alive.add(t.id);
 if (t.mergedNow) { el.classList.remove('merged'); void el.offsetWidth; el.classList.add('merged'); }
 else if (t.spawn) el.classList.add('spawn');
 _g2048TileSkin(el, t);
-el.style.transform = posOf(t);
+el.style.transform = posSet(el, t);
 t.spawn = false; t.mergedNow = false;
 }
 els.forEach((el, id) => { if (!alive.has(id)) { el.remove(); els.delete(id); } });
@@ -972,7 +1014,7 @@ const b = document.createElement('i');
 b.className = 'g2048-burst' + (t.v >= 128 ? ' gold' : '');
 b.style.width = g.cw + 'px';
 b.style.height = g.ch + 'px';
-b.style.transform = `translate(${Math.round(t.c * g.sx)}px,${Math.round(t.r * g.sy)}px)`;
+const _bx = Math.round(t.c * g.sx), _by = Math.round(t.r * g.sy); try { b.style.setProperty('--gtx', _bx + 'px'); b.style.setProperty('--gty', _by + 'px'); } catch (e0) {} b.style.transform = `translate(${_bx}px,${_by}px)`;
 g.box.appendChild(b);
 setTimeout(() => b.remove(), 520);
 }
@@ -1697,7 +1739,7 @@ delay = Math.max(0, fr) * 22 + fc * 16;
 }
 el.style.transitionDelay = delay ? delay + 'ms' : '';
 _pop._pos.set(b.id, i);
-el.style.transform = `translate(${Math.round((i % POP_N) * g.sx)}px,${Math.round(Math.floor(i / POP_N) * g.sy)}px)`;
+{ const _px = Math.round((i % POP_N) * g.sx), _py = Math.round(Math.floor(i / POP_N) * g.sy); try { el.style.setProperty('--gtx', _px + 'px'); el.style.setProperty('--gty', _py + 'px'); } catch (e0) {} el.style.transform = `translate(${_px}px,${_py}px)`; }
 }
 }
 function _popBurst(x, y, size) {
@@ -2259,7 +2301,7 @@ setTimeout(() => { el.classList.remove('in'); el.style.animationDelay = ''; }, 1
 }
 el.dataset.lidx = i;
 el.classList.toggle('sel', _link.sel === i);
-el.style.transform = `translate(${Math.round((i % LINK_COLS) * g.sx)}px,${Math.round(Math.floor(i / LINK_COLS) * g.sy)}px)` + (_link.sel === i ? ' scale(1.08)' : '');
+{ const _lx = Math.round((i % LINK_COLS) * g.sx), _ly = Math.round(Math.floor(i / LINK_COLS) * g.sy); try { el.style.setProperty('--gtx', _lx + 'px'); el.style.setProperty('--gty', _ly + 'px'); } catch (e0) {} el.style.transform = `translate(${_lx}px,${_ly}px)` + (_link.sel === i ? ' scale(1.08)' : ''); }
 }
 _link._els.forEach((el, id) => { if (!alive.has(id)) { el.remove(); _link._els.delete(id); } });
 }

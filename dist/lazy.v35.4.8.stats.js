@@ -150,7 +150,8 @@ const _annDated = (_annMain && !_annMain.yearly) ? _annMain : null;
 let accompany;
 if (_annDated) {
 const d = Math.max(0, Math.floor((Date.now() - new Date(_annDated.date + 'T00:00:00').getTime()) / 86400000));
-const who = _annDated.contactId ? `（和 ${escapeHTML(annContactName(_annDated.contactId))}）` : '';
+const _annIds = (typeof annContactIds === 'function') ? annContactIds(_annDated) : (_annDated.contactId ? [_annDated.contactId] : []);
+const who = _annIds.length ? `（和 ${escapeHTML(_annIds.map(annContactName).filter(Boolean).join('、'))}）` : '';
 accompany = `自${who}纪念日 <b>${d}</b> 天以来，「${escapeHTML(partnerName())}」一直陪在你身边`;
 } else if (first) {
 const _firstTs = localDateTimeMs(String(first));

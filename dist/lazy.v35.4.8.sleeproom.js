@@ -56,7 +56,7 @@ var SR_VCURVE_K = 1.6;
 function _srVcurve(p) { var q = Math.max(0, Math.min(100, Number(p) || 0)) / 100; return Math.pow(q, SR_VCURVE_K); }
 var _mkCtx = null;
 var _srMode = 'live';
-var _srMusic = { audio: null, id: '', who: '', t0: 0, timer: null, fade: null, seq: 0, planMode: '', planTid: '', planPlid: '', badOnce: false, shownSeg: -1 };
+var _srMusic = { audio: null, audioPlain: null, audioWa: null, waBroken: false, volBroken: null, id: '', who: '', t0: 0, timer: null, fade: null, seq: 0, planMode: '', planTid: '', planPlid: '', badOnce: false, shownSeg: -1 };
 var _srMusicUrls = {};
 var _srMusicLast = [];
 var _srPlan = { plan: null, idx: -1, segT: null, segEndsAt: 0, view: 'list', edit: null, seg: null };
@@ -284,9 +284,29 @@ if (left <= 120000) dim = Math.max(0.0001, left / 120000);
 }
 return Math.max(0, Math.min(1, (s.bgmVol / 100) * _srVcurve(s.vol) * dim * _srIntroK() * (_srDuckOn ? 0.45 : 1)));
 }
+function _srMusicVolBroken() {
+if (typeof _srMusic.volBroken === 'boolean') return _srMusic.volBroken;
+try { var t = new Audio(); t.volume = 0.42; _srMusic.volBroken = (t.volume !== 0.42); }
+catch (e) { _srMusic.volBroken = true; }
+return _srMusic.volBroken;
+}
+function _srMusicLocalUrl(u) {
+var s = String(u || '');
+if (/^(blob:|data:)/i.test(s)) return true;
+try { return new URL(s, location.href).origin === location.origin; } catch (e) { return false; }
+}
+function _srMusicSetLevel(a, v) {
+if (!a) return;
+var val = Math.max(0, Math.min(1, Number(v) || 0));
+try { if (a._srWaGain) a._srWaGain.gain.value = val; else a.volume = val; } catch (e) {}
+}
+function _srMusicLevelOf(a) {
+try { return a ? (a._srWaGain ? (Number(a._srWaGain.gain.value) || 0) : (Number(a.volume) || 0)) : 0; }
+catch (e) { return 0; }
+}
 function _srMusicVolApply() {
 var a = _srMusic.audio;
-if (a) { try { a.volume = _srMusicGain(); } catch (e) {} }
+if (a) _srMusicSetLevel(a, _srMusicGain());
 }
 function _srDuck(on) {
 if (_srAsleep) return;
@@ -300,15 +320,48 @@ try { if (trBus) trBus.gain.setTargetAtTime(_srVcurve(s.volTrig) * k, t, 0.18); 
 }
 _srMusicVolApply();
 }
-function _srMusicEl() {
-if (_srMusic.audio) return _srMusic.audio;
+function _srMusicNewAudio() {
 var a = null;
 try { a = new Audio(); } catch (e) { return null; }
 a.preload = 'metadata';
 a.addEventListener('ended', function () { _srMusicEnded(); });
 a.addEventListener('timeupdate', function () { _srEndCatch(); _srMusicVolApply(); });
-_srMusic.audio = a;
 return a;
+}
+function _srMusicEl(url) {
+var wantWa = false;
+try { wantWa = _srMusicVolBroken() && _srMusicLocalUrl(url) && !_srMusic.waBroken; } catch (eW) { wantWa = false; }
+if (wantWa) {
+if (!_srMusic.audioWa) {
+try {
+var wa = _srMusicNewAudio();
+if (!wa) { _srMusic.waBroken = true; wantWa = false; }
+else {
+if (!AC) { try { ensureAC(); } catch (eAC) {} }
+if (!AC) { _srMusic.waBroken = true; wantWa = false; }
+else {
+var node = AC.createMediaElementSource(wa);
+var g = AC.createGain();
+g.gain.value = 0;
+node.connect(g); g.connect(AC.destination);
+wa._srWaGain = g;
+_srMusic.audioWa = wa;
+}
+}
+} catch (eWa) { _srMusic.waBroken = true; wantWa = false; }
+}
+if (wantWa && _srMusic.audioWa) {
+var oldP = _srMusic.audioPlain;
+if (oldP && oldP !== _srMusic.audioWa) { try { oldP.pause(); } catch (eP) {} }
+_srMusic.audio = _srMusic.audioWa;
+return _srMusic.audioWa;
+}
+}
+if (!_srMusic.audioPlain) _srMusic.audioPlain = _srMusicNewAudio();
+var oldW = _srMusic.audioWa;
+if (oldW && oldW !== _srMusic.audioPlain) { try { oldW.pause(); } catch (eW2) {} }
+_srMusic.audio = _srMusic.audioPlain;
+return _srMusic.audio;
 }
 function _srMusicPush(t, who, quiet) {
 if (!t) return;
@@ -327,9 +380,14 @@ if (_srMusic.timer) { _srUnlater(_srMusic.timer); _srMusic.timer = null; }
 return _srTrackUrl(t).then(function (u) {
 if (seq !== _srMusic.seq) return false;
 if (!u) { _srMusicBad('这一首暂时取不到声音，换一首'); return false; }
-var a = _srMusicEl();
+var a = _srMusicEl(u);
 if (!a) return false;
-try { a.src = u; a.volume = 0; } catch (e) { return false; }
+if (_srMusicVolBroken() && !_srMusicLocalUrl(u) && !_srMusic.remoteVolWarned) {
+_srMusic.remoteVolWarned = true;
+try { _srSys('这台设备不能调外部音源的音量；想调音量请用本地上传的曲目'); } catch (eRV) {}
+}
+try { a.src = u; } catch (e) { return false; }
+_srMusicSetLevel(a, 0);
 var play = null;
 try { play = a.play(); } catch (e) {}
 if (play && play.catch) play.catch(function () { _srMusicBad('浏览器拦了自动播放，点一下开播或点一首'); });
@@ -339,7 +397,7 @@ _srMusicPush(t, who, quiet);
 var target = _srMusicGain(), f0 = Date.now();
 _srMusic.fade = setInterval(function () {
 var el = (Date.now() - f0) / 3000;
-try { a.volume = target * Math.min(1, el); } catch (e) {}
+try { _srMusicSetLevel(a, target * Math.min(1, el)); } catch (e) {}
 if (el >= 1) { clearInterval(_srMusic.fade); _srMusic.fade = null; }
 }, 100);
 return true;
@@ -359,13 +417,12 @@ if (_srMusic.fade) { clearInterval(_srMusic.fade); _srMusic.fade = null; }
 var a = _srMusic.audio;
 if (a) {
 (function () {
-var v0 = 0;
-try { v0 = a.volume; } catch (e) {}
+var v0 = _srMusicLevelOf(a);
 if (v0 <= 0.01) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} return; }
 var f0 = Date.now();
 var fade = function () {
 var el = (Date.now() - f0) / 3300;
-try { a.volume = Math.max(0, v0 * (1 - el)); } catch (e) {}
+try { _srMusicSetLevel(a, Math.max(0, v0 * (1 - el))); } catch (e) {}
 if (el >= 1) {
 try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {}
 _srMusic.fade = null;
@@ -4763,6 +4820,17 @@ var SR_SCENE_WX = {
 rainedge: 'rain', campfire: 'fire', seaside: 'wave', snowcabin: 'snow',
 libraryn: 'dust', trainberth: 'train', catnest: 'purr'
 };
+var SR_ART_BY_SOUND = {
+rain: 'rainedge', thunder: 'rainedge', fire: 'campfire', crickets: 'campfire', hearth: 'campfire',
+waves: 'seaside', wind: 'seaside', snow: 'snowcabin', ice: 'snowcabin',
+library: 'libraryn', radiator: 'libraryn', train: 'trainberth', purr: 'catnest', kettle: 'catnest'
+};
+function _srArtPick() {
+var hit = {};
+live.forEach(function (L, id) { var sid = SR_ART_BY_SOUND[id]; if (sid) hit[sid] = 1; });
+for (var i = 0; i < SR_SCENES.length; i++) if (hit[SR_SCENES[i].id]) return SR_SCENES[i].id;
+return 'rainedge';
+}
 var SR_WX_BY_SOUND = {
 rain: 'rain', thunder: 'rain', fire: 'fire', crickets: 'fire', hearth: 'fire',
 waves: 'wave', wind: 'wave', snow: 'snow', ice: 'snow',
@@ -4791,7 +4859,7 @@ var sc = _srLiveScene();
 if (!sc && !playing) return '';
 var ambient = !sc;
 var wx = ambient ? _srLiveWx() : (SR_SCENE_WX[sc.id] || '');
-var art = ambient ? null : (SR_SCENE_ART[sc.id] || null);
+var art = SR_SCENE_ART[sc ? sc.id : _srArtPick()] || SR_SCENE_ART.rainedge;
 var h = '<div class="srp-hero-in' + (art ? '' : ' is-noart') + (ambient ? ' is-ambient' : '') + '">';
 if (art) h += '<div class="srp-hero-img" style="background-image:url(' + art.src + ');background-position:' + art.pos + '"></div>';
 h += '<div class="srp-wx" data-wx="' + wx + '">';
@@ -4858,26 +4926,34 @@ if (key !== _srHeroKey) { _srHeroKey = key; _srHeroFold = false; }
 var html = (!playing || _srHeroFold) ? '' : _srHeroHTML();
 if (!html) {
 if (_srHeroHideT) { clearTimeout(_srHeroHideT); _srHeroHideT = 0; }
-el.classList.remove('sr-hide');
-if (!el.hidden && el.innerHTML) {
+if (el.innerHTML) {
 el.classList.add('sr-hide');
 _srHeroHideT = setTimeout(function () {
 _srHeroHideT = 0;
-if (playing) { el.classList.remove('sr-hide'); return; }
-el.hidden = true; el.innerHTML = ''; el.classList.remove('sr-hide');
-}, 230);
-} else if (!el.hidden) { el.hidden = true; el.innerHTML = ''; }
+if (playing && !_srHeroFold) { el.classList.remove('sr-hide'); return; }
+el.innerHTML = '';
+el.classList.add('sr-hide');
 el.classList.remove('is-ambient');
+}, 360);
+} else {
+el.classList.add('sr-hide');
+el.classList.remove('is-ambient');
+}
 return;
 }
 if (_srHeroHideT) { clearTimeout(_srHeroHideT); _srHeroHideT = 0; }
-el.classList.remove('sr-hide');
-el.classList.toggle('is-ambient', !sc);
+var wasHidden = el.classList.contains('sr-hide') || !el.innerHTML;
 var cur = el.cloneNode(true), ph = cur.querySelector('.srp-pulses');
 if (ph) ph.innerHTML = '';
-if (cur.innerHTML === html) { el.hidden = false; return; }
-el.innerHTML = html;
-el.hidden = false;
+var changed = cur.innerHTML !== html;
+if (changed) el.innerHTML = html;
+el.classList.toggle('is-ambient', !sc);
+if (wasHidden) {
+el.classList.add('sr-hide');
+requestAnimationFrame(function () { if (playing && !_srHeroFold) el.classList.remove('sr-hide'); });
+} else {
+el.classList.remove('sr-hide');
+}
 }
 var SR_ICO = {
 rainedge: '<rect x="2.6" y="2.6" width="10.8" height="10.8" rx="1.6"/><path d="M8 2.6v10.8M2.6 8h10.8"/>',
@@ -6698,6 +6774,7 @@ return true;
 };
 window.srTeardown = srTeardown;
 window.renderSleepRoom = renderSleepRoom;
+window.__srHeroReset = function () { _srHeroFold = false; _srHeroKey = '__enter__'; if (_srHeroHideT) { clearTimeout(_srHeroHideT); _srHeroHideT = 0; } };
 window.__srRoomAmbient = function (kind, on) {
 var id = (kind === 'rain' || kind === 'fire') ? kind : '';
 if (!id) return false;

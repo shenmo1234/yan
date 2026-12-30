@@ -735,7 +735,7 @@ if (saveBtn) saveBtn.addEventListener('click', _apPvSave);
 }
 if (typeof shellBind === 'function') shellBind('looklibView', _apPvBind);
 _apPvBind();
-var LL_MAX = { bg: 16, bub: 32, font: 16, quote: 24, stk: 80 };
+var LL_MAX = { bg: 16, bub: 32, font: 16, quote: 24, stk: 200 };
 var LL_STK_EDGE = 384;
 var LL_EDGE = 1280;
 var _LL_RETRO_CSS = `body[data-ap-bubble=tail] .message:not(.mine) .bubble::before{
@@ -1572,6 +1572,16 @@ let payload = null;
 if (kind === 'bg' || kind === 'stk') {
 if (typeof it.img !== 'string' || !/^data:image\//i.test(it.img)) return;
 payload = { name: String(it.name || '').slice(0, 20), img: it.img };
+if (kind === 'stk') {
+if (typeof it.thumb === 'string' && it.thumb) payload.thumb = it.thumb;
+if (it.kind === 'emoji' || it.kind === 'text') {
+payload.kind = it.kind;
+if (typeof it.em === 'string' && it.em) payload.em = it.em;
+if (typeof it.text === 'string' && it.text) payload.text = it.text;
+if (typeof it.color === 'string' && it.color) payload.color = it.color;
+if (typeof it.serif === 'boolean') payload.serif = it.serif;
+}
+}
 if (kind === 'bg') payload.luma = (typeof it.luma === 'number' && isFinite(it.luma)) ? it.luma : null;
 } else if (kind === 'bub' || kind === 'font') {
 const css = String(it.css || '').trim();
@@ -2223,7 +2233,17 @@ await fn(files);
 };
 up('#llBgUpload', '#llBgInput', files => _llUploadBg(files));
 up('#llBubUpload', '#llBubInput', files => _llUploadCss('bub', files));
-up('#llStkUpload', '#llStkInput', files => _llUploadStk(files));
+up('#llStkPickImg', '#llStkInput', files => {
+if (!files || !files.length) return;
+_stkAddFiles = files.slice();
+if (_stkAddImgUrl) { try { URL.revokeObjectURL(_stkAddImgUrl); } catch (e) {} }
+try { _stkAddImgUrl = URL.createObjectURL(files[0]); } catch (e) { _stkAddImgUrl = ''; }
+_stkAddPaint();
+});
+const _stkAddBtn = $('#llStkUpload');
+if (_stkAddBtn) _stkAddBtn.addEventListener('click', () => {
+if ($('#llStkAddMask')) _stkAddOpen(); else if ($('#llStkInput')) $('#llStkInput').click();
+});
 const _rrSave = () => { save(); if (typeof flushSave === 'function') flushSave(); };
 const _rrRe = () => { _apRandRender(); _dressRender(); _rrSave(); };
 const rOwners = $('#llRandOwners');
@@ -2348,6 +2368,123 @@ if (full) showToast('贴纸最多存 ' + LL_MAX.stk + ' 枚，先删几枚再传
 save();
 if (typeof flushSave === 'function') flushSave();
 }
+var STK_EMOJI_QUICK = ['😊', '😍', '🥺', '😭', '😆', '❤️', '✨', '🌙', '⭐', '☁️', '🌸', '🍃', '🎀', '🐾', '🐱', '🐰', '🕯️', '☕', '🍰', '🎵', '💫', '💌', '🌈', '❄️'];
+var STK_TEXT_COLORS = [['#1c1917', '墨黑'], ['#ffffff', '白色'], ['#e77b9a', '樱粉'], ['#5b8def', '雾蓝'], ['#4caf7d', '薄荷'], ['#c9a227', '暖金']];
+var _stkAddTab = 'img';
+var _stkAddColor = '#1c1917';
+var _stkAddFont = 'sans';
+var _stkAddEditId = '';
+var _stkAddFiles = [];
+var _stkAddImgUrl = '';
+function _stkAddPaint() {
+const mask = $('#llStkAddMask');
+if (!mask || mask.hidden) return;
+$$('#llStkAddTabs .contact-chip').forEach(b => b.classList.toggle('active', b.dataset.stkadd === _stkAddTab));
+$$('#llStkAddMask .ll-stk-pane').forEach(p => { p.hidden = p.dataset.stkpane !== _stkAddTab; });
+const imgOk = $('#llStkAddImgOk');
+if (imgOk) imgOk.hidden = !(_stkAddTab === 'img' && _stkAddFiles.length);
+const prev = $('#llStkAddPrev'), im = $('#llStkAddPrevImg');
+if (!prev || !im) return;
+let src = '';
+if (_stkAddTab === 'img') {
+src = _stkAddFiles.length ? _stkAddImgUrl : '';
+} else if (_stkAddTab === 'emoji') {
+const v = String(($('#llStkEmoji') || {}).value || '').trim();
+if (v) src = _dzEmojiPNG(Array.from(v).slice(0, 8).join(''));
+} else if (_stkAddTab === 'text') {
+const v = String(($('#llStkText') || {}).value || '').trim();
+if (v) src = dzTextStickerPNG(Array.from(v).slice(0, 8).join(''), _stkAddColor, _stkAddFont === 'serif');
+}
+prev.hidden = !src;
+if (src) im.src = src; else im.removeAttribute('src');
+}
+function _stkAddOpen(editItem) {
+const mask = $('#llStkAddMask');
+if (!mask) return;
+_stkAddEditId = (editItem && editItem.id) ? String(editItem.id) : '';
+const eInp = $('#llStkEmoji'), tInp = $('#llStkText');
+if (_stkAddEditId) {
+_stkAddTab = editItem.kind === 'emoji' ? 'emoji' : 'text';
+if (eInp) eInp.value = editItem.kind === 'emoji' ? String(editItem.em || editItem.name || '') : '';
+if (tInp) tInp.value = editItem.kind === 'text' ? String(editItem.text || editItem.name || '') : '';
+_stkAddColor = /^#[0-9a-f]{6}$/i.test(String(editItem.color || '')) ? String(editItem.color) : '#1c1917';
+_stkAddFont = editItem.serif ? 'serif' : 'sans';
+} else {
+_stkAddTab = 'img';
+if (eInp) eInp.value = '';
+if (tInp) tInp.value = '';
+_stkAddFiles = [];
+if (_stkAddImgUrl) { try { URL.revokeObjectURL(_stkAddImgUrl); } catch (e) {} _stkAddImgUrl = ''; }
+}
+const title = $('#llStkAddTitle');
+if (title) title.textContent = _stkAddEditId ? '编辑贴纸' : '添加贴纸';
+const eOk = $('#llStkAddEmojiOk'); if (eOk) eOk.textContent = _stkAddEditId ? '保存' : '添加';
+const tOk = $('#llStkAddTextOk'); if (tOk) tOk.textContent = _stkAddEditId ? '保存' : '添加';
+const quick = $('#llStkEmojiQuick');
+if (quick && !quick.innerHTML) quick.innerHTML = STK_EMOJI_QUICK.map(e =>
+'<button type="button" class="contact-chip" data-stk-em="' + e + '">' + e + '</button>').join('');
+const col = $('#llStkTextColor');
+if (col && !col.innerHTML) col.innerHTML = STK_TEXT_COLORS.map(([c, nm]) =>
+'<button type="button" class="contact-chip" data-stk-color="' + c + '" title="' + nm + '">'
++ '<i class="ll-stk-dot" style="background:' + c + '"></i>' + nm + '</button>').join('');
+if (col) col.querySelectorAll('.contact-chip').forEach(x => x.classList.toggle('active', x.dataset.stkColor === _stkAddColor));
+const pick = $('#llStkTextColorPick'); if (pick) pick.value = _stkAddColor;
+const font = $('#llStkTextFont');
+if (font) font.querySelectorAll('.contact-chip').forEach(x => x.classList.toggle('active', x.dataset.stkfont === _stkAddFont));
+mask.hidden = false;
+_stkAddPaint();
+}
+function _stkAddClose() {
+const mask = $('#llStkAddMask');
+if (mask) mask.hidden = true;
+_stkAddEditId = '';
+_stkAddFiles = [];
+if (_stkAddImgUrl) { try { URL.revokeObjectURL(_stkAddImgUrl); } catch (e) {} _stkAddImgUrl = ''; }
+const imgOk = $('#llStkAddImgOk'); if (imgOk) imgOk.hidden = true;
+}
+function _stkAddCommit(kind) {
+const inp = $(kind === 'emoji' ? '#llStkEmoji' : '#llStkText');
+if (!inp) return;
+const editId = _stkAddEditId;
+if (!editId && _llList('stk').length >= LL_MAX.stk) { showToast('贴纸最多存 ' + LL_MAX.stk + ' 枚，先删几枚再传'); return; }
+const text = Array.from(String(inp.value || '').trim()).slice(0, 8).join('');
+if (!text) { showToast(kind === 'emoji' ? '先输入或选一枚 emoji' : '先输入贴纸文字'); return; }
+let item = null;
+if (kind === 'emoji') {
+if ((typeof DZ_EMOJI !== 'undefined' && DZ_EMOJI.indexOf(text) >= 0)) { showToast('自带的 emoji 贴纸里已经有这枚了'); return; }
+const img = _dzEmojiPNG(text);
+if (!img) { showToast('这枚 emoji 没画出来，换一枚试试'); return; }
+item = { name: text, img: img, em: text, kind: 'emoji' };
+} else {
+const img = dzTextStickerPNG(text, _stkAddColor, _stkAddFont === 'serif');
+if (!img) { showToast('这行字没画出来，换几个字试试'); return; }
+item = { name: text, img: img, text: text, color: _stkAddColor, serif: _stkAddFont === 'serif', kind: 'text' };
+}
+const dup = _llFind('stk', item.img);
+if (dup && dup !== editId) { showToast('库里已经有这一枚了'); return; }
+if (editId) {
+const m = _llMap('stk'), cur = m[editId];
+if (!cur) { showToast('这枚贴纸已经不在库里了'); _stkAddClose(); return; }
+Object.keys(cur).forEach(k => { if (k !== 'id' && k !== 'at') delete cur[k]; });
+Object.assign(cur, item);
+inp.value = '';
+_stkAddClose();
+_llRender();
+if (typeof dressRepaint === 'function') dressRepaint();
+showToast('已更新贴纸');
+save();
+if (typeof flushSave === 'function') flushSave();
+return;
+}
+const id = _llAdd('stk', item);
+if (!id) return;
+inp.value = '';
+_stkAddClose();
+_llRender();
+showToast(kind === 'emoji' ? '已把 emoji 贴纸加进库里' : '已把文字贴纸加进库里');
+save();
+if (typeof flushSave === 'function') flushSave();
+}
 function _llRenderStk() {
 const host = $('#llStkGrid');
 if (!host) return;
@@ -2359,7 +2496,7 @@ const hasAny = raw.length > 0 || (DZ_EMOJI || []).length > 0;
 _dzSelClean();
 const edit = !!_llEdit.stk;
 const bulk = !!_llBulk.stk && edit;
-const cell = (tok, on, bg, withDel) => {
+const cell = (tok, on, bg, withDel, withEdit) => {
 const sel = bulk && !!_llSel.stk[tok];
 return '<div class="ll-cell ll-cell-stk' + (on && !bulk ? ' on' : '') + (sel ? ' ll-sel' : '') + '" data-id="' + escapeHTML(tok) + '">'
 + '<button type="button" class="ll-pick" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + (bulk ? '点一下勾上／取消' : '勾上／取消这一枚') + '">'
@@ -2367,6 +2504,7 @@ return '<div class="ll-cell ll-cell-stk' + (on && !bulk ? ' on' : '') + (sel ? '
 + '<span class="ll-cur">' + (sel ? '选中' : (on && !bulk ? '勾上' : '')) + '</span></span>'
 + '</button>'
 + (withDel && !bulk ? '<button type="button" class="ll-x" data-act="del" aria-label="从库里删掉这枚">×</button>' : '')
++ (withEdit && !bulk ? '<button type="button" class="ll-x ll-x-ed" data-act="edit" aria-label="编辑这枚贴纸">✎</button>' : '')
 + '</div>';
 };
 const emoji = (bulk || f === 'own') ? [] : (DZ_EMOJI || []).filter(e => {
@@ -2385,14 +2523,14 @@ const own = ownList.map(it => {
 const on = _dzSel.indexOf(it.id) >= 0;
 const img = (typeof it.img === 'string' && dzImgSafe(it.img)) ? it.img : '';
 const cellImg = imgThumbOf(it) || img;
-return cell(it.id, on, cellImg ? ' style="background-image:url(' + cellImg + ')"' : '', edit);
+return cell(it.id, on, cellImg ? ' style="background-image:url(' + cellImg + ')"' : '', edit, edit && (it.kind === 'emoji' || it.kind === 'text'));
 }).join('');
 const visible = (emoji ? 1 : 0) + ownList.length;
 _llEmptyPaint(empty, visible > 0, '', hasAny && !visible);
 const cnt = $('#llStkN');
 if (cnt) cnt.textContent = raw.length ? (raw.length + ' / ' + LL_MAX.stk) : '';
 host.innerHTML = (emoji ? '<p class="ll-rand-sub">自带的</p>' + emoji : '')
-+ (own ? '<p class="ll-rand-sub">我传的</p>' + own : '');
++ (own ? '<p class="ll-rand-sub">我加的</p>' + own : '');
 _dzPaintTpl(dzPoolIds(_dzCid()).length);
 _dzPaintPrev();
 _dzPaintRead();
@@ -2460,6 +2598,7 @@ note.textContent = !cid
 function _dzApplyTpl(key) {
 const cid = _dzCid();
 if (!cid) { showToast('先在聊天列表里选一位联系人'); return; }
+if (key !== 'free') _dzFreeClose();
 const pool = dzPoolIds(cid);
 if (pool.length < 1) { showToast('贴纸池还是空的，先传几张'); return; }
 let solo = null, chat = null;
@@ -2502,6 +2641,129 @@ save();
 if (typeof flushSave === 'function') flushSave();
 dressRepaint();
 _llRenderStk();
+}
+var _dzFreeRaf = 0;
+function _dzFreeFlush() {
+if (_dzFreeRaf) return;
+_dzFreeRaf = requestAnimationFrame(() => {
+_dzFreeRaf = 0;
+_dzPaintPrev();
+if (typeof dressRepaint === 'function') dressRepaint();
+save();
+});
+}
+function _dzFreeBuildPlans(cid) {
+if (!cid) return false;
+const pool = dzPoolIds(cid);
+let use = _dzSelClean().slice();
+if (!use.length) {
+const cur = dzReadOf(cid, 'solo');
+if (cur && cur.items && cur.items.length) use = cur.items.map(it => it.sid);
+else use = pool.slice(0, Math.min(3, pool.length));
+}
+use = use.filter(id => pool.indexOf(id) >= 0).slice(0, DZ_MAX);
+if (!use.length) { showToast('先在下面勾选要自由摆放的贴纸'); return false; }
+const slots = (dzTplOf('scatter') || DZ_TPL[0]).slots;
+const now = Date.now();
+const mk = (host) => {
+const wMax = DZ_W_MAX[host] || DZ_W_MAX.chat;
+const items = use.map((sid, i) => {
+const s = slots[i % slots.length];
+const w = _dzR2(_dzClamp(s.w, DZ_W_MIN, wMax));
+const rot = _dzR2(_dzClamp(s.rot || 0, -DZ_ROT_MAX, DZ_ROT_MAX));
+return { sid: sid, x: _dzR2(_dzClampX(s.x, w, rot)), y: _dzR2(_dzClamp(s.y, DZ_Y_MIN, DZ_Y_MAX)), w: w, rot: rot, op: 0.88 };
+});
+return { tpl: 'free', items: items, at: now };
+};
+dzWrite(cid, 'solo', mk('solo'));
+dzWrite(cid, 'chat', mk('chat'));
+if (typeof dressRepaint === 'function') dressRepaint();
+save();
+if (typeof flushSave === 'function') flushSave();
+return true;
+}
+function _dzFreePaintRows() {
+const box = $('#dzFreeBox'), rows = $('#dzFreeRows');
+if (!box || !rows) return;
+const cid = _dzCid();
+const plan = cid ? dzReadOf(cid, 'solo') : null;
+if (!cid || !plan || !plan.items.length) { box.hidden = true; rows.innerHTML = ''; return; }
+box.hidden = false;
+const F = [
+['x', '左右', DZ_X_MIN, DZ_X_MAX, 1, ''],
+['y', '上下', DZ_Y_MIN, DZ_Y_MAX, 1, ''],
+['w', '大小', DZ_W_MIN, DZ_W_MAX.solo, 1, ''],
+['rot', '旋转', -DZ_ROT_MAX, DZ_ROT_MAX, 1, '°'],
+['op', '透明', Math.round(DZ_OP_MIN * 100), Math.round(DZ_OP_MAX * 100), 1, '%']
+];
+rows.innerHTML = plan.items.map((it, i) => {
+const knobs = F.map(([k, lab, min, max, step, unit]) => {
+const val = k === 'op' ? Math.round(it.op * 100) : Math.round(it[k]);
+const outTx = k === 'op' ? (val + '%') : (val + unit);
+return '<label class="ap-knob dz-free-k"><span>' + lab + '</span><input type="range" data-dzf-k="' + k + '" data-dzf-i="' + i + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"><output data-dzf-o="' + k + '" data-dzf-i="' + i + '">' + outTx + '</output></label>';
+}).join('');
+return '<div class="dz-free-row" data-dzf-row="' + i + '">'
++ '<div class="dz-free-head"><img class="dz-free-thumb" src="' + it.img + '" alt=""><span>第 ' + (i + 1) + ' 枚</span></div>'
++ knobs + '</div>';
+}).join('');
+}
+function _dzFreeSyncRow(fi) {
+const cid = _dzCid();
+const plan = cid ? dzReadOf(cid, 'solo') : null;
+const it = plan && plan.items[fi];
+if (!it) return;
+const row = document.querySelector('#dzFreeRows [data-dzf-row="' + fi + '"]');
+if (!row) return;
+row.querySelectorAll('[data-dzf-k]').forEach(inp => {
+const k = inp.dataset.dzfK;
+const v = k === 'op' ? Math.round(it.op * 100) : Math.round(it[k]);
+inp.value = String(v);
+const out = row.querySelector('[data-dzf-o="' + k + '"]');
+if (out) out.textContent = k === 'op' ? (v + '%') : (k === 'rot' ? (v + '°') : String(v));
+});
+}
+function _dzFreeApply(fi, key, rawVal) {
+const cid = _dzCid();
+if (!cid) return;
+const solo = dzReadOf(cid, 'solo'), chat = dzReadOf(cid, 'chat');
+if (!solo) return;
+const val = Number(rawVal);
+if (!isFinite(val)) return;
+const apply = (plan, host) => {
+if (!plan || !plan.items[fi]) return;
+const it = plan.items[fi];
+const wMax = DZ_W_MAX[host] || DZ_W_MAX.chat;
+if (key === 'x') it.x = _dzR2(_dzClampX(val, it.w, it.rot));
+else if (key === 'y') it.y = _dzR2(_dzClamp(val, DZ_Y_MIN, DZ_Y_MAX));
+else if (key === 'w') { it.w = _dzR2(_dzClamp(val, DZ_W_MIN, wMax)); it.x = _dzR2(_dzClampX(it.x, it.w, it.rot)); }
+else if (key === 'rot') { it.rot = _dzR2(_dzClamp(val, -DZ_ROT_MAX, DZ_ROT_MAX)); it.x = _dzR2(_dzClampX(it.x, it.w, it.rot)); }
+else if (key === 'op') it.op = _dzR2(_dzClamp(val / 100, DZ_OP_MIN, DZ_OP_MAX));
+plan.tpl = 'free';
+plan.at = Date.now();
+};
+apply(solo, 'solo'); apply(chat, 'chat');
+dzWrite(cid, 'solo', solo); dzWrite(cid, 'chat', chat);
+_dzFreeSyncRow(fi);
+_dzFreeFlush();
+}
+function _dzFreeOpenPanel(forceReset) {
+const cid = _dzCid();
+if (!cid) { showToast('先在聊天列表里选一位联系人'); return; }
+const sel = _dzSelClean().slice();
+const cur = dzReadOf(cid, 'solo');
+let need = !!forceReset || !cur || cur.tpl !== 'free';
+if (!need && sel.length) {
+const sids = cur.items.map(x => x.sid);
+if (sids.length !== sel.length || sids.some((s, i) => s !== sel[i])) need = true;
+}
+if (need) { if (!_dzFreeBuildPlans(cid)) return; }
+_dzFreePaintRows();
+const box = $('#dzFreeBox');
+if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+}
+function _dzFreeClose() {
+const box = $('#dzFreeBox');
+if (box) box.hidden = true;
 }
 function _dressRender() {
 const sec = $('#dzDailySec');
@@ -2579,6 +2841,8 @@ const grid = $('#llStkGrid');
 if (grid) grid.addEventListener('click', e => {
 const cell = e.target.closest('[data-id]');
 if (!cell) return;
+const ed = e.target.closest('[data-act=edit]');
+if (ed) { const _it = _llMap('stk')[cell.dataset.id]; if (_it) _stkAddOpen(_it); return; }
 const x = e.target.closest('[data-act=del]');
 if (x) { _llDel('stk', cell.dataset.id); return; }
 const id = cell.dataset.id;
@@ -2676,6 +2940,97 @@ if (typeof flushSave === 'function') flushSave();
 _dressRender();
 dressRepaint();
 });
+const dzFreeOpenBtn = $('#dzFreeOpen');
+if (dzFreeOpenBtn) dzFreeOpenBtn.addEventListener('click', () => _dzFreeOpenPanel(false));
+const dzFreeReset = $('#dzFreeReset');
+if (dzFreeReset) dzFreeReset.addEventListener('click', () => {
+const cid = _dzCid(); if (!cid) return;
+if (_dzFreeBuildPlans(cid)) _dzFreePaintRows();
+});
+const dzFreeDone = $('#dzFreeDone');
+if (dzFreeDone) dzFreeDone.addEventListener('click', () => {
+if (typeof flushSave === 'function') flushSave();
+_dzFreeClose();
+_llRenderStk();
+});
+const dzFreeRows = $('#dzFreeRows');
+if (dzFreeRows) {
+dzFreeRows.addEventListener('input', e => {
+const inp = e.target.closest('[data-dzf-k]');
+if (!inp) return;
+_dzFreeApply(Number(inp.dataset.dzfI), inp.dataset.dzfK, inp.value);
+});
+dzFreeRows.addEventListener('change', () => { if (typeof flushSave === 'function') flushSave(); });
+}
+const stkAddMask = $('#llStkAddMask');
+if (stkAddMask) {
+const closeBtn = $('#llStkAddClose');
+if (closeBtn) closeBtn.addEventListener('click', _stkAddClose);
+stkAddMask.addEventListener('click', e => { if (e.target === stkAddMask) _stkAddClose(); });
+const tabs = $('#llStkAddTabs');
+if (tabs) tabs.addEventListener('click', e => {
+const b = e.target.closest('[data-stkadd]');
+if (!b) return;
+_stkAddTab = b.dataset.stkadd;
+_stkAddPaint();
+});
+const quick = $('#llStkEmojiQuick');
+if (quick) quick.addEventListener('click', e => {
+const b = e.target.closest('[data-stk-em]');
+if (!b) return;
+const inp = $('#llStkEmoji');
+if (!inp) return;
+inp.value = Array.from(String(inp.value || '') + b.dataset.stkEm).slice(0, 8).join('');
+_stkAddPaint();
+});
+const eInp = $('#llStkEmoji');
+if (eInp) eInp.addEventListener('input', _stkAddPaint);
+const eOk = $('#llStkAddEmojiOk');
+if (eOk) eOk.addEventListener('click', () => _stkAddCommit('emoji'));
+if (eInp) eInp.addEventListener('keydown', e => {
+if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+e.preventDefault(); _stkAddCommit('emoji');
+});
+const tInp = $('#llStkText');
+if (tInp) tInp.addEventListener('input', _stkAddPaint);
+const tOk = $('#llStkAddTextOk');
+if (tOk) tOk.addEventListener('click', () => _stkAddCommit('text'));
+if (tInp) tInp.addEventListener('keydown', e => {
+if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+e.preventDefault(); _stkAddCommit('text');
+});
+const col = $('#llStkTextColor');
+if (col) col.addEventListener('click', e => {
+const b = e.target.closest('[data-stk-color]');
+if (!b) return;
+_stkAddColor = b.dataset.stkColor;
+col.querySelectorAll('.contact-chip').forEach(x => x.classList.toggle('active', x === b));
+const pick = $('#llStkTextColorPick');
+if (pick) pick.value = _stkAddColor;
+_stkAddPaint();
+});
+const pick = $('#llStkTextColorPick');
+if (pick) pick.addEventListener('input', () => {
+_stkAddColor = pick.value;
+if (col) col.querySelectorAll('.contact-chip').forEach(x => x.classList.remove('active'));
+_stkAddPaint();
+});
+const font = $('#llStkTextFont');
+if (font) font.addEventListener('click', e => {
+const b = e.target.closest('[data-stkfont]');
+if (!b) return;
+_stkAddFont = b.dataset.stkfont;
+font.querySelectorAll('.contact-chip').forEach(x => x.classList.toggle('active', x === b));
+_stkAddPaint();
+});
+const imgOk = $('#llStkAddImgOk');
+if (imgOk) imgOk.addEventListener('click', async () => {
+if (!_stkAddFiles.length) { showToast('先选图片'); return; }
+const files = _stkAddFiles.slice();
+await _llUploadStk(files);
+_stkAddClose();
+});
+}
 }
 var _spEditCid = '';
 var SP_PRESETS = {
@@ -3524,6 +3879,7 @@ square: ['12px', '12px'],
 sharp: ['0', '0']
 };
 var CALL_LOOK_HOSTS = ['#vcStream', '#callLookPrev'];
+function _clkCMOK() { try { return !!(window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)')); } catch (e) { return false; } }
 var CALL_LOOK_CARD_GUARD = ':not(.ask-card):not(.taask-card):not(.dv-card):not(.cl-card):not(.lc-card):not(.dl-card):not(.favc-card):not(.cjw-card)';
 var CALL_LOOK_MINE = {
 ink: ['#111111', '#ffffff'], gray: ['#8a8a8e', '#ffffff'], forest: ['#3f3f43', '#ffffff'],
@@ -3648,9 +4004,10 @@ toks.push('--bub-pad-y:' + pad + 'px');
 toks.push('--bub-pad-x:' + (pad + 4) + 'px');
 }
 if (alpha !== null && alpha < 100) {
-toks.push('--bub-bg-base:color-mix(in srgb,var(--bubble-glass) ' + alpha + '%,transparent)');
-if (!(o.mineColor && o.mineColor !== 'auto')) toks.push('--bub-bg-mine:color-mix(in srgb,var(--mine) ' + alpha + '%,transparent)');
-if (!(o.partnerColor && o.partnerColor !== 'auto')) toks.push('--bub-bg-partner:color-mix(in srgb,var(--partner-bubble) ' + alpha + '%,transparent)');
+const _cm = _clkCMOK();
+toks.push(_cm ? ('--bub-bg-base:color-mix(in srgb,var(--bubble-glass) ' + alpha + '%,transparent)') : '--bub-bg-base:var(--bubble-glass)');
+if (!(o.mineColor && o.mineColor !== 'auto')) toks.push(_cm ? ('--bub-bg-mine:color-mix(in srgb,var(--mine) ' + alpha + '%,transparent)') : '--bub-bg-mine:var(--mine)');
+if (!(o.partnerColor && o.partnerColor !== 'auto')) toks.push(_cm ? ('--bub-bg-partner:color-mix(in srgb,var(--partner-bubble) ' + alpha + '%,transparent)') : '--bub-bg-partner:var(--partner-bubble)');
 }
 if (toks.length) out.push(sel + '{' + toks.join(';') + '}');
 if (shape === 'tail') {
@@ -3683,7 +4040,7 @@ const partOn = !!(o.partnerColor && o.partnerColor !== 'auto');
 const mineTxt = _clkTextVal(o.mineText);
 const partTxt = _clkTextVal(o.partnerText);
 const A = (typeof alpha === 'number' && alpha < 100) ? alpha : 100;
-const MIX = c => A < 100 ? 'color-mix(in srgb,' + c + ' ' + A + '%,transparent)' : c;
+const MIX = c => (A < 100 && _clkCMOK()) ? ('color-mix(in srgb,' + c + ' ' + A + '%,transparent)') : c;
 if (!mineOn && !partOn && !mineTxt && !partTxt && A === 100) return '';
 const M = CALL_LOOK_MINE[o.mineColor] || null;
 const P = CALL_LOOK_PART[o.partnerColor] || null;

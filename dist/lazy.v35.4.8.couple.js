@@ -368,7 +368,7 @@ return '<div class="lo-hero' + (cover ? ' lo-hero-cover' : '') + '"' + (cover ? 
 + (function () {
 const dupMain = !!(main && main.yearly);
 const rows = (typeof annList === 'function')
-? annList().filter(a => a && a.date && !(dupMain && a === main) && (a.contactId === cid || !a.contactId)).slice(0, 2) : [];
+? annList().filter(a => a && a.date && !(dupMain && a === main) && (annHasContact(a, cid) || !annContactIds(a).length)).slice(0, 2) : [];
 if (!rows.length) return '';
 const items = rows.map(a => {
 const md = (typeof _annNormDate === 'function' && _annNormDate(a.date)) || a.date || '';
@@ -460,7 +460,7 @@ return '<div class="lo-sec" id="loListen">' + _loSecHd('一起听', '', '', '', 
 function _loRing(done, total) {
 const C = 47.1, off = C * (1 - (total ? done / total : 0));
 return '<svg class="lo-ring" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">'
-+ '<circle cx="10" cy="10" r="7.5" fill="none" stroke="color-mix(in srgb,currentColor 30%,transparent)" stroke-width="2.3"/>'
++ '<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2.3"/>'
 + '<circle cx="10" cy="10" r="7.5" fill="none" stroke="var(--lo-accent,var(--ink))" stroke-width="2.3" stroke-linecap="round"'
 + ' stroke-dasharray="' + C + '" stroke-dashoffset="' + Math.round(off * 100) / 100 + '" transform="rotate(-90 10 10)"/>'
 + '</svg>';

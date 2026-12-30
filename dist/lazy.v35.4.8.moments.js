@@ -36,6 +36,7 @@ var _mmQueryFrom = '';
 var _mmQueryTo = '';
 var _mmQueryAuthor = 'all';
 var _mmClosedBuckets = {};
+var _mmClosedYears = {};
 var _mmSearchDeb = null;
 var _mmLastTopId = '';
 var _mmLastSig = '';
@@ -164,8 +165,6 @@ const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).
 if (ts >= startOfToday) return 'today';
 if (ts >= startOfToday - day) return 'yesterday';
 if (Date.now() - ts < 7 * day) return 'week';
-const sameYear = d.getFullYear() === now.getFullYear();
-if (!sameYear && (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth()) >= 7) return 'older';
 return 'm:' + d.getFullYear() + '-' + d.getMonth();
 }
 function _mmBucketLabel(key, ts) {
@@ -174,7 +173,29 @@ if (key === 'yesterday') return '昨天';
 if (key === 'week') return '本周';
 if (key === 'older') return '更早';
 const d = new Date(ts);
-return (d.getMonth() + 1) + ' 月' + (d.getFullYear() === new Date().getFullYear() ? '' : ' · ' + d.getFullYear());
+return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月';
+}
+function _mmBucketYear(key, ts) {
+const m = /^m:(\d{4})-/.exec(String(key || ''));
+if (m) return +m[1];
+return new Date(ts || Date.now()).getFullYear();
+}
+function _mmYearClosed(year) {
+const k = String(year);
+return Object.prototype.hasOwnProperty.call(_mmClosedYears, k) ? !!_mmClosedYears[k] : false;
+}
+function _mmYearToggle(btn) {
+const year = btn && btn.dataset && btn.dataset.mmy;
+if (!year) return false;
+const wrap = btn.closest('.mm-year');
+const body = wrap ? wrap.querySelector('.mm-year-body') : null;
+const nextClosed = !_mmClosedYears[year];
+_mmClosedYears[year] = nextClosed;
+if (wrap) wrap.classList.toggle('is-off', nextClosed);
+if (body) body.hidden = nextClosed;
+btn.classList.toggle('off', nextClosed);
+btn.setAttribute('aria-expanded', nextClosed ? 'false' : 'true');
+return true;
 }
 function _mmBucketClosed(key, idx, autoFold, forceOpen) {
 if (forceOpen) return false;
@@ -631,6 +652,25 @@ if (imgs.length) return { src: momentPick(imgs), emoji: '' };
 const ems = _mmTaStickerEmojis(who);
 if (ems.length) return { src: '', emoji: momentPick(ems) };
 return null;
+}
+function _mmImgLayout() { return ['grid', 'two', 'full'].includes(data.momentsImgLayout) ? data.momentsImgLayout : 'grid'; }
+function _mmImgFit() { return data.momentsImgFit === 'contain' ? 'contain' : 'cover'; }
+function _mmImgApply() {
+try {
+document.body.dataset.mmImgLayout = _mmImgLayout();
+document.body.dataset.mmImgFit = _mmImgFit();
+} catch (e) {}
+}
+function _mmImgEcho() {
+const lay = _mmImgLayout(), fit = _mmImgFit();
+document.querySelectorAll('#mmSetSheet [data-mm-img-layout]').forEach(b => {
+const on = b.dataset.mmImgLayout === lay;
+b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+});
+document.querySelectorAll('#mmSetSheet [data-mm-img-fit]').forEach(b => {
+const on = b.dataset.mmImgFit === fit;
+b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+});
 }
 function _mmCoverFit() { return data.momentsCoverFit === 'cover' ? 'cover' : 'contain'; }
 function _mmCoverPos() { const n = Number(data.momentsCoverPosY); return isFinite(n) ? Math.max(0, Math.min(100, n)) : 50; }
@@ -1129,12 +1169,13 @@ if (n > (_mmShown[key] || 0)) _mmShown[key] = n;
 function renderMoments() {
 const root = $('#momentsList');
 if (!root) return;
+_mmImgApply();
 renderMomentsCover();
 renderMomentNotices();
 let list = (data.moments || []).slice();
 const owners = {};
 list.forEach(m => { owners[m.author] = (owners[m.author] || 0) + 1; });
-if (_mmFilter !== 'all' && !owners[_mmFilter]) _mmFilter = 'all';
+if (_mmFilter !== 'all' && _mmFilter !== 'me' && !_mmPeople().some(c => c && c.id === _mmFilter)) _mmFilter = 'all';
 renderMmQuiet();
 list = list.filter(m => _mmFilter === 'all' || m.author === _mmFilter);
 const q = String(_mmQuery || '').trim().toLowerCase();
@@ -1179,7 +1220,7 @@ _mmRows = {};
 buckets.forEach(b => { _mmRows[b.key] = b.rows; });
 const keyRows = _mmPinnedArr.slice(0, 4);
 for (const b of shown) { for (const m of b.rows) { if (keyRows.length >= 16) break; keyRows.push(m); } if (keyRows.length >= 16) break; }
-const key = [list.length, _mmFilter, _mmBucket, q, _mmQueryField, _mmQueryExact ? 1 : 0, _mmQueryTime, _mmQueryFrom, _mmQueryTo, _mmQueryAuthor, JSON.stringify(_mmClosedBuckets), JSON.stringify(_mmShown), JSON.stringify(_mmCmtOpen),
+const key = [list.length, _mmFilter, _mmBucket, q, _mmQueryField, _mmQueryExact ? 1 : 0, _mmQueryTime, _mmQueryFrom, _mmQueryTo, _mmQueryAuthor, JSON.stringify(_mmClosedBuckets), JSON.stringify(_mmClosedYears), JSON.stringify(_mmShown), JSON.stringify(_mmCmtOpen),
 _mmPick ? _mmPick.id : '',
 _mmCmtDraft ? _mmCmtDraft.mid + ':' + (_mmCmtDraft.cid || '') + ':' + (_mmCmtDraft.sticker ? 1 : 0) : '',
 _mmPinnedArr.map(m => 'P' + m.id).join(','),
@@ -1191,7 +1232,9 @@ root.innerHTML = searching
 ? '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/></svg></span><p class="moments-empty-tz">没找到含「' + escapeHTML((_mmQuery || '').trim()) + '」的动态</p></div>'
 : (_filteredSearch
 ? '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/></svg></span><p class="moments-empty-tz">当前筛选下没有动态<br>换个时间或作者看看</p></div>'
-: '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></span><p class="moments-empty-tz">还没有人发过朋友圈<br>点右上角「＋」发第一条</p></div>');
+: (_mmFilter !== 'all' && _mmFilter !== 'me'
+? '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></span><p class="moments-empty-tz">这位还没有发过朋友圈</p></div>'
+: '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></span><p class="moments-empty-tz">还没有人发过朋友圈<br>点右上角「＋」发第一条</p></div>'));
 return;
 }
 const pinHtml = _mmPinnedArr.length
@@ -1199,10 +1242,26 @@ const pinHtml = _mmPinnedArr.length
 const _mmView = $('#momentsView');
 const _mmPrevScroll = _mmView ? _mmView.scrollTop : 0;
 const _forceOpen = _filteredSearch || _mmBucket !== 'all';
-root.innerHTML = pinHtml + shown.map(b => _mmBucketHtml(b.key, b.rows, searching, {
+let _mmHtml = pinHtml, _yLast = null, _yBuf = [], _yYear = 0, _yCount = 0;
+const _flushYear = () => {
+if (!_yBuf.length) return;
+const closed = _mmYearClosed(_yYear);
+_mmHtml += '<div class="mm-year' + (closed ? ' is-off' : '') + '" data-mm-year="' + _yYear + '">'
++ '<button type="button" class="mm-yh' + (closed ? ' off' : '') + '" data-mmy="' + _yYear + '" aria-expanded="' + (closed ? 'false' : 'true') + '"><span class="mm-yh-t">' + _yYear + ' 年</span><span class="mm-yh-n">' + _yCount + ' 条</span><span class="mm-yh-ar" aria-hidden="true">›</span></button>'
++ '<div class="mm-year-body"' + (closed ? ' hidden' : '') + '>' + _yBuf.join('') + '</div></div>';
+_yBuf = []; _yCount = 0;
+};
+shown.forEach(b => {
+const yr = _mmBucketYear(b.key, b.ts);
+if (yr !== _yLast) { _flushYear(); _yLast = yr; _yYear = yr; }
+_yBuf.push(_mmBucketHtml(b.key, b.rows, searching, {
 label: _mmBucketLabel(b.key, b.ts),
 closed: _mmBucketClosed(b.key, b.idx, _autoFold, _forceOpen)
-})).join('');
+}));
+_yCount += b.rows.length;
+});
+_flushYear();
+root.innerHTML = _mmHtml;
 try {
 root.querySelectorAll('.mp-cell img[data-imk]').forEach(im => { if (typeof _imkImgPull === 'function') _imkImgPull(im); });
 } catch (e) {}
@@ -1762,10 +1821,13 @@ if (tsh) tsh.addEventListener('click', e => {
 if (e.target === tsh || e.target.closest('.fs-sheet-close')) { tsh.hidden = true; return; }
 if (e.target.closest('#mmTimeExpand')) {
 (data.moments || []).forEach(m => { _mmClosedBuckets[_mmBucketKey(_mmTs(m))] = false; });
+_mmClosedYears = {};
 _momentsKey = ''; renderMoments(); tsh.hidden = true; return;
 }
 if (e.target.closest('#mmTimeCollapse')) {
-(data.moments || []).forEach(m => { _mmClosedBuckets[_mmBucketKey(_mmTs(m))] = true; });
+const _yrs = {};
+(data.moments || []).forEach(m => { const k = _mmBucketKey(_mmTs(m)); _mmClosedBuckets[k] = true; _yrs[_mmBucketYear(k, _mmTs(m))] = true; });
+_mmClosedYears = _yrs;
 _momentsKey = ''; renderMoments(); tsh.hidden = true; return;
 }
 const row = e.target.closest('[data-bucket]');
@@ -1973,6 +2035,8 @@ if (my) scheduleReplyResponse(momentId, my.id, commentId);
 };
 const list = host;
 if (list) list.addEventListener('click', e => {
+const yh = e.target.closest('[data-mmy]');
+if (yh) { _mmYearToggle(yh); return; }
 const bh = e.target.closest('[data-mmbh]');
 if (bh) { _mmBucketToggle(host, bh); return; }
 const cbarSend = e.target.closest('[data-cmt-send]');
@@ -2157,6 +2221,7 @@ if (btns[i].getBoundingClientRect().top <= vh * 1.5) { _mmMore(btns[i].dataset.m
 }
 }
 _bindMomentUI();
+_mmImgApply();
 _bindMmStkViewUI();
 var _mmScope = 'default';
 var MM_SET_NUM = [
@@ -2255,6 +2320,7 @@ const face = _mmChatFace(who);
 const eff = _mmWallOf(who);
 const clr2 = $('#mcClearCover'); if (clr2) clr2.hidden = !ow.cover;
 _mmCoverEcho();
+_mmImgEcho();
 const clrAv = $('#mcClearAvatar'); if (clrAv) clrAv.hidden = !ow.avatar;
 const faceT = $('#mmFaceT'); if (faceT) faceT.textContent = who === 'me' ? '我的昵称与头像' : (face.name || '这一位') + ' 的昵称与头像';
 const pv = $('#mmWallAvPv');
@@ -2337,6 +2403,7 @@ if (changed) autoSaveToast('朋友圈设置已保存');
 function openMomentsSettings() {
 const mask = $('#mmSetMask');
 if (!mask) return;
+_mmScope = (_mmFilter && _mmFilter !== 'all' && _mmFilter !== 'me' && _mmPeople().some(c => c && c.id === _mmFilter)) ? _mmFilter : 'default';
 document.querySelectorAll('#mmSetSheet .mm-set-group').forEach(g => {
 g.classList.remove('is-open');
 const h = g.querySelector('.mm-set-gt');
@@ -2394,14 +2461,30 @@ const close = $('#mmSetClose'); if (close) close.onclick = closeMomentsSettings;
 const mask = $('#mmSetMask');
 if (mask) mask.addEventListener('click', e => { if (e.target === mask) closeMomentsSettings(); });
 const sheet = $('#mmSetSheet');
-if (sheet) { sheet.addEventListener('input', saveMomentsNow); sheet.addEventListener('change', saveMomentsNow); }
+if (sheet) {
+sheet.addEventListener('input', saveMomentsNow);
+sheet.addEventListener('change', saveMomentsNow);
+sheet.addEventListener('click', e => {
+const lb = e.target.closest('[data-mm-img-layout]');
+const fb = e.target.closest('[data-mm-img-fit]');
+if (!lb && !fb) return;
+if (lb) data.momentsImgLayout = ['grid', 'two', 'full'].includes(lb.dataset.mmImgLayout) ? lb.dataset.mmImgLayout : 'grid';
+if (fb) data.momentsImgFit = fb.dataset.mmImgFit === 'contain' ? 'contain' : 'cover';
+save();
+_mmImgApply(); _mmImgEcho();
+_momentsKey = ''; renderMoments();
+});
+}
 const own = $('#mmOwnersSet');
 if (own) own.addEventListener('click', e => {
 const b = e.target.closest('[data-mm-scope]');
 if (!b) return;
 saveMomentsNow();
 _mmScope = b.dataset.mmScope;
+_mmFilter = (_mmScope === 'default') ? 'all' : _mmScope;
+_momentsKey = '';
 renderMomentsSettings();
+renderMoments();
 });
 if (!window.__mmPostCatClickBound) {
 window.__mmPostCatClickBound = true;

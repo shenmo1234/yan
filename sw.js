@@ -142,8 +142,8 @@ async function precacheAll() {
   const navKeys = [new URL('./', scope).href, navUrl];
   const putNav = (async () => {
     // #4979 续：镜像先取入口（用线上 version.json 现算目标版号，校验镜像入口引的合并件版号 ≥ 它，
-    // 镜像落后就不收）；镜像没用上才走原站 15s。旧写法换版时新 SW 被慢 github.io 拖满 15 秒才
-    // activate，那段时间更新消息还归没有镜像的旧 SW 接＝用户一点照样超时。
+    // 镜像落后就不收）；镜像没用上才走原站 15s。version.json 也先走镜像（慢 github.io 8s 超时会拖慢 activate）。
+    // 落账统一经 navVerSave（只许同版或更新版覆盖），不再直接 cache.put 把更新的缓存页降级成旧版。
     let f = null;
     const mu = updMirrorUrl(navUrl, false);
     if (mu) {
@@ -154,7 +154,10 @@ async function precacheAll() {
           try { text = new TextDecoder('utf-8').decode(mf.buf); } catch (e) { text = ''; }
           let want = 0;
           try {
-            const vf = await fetchBufSafe('./version.json', 8000);
+            let vf = null;
+            const vm = updMirrorUrl(new URL('./version.json', scope).href, false);
+            if (vm) { try { vf = await fetchBufSafe(vm, 6000); } catch (e) { vf = null; } }
+            if (!vf || !vf.buf) vf = await fetchBufSafe('./version.json', 8000);
             if (vf && vf.buf) {
               const vj = JSON.parse(new TextDecoder('utf-8').decode(vf.buf));
               want = verNum(vj && vj.ver);
@@ -168,8 +171,22 @@ async function precacheAll() {
     if (!f) f = await fetchBufSafe(navUrl, 15000);
     if (!f) return;
     try {
+      let text = '';
+      try { text = new TextDecoder('utf-8').decode(f.buf); } catch (e) { text = ''; }
+      const nav = await caches.open(NAV_CACHE);
       const r0 = new Response(f.buf, { status: 200, headers: _navHeaders(f.res) });
-      await Promise.all(navKeys.map((u) => cache.put(u, r0.clone())));
+      let _oldNav = null;
+      try { _oldNav = (await nav.match(navUrl)) || (await nav.match(navKeys[0])) || (await cache.match(navUrl)) || (await cache.match(navKeys[0])); } catch (eOld) { _oldNav = null; }
+      if (_oldNav) {
+        try {
+          const ov = htmlVer(await _oldNav.clone().text()), nv = htmlVer(text);
+          if (nv && ov && nv < ov) return;
+        } catch (eVer) {}
+      }
+      const saved = await navVerSave(nav, navUrl, r0, text);
+      if (saved) {
+        try { await Promise.all(navKeys.map((u) => cache.put(u, r0.clone()))); } catch (e) {}
+      }
     } catch (e) {}
   })();
   const rest = STATIC_ASSETS.filter((u) => u !== './' && u !== './index.html');
@@ -219,7 +236,7 @@ async function migrateIntoNewBooks() {
     for (const rq of reqs) {
       let p = '';
       try { p = new URL(rq.url).pathname; } catch (e) { continue; }
-      const isCode = /\/(?:app|lazy)\.v[^/]+\.(css|js)$/.test(p);
+      const isCode = /\/(?:app|lazy|legacy)\.v[^/]+\.(css|js)$/.test(p);
       const isNav = /(^\/index\.html$|^\/$)/.test(p);
       if (!isCode && !isNav) continue;
       const key = rq.url.split('?')[0];
@@ -241,7 +258,7 @@ async function sweepCode() {
     const reqs = await code.keys();
     const gens = {};
     for (const rq of reqs) {
-      const m = /(?:app|lazy)\.(v[0-9.]+)\.(?:[a-z0-9-]+\.)?(css|js)$/.exec(rq.url);
+      const m = /(?:app|lazy|legacy)\.(v[0-9.]+)\.(?:[a-z0-9-]+\.)?(css|js)$/.exec(rq.url);
       if (!m) continue;
       (gens[m[1]] = gens[m[1]] || []).push(rq);
     }
@@ -311,7 +328,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(cacheFirst(event.request));
 });
 
-const NAV_TIMEOUT = 4500;    // 导航网络那一发的硬超时：github.io 挂起时是白屏到天亮，等 4.5 秒没到就走缓存
+const NAV_TIMEOUT = 4500;
+const CODE_MIRROR_MS = 15000, CODE_SRC_MS = 45000;
+const STATIC_MIRROR_MS = 12000, STATIC_SRC_MS = 20000;    // 导航网络那一发的硬超时：github.io 挂起时是白屏到天亮，等 4.5 秒没到就走缓存
 const SYNC_MIN = 50000;      // 代码件完整性下限：入口 249KB∶css 636KB∶js 2.2MB，低于 50KB 必是截断或错误页
 
 // 规范键（去查询串）：导航∶代码件∶UPD_PREFETCH 三处读写同一本账，必须同一键才能互相命中
@@ -398,6 +417,25 @@ function fetchBufSafe(url, ms) {
       return r.arrayBuffer().then(function (buf) { done({ buf: buf, res: r }); }, function () { done(null); });
     }).catch(function () { done(null); });
   });
+}
+// 只等响应头/首包的超时（流式响应用）；超时 abort 后回 null，调用方走回源/缓存兜底。
+function fetchTimed(input, opts, ms) {
+  return new Promise(function (resolve) {
+    let fin = false, ac = null;
+    try { if (typeof AbortController === 'function') ac = new AbortController(); } catch (e) {}
+    const done = function (v) { if (fin) return; fin = true; clearTimeout(tm); resolve(v); };
+    const tm = setTimeout(function () { try { if (ac) ac.abort(); } catch (e) {} done(null); }, ms);
+    const o = Object.assign({}, opts || {});
+    if (ac) o.signal = ac.signal;
+    fetch(input, o).then(function (r) { done(r); }, function () { done(null); });
+  });
+}
+async function _validatePutUrl(code, key, url, minLen, ms) {
+  const f = await fetchBufSafe(url, ms);
+  if (!f || !f.buf) return false;
+  const carrier = { ok: true, status: f.res.status, statusText: f.res.statusText, headers: f.res.headers,
+    arrayBuffer: function () { return Promise.resolve(f.buf); } };
+  return await streamValidatePut(code, key, carrier, minLen);
 }
 
 async function navWithBundle(event) {
@@ -527,11 +565,13 @@ async function saveNavStream(nav, key, copy, orig) {
 // Transfer-Encoding（body 已是解码后的原文）。旧写法把 fetch 原始响应直接 clone 进 cache 或回给页面，
 // 留下假头＝老 WebKit 当截断件（#4903/#4915 同族，只是这次落在导航页与静态缓存上）。响应头本来就干净的
 // 走原对象（零额外开销）；只有脏头才重建，不缓冲正文。
-function _swCleanResp(res) {
+function _swCleanResp(res, url) {
   try {
-    if (!res || !res.headers || !_codeHeadersDirty(res)) return res;
+    if (!res || !res.headers) return res;
+    if (!_codeHeadersDirty(res) && !(url && _swTypeDirty(res, url))) return res;
     return new Response(res.body, {
-      status: res.status || 200, statusText: res.statusText || '', headers: _cleanCodeHeaders(res)
+      status: res.status || 200, statusText: res.statusText || '',
+      headers: url ? _typedHeaders(res, url) : _cleanCodeHeaders(res)
     });
   } catch (e) { return res; }
 }
@@ -592,17 +632,12 @@ async function syncNew(key, freshRes, refs, text) {
     const code = await caches.open(CODE_CACHE);
     const got = await Promise.all(refs.map(async (r) => {
       const abs = new URL(r, self.registration.scope).href;
-      const tryOne = async (u) => {
-        try {
-          const res = await fetch(u);
-          if (!res || !res.ok) return false;
-          // 2026-12-15：流式校验＋落盘（不再整份 res.clone().text() 转成 2.5MB 字符串压在 SW 堆上）
-          return await streamValidatePut(code, canon(abs), res, SYNC_MIN);
-        } catch (e) { return false; }
+      const tryOne = async (u, ms) => {
+        try { return await _validatePutUrl(code, canon(abs), u, SYNC_MIN, ms); } catch (e) { return false; }
       };
       const mu = updMirrorUrl(abs, true);
-      if (mu && await tryOne(mu)) return true;
-      return await tryOne(abs);
+      if (mu && await tryOne(mu, CODE_MIRROR_MS)) return true;
+      return await tryOne(abs, CODE_SRC_MS);
     }));
     if (got.length && got.every(Boolean)) {
       const nav = await caches.open(NAV_CACHE);
@@ -672,21 +707,33 @@ function _cleanCodeHeaders(res) {
 // 原样落进导航账本后，SW 拿它回导航请求时浏览器把整页当纯文本渲染＝开屏满屏源码。凡落账/回屏的
 // 导航页一律改回 text/html 并摘掉 nosniff/attachment；其余静态件按扩展名校正。读侧发现账本里
 // 躺着错类型的旧页也当场重拼回写（老设备自愈，不用用户清缓存）。
+function _ctForUrl(url) {
+  var p = '';
+  try { p = decodeURIComponent(new URL(url, self.registration.scope).pathname).toLowerCase(); } catch (e) {}
+  if (/\.html?$/.test(p) || /\/$/.test(p)) return 'text/html; charset=utf-8';
+  if (/\.css$/.test(p)) return 'text/css; charset=utf-8';
+  if (/\.m?js$/.test(p)) return 'application/javascript; charset=utf-8';
+  if (/\.json$/.test(p)) return 'application/json; charset=utf-8';
+  if (/\.svg$/.test(p)) return 'image/svg+xml';
+  if (/\.png$/.test(p)) return 'image/png';
+  if (/\.webp$/.test(p)) return 'image/webp';
+  if (/\.gif$/.test(p)) return 'image/gif';
+  if (/\.jpe?g$/.test(p)) return 'image/jpeg';
+  return '';
+}
+function _swTypeDirty(res, url) {
+  try {
+    var want = _ctForUrl(url);
+    if (!want) return false;
+    var got = String((res && res.headers && res.headers.get('content-type')) || '').toLowerCase();
+    if (!got) return true;
+    return got.split(';')[0].trim() !== want.split(';')[0].trim();
+  } catch (e) { return false; }
+}
 function _typedHeaders(res, url) {
   var h = _cleanCodeHeaders(res);
   try {
-    var p = '';
-    try { p = decodeURIComponent(new URL(url, self.registration.scope).pathname).toLowerCase(); } catch (e) {}
-    var ct = '';
-    if (/\.html?$/.test(p) || /\/$/.test(p)) ct = 'text/html; charset=utf-8';
-    else if (/\.css$/.test(p)) ct = 'text/css; charset=utf-8';
-    else if (/\.m?js$/.test(p)) ct = 'application/javascript; charset=utf-8';
-    else if (/\.json$/.test(p)) ct = 'application/json; charset=utf-8';
-    else if (/\.svg$/.test(p)) ct = 'image/svg+xml';
-    else if (/\.png$/.test(p)) ct = 'image/png';
-    else if (/\.webp$/.test(p)) ct = 'image/webp';
-    else if (/\.gif$/.test(p)) ct = 'image/gif';
-    else if (/\.jpe?g$/.test(p)) ct = 'image/jpeg';
+    var ct = _ctForUrl(url);
     if (ct) h.set('content-type', ct);
     if (ct === 'text/html; charset=utf-8') {
       h.delete('x-content-type-options');
@@ -817,11 +864,11 @@ function pageGuardResponse(res, key, minLen) {
 
 async function codeCacheFirst(request, event) {
   const key = canon(request.url);
-  const minLen = /\/lazy\.v[^/]+\./.test(key) ? 8000 : SYNC_MIN;   // 分片本来就小：50KB 那条下限会把它们全判成截断
+  const minLen = /\/(?:lazy|legacy)\.v[^/]+\./.test(key) ? 8000 : SYNC_MIN;   // 分片本来就小：50KB 那条下限会把它们全判成截断
   const code = await caches.open(CODE_CACHE);
   try {
     let cached = await code.match(key);
-    if (cached && _codeHeadersDirty(cached)) cached = await codeSanitizeCached(code, key, cached, minLen);
+    if (cached && (_codeHeadersDirty(cached) || _swTypeDirty(cached, key))) cached = await codeSanitizeCached(code, key, cached, minLen);
     if (cached) {
       // #4806 读侧自愈（2026-12-15 改）：核心件只认落盘成功时写的小标记（不读 2.5MB 正文）；
       // 没有标记＝旧 SW 留下的（可能残缺）缓存，删掉改走网络重下，绝不把残件喂给页面。
@@ -836,23 +883,21 @@ async function codeCacheFirst(request, event) {
     const mu = updMirrorUrl(key, true);
     if (mu) {
       try {
-        const rm = await fetch(mu);
-        if (rm && rm.ok) {
-          const mb = await rm.arrayBuffer().catch(function () { return null; });
-          if (mb && _completeCodeBuf(key, mb, minLen)) {
-            const carrierM = { ok: true, status: rm.status, statusText: rm.statusText, headers: rm.headers,
-              arrayBuffer: function () { return Promise.resolve(mb); } };
-            const jobM = streamValidatePut(code, key, carrierM, minLen);
-            if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(jobM); } catch (e) {} }
-            return pageGuardResponse(_codeResponseFromBuf(mb, rm, key), key, minLen);
-          }
+        const mf = await fetchBufSafe(mu, CODE_MIRROR_MS);
+        if (mf && mf.buf && _completeCodeBuf(key, mf.buf, minLen)) {
+          const rm = mf.res, mb = mf.buf;
+          const carrierM = { ok: true, status: rm.status, statusText: rm.statusText, headers: rm.headers,
+            arrayBuffer: function () { return Promise.resolve(mb); } };
+          const jobM = streamValidatePut(code, key, carrierM, minLen);
+          if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(jobM); } catch (e) {} }
+          return pageGuardResponse(_codeResponseFromBuf(mb, rm, key), key, minLen);
         }
       } catch (e) {}
     }
-    res0 = await fetch(request);
+    const of = await fetchBufSafe(request.url, CODE_SRC_MS);
+    res0 = of && of.res;
     if (res0 && res0.ok) {
-      let buf = null;
-      try { buf = await res0.arrayBuffer(); } catch (e) { buf = null; }
+      let buf = of.buf || null;
       if (buf && _completeCodeBuf(key, buf, minLen)) {
         // 缓存那一发用「已经读好的 buf」当载体（不再二次读网络）；页面那一发拿另一份新 Response。
         // 两份响应头都去掉 Content-Encoding/Content-Length：body 已是解码后的原文，留着原头＝假话。
@@ -890,8 +935,8 @@ function revLater(request) {
   if (Date.now() - (_revAt.get(k) || 0) < (img ? REV_TTL_IMG : REV_TTL)) return;
   _revAt.set(k, Date.now());
   const mu = updMirrorUrl(k, 'img');
-  fetch(mu || request, { cache: 'no-cache' }).then((response) => {
-    if (response.ok) {
+  fetchTimed(mu || request, { cache: 'no-cache' }, 15000).then((response) => {
+    if (response && response.ok) {
       const out = new Response(response.body, {
         status: response.status || 200, statusText: response.statusText || '',
         headers: _typedHeaders(response, request.url)
@@ -904,7 +949,7 @@ function revLater(request) {
 async function cacheFirst(request) {
   const cached = await caches.match(request);
   if (cached) {
-    const out = _swCleanResp(cached);
+    const out = _swCleanResp(cached, request.url);
     if (out !== cached) {
       try { const cache = await caches.open(STATIC_CACHE); cache.put(request, out.clone()); } catch (e) {}
     }
@@ -912,14 +957,14 @@ async function cacheFirst(request) {
     return out;
   }
   try {
-    // #4979 续：牌面/场景等 img 素材同族慢源——镜像先取，失败回源（缓存键仍是同源原地址）。
+    // #4979 续：牌面/场景等 img 素材同族慢源——镜像先取（带超时），失败回源；缓存键仍是同源原地址。
     let response = null;
     const mu = updMirrorUrl(request.url, 'img');
     if (mu) {
-      try { const rm = await fetch(mu, { cache: 'no-cache' }); if (rm && rm.ok) response = rm; } catch (e) {}
+      try { const rm = await fetchTimed(mu, { cache: 'no-cache' }, STATIC_MIRROR_MS); if (rm && rm.ok) response = rm; } catch (e) {}
     }
-    if (!response) response = await fetch(request, { cache: 'no-cache' });
-    if (response.ok) {
+    if (!response) response = await fetchTimed(request, { cache: 'no-cache' }, STATIC_SRC_MS);
+    if (response && response.ok) {
       const out = new Response(response.body, {
         status: response.status || 200, statusText: response.statusText || '',
         headers: _typedHeaders(response, request.url)
@@ -928,7 +973,7 @@ async function cacheFirst(request) {
       cache.put(request, out.clone());
       return out;
     }
-    return response;
+    return response || new Response('Offline', { status: 503 });
   } catch {
     return new Response('Offline', { status: 503 });
   }
@@ -936,18 +981,19 @@ async function cacheFirst(request) {
 
 async function networkFirst(request) {
   try {
-    const response = await fetch(request, { cache: 'reload' });
-    if (response.ok) {
-      const out = _swCleanResp(response);
+    const response = await fetchTimed(request, { cache: 'reload' }, STATIC_SRC_MS);
+    if (response && response.ok) {
+      const out = _swCleanResp(response, request.url);
       const cache = await caches.open(STATIC_CACHE);
       cache.put(request, out.clone());
       return out;
     }
-    return response;
+    if (response) return response;
+    return new Response('Offline', { status: 503 });
   } catch {
     const cached = await caches.match(request);
     if (cached) {
-      const out = _swCleanResp(cached);
+      const out = _swCleanResp(cached, request.url);
       if (out !== cached) {
         try { const cache = await caches.open(STATIC_CACHE); cache.put(request, out.clone()); } catch (e) {}
       }
@@ -1102,6 +1148,7 @@ self.addEventListener('message', (e) => {
       } catch (x) { man = null; }
     }
     let coreList = (man && Array.isArray(man.files)) ? man.files.slice() : [];
+    if (man && Array.isArray(man.legacy)) coreList = coreList.concat(man.legacy);
     // 清单两路都拿不到而目标版号已知：按站点固定形制补核心两件（app.<ver>.css／js），别让更新变成「只换了入口页」。
     if (!coreList.length && /^v?\d+\.\d+\.\d+$/.test(wantRaw)) {
       const wv = wantRaw.charAt(0) === 'v' ? wantRaw : ('v' + wantRaw);
@@ -1261,7 +1308,11 @@ self.addEventListener('message', (e) => {
   const base = new URL('./', self.registration.scope).href;
   const run = async () => {
     let am = null;
-    try { am = await fetch('./asset-manifest.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)); } catch (x) { return; }
+    try {
+      const mr = await fetchTimed('./asset-manifest.json', { cache: 'no-store' }, 10000);
+      if (!mr || !mr.ok) return;
+      am = await mr.json();
+    } catch (x) { return; }
     const list = (am && Array.isArray(am.lazy)) ? am.lazy : [];
     if (!list.length) return;
     const code = await caches.open(CODE_CACHE);
@@ -1272,7 +1323,7 @@ self.addEventListener('message', (e) => {
       try {
         const hit = await code.match(key);
         if (hit) {
-          if (!_codeHeadersDirty(hit)) continue;
+          if (!_codeHeadersDirty(hit) && !_swTypeDirty(hit, key)) continue;
           if (await codeSanitizeCached(code, key, hit, 8000)) continue;
         }
       } catch (x) {}
@@ -1280,15 +1331,9 @@ self.addEventListener('message', (e) => {
         const mu = updMirrorUrl(key, true);
         let done = false;
         if (mu) {
-          try {
-            const rm = await fetch(mu, { cache: 'reload' });
-            if (rm && rm.ok) done = await streamValidatePut(code, key, rm, 8000);
-          } catch (x) {}
+          try { done = await _validatePutUrl(code, key, mu, 8000, CODE_MIRROR_MS); } catch (x) {}
         }
-        if (!done) {
-          const res = await fetch(key, { cache: 'reload' });
-          if (res && res.ok) await streamValidatePut(code, key, res, 8000);
-        }
+        if (!done) await _validatePutUrl(code, key, key, 8000, CODE_SRC_MS);
       } catch (x) {}
     }
   };

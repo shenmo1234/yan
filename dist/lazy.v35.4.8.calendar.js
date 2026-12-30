@@ -581,10 +581,14 @@ else if (String(a.date) === key) out.push(a);
 return out;
 }
 function _calAnnWho(a) {
-if (!a.contactId) return '通用';
-const c = (data.contacts || []).find(x => x && x.id === a.contactId);
+const ids = (typeof annContactIds === 'function') ? annContactIds(a) : (a.contactId ? [a.contactId] : []);
+if (!ids.length) return '通用';
+const names = ids.map(id => {
+const c = (data.contacts || []).find(x => x && x.id === id);
 if (!c) return '已删除的联系人';
 return (typeof fixedNameOf === 'function') ? fixedNameOf(c) : (chatNameOf(c) || 'TA');
+}).filter(Boolean);
+return names.join('、') || '通用';
 }
 function _calAnnLine(a) {
 if (a.yearly) {
@@ -1118,6 +1122,7 @@ try {
 if (_calV === 'collect' && typeof renderCollectList === 'function') renderCollectList();
 else if (_calV === 'apcss' && typeof renderApCssPage === 'function') renderApCssPage();
 else if ((_calV === 'chats' || _calV === 'chathome' || _calV === 'chat') && typeof renderChatsList === 'function') renderChatsList();
+if (typeof resetMessageRender === 'function') resetMessageRender();
 if (typeof renderMessages === 'function') renderMessages();
 } catch (eCalHyd2) {}
 }, 0);

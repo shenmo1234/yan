@@ -1621,7 +1621,7 @@ if (cached) _mmCache.set(_mmStamp(words, timbre), cached);
 else mmSaveToLibrary(words, timbre, url, owner);
 const stream = _callMsgsOf();
 if (!stream) return;
-stream.push({ id: nextId(), from: 'partner', text: String(text), time: time(), date: new Date().toLocaleDateString('zh-CN') });
+stream.push({ id: nextId(), from: 'partner', text: String(text), time: time(), date: new Date().toLocaleDateString('zh-CN'), cardRaw: 1 });
 at.last = text;
 try { save(); } catch (e) {}
 _vcMiniCaption(text, true);

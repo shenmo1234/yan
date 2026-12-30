@@ -2352,20 +2352,29 @@ if (!opt) return;
 const cardEl = opt.closest('[data-taq-id]');
 if (!cardEl) return;
 if (typeof featOff === 'function' && featOff('taask')) { if (typeof showToast === 'function') showToast('「TA 想问你」已在「功能管理」里关闭'); return; }
-const m = data.messages.find(x => String(x.id) === cardEl.dataset.taqId);
+let cardCid = data.activeChat, cardMsgs = data.messages;
+try {
+const _chats = data.chats || {};
+for (const _cid in _chats) {
+const _arr = _chats[_cid] && _chats[_cid].msgs;
+if (Array.isArray(_arr) && _arr.some(x => x && String(x.id) === String(cardEl.dataset.taqId))) { cardCid = _cid; cardMsgs = _arr; break; }
+}
+} catch (e0) {}
+const m = cardMsgs.find(x => String(x.id) === cardEl.dataset.taqId);
 if (!m || !m.taAsk || m.taAsk.status !== 'waiting') return;
 const pick = String(opt.dataset.taqOpt || '');
 if (!pick) return;
 m.taAsk.pick = pick;
 m.taAsk.status = 'answered';
-data.messages.push({ id: nextId(), from: 'me', text: pick, quote: m.text, time: time(), date: new Date().toLocaleDateString('zh-CN') });
+if (cardCid === data.activeChat && cardMsgs !== data.messages) data.messages = cardMsgs;
+cardMsgs.push({ id: nextId(), from: 'me', text: pick, quote: m.text, time: time(), date: new Date().toLocaleDateString('zh-CN') });
 save();
 if (typeof collectSyncAskMsg === 'function') collectSyncAskMsg(m);
 if (typeof patchMessage === 'function') patchMessage(m);
 if (typeof inLocateMode === 'function' && inLocateMode()) { try { jumpToLatest(); } catch (err) {} }
 else renderMessages();
 const reply = _cjGroupText('TA的回答');
-if (reply) setTimeout(() => _cjDeliver({ id: nextId(), from: 'partner', text: reply, unread: true }, data.activeChat), 2200 + Math.random() * 2600);
+if (reply) setTimeout(() => _cjDeliver({ id: nextId(), from: 'partner', text: reply, unread: true }, cardCid), 2200 + Math.random() * 2600);
 });
 })();
 var _CJO_STORE = 'ordinal-cjown-pool';
@@ -2373,6 +2382,10 @@ var _cjoPool = '';
 var _cjoLab = {};
 var _cjoTgt = '';
 var _cjoFam = '';
+var _cjoFilledOnly = false;
+var _cjoEdit = null;
+var _cjoFlash = null;
+var _cjoFlashTimer = 0;
 function _cjoCatalogOf(name) { return CJ_OWN_CATALOG.find(p => p.name === name) || null; }
 function _cjoPoolSet(name) {
 if (!CJ_OWN_POOL_SET.has(name)) return;
@@ -2394,13 +2407,6 @@ return ls.indexOf(_cjoLab[pool]) >= 0 ? _cjoLab[pool] : (ls[0] || '');
 }
 function _cjoLabKeyOf(pool) { const cat = _cjoCatalogOf(pool); return cat && cat.kind === 'label' ? _cjoLabOf(pool) : ''; }
 function _cjoCurArr() { const pool = _cjoPoolOf(); return _cjOwnArr(pool, _cjoLabKeyOf(pool)); }
-function _cjoCount(pool) {
-const cat = _cjoCatalogOf(pool);
-const labs = cat && cat.kind === 'label' ? cat.labels : [''];
-let cards = 0, off = 0;
-labs.forEach(L => _cjOwnArr(pool, L).forEach(c => { cards++; if (c && c.off === true) off++; }));
-return { cards, off, live: cards - off };
-}
 function _cjoActKeyOf(label) { return Object.keys(CJ_ACTIVITY).find(k => CJ_ACTIVITY[k].label === label) || ''; }
 function _cjoFamsOf(pool, lab) {
 if (pool !== '此刻在做的话') return [];
@@ -2408,33 +2414,101 @@ const ak = _cjoActKeyOf(lab);
 if (!ak) return [];
 return Object.keys(CJ_DO).filter(k => CJ_DO[k] && CJ_DO[k].a && CJ_DO[k].a.indexOf(ak) >= 0).map(k => ({ k, label: CJ_DO[k].label }));
 }
+function _cjoKeysForLabel(pool, lab) {
+const keys = [lab];
+if (pool === '此刻在做的话') _cjoFamsOf(pool, lab).forEach(f => keys.push(lab + '·' + f.label));
+return keys;
+}
+function _cjoLabelStats(pool, lab) {
+let cards = 0, off = 0;
+_cjoKeysForLabel(pool, lab).forEach(k => _cjOwnArr(pool, k).forEach(c => {
+cards++;
+if (c && c.off === true) off++;
+}));
+return { cards, off, live: cards - off };
+}
+function _cjoFactoryCount(pool, lab) {
+return _cjoKeysForLabel(pool, lab).reduce((n, k) => n + _cjFacBare(pool, k).length, 0);
+}
+function _cjoCount(pool) {
+const cat = _cjoCatalogOf(pool);
+if (cat && cat.kind === 'label') {
+const sum = { cards: 0, off: 0, live: 0 };
+cat.labels.forEach(L => {
+const st = _cjoLabelStats(pool, L);
+sum.cards += st.cards; sum.off += st.off; sum.live += st.live;
+});
+return sum;
+}
+return _cjoLabelStats(pool, '');
+}
+function _cjoIsFlashing(key, i) {
+return !!(_cjoFlash && _cjoFlash.key === key && i >= _cjoFlash.from && i <= _cjoFlash.to);
+}
+function _cjoSetFlash(key, from, to) {
+_cjoFlash = { key, from, to };
+if (_cjoFlashTimer) clearTimeout(_cjoFlashTimer);
+_cjoFlashTimer = setTimeout(() => {
+_cjoFlash = null;
+document.querySelectorAll('#cjoBody .emo-word.cjo-flash').forEach(el => el.classList.remove('cjo-flash'));
+}, 1800);
+}
 function _cjoOnlyNote(pool) {
-const n = _cjoCount(pool).live;
-return _cjOwnOnly(pool)
-? (n ? `现在这一池只从你填的 ${n} 句里挑，出厂的一句都不抽。` : '现在开着，可你一句都没填——这一池整条不开口；关掉它，出厂的接回来。')
-: `现在：出厂 ＋ 你填的 ${n} 句 一起等概率抽（同文不重复占机会）。`;
+const st = _cjoCount(pool);
+const offTxt = st.off ? `另有 ${st.off} 句停用，不算在内。` : '';
+if (_cjOwnOnly(pool)) {
+if (st.live) return `现在这一池只从你填的 ${st.live} 句里挑，出厂的一句都不抽。${offTxt}`;
+if (st.off) return `现在开着，可你填的 ${st.cards} 句全停用了——这一池整条不开口；启用回来或关掉开关，出厂接回来。`;
+return '现在开着，可你一句都没填——这一池整条不开口；关掉它，出厂的接回来。';
+}
+return `现在：出厂 ＋ 你填的 ${st.live} 句 一起等概率抽（同文不重复占机会）。${offTxt}`;
 }
 function _cjoFootText(pool) {
 const cat = _cjoCatalogOf(pool);
 const only = _cjOwnOnly(pool);
 const lab = cat && cat.kind === 'label' ? _cjoLabOf(pool) : '';
-const facN = _cjFacBare(pool, lab).length;
-const ownN = _cjOwnLines(pool, lab).length;
+const st = _cjoLabelStats(pool, lab);
+const facN = _cjoFactoryCount(pool, lab);
+const ownTxt = st.off ? `你填的 ${st.live} 句（共 ${st.cards} 句，停用 ${st.off} 句）` : `你填的 ${st.live} 句`;
 const bits = [];
-if (only) bits.push(ownN ? `「${lab || '整句'}」现在只从你填的 ${ownN} 句里抽，出厂的一句都不抽。`
-: `「${lab || '整句'}」你一句都没填——这一线这一轮不开口。`);
-else bits.push(`这一档：出厂 ${facN} 句 ＋ 你填的 ${ownN} 句，一起等概率抽（同文不重复占机会）。`);
+if (only) {
+bits.push(st.live
+? `「${lab || '整句'}」现在只从你填的 ${st.live} 句里抽，出厂的一句都不抽。${st.off ? `另有 ${st.off} 句停用。` : ''}`
+: (st.off ? `「${lab || '整句'}」你填的 ${st.cards} 句全停用了——这一线这一轮不开口。`
+: `「${lab || '整句'}」你一句都没填——这一线这一轮不开口。`));
+} else {
+bits.push(`这一档：出厂 ${facN} 句 ＋ ${ownTxt}，一起等概率抽（同文不重复占机会）。`);
+}
 if (pool === '天气的话') bits.push('带「雨／雪／风」字的句子才会被对应的天气优先挑中，不带的只在别的句子都不够时兜底。');
 if (pool === '方位的话' && lab === '无法判断') bits.push('出厂在「无法判断」这一档刻意没有台词（读不到方位就不表态）；你填了，TA 读不到方位时才会开口。');
 if (pool === '状态签名') bits.push('你的签名与出厂一起吃「雨天 ×3」那层加权。');
 if (pool === '此刻在做的话') bits.push('族句只在掷到那一族时被取到，通用句在族句不够时兜底；面板里选好「加进哪一级」即可。');
 return bits.join(' ') + ' 台词最长 40 个字。「停用」是这句不再被抽到、句还留着；「删」是真从这一本拿走。这一本只在你这台设备上，出厂那一池不会因为这里改动一个字。';
 }
-function _cjoWordHTML(c, i) {
+function _cjoWordHTML(c, i, key) {
 const off = c && c.off === true;
-return `<span class="emo-word${off ? ' off' : ''}"><i>${escapeHTML(c.t)}</i>`
+const k = String(key == null ? '' : key);
+return `<span class="emo-word${off ? ' off' : ''}${_cjoIsFlashing(k, i) ? ' cjo-flash' : ''}" data-cjo-key="${escapeHTML(k)}"><i>${escapeHTML(c.t)}</i>`
++ `<button type="button" class="emo-edit" data-cjo-edit="${i}" aria-label="改${escapeHTML(c.t)}">改</button>`
 + `<button type="button" class="emo-del" data-cjo-del="${i}" aria-label="删掉${escapeHTML(c.t)}">删</button>`
 + `<button type="button" class="emo-off" data-cjo-off="${i}">${off ? '启用' : '停用'}</button></span>`;
+}
+function _cjoWordsHTML(pool, key) {
+const arr = _cjOwnArr(pool, key);
+return arr.length ? `<div class="emo-words">${arr.map((c, i) => _cjoWordHTML(c, i, key)).join('')}</div>` : '';
+}
+function _cjoPoolChipsHTML() {
+const pool = _cjoPoolOf();
+const list = CJ_OWN_CATALOG.filter(p => !_cjoFilledOnly || p.name === pool || _cjoCount(p.name).cards > 0);
+const filter = `<button type="button" class="scope-chip cjo-filter${_cjoFilledOnly ? ' on' : ''}" data-cjo-filled="1" aria-pressed="${_cjoFilledOnly ? 'true' : 'false'}">只看已填</button>`;
+return filter + list.map(p => {
+const st = _cjoCount(p.name);
+return `<button type="button" class="scope-chip${p.name === pool ? ' on' : ''}" data-cjo-pool="${escapeHTML(p.name)}">${escapeHTML(p.name)}<i class="n-badge${st.live ? '' : ' dim'}">${st.live}</i>${st.off ? `<em class="cjo-offn">停${st.off}</em>` : ''}</button>`;
+}).join('');
+}
+function _cjoPaintPools() {
+const el = document.getElementById('cjoPools');
+if (el) el.innerHTML = _cjoPoolChipsHTML();
 }
 function _cjoPaintBody() {
 const body = document.getElementById('cjoBody');
@@ -2445,20 +2519,55 @@ const isLabel = cat.kind === 'label';
 const lab = isLabel ? _cjoLabOf(pool) : '';
 let h = '';
 if (isLabel) {
-h += `<div class="fchips cjo-labs">${cat.labels.map(L =>
-      `<button type="button" class="fchip${L === lab ? ' on' : ''}" data-cjo-lab="${L}">${escapeHTML(L)}<span class="n">${_cjOwnArr(pool, L).length}</span></button>`).join('')}</div>`;
+h += `<div class="fchips cjo-labs">${cat.labels.map(L => {
+      const st = _cjoLabelStats(pool, L);
+      const nTxt = st.off ? `${st.cards}·停${st.off}` : String(st.cards);
+      return `<button type="button" class="fchip${L === lab ? ' on' : ''}" data-cjo-lab="${escapeHTML(L)}">${escapeHTML(L)}<span class="n">${nTxt}</span></button>`;
+    }).join('')}</div>`;
 if (pool === '此刻在做的话' && _cjoFamsOf(pool, lab).length) {
 h += `<p class="eo-hint">这一档下还分「通用句」与各族专句：通用句＝『${escapeHTML(lab)}：』开头谁都能说；族句＝『${escapeHTML(lab)}·族：』只在掷到那一族时说。加词面板里选落点。</p>`;
 }
 }
-const arr = _cjOwnArr(pool, isLabel ? lab : '');
+const key0 = isLabel ? lab : '';
+const arr = _cjOwnArr(pool, key0);
+const fams = isLabel && pool === '此刻在做的话'
+? _cjoFamsOf(pool, lab).map(f => ({ key: lab + '·' + f.label, label: f.label, arr: _cjOwnArr(pool, lab + '·' + f.label) }))
+: [];
+const famWithLines = fams.filter(f => f.arr.length);
+const total = arr.length + famWithLines.reduce((n, f) => n + f.arr.length, 0);
 h += `<button type="button" class="eo-add" data-cjo-add="1">＋ 加台词${isLabel ? ' · ' + escapeHTML(lab) : ''}</button>`;
-h += arr.length
-? `<div class="emo-words">${arr.map((c, i) => _cjoWordHTML(c, i)).join('')}</div>`
-: `<div class="eo-none"><b>这一档还没有自己填的</b><span>点上面「＋ 加台词」，一行一句；填进去的和出厂这一档一起抽${pool === '天气的话' ? '（带「雨／雪／风」字的才被对应天气优先挑中）' : ''}。</span></div>`;
+if (!total) {
+h += `<div class="eo-none"><b>这一档还没有自己填的</b><span>点上面「＋ 加台词」，一行一句；填进去的和出厂这一档一起抽${pool === '天气的话' ? '（带「雨／雪／风」字的才被对应天气优先挑中）' : ''}。</span></div>`;
+} else if (!famWithLines.length) {
+h += _cjoWordsHTML(pool, key0);
+} else {
+h += `<div class="cjo-fam"><div class="cjo-fam-h">通用句<span>${arr.length} 句</span></div>`
++ (arr.length ? _cjoWordsHTML(pool, key0) : '<p class="eo-hint">这一档还没有通用句。</p>') + '</div>';
+famWithLines.forEach(f => {
+h += `<div class="cjo-fam"><div class="cjo-fam-h">「${escapeHTML(f.label)}」专句<span>${f.arr.length} 句</span></div>`
++ _cjoWordsHTML(pool, f.key) + '</div>';
+});
+}
+if (total) h += '<button type="button" class="eo-add cjo-add-end" data-cjo-add="1">＋ 再加一句</button>';
 body.innerHTML = h;
 const foot = document.getElementById('cjoFoot');
 if (foot) foot.textContent = _cjoFootText(pool);
+_cjoPaintPools();
+const onlySw = document.querySelector('#cjoList [data-cjo-only]');
+if (onlySw) {
+const only = _cjOwnOnly(pool);
+onlySw.classList.toggle('on', only);
+onlySw.setAttribute('aria-pressed', only ? 'true' : 'false');
+const note = onlySw.querySelector('.eo-only-tx small');
+if (note) note.textContent = _cjoOnlyNote(pool);
+const tg = onlySw.querySelector('.hub-tg');
+if (tg) tg.classList.toggle('off', !only);
+}
+const flashEl = body.querySelector('.cjo-flash');
+if (flashEl) {
+try { flashEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+catch (e) { try { flashEl.scrollIntoView(); } catch (e2) {} }
+}
 }
 function renderCjOwnPage() {
 const box = document.getElementById('cjoList');
@@ -2466,10 +2575,7 @@ if (!box) return;
 const pool = _cjoPoolOf();
 const only = _cjOwnOnly(pool);
 let h = `<p class="eo-lead">你自己填的「TA 心里话」台词。出厂那 17 池只能停用不能加词，这一本随便填：选一池，按档池落到某一档、整句池直接落；填进去的和出厂一起抽，整池只用你的也行。气泡下那行情绪标签的那一本在【聊天情绪自设池】，两本互不掺。</p>`;
-h += `<div class="emo-chips" id="cjoPools">${CJ_OWN_CATALOG.map(p => {
-    const n = _cjoCount(p.name).live;
-    return `<button type="button" class="scope-chip${p.name === pool ? ' on' : ''}" data-cjo-pool="${p.name}">${escapeHTML(p.name)}<i class="n-badge${n ? '' : ' dim'}">${n}</i></button>`;
-  }).join('')}</div>`;
+h += `<div class="emo-chips" id="cjoPools"></div>`;
 h += `<button type="button" class="eo-only${only ? ' on' : ''}" data-cjo-only="1" aria-pressed="${only ? 'true' : 'false'}">`
 + `<span class="eo-only-tx"><b>这一池只用我自设的</b><small>${escapeHTML(_cjoOnlyNote(pool))}</small></span>`
 + `<span class="hub-tg${only ? '' : ' off'}"></span></button>`;
@@ -2482,31 +2588,43 @@ function _cjoPanelPaint() {
 const pool = _cjoPoolOf();
 const cat = _cjoCatalogOf(pool);
 const isLabel = cat.kind === 'label';
+const editing = !!_cjoEdit;
 const ti = document.getElementById('cjoAddTi');
-if (ti) ti.textContent = '加台词 · ' + pool;
+if (ti) ti.textContent = (editing ? '改台词 · ' : '加台词 · ') + pool;
+const yesBtn = document.getElementById('cjoAddYes');
+if (yesBtn) yesBtn.textContent = editing ? '保存' : '添加';
 const tgtGrp = document.getElementById('cjoTgtGrp');
 const tgtRow = document.getElementById('cjoTgtRow');
-if (tgtGrp) tgtGrp.hidden = !isLabel;
-if (tgtRow && isLabel) {
-tgtRow.innerHTML = cat.labels.map(L =>
-`<button type="button" class="fchip${L === _cjoTgt ? ' on' : ''}" data-cjo-tgt="${escapeHTML(L)}">${escapeHTML(L)}<span class="n">${_cjOwnArr(pool, L).length}</span></button>`).join('');
+if (tgtGrp) tgtGrp.hidden = editing || !isLabel;
+if (tgtRow && isLabel && !editing) {
+tgtRow.innerHTML = cat.labels.map(L => {
+const st = _cjoLabelStats(pool, L);
+return `<button type="button" class="fchip${L === _cjoTgt ? ' on' : ''}" data-cjo-tgt="${escapeHTML(L)}">${escapeHTML(L)}<span class="n">${st.cards}</span></button>`;
+}).join('');
 }
 const famGrp = document.getElementById('cjoFamGrp');
 const famRow = document.getElementById('cjoFamRow');
 const fams = isLabel ? _cjoFamsOf(pool, _cjoTgt) : [];
-if (famGrp) famGrp.hidden = !(isLabel && pool === '此刻在做的话' && fams.length);
-if (famRow && fams.length) {
-famRow.innerHTML = `<button type="button" class="fchip${_cjoFam === '' ? ' on' : ''}" data-cjo-fam="">通用句</button>`
-+ fams.map(f => `<button type="button" class="fchip${_cjoFam === f.label ? ' on' : ''}" data-cjo-fam="${escapeHTML(f.label)}">${escapeHTML(f.label)}专句</button>`).join('');
+if (famGrp) famGrp.hidden = editing || !(isLabel && pool === '此刻在做的话' && fams.length);
+if (famRow && !editing && fams.length) {
+const genN = _cjOwnArr(pool, _cjoTgt).length;
+famRow.innerHTML = `<button type="button" class="fchip${_cjoFam === '' ? ' on' : ''}" data-cjo-fam="">通用句<span class="n">${genN}</span></button>`
++ fams.map(f => {
+const n = _cjOwnArr(pool, _cjoTgt + '·' + f.label).length;
+return `<button type="button" class="fchip${_cjoFam === f.label ? ' on' : ''}" data-cjo-fam="${escapeHTML(f.label)}">${escapeHTML(f.label)}专句<span class="n">${n}</span></button>`;
+}).join('');
 }
 const note = document.getElementById('cjoAddNote');
-if (note) note.textContent = (isLabel && pool === '此刻在做的话' && !_cjoFam && _cjoTgt)
+if (note) note.textContent = editing
+? '只改这一句的文字，原来停用／启用的状态不变；超过 40 个字截到 40 存下；同一落点已有一模一样的会拦下。'
+: ((isLabel && pool === '此刻在做的话' && !_cjoFam && _cjoTgt)
 ? `一行一句，可一次粘贴多行；「通用句」落在『${_cjoTgt}：』这一档，上面选一族就落在『${_cjoTgt}·族：』那一格。同一落点已写的一模一样的会跳过（与出厂同文的照存，但不重复占抽中的机会）；超过 40 个字的截到 40 存下。`
-: '一行一句，可一次粘贴多行；同一落点已写的一模一样的会跳过（与出厂同文的照存，但不重复占抽中的机会）；超过 40 个字的截到 40 存下。';
+: '一行一句，可一次粘贴多行；同一落点已写的一模一样的会跳过（与出厂同文的照存，但不重复占抽中的机会）；超过 40 个字的截到 40 存下。');
 }
 function _cjoPanelOpen() {
 const pool = _cjoPoolOf();
 const cat = _cjoCatalogOf(pool);
+_cjoEdit = null;
 _cjoTgt = cat.kind === 'label' ? _cjoLabOf(pool) : '';
 _cjoFam = '';
 const inp = document.getElementById('cjoInput');
@@ -2516,25 +2634,72 @@ const mask = document.getElementById('cjoAddMask');
 if (mask) mask.hidden = false;
 if (inp) setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
 }
+function _cjoPanelOpenEdit(key, idx) {
+const pool = _cjoPoolOf();
+const c = _cjOwnArr(pool, key)[idx];
+if (!c) return;
+const cat = _cjoCatalogOf(pool);
+let tgt = '', fam = '';
+if (cat.kind === 'label') {
+if (pool === '此刻在做的话') {
+const at = key.indexOf('·');
+if (at > 0) { tgt = key.slice(0, at); fam = key.slice(at + 1); }
+else tgt = key;
+} else tgt = key;
+}
+_cjoEdit = { key, idx, pool };
+_cjoTgt = tgt;
+_cjoFam = fam;
+const inp = document.getElementById('cjoInput');
+if (inp) inp.value = c.t;
+_cjoPanelPaint();
+const mask = document.getElementById('cjoAddMask');
+if (mask) mask.hidden = false;
+if (inp) setTimeout(() => { try { inp.focus(); inp.setSelectionRange(0, inp.value.length); } catch (e) {} }, 60);
+}
 function _cjoPanelClose() {
 const m = document.getElementById('cjoAddMask');
 if (m) m.hidden = true;
 _cjoTgt = '';
 _cjoFam = '';
+_cjoEdit = null;
+const yesBtn = document.getElementById('cjoAddYes');
+if (yesBtn) yesBtn.textContent = '添加';
 }
 function _cjoPanelSubmit() {
 const pool = _cjoPoolOf();
 const cat = _cjoCatalogOf(pool);
 const isLabel = cat.kind === 'label';
-const lab = isLabel ? (pool === '此刻在做的话' && _cjoFam ? _cjoTgt + '·' + _cjoFam : _cjoTgt) : '';
-if (isLabel && !lab) { _cjoPanelPaint(); showToast('先选一档'); return; }
 const inp = document.getElementById('cjoInput');
 const raw = inp ? inp.value : '';
+const editing = _cjoEdit;
+if (editing) {
+const t = String(raw).split(/\r\n|\r|\n|\u2028|\u2029/).map(_cjOwnClean).find(Boolean) || '';
+if (!t) { showToast('先写一句'); return; }
+const p = _cjOwnPool(pool);
+const arr = p && p.lines && Array.isArray(p.lines[editing.key]) ? p.lines[editing.key] : null;
+const c = arr && arr[editing.idx];
+if (!c) { _cjoPanelClose(); _cjoPaintBody(); return; }
+if (arr.some((x, j) => j !== editing.idx && x && x.t === t)) { showToast('这一落点已有同一句'); return; }
+const cut = String(raw).trim().length > CJ_OWN_WORD_MAX;
+const key = editing.key, idx = editing.idx;
+c.t = t;
+save();
+_cjoPanelClose();
+_cjoSetFlash(key, idx, idx);
+_cjoPaintBody();
+showToast('改好了' + (cut ? '（超 40 字截存）' : ''));
+return;
+}
+const lab = isLabel ? (pool === '此刻在做的话' && _cjoFam ? _cjoTgt + '·' + _cjoFam : _cjoTgt) : '';
+if (isLabel && !lab) { _cjoPanelPaint(); showToast('先选一档'); return; }
 if (!String(raw).trim()) { showToast('先写一句'); return; }
 const famNote = pool === '此刻在做的话' && _cjoFam ? ` · 落在「${_cjoTgt}·${_cjoFam}」族` : '';
+const tgt = _cjoTgt;
 const p = _cjOwnEnsurePool(pool);
 if (!Array.isArray(p.lines[lab])) p.lines[lab] = [];
 const arr = p.lines[lab];
+const baseLen = arr.length;
 const lines = String(raw).split(/\r\n|\r|\n|\u2028|\u2029/);
 let added = 0, dup = 0, cut = 0;
 for (const one of lines) {
@@ -2546,9 +2711,15 @@ arr.push({ t }); added++;
 }
 save();
 _cjoPanelClose();
+if (isLabel && tgt) _cjoLab[pool] = tgt;
+if (added) _cjoSetFlash(lab, baseLen, baseLen + added - 1);
 _cjoPaintBody();
 showToast((added ? `加了 ${added} 句` : (dup ? '这些这一落点里已有' : '没加进一句'))
 + (dup ? `，${dup} 句已有` : '') + (cut ? `，${cut} 句超 40 字截存` : '') + famNote);
+}
+function _cjoKeyOfWord(el, pool) {
+const w = el && el.closest ? el.closest('.emo-word') : null;
+return (w && w.hasAttribute('data-cjo-key')) ? w.getAttribute('data-cjo-key') : _cjoLabKeyOf(pool);
 }
 document.addEventListener('click', (ev) => {
 const host = document.getElementById('cjoList');
@@ -2557,6 +2728,7 @@ const inPage = (host && host.contains(ev.target)) || (mask && mask.contains(ev.t
 if (!inPage) return;
 const pc = ev.target.closest('[data-cjo-pool]');
 if (pc) { _cjoPoolSet(pc.dataset.cjoPool); renderCjOwnPage(); return; }
+if (ev.target.closest('[data-cjo-filled]')) { _cjoFilledOnly = !_cjoFilledOnly; _cjoPaintPools(); return; }
 if (ev.target.closest('[data-cjo-only]')) {
 const p = _cjOwnEnsurePool(_cjoPoolOf());
 p.only = p.only !== true;
@@ -2573,9 +2745,16 @@ _cjoPaintBody();
 return;
 }
 if (ev.target.closest('[data-cjo-add]')) { _cjoPanelOpen(); return; }
+const ed = ev.target.closest('[data-cjo-edit]');
+if (ed) {
+const pool = _cjoPoolOf();
+_cjoPanelOpenEdit(_cjoKeyOfWord(ed, pool), Number(ed.dataset.cjoEdit));
+return;
+}
 const sw = ev.target.closest('[data-cjo-off]');
 if (sw) {
-const c = _cjoCurArr()[Number(sw.dataset.cjoOff)];
+const pool = _cjoPoolOf();
+const c = _cjOwnArr(pool, _cjoKeyOfWord(sw, pool))[Number(sw.dataset.cjoOff)];
 if (!c) return;
 c.off = c.off === true ? false : true;
 save();
@@ -2585,14 +2764,14 @@ return;
 const del = ev.target.closest('[data-cjo-del]');
 if (del) {
 const pool = _cjoPoolOf();
-const lab = _cjoLabKeyOf(pool);
+const key = _cjoKeyOfWord(del, pool);
 const p = _cjOwnPool(pool);
-const arr = p && p.lines && Array.isArray(p.lines[lab]) ? p.lines[lab] : null;
+const arr = p && p.lines && Array.isArray(p.lines[key]) ? p.lines[key] : null;
 if (!arr) return;
 const i = Number(del.dataset.cjoDel);
 const gone = arr[i];
 arr.splice(i, 1);
-if (!arr.length) delete p.lines[lab];
+if (!arr.length) delete p.lines[key];
 save();
 _cjoPaintBody();
 if (gone) showToast('删掉了「' + gone.t + '」');

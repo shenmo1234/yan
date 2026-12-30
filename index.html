@@ -147,8 +147,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.3.0.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.3.0.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v35.4.8.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.4.8.js" fetchpriority="high"></script>
+  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.4.8.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -159,6 +160,10 @@
           var mt = document.querySelector('meta[name="theme-color"]');
           if (mt) mt.setAttribute('content', '#101114');
         }
+        
+
+        var fl = localStorage.getItem('ordinal-flow');
+        document.documentElement.setAttribute('data-flow', fl === '0' ? 'off' : 'on');
       } catch (e) {}
     })();
      
@@ -434,7 +439,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.3.0.css','dist/app.v35.3.0.js'];
+      var BOOT_FILES = ['dist/app.v35.4.8.css','dist/app.v35.4.8.js'];
 
 
 
@@ -2745,6 +2750,23 @@
             <div class="mm-set-row" id="mmWallNameRow"><span class="mm-fl">昵称</span><input type="text" id="mmWallName" maxlength="24" placeholder="留空＝跟随聊天里的名字"></div>
           </div>
           <div class="mm-set-sec">
+            <div class="mm-sec-h"><b>动态图片怎么显示</b><span>只此一份，对所有 TA 生效</span></div>
+            <div class="mm-set-row"><span class="mm-fl">排版</span>
+              <div class="mc-fit-row">
+                <button type="button" class="mc-chip" data-mm-img-layout="grid" aria-pressed="true">三列网格</button>
+                <button type="button" class="mc-chip" data-mm-img-layout="two" aria-pressed="false">两列大图</button>
+                <button type="button" class="mc-chip" data-mm-img-layout="full" aria-pressed="false">单列铺满</button>
+              </div>
+            </div>
+            <div class="mm-set-row"><span class="mm-fl">裁切</span>
+              <div class="mc-fit-row">
+                <button type="button" class="mc-chip" data-mm-img-fit="cover" aria-pressed="true">铺满裁切</button>
+                <button type="button" class="mc-chip" data-mm-img-fit="contain" aria-pressed="false">完整显示</button>
+              </div>
+            </div>
+            <p class="fs-sheet-note">「单列铺满」每张图占满整行宽度（适合看大图）；「完整显示」不裁切，多出的边留浅色底。</p>
+          </div>
+          <div class="mm-set-sec">
             <div class="mm-sec-h"><b>封面</b><span>这一面顶部那张大图</span></div>
             <div class="mm-cover-row">
               <button type="button" class="mc-chip" id="mcSetCover">更换封面图</button>
@@ -3118,6 +3140,14 @@
         <div class="setting-card fold flat" data-tab="desk">
           <div class="fold-bd">
             <div class="ap-row night-now-row"><span>深色模式</span><input type="checkbox" id="darkModeOn" class="night-now-check" aria-label="深色模式"><p class="night-now-sub">全站底色 · 卡片 · 气泡 · 字色一起转深，随时切回浅色</p></div>
+          </div>
+        </div>
+
+         
+        <div class="set-sec" data-tab="desk"><span>流畅模式</span><small>旧 iPhone / 卡顿时保持开启</small></div>
+        <div class="setting-card fold flat" id="flowModeCard" data-tab="desk">
+          <div class="fold-bd">
+            <div class="ap-row night-now-row"><span>流畅模式</span><input type="checkbox" id="flowModeOn" class="night-now-check" aria-label="流畅模式"><p class="night-now-sub">开启后关闭：全站毛玻璃 / 气泡实时模糊 / 壁纸与卡片模糊 / 大部分动画和过渡（功能与数据不受影响）。旧 iPhone 建议保持开启；高性能设备想恢复完整玻璃与动效可关闭。</p></div>
           </div>
         </div>
 
@@ -4049,6 +4079,7 @@
         <div class="diag-out" id="screenOut"></div>
         <div class="diag-btns">
           <button type="button" class="soft-btn" id="screenCopy">复制</button>
+          <button type="button" class="soft-btn" id="screenCopyDevice">复制设备体检</button>
           <button type="button" class="soft-btn" id="screenExport">导出 DOCX</button>
           <button type="button" class="soft-btn" id="screenRefresh">刷新</button>
         </div>
@@ -4504,8 +4535,19 @@
           <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">主动小签</span><span class="fold-sum" id="sumAsBadge"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd">
             <div class="ap-sec">
-              <div class="ap-sec-t">图案池（点亮即入池）</div>
-              <div class="contact-chip-row" style="margin:0" id="asBadgePool"></div>
+              <div class="ap-sec-t">图案池（点亮即入池 · 不限枚数，可分组）</div>
+              <div class="contact-chip-row as-badge-groups" id="asBadgeGroups"></div>
+              <div class="as-badge-add">
+                <input type="text" id="asBadgeInput" maxlength="8" placeholder="输入一枚主动小签（如 🌙 / 可爱 / 喵）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button type="button" class="soft-btn" id="asBadgeAdd">添加</button>
+              </div>
+              <div class="as-badge-add" id="asBadgeGroupNewRow" hidden>
+                <input type="text" id="asBadgeGroupNew" maxlength="12" placeholder="分组名" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button type="button" class="soft-btn" id="asBadgeGroupNewOk">建组</button>
+                <button type="button" class="soft-btn" id="asBadgeGroupNewCancel">取消</button>
+              </div>
+              <div class="contact-chip-row as-badge-pool" id="asBadgePool"></div>
+              <div class="as-badge-move" id="asBadgeMoveRow" hidden></div>
             </div>
             <div class="ap-row"><span>多枚怎么抽</span><div class="contact-chip-row" style="margin:0" id="asBadgeRand"><button type="button" class="contact-chip" data-v="rand">每次随机</button><button type="button" class="contact-chip" data-v="seq">按顺序轮换</button></div></div>
           </div>
@@ -7309,24 +7351,82 @@
         <div class="contact-chip-row ll-qchips" id="llStkF">
           <button type="button" class="contact-chip active" data-f="all">全部</button>
           <button type="button" class="contact-chip" data-f="sys">自带的</button>
-          <button type="button" class="contact-chip" data-f="own">我传的</button>
+          <button type="button" class="contact-chip" data-f="own">我加的</button>
         </div>
       </div>
       <div class="dz-prev-wrap">
         <div class="dz-prev" id="dzPrev" aria-hidden="true"><span class="dz-prev-row ta"></span><span class="dz-prev-row me r2"></span><span class="dz-prev-row ta r3"></span></div>
         <span class="dz-prev-note" id="dzPrevNote"></span>
       </div>
-      <div class="ll-rand-sub">摆法 · 点一套就贴上</div>
+      <div class="dz-tpl-hd">
+        <div class="ll-rand-sub">摆法 · 点一套就贴上</div>
+        <button type="button" class="ll-act" id="dzFreeOpen">自由摆放</button>
+      </div>
       <div class="contact-chip-row ll-rand-chips" id="dzTplRow"></div>
       <p class="ll-rand-note" id="dzTplHint"></p>
+       
+      <div class="dz-free" id="dzFreeBox" hidden>
+        <div class="dz-free-hd">
+          <span>自由摆放 · 逐枚调整位置与大小</span>
+          <span class="dz-free-acts">
+            <button type="button" class="ll-act" id="dzFreeReset">按勾选重排</button>
+            <button type="button" class="ll-act" id="dzFreeDone">完成</button>
+          </span>
+        </div>
+        <div id="dzFreeRows"></div>
+      </div>
       <div class="ll-rand-sub">素材 · 点一下勾上（一套最多 5 枚）</div>
       <div class="ll-grid ll-grid-stk" id="llStkGrid"></div>
       <div class="ll-edit" id="llStkEditRow" hidden></div>
-      <p class="ll-empty" id="llStkEmpty">还没传自己的贴纸——上面那 16 枚 emoji 是自带的，不占配额、删不掉，勾几枚就能贴。想用自己的图就点「添加」传几张（PNG 带透明底最好看）。</p>
+      <p class="ll-empty" id="llStkEmpty">还没添加自己的贴纸——上面那些 emoji 是自带的，不占配额、删不掉，勾几枚就能贴。想加自己的图、emoji 或文字就点「添加」。</p>
       <p class="ll-rand-note" id="dzRead"></p>
       <button type="button" class="soft-btn" id="dzClear">撕掉这一位的贴纸</button>
        
       <button type="button" class="ll-act" id="dzToDaily" style="margin-top:8px">让 TA 每天自己贴一批 → 去随机换装</button>
+       
+      <div class="fs-sheet-mask" id="llStkAddMask" hidden>
+        <div class="fs-sheet">
+          <div class="fs-sheet-bar">
+            <div class="fs-sheet-t"><span class="fs-sheet-ti" id="llStkAddTitle">添加贴纸</span></div>
+            <button type="button" class="fs-sheet-close" id="llStkAddClose" aria-label="关闭">×</button>
+          </div>
+          <div class="fs-sheet-body">
+            <div class="contact-chip-row" id="llStkAddTabs">
+              <button type="button" class="contact-chip active" data-stkadd="img">图片</button>
+              <button type="button" class="contact-chip" data-stkadd="emoji">emoji</button>
+              <button type="button" class="contact-chip" data-stkadd="text">文字</button>
+            </div>
+            <div class="ll-stk-pane" data-stkpane="img">
+              <p class="ll-rand-note">从相册选图片（PNG 带透明底最好看），可一次选多张；选完下面先看预览再点添加。</p>
+              <button type="button" class="soft-btn" id="llStkPickImg">从相册选图片</button>
+              <button type="button" class="soft-btn" id="llStkAddImgOk" hidden style="margin-top:8px">添加选中的图片</button>
+            </div>
+            <div class="ll-stk-pane" data-stkpane="emoji" hidden>
+              <div class="as-badge-add">
+                <input type="text" id="llStkEmoji" maxlength="8" placeholder="输入或粘贴 emoji（如 🌙✨）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button type="button" class="soft-btn" id="llStkAddEmojiOk">添加</button>
+              </div>
+              <div class="ll-rand-sub">常用 emoji · 点一下加进输入框</div>
+              <div class="contact-chip-row" id="llStkEmojiQuick"></div>
+            </div>
+            <div class="ll-stk-pane" data-stkpane="text" hidden>
+              <div class="as-badge-add">
+                <input type="text" id="llStkText" maxlength="8" placeholder="输入贴纸文字（最多 8 个字）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button type="button" class="soft-btn" id="llStkAddTextOk">添加</button>
+              </div>
+              <div class="ll-rand-sub">文字颜色</div>
+              <div class="contact-chip-row" id="llStkTextColor"></div>
+              <div class="ap-row ll-stk-clrrow"><span>自定义颜色</span><input type="color" id="llStkTextColorPick" value="#1c1917" aria-label="自定义文字颜色"></div>
+              <div class="ll-rand-sub">字体</div>
+              <div class="contact-chip-row" id="llStkTextFont">
+                <button type="button" class="contact-chip active" data-stkfont="sans">黑体</button>
+                <button type="button" class="contact-chip" data-stkfont="serif">衬线</button>
+              </div>
+            </div>
+            <div class="ll-stk-prev" id="llStkAddPrev" hidden><img id="llStkAddPrevImg" alt="贴纸预览"></div>
+          </div>
+        </div>
+      </div>
       <input type="file" id="llStkInput" accept="image/*" multiple hidden>
     </div>
 
@@ -7886,7 +7986,7 @@
     </div>
     <div class="srp-body">
        
-      <div class="srp-hero" id="srHero" hidden></div>
+      <div class="srp-hero sr-hide" id="srHero"></div>
        
       <div class="sr-tl" id="srTl" hidden></div>
       <div class="srp-list" id="srList" aria-live="polite"></div>

@@ -1070,11 +1070,50 @@ out.push('· 顶部留白怎么读（三句对三种成因）: ①顶栏实高 �
 } catch (e) { out.push('顶部留白: （取不到：' + String((e && e.message) || e) + '）'); }
 return out;
 }
+function _deviceCheckLines() {
+const out = [];
+try {
+out.push('');
+out.push('--- 设备体检（能力/引擎）---');
+out.push('版本: ' + (window.APP_VER || '?'));
+try { out.push('UA: ' + String(navigator.userAgent || '')); } catch (e0) {}
+const sup = (p, v) => { try { return (typeof CSS !== 'undefined' && CSS.supports && CSS.supports(p, v)) ? '支持' : '不支持'; } catch (e) { return '未知'; } };
+out.push('CSS: backdrop-filter=' + sup('backdrop-filter', 'blur(2px)')
++ ' · content-visibility=' + sup('content-visibility', 'auto')
++ ' · dvh=' + sup('height', '1dvh')
++ ' · color-mix=' + sup('color', 'color-mix(in srgb, #fff 50%, #000)')
++ ' · :is=' + sup('selector(:is(*))')
++ ' · :has=' + sup('selector(:has(*))')
++ ' · aspect-ratio=' + sup('aspect-ratio', '1 / 1')
++ ' · overscroll-behavior=' + sup('overscroll-behavior', 'contain'));
+out.push('JS/API: serviceWorker=' + (typeof navigator.serviceWorker !== 'undefined' ? '有' : '无')
++ ' · indexedDB=' + (typeof window.indexedDB !== 'undefined' ? '有' : '无')
++ ' · caches=' + (typeof window.caches !== 'undefined' ? '有' : '无')
++ ' · Notification=' + (typeof Notification !== 'undefined' ? Notification.permission : '无')
++ ' · mediaDevices=' + (typeof navigator.mediaDevices !== 'undefined' ? '有' : '无')
++ ' · wakeLock=' + (typeof navigator.wakeLock !== 'undefined' ? '有' : '无')
++ ' · visualViewport=' + (typeof window.visualViewport !== 'undefined' ? '有' : '无')
++ ' · ResizeObserver=' + (typeof window.ResizeObserver !== 'undefined' ? '有' : '无')
++ ' · IntersectionObserver=' + (typeof window.IntersectionObserver !== 'undefined' ? '有' : '无')
++ ' · AudioContext=' + (typeof (window.AudioContext || window.webkitAudioContext) !== 'undefined' ? '有' : '无'));
+try {
+const errs = (typeof diagReadErrs === 'function') ? diagReadErrs() : [];
+if (errs && errs.length) {
+out.push('最近页面错误（' + errs.length + ' 条）:');
+errs.slice(-6).forEach(e => out.push('  [' + (e.time || '') + '] ' + (e.type || '') + ': ' + String(e.msg || '')));
+} else out.push('最近页面错误: 无');
+} catch (e1) { out.push('最近页面错误: 取不到（' + String((e1 && e1.message) || e1) + '）'); }
+} catch (e) { out.push('（设备体检取不到：' + String((e && e.message) || e) + '）'); }
+return out;
+}
 function screenInfoText() {
 const out = [];
 const inp = (() => { try { return iosFitInp(); } catch (e) { return null; } })();
 out.push('=== 言字卡 · 屏幕信息 ===');
 out.push('生成时间: ' + new Date().toLocaleString('zh-CN'));
+out.push('版本: ' + (window.APP_VER || '?'));
+try { out.push('设备: ' + String(navigator.userAgent || '')); } catch (e0) {}
+try { const _e0 = (typeof diagReadErrs === 'function') ? diagReadErrs() : []; out.push('最近页面错误: ' + (_e0.length ? (_e0.length + ' 条（明细见文末设备体检）') : '无')); } catch (e0) {}
 out.push('');
 out.push('--- 视口与屏幕 ---');
 try {
@@ -1249,6 +1288,7 @@ out.push('· 「壳顶峰」＝这一次键盘动画里壳顶被推下去的最�
 out.push('· 「ICB」＝固定件（贴底面板／朋友圈发布层）真正对齐的那只包含块；「带底」＝视觉口上沿＋视觉口高。带底明显小于 ICB＝键盘真的盖在页面上（壳按带高压、面板按差值让位）；带底≈ICB＝包含块自己跟着键盘缩（原生让位）；「已平移」＝浏览器把焦点框捞进带里，壳顶不许再动。');
 out.push('· 若「输入栏与可视带底」判 ✓（0~12px）而屏上<b>仍有一条带子</b>：那一条在页面之外（输入法窗口自己的顶栏／浏览器窗口底色），网页画不进去；地址栏加 ?kb=overlay 再试一次＝页面留在键盘后面，那条带子后面就换成聊天自己的背景。判 ✗ 写着「越出可视带」＝输入栏这条<b>栏本身</b>落在带子外面；看上面的 vvTop／pageTop／scrollY／shTop／viewScroll，分清是壳高、平移还是外层视图滚动，不要只归到栏位位置。');
 out.push('· 「键盘沿」的每一发都带时刻：判定器只对 <b>30 分钟内</b>的现场下 ✗ 结论，更老的只摆数（「上一轮」那一行会写明是几分钟前记的）；现场里 rowB/compB＝0 ＝ 聊天输入栏那一刻不在屏上，这枚读数不作数。');
+try { _deviceCheckLines().forEach(l => out.push(l)); } catch (e) {}
 return out.join('\n');
 }
 function renderScreenInfo() {
@@ -1347,6 +1387,10 @@ const sOut = document.getElementById('screenOut');
 if (sOut) {
 on(document.getElementById('screenCopy'), async () => {
 showToast((await copyTextToClipboard(_diagScreenText())) ? '已复制' : '复制失败，请手动选择文本复制');
+});
+on(document.getElementById('screenCopyDevice'), async () => {
+let t = ''; try { t = _deviceCheckLines().join(String.fromCharCode(10)); } catch (e) {}
+showToast((await copyTextToClipboard(t)) ? '设备体检已复制' : '复制失败，请手动选择文本复制');
 });
 on(document.getElementById('screenRefresh'), () => { try { renderScreenInfo(); } catch (e) {} });
 on(document.getElementById('screenExport'), () => {

@@ -46,11 +46,18 @@ return fixedNameOf(c) || '已删除的联系人';
 }
 function annReleaseContact(cid) {
 let hit = false;
-annList().forEach(a => { if (a.contactId === cid) { a.contactId = ''; hit = true; } });
+annList().forEach(a => {
+const ids = annContactIds(a);
+if (ids.indexOf(cid) < 0) return;
+const next = ids.filter(x => x !== cid);
+a.contactIds = next;
+a.contactId = next[0] || '';
+hit = true;
+});
 if (hit) {
 let firstMain = true;
 annList().forEach(a => {
-if (a.main && !a.contactId) { if (firstMain) firstMain = false; else a.main = false; }
+if (a.main && !annContactIds(a).length) { if (firstMain) firstMain = false; else a.main = false; }
 });
 }
 return hit;
@@ -60,17 +67,25 @@ if (typeof featOff === 'function' && featOff('anniversary')) return null;
 const ds = _annNormDate(date);
 if (!ds || ds > _annToday()) return null;
 if (!Array.isArray(data.anniversaries)) data.anniversaries = [];
-let rec = annList().find(a => a.main && a.contactId === cid)
-|| (cid ? null : annList().find(a => a.main && !a.contactId));
+let rec = (cid ? annList().find(a => a.main && annHasContact(a, cid)) : null)
+|| (cid ? null : annList().find(a => a.main && !annContactIds(a).length));
 if (!rec) {
-rec = { id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '在一起', wish: true, wishProb: 100 };
+rec = { id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '在一起', wish: true, wishProb: 100, contactIds: [] };
 data.anniversaries.push(rec);
 }
 rec.date = ds;
 rec.yearly = false;
 rec.main = true;
-rec.contactId = cid;
-annList().forEach(a => { if (a !== rec && a.main && a.contactId === cid) a.main = false; });
+if (cid) {
+const ids = annContactIds(rec);
+if (ids.indexOf(cid) < 0) ids.unshift(cid);
+rec.contactIds = ids;
+rec.contactId = ids[0] || '';
+} else {
+rec.contactIds = [];
+rec.contactId = '';
+}
+annList().forEach(a => { if (a !== rec && a.main && (cid ? annHasContact(a, cid) : !annContactIds(a).length)) a.main = false; });
 return rec;
 }
 function renderAnniversary() {
@@ -84,14 +99,16 @@ if (!main) {
 hero.innerHTML = '<div class="ann-hero-empty">还没有主纪念日<small>点「＋ 添加」，绑定一位联系人后 TA 就会按你设的概率在特定日子里到聊天里提起这件事；勾「设为主纪念日」还会让聊天首页显示你们的天数</small></div>';
 } else if (main.yearly) {
 const next = _annNext(main.date);
-const who = main.contactId ? `和 ${escapeHTML(annContactName(main.contactId))}` : '通用 · 所有聊天都会显示';
+const _whos = annContactIds(main).map(annContactName).filter(Boolean);
+const who = _whos.length ? `和 ${escapeHTML(_whos.join('、'))}` : '通用 · 所有聊天都会显示';
 const nextHtml = next.cd === 0
 ? '<span class="ann-hero-next today">今天就是纪念日</span>'
 : `<span class="ann-hero-next">下次纪念日 还有 ${next.cd} 天 · ${next.date.getMonth() + 1} 月 ${next.date.getDate()} 日</span>`;
 hero.innerHTML = `<div class="ann-hero-name">${escapeHTML(main.name || '纪念日')}</div><div class="ann-hero-days">${next.cd}<em>天</em></div><div class="ann-hero-date">每年 ${next.date.getMonth() + 1} 月 ${next.date.getDate()} 日 · ${who}</div>${nextHtml}`;
 } else {
 const next = _annNext(main.date);
-const who = main.contactId ? `和 ${escapeHTML(annContactName(main.contactId))}` : '通用 · 所有聊天都会显示';
+const _whos = annContactIds(main).map(annContactName).filter(Boolean);
+const who = _whos.length ? `和 ${escapeHTML(_whos.join('、'))}` : '通用 · 所有聊天都会显示';
 const nextHtml = next.cd === 0
 ? '<span class="ann-hero-next today">今天就是纪念日</span>'
 : `<span class="ann-hero-next">下次纪念日 还有 ${next.cd} 天 · ${next.date.getMonth() + 1} 月 ${next.date.getDate()} 日</span>`;
@@ -111,8 +128,8 @@ const ga = ta >= t ? 0 : 1, gb = tb >= t ? 0 : 1;
 if (ga !== gb) return ga - gb;
 return ta - tb;
 });
-const items = _annFilter === '__none' ? sorted.filter(it => !it.contactId)
-: _annFilter ? sorted.filter(it => it.contactId === _annFilter) : sorted;
+const items = _annFilter === '__none' ? sorted.filter(it => !annContactIds(it).length)
+: _annFilter ? sorted.filter(it => annHasContact(it, _annFilter)) : sorted;
 if (!items.length) {
 list.innerHTML = _annFilter
 ? '<div class="empty-state"><span class="empty-state-icon" data-art="calendar"></span><p class="empty-state-title">这一档下还没有日子</p><p class="empty-state-hint">换个筛选看看</p></div>'
@@ -138,7 +155,8 @@ else if (diff === 0) { cls = ' today'; label = '就是今天'; }
 else if (it.date.slice(5) === tMD) { cls = ' today'; label = `今天 ${tY - +it.date.slice(0, 4)} 周年`; }
 else label = '已 ' + (-diff) + ' 天';
 }
-const who = it.contactId ? ` · 和 ${escapeHTML(annContactName(it.contactId))}` : '';
+const _ids = annContactIds(it);
+const who = _ids.length ? ` · 和 ${escapeHTML(_ids.map(annContactName).filter(Boolean).join('、'))}` : '';
 const mainTag = it.main ? '<i class="ann-extra-main">主</i>' : '';
 const byTag = it.by === 'ta' ? '<i class="ann-extra-by">TA 加的</i>' : '';
 const wc = annWishChance(it);
@@ -146,11 +164,11 @@ const whens = annWishWhen(it);
 let talkHtml;
 if (!wc.on) {
 talkHtml = '<div class="ann-extra-talk off">TA 不会提起这条</div>';
-} else if (!it.contactId) {
+} else if (!_ids.length) {
 talkHtml = '<div class="ann-extra-talk warn">没绑定联系人，TA 不会在某个聊天里提起</div>';
 } else {
 const whenTxt = whens.length ? whens.map(w => w.when).join(' / ') : '当天';
-talkHtml = `<div class="ann-extra-talk">${escapeHTML(annContactName(it.contactId))} 会在 ${escapeHTML(whenTxt)} 提起 · ${wc.prob}%</div>`;
+talkHtml = `<div class="ann-extra-talk">${escapeHTML(_ids.map(annContactName).filter(Boolean).join('、'))} 会在 ${escapeHTML(whenTxt)} 提起 · ${wc.prob}%</div>`;
 }
 return `<div class="ann-extra" data-id="${escapeHTML(it.id)}"><div class="ann-extra-info"><div class="ann-extra-name">${mainTag}${byTag}${escapeHTML(it.name)}</div><div class="ann-extra-date">${dateStr}${who}</div>${talkHtml}</div><span class="ann-extra-days${cls}">${label}</span><button class="ann-extra-star${it.main ? ' on' : ''}" data-id="${escapeHTML(it.id)}" aria-label="${it.main ? '取消主纪念日' : '设为主纪念日'}" title="设为主纪念日">★</button><button class="ann-extra-del" data-id="${escapeHTML(it.id)}" aria-label="删除">×</button></div>`;
 }).join('');
@@ -254,12 +272,12 @@ if (entry) d0 = entry.yearly ? (_annToday().slice(0, 4) + '-' + (_annNormMD(entr
 const st = {
 id: entry ? entry.id : null,
 date: d0 || _annToday(),
-cid: entry ? (entry.contactId || '') : (contacts.some(c => c.id === presetCid) ? presetCid : ''),
+cids: entry ? annContactIds(entry).filter(id => contacts.some(c => c.id === id))
+: (contacts.some(c => c.id === presetCid) ? [presetCid] : []),
 yearly: entry ? !!entry.yearly : false,
 wish: entry ? entry.wish !== false : true,
 wishProb: (entry && typeof entry.wishProb === 'number' && entry.wishProb >= 0 && entry.wishProb <= 100) ? entry.wishProb : 100,
 };
-if (!contacts.some(c => c.id === st.cid)) st.cid = '';
 const p = st.date.split('-');
 const ym = { y: +p[0], m: +p[1] - 1 };
 const sel = { v: st.date };
@@ -282,7 +300,7 @@ mask.innerHTML =
 `<div class="ann-panel-head"><span class="ann-panel-title">${entry ? '编辑纪念日' : '添加纪念日 / 倒数日'}</span><button class="ann-panel-close">×</button></div>` +
 '<input id="annEdName" class="ann-name-input" maxlength="16" placeholder="名称（如：在一起 / 生日 / 见面倒数）">' +
 '<div class="ann-type-row"><button type="button" class="ann-type-chip" data-t="full">普通日期</button><button type="button" class="ann-type-chip" data-t="yearly">每年重复（生日等）</button></div>' +
-'<div class="fchips ann-owners" id="annEdOwners"></div>' +
+'<div class="fchips ann-owners" id="annEdOwners" aria-label="绑定联系人（可多选）"></div>' +
 '<button type="button" class="ann-cal-sum" id="annCalSum" aria-expanded="false"></button>' +
 '<div class="ann-off-row" id="annOffRow"><span>倒数日 · 还有几天</span><input type="text" id="annEdOffset" inputmode="numeric" placeholder="如 30"><em>自动填日期</em></div>' +
 '<div class="ann-cal-fold" id="annCalFold" hidden>' + _ANN_CAL_NAV + _ANN_CAL_MONTHS + '<div class="ann-cal-grid"></div></div>' +
@@ -306,26 +324,32 @@ const prow = mask.querySelector('#annProbRow');
 if (!box || !prow) return;
 if (!st.wish) { prow.hidden = true; box.hidden = true; return; }
 box.hidden = false; prow.hidden = false;
-const c = contacts.find(x => x.id === st.cid);
-if (!c) { box.textContent = '还没绑定联系人 —— 这样 TA 不会到聊天里提起这件事（通用纪念日只记日期）'; box.className = 'ann-talk-when warn'; return; }
+const picked = contacts.filter(x => st.cids.indexOf(x.id) >= 0);
+if (!picked.length) { box.textContent = '还没绑定联系人 —— 这样 TA 不会到聊天里提起这件事（通用纪念日只记日期）'; box.className = 'ann-talk-when warn'; return; }
 const whenTxt = annWishWhen({ date: st.yearly ? sel.v.slice(5) : sel.v, yearly: st.yearly })
 .map(w => w.when).join(' / ') || '当天';
-box.textContent = `${fixedNameOf(c) || 'TA'} 会在 ${whenTxt} 以 ${st.wishProb}% 的概率 跟你提起这件事`;
+box.textContent = picked.map(c => fixedNameOf(c) || 'TA').join('、') + ' 会在 ' + whenTxt + ' 以 ' + st.wishProb + '% 的概率 ' + (picked.length > 1 ? '分别' : '') + '跟你提起这件事';
 box.className = 'ann-talk-when';
 };
 const paintOwners = () => {
 const row = mask.querySelector('#annEdOwners');
 if (!row) return;
-let html = `<button type="button" class="fchip${st.cid ? '' : ' on'}" data-cid="">不绑定</button>`;
+let html = `<button type="button" class="fchip${st.cids.length ? '' : ' on'}" data-cid="">不绑定</button>`;
 contacts.forEach(c => {
-html += `<button type="button" class="fchip${c.id === st.cid ? ' on' : ''}" data-cid="${escapeHTML(c.id)}">${escapeHTML(fixedNameOf(c) || '未命名')}${c.kind === 'group' ? ' · 群' : ''}</button>`;
+html += `<button type="button" class="fchip${st.cids.indexOf(c.id) >= 0 ? ' on' : ''}" data-cid="${escapeHTML(c.id)}">${escapeHTML(fixedNameOf(c) || '未命名')}${c.kind === 'group' ? ' · 群' : ''}</button>`;
 });
 row.innerHTML = html;
 paintTalk();
 };
 mask.querySelector('#annEdOwners').addEventListener('click', e => {
 const b = e.target.closest('.fchip'); if (!b) return;
-st.cid = b.dataset.cid || ''; paintOwners();
+const id = b.dataset.cid || '';
+if (!id) st.cids = [];
+else {
+const i = st.cids.indexOf(id);
+if (i >= 0) st.cids.splice(i, 1); else st.cids.push(id);
+}
+paintOwners();
 });
 const sumEl = mask.querySelector('#annCalSum');
 const foldEl = mask.querySelector('#annCalFold');
@@ -382,14 +406,18 @@ const dsFull = _annNormDate(sel.v);
 const dsMd = _annNormMD(sel.v.slice(5));
 if (st.yearly ? !dsMd : !dsFull) { showToast('请选择日期'); return; }
 const wantMain = mask.querySelector('#annEdMain').checked;
-const cid = contacts.some(c => c.id === st.cid) ? st.cid : '';
+const cids = contacts.filter(c => st.cids.indexOf(c.id) >= 0).map(c => c.id);
 if (!Array.isArray(data.anniversaries)) data.anniversaries = [];
 let rec = st.id ? annList().find(a => a.id === st.id) : null;
 if (!rec) { rec = { id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }; data.anniversaries.push(rec); }
 rec.name = name; rec.date = st.yearly ? dsMd : dsFull; rec.yearly = st.yearly;
-rec.contactId = cid; rec.main = wantMain;
+rec.contactIds = cids.slice(); rec.contactId = cids[0] || ''; rec.main = wantMain;
 rec.wish = st.wish; rec.wishProb = st.wishProb;
-if (wantMain) annList().forEach(a => { if (a !== rec && a.main && a.contactId === cid) a.main = false; });
+if (wantMain) annList().forEach(a => {
+if (a === rec || !a.main) return;
+const shared = cids.length ? annContactIds(a).some(id => cids.indexOf(id) >= 0) : !annContactIds(a).length;
+if (shared) a.main = false;
+});
 save();
 _annEditorMask.hidden = true;
 renderAnniversary();
@@ -446,11 +474,12 @@ const dTom = _annDays(a.date) + 1;
 if (ANN_MILE.includes(dTom)) mile = dTom;
 }
 if (!isSameDay && !isAnniv && !headsUp && !mile) return;
-const cid = a.contactId;
-if (cid) {
+const cids = annContactIds(a);
+const liveCids = cids.filter(cid => {
 const ch0 = (data.chats || {})[cid];
-if (!ch0 || !Array.isArray(ch0.msgs)) return;
-}
+return ch0 && Array.isArray(ch0.msgs);
+});
+if (cids.length && !liveCids.length) return;
 const prob = (typeof a.wishProb === 'number') ? Math.max(0, Math.min(100, a.wishProb)) : 100;
 const hit = a.wish !== false && Math.random() * 100 < prob;
 let text = '';
@@ -463,18 +492,20 @@ if (!text) return;
 a.lastMention = today;
 mentioned = true;
 if (!hit) return;
-if (!cid) return;
+if (!liveCids.length) return;
+if (isSameDay || isAnniv) a.lastWish = today;
+liveCids.forEach(cid => {
 const ch = (data.chats || {})[cid];
 if (!ch || !Array.isArray(ch.msgs)) return;
 const c = (data.contacts || []).find(x => x.id === cid);
-if (isSameDay || isAnniv) a.lastWish = today;
-const msg = { id: (typeof nextId === 'function') ? nextId() : 'm' + Date.now(), from: 'partner', text, asBadge: true };
+const msg = { id: (typeof nextId === 'function') ? nextId() : 'm' + Date.now() + '_' + cid, from: 'partner', text, asBadge: true };
 if (c && c.kind === 'group' && Array.isArray(c.members) && c.members.length) {
 msg.sender = c.members[Math.floor(Math.random() * c.members.length)];
 }
 if (typeof _deliverToChat === 'function') _deliverToChat(msg, cid);
 else { ch.msgs.push(msg); if (cid === data.activeChat) renderMessages(); }
 changed = true;
+});
 });
 if (mentioned) save();
 if (changed) renderAnnExtras();
@@ -487,9 +518,9 @@ if (l.length < 2) { row.hidden = true; row.innerHTML = ''; return; }
 row.hidden = false;
 const cnt = f => l.filter(f).length;
 let html = `<button type="button" class="fchip${_annFilter === '' ? ' on' : ''}" data-f="">全部 ${l.length}</button>`;
-html += `<button type="button" class="fchip${_annFilter === '__none' ? ' on' : ''}" data-f="__none">通用 ${cnt(a => !a.contactId)}</button>`;
+html += `<button type="button" class="fchip${_annFilter === '__none' ? ' on' : ''}" data-f="__none">通用 ${cnt(a => !annContactIds(a).length)}</button>`;
 (data.contacts || []).forEach(c => {
-const n = cnt(a => a.contactId === c.id);
+const n = cnt(a => annHasContact(a, c.id));
 if (!n) return;
 html += `<button type="button" class="fchip${_annFilter === c.id ? ' on' : ''}" data-f="${escapeHTML(c.id)}">${escapeHTML(fixedNameOf(c) || '未命名')} ${n}</button>`;
 });
@@ -499,7 +530,12 @@ function _annSetMain(id) {
 const l = annList(); const rec = l.find(a => a.id === id);
 if (!rec) return;
 const turnOn = !rec.main;
-l.forEach(a => { if ((a.contactId || '') === (rec.contactId || '')) a.main = false; });
+const ids = annContactIds(rec);
+l.forEach(a => {
+if (a === rec || !a.main) return;
+const shared = ids.length ? annContactIds(a).some(id => ids.indexOf(id) >= 0) : !annContactIds(a).length;
+if (shared) a.main = false;
+});
 rec.main = turnOn;
 save(); renderAnniversary(); _annRefreshChat();
 showToast(turnOn ? '已设为主纪念日' : '已取消主纪念日');

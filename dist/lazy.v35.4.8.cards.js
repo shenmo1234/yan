@@ -1374,14 +1374,41 @@ if (sa) sa.textContent = String(groupSearch || '').trim() ? '全选结果' : ((s
 const ex = $('#batchExportVoice');
 if (ex) ex.hidden = currentCardsTab !== '语音' && !String(groupSearch || '').trim();
 }
+function _cardsSelKeyNode(key) {
+if (!key) return null;
+const esc = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(String(key)) : String(key).replace(/["\\]/g, '\\$&');
+return document.querySelector('#groupList .card-item[data-sel-key="' + esc + '"]');
+}
+function _cardsBatchKeepAnchor(key, fn) {
+const host = document.querySelector('#cardsView');
+const before = host && key ? _cardsSelKeyNode(key) : null;
+const top0 = before ? before.getBoundingClientRect().top : null;
+fn();
+if (!host || !before || top0 === null) return;
+const after = _cardsSelKeyNode(key);
+if (!after) return;
+const fixPos = () => {
+const cur = _cardsSelKeyNode(key);
+if (!cur) return;
+const dy = cur.getBoundingClientRect().top - top0;
+if (Math.abs(dy) > 0.5) host.scrollTop = Math.max(0, host.scrollTop + dy);
+};
+fixPos();
+requestAnimationFrame(fixPos);
+setTimeout(fixPos, 0);
+setTimeout(fixPos, 24);
+setTimeout(fixPos, 90);
+setTimeout(fixPos, 180);
+}
 function exitCardsBatch() {
+const keepKey = cardsBatchSel.size ? Array.from(cardsBatchSel)[0] : '';
 cardsBatchMode = false;
 cardsBatchSel.clear();
 const bar = $('#cardsBatchBar');
 if (bar) bar.hidden = true;
 const btn = $('#toggleBatchCards');
 if (btn) { _batchBtnLabel(btn, '批量管理'); btn.classList.remove('active'); }
-renderGroups();
+_cardsBatchKeepAnchor(keepKey, renderGroups);
 }
 if ($('#toggleBatchCards')) $('#toggleBatchCards').onclick = () => {
 if (cardsBatchMode) { exitCardsBatch(); return; }
@@ -1716,7 +1743,7 @@ if (firstKey) cardsBatchSel.add(firstKey);
 $('#cardsBatchBar').hidden = false;
 const btn = $('#toggleBatchCards');
 if (btn) { _batchBtnLabel(btn, '退出管理'); btn.classList.add('active'); }
-renderGroups();
+_cardsBatchKeepAnchor(firstKey, renderGroups);
 updateBatchBar();
 showToast('已进入批量管理 · 点字卡勾选');
 }

@@ -1532,7 +1532,7 @@ return '<span class="hm-av-fallback" aria-hidden="true">'
 + '</svg></span>';
 }
 var HM_FURN_TONE = {
-ink:  'color-mix(in srgb,var(--ink) 58%,transparent)',
+ink:  (function () { try { return (window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)')) ? 'color-mix(in srgb,var(--ink) 58%,transparent)' : 'var(--ink)'; } catch (e) { return 'var(--ink)'; } })(),
 wood: '#8b7355',
 warm: '#a07850'
 };
@@ -3612,7 +3612,7 @@ if (!host) return;
 const items = _hmBigsOf(cid);
 const html = items.filter(p => HM_FLOOR_BIGS.indexOf(p.id) >= 0).map(p =>
 '<span class="hm-shadow" style="left:' + (p.x + p.w / 2).toFixed(2) + '%;top:' + p.foot.toFixed(2)
-+ '%;width:' + (p.w * 0.84).toFixed(2) + '%"></span>').join('');
++ '%;width:' + (p.w * 0.84).toFixed(2) + '%;height:' + (p.w * 0.84 * 340 / (310 * 6)).toFixed(2) + '%"></span>').join('');
 if (host.innerHTML !== html) host.innerHTML = html;
 }
 var _hmArtVbCache = {};

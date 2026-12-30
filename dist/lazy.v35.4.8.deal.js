@@ -221,7 +221,8 @@ const saysHTML = says.length
 ? '<div class="dl-says">' + says.map(t =>
 '<p class="dl-say"><i>你</i>' + escapeHTML((typeof screenSafeText === 'function') ? screenSafeText(t) : t) + '</p>').join('') + '</div>'
 : '';
-return '<div class="bubble dl-card' + (rounds ? ' is-multi' : '') + '" data-deal-id="' + escapeHTML(String(m.id)) + '">' +
+const _hasMiniImg = cards.some(c => c && c.img);
+return '<div class="bubble dl-card' + (rounds ? ' is-multi' : '') + (_hasMiniImg ? ' has-mini-img' : '') + '" data-deal-id="' + escapeHTML(String(m.id)) + '">' +
 '<div class="dl-hd"><b>' + escapeHTML(d.title || _dlTitleOf(d.by)) + '</b>' +
 '<span>' + escapeHTML(hd) + '</span></div>' +
 '<div class="dl-hand' + (rounds ? ' is-strip' : '') + '">' + cards.map(_dealMiniHTML).join('') + '</div>' +

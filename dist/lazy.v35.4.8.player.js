@@ -3800,7 +3800,7 @@ return '<div class="plm-co"><b>' + escapeHTML(title) + '</b><small>' + escapeHTM
 const raw = String(m.text || '');
 if (m.from === 'system') return '<div class="plm-sys">' + escapeHTML(typeof screenSafeText === 'function' ? screenSafeText(raw) : raw) + '</div>';
 const mine = m.from === 'me';
-const text = mine ? raw : ((typeof taFit === 'function') ? taFit(raw, cid) : raw);
+const text = mine ? raw : ((typeof taFitFor === 'function') ? taFitFor(m, raw, cid) : raw);
 const body = (typeof kaomojiHTML === 'function') ? kaomojiHTML(typeof screenSafeText === 'function' ? screenSafeText(text) : text) : escapeHTML(text);
 const c = (data.contacts || []).find(x => x && x.id === cid) || null;
 const av = mine ? _plmMyFaceHTML(cid) : _plmFaceHTML(c);
