@@ -96,7 +96,7 @@ const main = annMainFor(cid);
 const annView = $('#anniversaryView');
 if (annView) annView.classList.toggle('ann-empty', !main && !annList().length);
 if (!main) {
-hero.innerHTML = '<div class="ann-hero-empty">还没有主纪念日<small>点「＋ 添加」，绑定一位联系人后 TA 就会按你设的概率在特定日子里到聊天里提起这件事；勾「设为主纪念日」还会让聊天首页显示你们的天数</small></div>';
+hero.innerHTML = '<div class="ann-hero-empty empty-state"><span class="empty-state-icon" data-art="calendar" aria-hidden="true"></span><p class="empty-state-title">还没有主纪念日</p><p class="empty-state-hint">点「＋ 添加」，绑定一位联系人后 TA 就会按你设的概率在特定日子里到聊天里提起这件事；勾「设为主纪念日」还会让聊天首页显示你们的天数</p></div>';
 } else if (main.yearly) {
 const next = _annNext(main.date);
 const _whos = annContactIds(main).map(annContactName).filter(Boolean);

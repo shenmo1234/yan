@@ -415,7 +415,7 @@ const missing = _ctApiTargets().filter(cid => {
 const a = bxApiFor(cid);
 return !(String(a.base || '').trim() && String(a.model || '').trim());
 }).map(cid => cid ? (fixedNameOf((data.contacts || []).find(c => c && c.id === cid) || {}) || cid) : '全站默认');
-return '「' + missing.join('、') + '」的 AI 接口还缺地址或模型：去「帮写字卡 → 接口」选对应的人补好；没接接口也能用第一段。';
+return '「' + missing.join('、') + '」的 AI 接口还缺地址或模型：去「AI 接口」页选对应的人补好；没接接口也能用第一段。';
 } catch (e) { return '先去「设置 → AI 接口」把地址和模型填好；没接接口也能用第一段。'; }
 }
 async function _ctAsk(system, user, maxTokens, onDelta, cid) {

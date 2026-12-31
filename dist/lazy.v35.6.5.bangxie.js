@@ -1,6 +1,8 @@
 // 本件由 tools/assemble.py 生成·勿手改：首屏 JS 分片（进这一页那一刻才取），源＝js/ 那些拆分件
-var BX_MAX_N = 60;
-var BX_MAX_EACH = 30;
+var BX_MAX_N = 100000;
+var BX_MAX_EACH = 100000;
+var BX_SEG_N = 20;
+var BX_HIST_CARDS = 500;
 var BX_CTX_N = 12;
 var BX_COOL_REPLY = 60000;
 var BX_COOL_MY = 45000;
@@ -1475,7 +1477,7 @@ let rest = cap - base * list.length;
 return list.map(t => {
 const k = base + (rest > 0 ? 1 : 0);
 if (rest > 0) rest--;
-return { name: t.name, text: t.text, k: k };
+return { id: t.id, name: t.name, text: t.text, k: k };
 }).filter(x => x.k > 0);
 }
 const map = (each && typeof each === 'object') ? each : {};
@@ -1484,7 +1486,7 @@ const plan = list.map((t, i) => {
 const raw = map[t.id];
 const k = raw == null ? 1 : Math.max(1, Math.min(BX_MAX_EACH, Math.round(Number(raw) || 1)));
 sum += k;
-return { name: t.name, text: t.text, k: k };
+return { id: t.id, name: t.name, text: t.text, k: k };
 });
 for (let i = plan.length - 1; i >= 0 && sum > BX_MAX_N; i--) {
 const cut = Math.min(plan[i].k - 1, sum - BX_MAX_N);
@@ -1563,6 +1565,7 @@ if (o.myLine) L.push('【我刚刚说的】\n我：' + Array.from(String(o.myLin
 if (o.card) L.push('【刚刚发出的那张卡】\n' + who + '：' + Array.from(String(o.card)).slice(0, 120).join(''));
 if (o.req) L.push('【这次的要求】\n' + String(o.req).trim());
 if (o.prev && o.prev.length) L.push('【上一版】\n' + o.prev.map((x, i) => (i + 1) + '. ' + x).join('\n'));
+if (o.avoid && o.avoid.length) L.push('【已经写过的这些，不要再写，也别换个说法重复】\n' + o.avoid.slice(-80).map(x => '· ' + String(x)).join('\n'));
 if (o.fix) L.push('【哪儿不对，按这个改】\n' + String(o.fix).trim());
 const _ban = bxBanOf(cid);
 if (_ban.text.trim() || _ban.marks.length) {
@@ -1835,7 +1838,7 @@ try { showToast('已取消'); } catch (e) {}
 async function _bxGenerate(cid, opts) {
 const o = opts || {};
 const api = (o.api && typeof o.api === 'object') ? _bxNormApi(o.api) : bxApiFor(cid);
-if (!api.model) throw new Error('模型名空着：地址有、模型没填，这一发发不出去。去「帮写字卡 → 接口」把「模型」填上（多数接口要填模型的 id，不是显示名）');
+if (!api.model) throw new Error('模型名空着：地址有、模型没填，这一发发不出去。去「AI 接口」页把「模型」填上（多数接口要填模型的 id，不是显示名）');
 const _planN = _bxTypePlan(o.types, o.each, o.total).reduce((a, b) => a + b.k, 0);
 const n = (o.auto && Number(o.auto.n) > 0)
 ? Math.max(1, Math.min(BX_MAX_N, Math.round(Number(o.auto.n))))
@@ -1913,13 +1916,10 @@ const c = _got.text.trim() ? _got.text : JSON.stringify({ cards: _rescued.cards 
 const out = _bxParse(c, n, _lim, banRe);
 if (o.autoGroup && out.cards.length) {
 if (token !== _bxJobToken) throw _bxCancelErr();
-if (onDelta) { try { onDelta('', 'group'); } catch (e2) {} }
-let g = '';
-try { g = await _bxGroupNameAsk(cid, out.cards, { groups: _bxGroupsOf(cid, o.cat, o.scope).map(x => x.name) }); }
-catch (e2) {
-if (e2 && (e2.canceled || e2.aborted)) throw e2;
-}
-out.group = g || _bxGroupGuessLocal(cid, out.cards, o.cat, o.scope);
+out.group = await _bxGroupResolve(cid, out.cards, {
+cat: o.cat, scope: o.scope,
+onAsk: onDelta ? function () { try { onDelta('', 'group'); } catch (e2) {} } : null
+});
 } else {
 out.group = '';
 }
@@ -2708,7 +2708,9 @@ btIds: (keep && Array.isArray(keep.btIds)) ? keep.btIds.slice() : [],
 btMode: (keep && ['total', 'auto'].indexOf(keep.btMode) >= 0) ? keep.btMode : 'each',
 btEach: (keep && keep.btEach && typeof keep.btEach === 'object') ? JSON.parse(JSON.stringify(keep.btEach)) : {},
 btTotal: (keep && Number(keep.btTotal) > 0) ? Math.round(Number(keep.btTotal)) : 12,
-btKinds: (keep && Number(keep.btKinds) > 0) ? Math.round(Number(keep.btKinds)) : 0
+btKinds: (keep && Number(keep.btKinds) > 0) ? Math.round(Number(keep.btKinds)) : 0,
+pending: (keep && keep.pending && Array.isArray(keep.pending.segs) && keep.pending.segs.length)
+? JSON.parse(JSON.stringify(keep.pending)) : null
 };
 const mask = document.getElementById('bxDeskMask');
 if (!mask) return;
@@ -2738,7 +2740,9 @@ mGroup: d.mGroup || '',
 cards: (d.cards || []).slice(), sel: (d.sel || []).slice(), sat: (d.sat || []).slice(), cardTypes: (d.cardTypes || []).slice(),
 histAt: d.histAt || 0, softOK: !!d.softOK,
 btOn: !!d.btOn, btIds: (d.btIds || []).slice(), btMode: d.btMode || 'each',
-btEach: JSON.parse(JSON.stringify(d.btEach || {})), btTotal: d.btTotal || 12, btKinds: d.btKinds || 0
+btEach: JSON.parse(JSON.stringify(d.btEach || {})), btTotal: d.btTotal || 12, btKinds: d.btKinds || 0,
+pending: (d.pending && Array.isArray(d.pending.segs) && d.pending.segs.length)
+? JSON.parse(JSON.stringify(d.pending)) : null
 };
 if (d.cards && d.cards.length) {
 if (d.histAt) _bxHistSync();
@@ -2892,7 +2896,7 @@ finally { _bxMgBusy = false; _bxManualGroupPaint(); }
 }
 async function _bxGroupNameAsk(cid, lines, opts) {
 const api = bxApiFor(cid);
-if (!api.model) throw new Error('模型名空着：去「帮写字卡 → 接口」把「模型」填上再让 AI 拟组名');
+if (!api.model) throw new Error('模型名空着：去「AI 接口」页把「模型」填上再让 AI 拟组名');
 const gs = (opts && Array.isArray(opts.groups)) ? opts.groups.filter(Boolean).slice(0, 12) : [];
 const sys = '根据下面这几张字卡的实际内容，给它们归一个组。只返回分组名本身：2~6 个字，不带标点、不带引号、不要解释。'
 + (gs.length ? ' 优先从这些已有分组里选（内容确实贴得上才选；都不贴就起一个新名字）：' + gs.map(x => '「' + x + '」').join('、') : '');
@@ -2958,6 +2962,157 @@ const score = hit / gg.size;
 if (score > bestScore) { bestScore = score; best = g.name; }
 });
 return bestScore >= 0.5 ? best : '';
+}
+async function _bxGroupResolve(cid, cards, opts) {
+const o = opts || {};
+if (!cards || !cards.length) return '';
+const local = _bxGroupGuessLocal(cid, cards, o.cat, o.scope);
+if (local) return local;
+if (typeof o.onAsk === 'function') { try { o.onAsk(); } catch (e) {} }
+try {
+return await _bxGroupNameAsk(cid, cards, { groups: _bxGroupsOf(cid, o.cat, o.scope).map(function (x) { return x.name; }) }) || '';
+} catch (e) {
+if (e && (e.canceled || e.aborted)) throw e;
+return '';
+}
+}
+function _bxSegsBuild(o) {
+o = o || {};
+const segs = [];
+if (o.auto && Number(o.auto.n) > 0) {
+const totalN = Math.max(1, Math.min(BX_MAX_N, Math.round(Number(o.auto.n))));
+const kinds = Number(o.auto.kinds) > 0 ? Math.max(2, Math.round(Number(o.auto.kinds))) : 0;
+const parts = Math.ceil(totalN / BX_SEG_N);
+let left = totalN;
+while (left > 0) {
+const k = Math.min(BX_SEG_N, left);
+segs.push({ auto: { n: k, kinds: parts > 1 ? 0 : kinds }, k: k, typeName: '' });
+left -= k;
+}
+return segs;
+}
+const plan = _bxTypePlan(o.types, o.each, o.total);
+if (plan.length) {
+const sum = plan.reduce(function (a, b) { return a + b.k; }, 0);
+if (sum <= BX_SEG_N) {
+const types = plan.map(function (p) { return { id: p.id, name: p.name, text: p.text }; });
+const each = {};
+const labels = [];
+plan.forEach(function (p) { each[p.id] = p.k; for (let i = 0; i < p.k; i++) labels.push(p.name); });
+return [{ types: types, each: each, k: sum, labels: labels, typeName: '' }];
+}
+plan.forEach(function (p) {
+const tp = [{ id: p.id, name: p.name, text: p.text }];
+let left = p.k;
+while (left > 0) {
+const k = Math.min(BX_SEG_N, left);
+const each = {}; each[p.id] = k;
+const labels = []; for (let i = 0; i < k; i++) labels.push(p.name);
+segs.push({ types: tp, each: each, k: k, labels: labels, typeName: p.name });
+left -= k;
+}
+});
+return segs;
+}
+const n = Math.max(1, Math.min(BX_MAX_N, Number(o.n) || 1));
+let left = n;
+while (left > 0) {
+const k = Math.min(BX_SEG_N, left);
+segs.push({ n: k, k: k, typeName: '' });
+left -= k;
+}
+return segs;
+}
+function _bxSegOptsOf(sg) {
+if (sg.auto) return { auto: sg.auto };
+if (sg.types && sg.types.length) return { types: sg.types, each: sg.each || {} };
+return { n: sg.n || 1 };
+}
+async function _bxRunSegs(d, myCid, segs, base, got, onPhase) {
+let failErr = null, canceled = false, closed = false, failAt = -1;
+let totalN = 0;
+segs.forEach(function (s) { totalN += s.k || 0; });
+let doneN = 0;
+for (let si = 0; si < segs.length; si++) {
+if (_bxDesk !== d || d.cid !== myCid) { closed = true; break; }
+if (si > 0 && !d.busy) { canceled = true; failAt = si; break; }
+const sg = segs[si];
+d.streamRaw = '';
+if (typeof onPhase === 'function') onPhase(si, segs.length, doneN, totalN);
+const opt = Object.assign({}, base, _bxSegOptsOf(sg), {
+avoid: (base.avoid || []).concat(got.cards),
+autoGroup: false,
+prev: si === 0 ? (base.prev || []) : [],
+onDelta: function (raw, ph) {
+if (_bxDesk !== d || d.cid !== myCid) return;
+d.streamRaw = String(raw || '');
+d.phase = ph === 'group' ? 'group' : 'write';
+_bxDeskStreamPaint();
+}
+});
+try {
+const r = await _bxGenerate(myCid, opt);
+(r.cards || []).forEach(function (c, i) {
+if (got.cards.indexOf(c) >= 0) return;
+got.cards.push(c);
+got.types.push((sg.labels && sg.labels[i]) || '');
+});
+doneN += (r.cards || []).length;
+if (r.usage) {
+if (!got.usage) got.usage = { in: 0, out: 0, all: 0 };
+got.usage.in += r.usage.in; got.usage.out += r.usage.out; got.usage.all += r.usage.all;
+}
+if (r.promptChars) got.promptChars = (got.promptChars || 0) + r.promptChars;
+} catch (e) {
+failAt = si;
+if (e && (e.canceled || e.aborted)) canceled = true; else failErr = e;
+break;
+}
+}
+return { failErr: failErr, canceled: canceled, closed: closed, failAt: failAt, totalN: totalN };
+}
+function _bxRemainSegs(segs, got) {
+let total = 0;
+(segs || []).forEach(function (s) { total += s.k || 0; });
+const gotN = (got.cards || []).length;
+if (gotN >= total) return { segs: [], n: 0 };
+const allType = (segs || []).length > 0 && segs.every(function (s) { return s.labels && s.labels.length; });
+if (allType) {
+const exp = {}, typeOf = {};
+segs.forEach(function (s) {
+(s.labels || []).forEach(function (n) {
+if (!n) return;
+exp[n] = (exp[n] || 0) + 1;
+if (!typeOf[n]) typeOf[n] = (s.types && s.types[0]) || null;
+});
+});
+const gotC = {};
+(got.types || []).forEach(function (t) { if (t) gotC[t] = (gotC[t] || 0) + 1; });
+const out = [];
+let remN = 0;
+Object.keys(exp).forEach(function (n) {
+let left = exp[n] - (gotC[n] || 0);
+const tp = typeOf[n];
+if (left <= 0 || !tp) return;
+while (left > 0) {
+const k = Math.min(BX_SEG_N, left);
+const each = {}; each[tp.id] = k;
+out.push({ types: [tp], each: each, k: k, labels: new Array(k).fill(n), typeName: n });
+left -= k; remN += k;
+}
+});
+return { segs: out, n: remN };
+}
+let left = total - gotN;
+const autoSeg = (segs || []).filter(function (s) { return s.auto; })[0];
+const out = [];
+let remN = 0;
+while (left > 0) {
+const k = Math.min(BX_SEG_N, left);
+out.push(autoSeg ? { auto: { n: k, kinds: 0 }, k: k, typeName: '' } : { n: k, k: k, typeName: '' });
+left -= k; remN += k;
+}
+return { segs: out, n: remN };
 }
 function _bxManualSatPaint() {
 const box = document.getElementById('bxManualSatOut');
@@ -3097,6 +3252,13 @@ const names = [];
 (d.cardTypes || []).forEach(t => { if (t && names.indexOf(t) < 0) names.push(t); });
 typeRow.innerHTML = names.length ? names.map(n => '<button type="button" class="contact-chip" data-bx-redotype="' + escapeHTML(n) + '">重写「' + escapeHTML(n) + '」</button>').join('') : '';
 }
+const pendN = (d.pending && Number(d.pending.n) > 0) ? Number(d.pending.n) : 0;
+const fillRow = document.getElementById('bxDeskFillRow');
+if (fillRow) fillRow.hidden = !(pendN > 0 && d.cards.length);
+const fillBtn = document.getElementById('bxDeskFill');
+if (fillBtn) fillBtn.textContent = pendN > 0 ? ('接着写 · 还差 ' + pendN + ' 张') : '接着写';
+const fillHint = document.getElementById('bxDeskFillHint');
+if (fillHint && pendN > 0) fillHint.textContent = '只补缺的这几张；已经写好的 ' + d.cards.length + ' 张不动';
 _bxBatchPaint();
 _bxDeskModeApply(d);
 _bxManualGroupPaint();
@@ -3124,7 +3286,6 @@ const d = _bxDesk;
 if (!d || d.busy) return;
 if (_bxBusy) { showToast('上一个请求还在跑；点「停下」再写'); return; }
 const myCid = d.cid;
-const myAutoGroup = !!d.autoGroup;
 const reqEl = document.getElementById('bxDeskReq');
 const req = String(reqEl ? reqEl.value : d.req || '').trim();
 d.req = req;
@@ -3137,6 +3298,7 @@ const ctxEl = document.getElementById('bxDeskCtx');
 if (ctxEl) d.ctx = !!ctxEl.checked;
 const agEl = document.getElementById('bxDeskAutoGroup');
 if (agEl) d.autoGroup = !!agEl.checked;
+const myAutoGroup = !!d.autoGroup;
 const pst = _bxPersonaState(d.cid);
 if (pst.bare && !pst.said && !d.softOK) {
 _bxDeskNoteHTML('<div class="bx-line">这位 TA 还没写过人设，也没有他用过的卡当样本——写出来多半是放到谁身上都成立的通用情话。</div>'
@@ -3149,37 +3311,9 @@ d.busy = true;
 _bxBusy = true;
 d.t0 = Date.now();
 d.streamRaw = '';
+d.pending = null;
 _bxDeskNote(req ? '生成中…' : '没写要求，照最近聊天来写…');
 _bxDeskPaint();
-const _btTarget = (function () {
-if (!d.btOn) return 0;
-if (d.btMode === 'auto') return Math.max(0, Math.min(BX_MAX_N, Math.round(Number(d.btTotal) || 0)));
-const picked = (d.btIds || []).map(id => BX_TYPES_OF().filter(x => x.id === id)[0]).filter(Boolean);
-const plan = _bxTypePlan(picked, d.btEach, d.btMode === 'total' ? d.btTotal : 0);
-return plan.reduce((a, b) => a + b.k, 0);
-})();
-const tick = setInterval(() => {
-if (_bxDesk !== d) { clearInterval(tick); return; }
-const s = Math.round((Date.now() - d.t0) / 1000);
-if (d.phase === 'group') { _bxDeskNote('内容写好了，正在按内容归组…'); }
-else {
-let note = '生成中… ' + s + ' 秒' + (d.streamRaw ? ' · 已写 ' + Array.from(d.streamRaw).length + ' 字' : '');
-if (_btTarget > 0) {
-let done = 0;
-try { done = _bxPartialCards(d.streamRaw || '', _bxBanReOf(d.cid)).length; } catch (e) {}
-note += ' · ' + Math.min(done, _btTarget) + '/' + _btTarget + ' 张';
-}
-_bxDeskNote(note);
-}
-_bxDeskStreamPaint();
-}, 500);
-const onDelta = (raw, ph) => {
-if (_bxDesk !== d) return;
-d.streamRaw = String(raw || '');
-d.phase = ph === 'group' ? 'group' : 'write';
-if (d.phase === 'group') { d.streamRaw = ''; _bxDeskNote('内容写好了，正在按内容归组…'); }
-_bxDeskStreamPaint();
-};
 let btOpts = {};
 if (d.btOn) {
 if (d.btMode === 'auto') {
@@ -3191,49 +3325,113 @@ if (d.btMode === 'total') btOpts.total = d.btTotal;
 else btOpts.each = d.btEach;
 }
 }
+const _segs = _bxSegsBuild(Object.assign({ n: d.n }, btOpts));
+const _btTarget = _segs.reduce((a, s) => a + (s.k || 0), 0);
+let _segNote = '';
+const tick = setInterval(() => {
+if (_bxDesk !== d) { clearInterval(tick); return; }
+const s = Math.round((Date.now() - d.t0) / 1000);
+if (d.phase === 'group') { _bxDeskNote('内容写好了，正在按内容归组…'); }
+else {
+let note = '生成中… ' + s + ' 秒' + (d.streamRaw ? ' · 已写 ' + Array.from(d.streamRaw).length + ' 字' : '');
+if (_btTarget > 0) {
+let done = 0;
+try { done = _bxPartialCards(d.streamRaw || '', _bxBanReOf(d.cid)).length; } catch (e) {}
+note += _segNote + ' · ' + Math.min(done, _btTarget) + '/' + _btTarget + ' 张';
+}
+_bxDeskNote(note);
+}
+_bxDeskStreamPaint();
+}, 500);
 const _evNames = _bxEvTypeNames();
 const _evOn = d.cat === _bxEvCat()
 || !!(d.inReq && d.inReq['tpl:' + BX_EV_TYPE_ID])
 || req.indexOf('房间｜东西') >= 0
 || !!(btOpts.types && btOpts.types.some(function (x) { return _evNames.indexOf(x.name) >= 0; }));
-try {
-const r = await _bxGenerate(myCid, Object.assign({
-n: d.n, req: useReq, autoGroup: d.autoGroup, myLine: d.myLine, event: _evOn,
+const _base = {
+req: useReq, myLine: d.myLine, event: _evOn,
 cat: d.cat, scope: d.scope,
-ctxN: d.ctx ? BX_CTX_N : 0, prev: d.cards.slice(), fix: d.lastFix, onDelta
-}, btOpts));
-if (!r.cards.length) throw new Error('这次没写出来（模型返回空）');
-let _rTypes = r.cards.map(() => '');
-if (btOpts && btOpts.types && btOpts.types.length) {
-const _rTmp = [];
-const _plan = _bxTypePlan(btOpts.types, btOpts.each, btOpts.total);
-_plan.forEach(p => { for (let i = 0; i < p.k; i++) _rTmp.push(p.name); });
-_rTypes = r.cards.map((c, i) => _rTmp[i] || '');
-}
-if (_bxDesk !== d || d.cid !== myCid) {
-_bxHistAdd({ cid: myCid, req: useReq, group: r.group, cards: r.cards.slice(), types: _rTypes.slice(), cat: d.cat, scope: d.scope });
-const st = await _bxDeskAutoStore(myCid, r.cards, myAutoGroup, r.group, d, _rTypes);
+ctxN: d.ctx ? BX_CTX_N : 0, prev: d.cards.slice(), fix: d.lastFix
+};
+const _got = { cards: [], types: [] };
 try {
-showToast(st && st.added
-? ('这一批写好了 ' + r.cards.length + ' 张，已自动存进「' + st.group + '」')
-: ('这一批写好了 ' + r.cards.length + ' 张，已放进「最近写过」'));
+const rs = await _bxRunSegs(d, myCid, _segs, _base, _got, function (si, total, doneN, totalN) {
+_segNote = total > 1 ? (' · 第 ' + (si + 1) + '/' + total + ' 段') : '';
+_bxDeskNote('生成中…' + _segNote + (total > 1 ? (' · 已写 ' + doneN + '/' + totalN + ' 张') : ''));
+});
+const rCards = _got.cards;
+const _rTypes = _got.types;
+if (!rCards.length) {
+d.pending = null;
+if (rs.canceled) {
+if (_bxDesk === d && d.cid === myCid) _bxDeskNote('已取消');
+} else if (rs.failErr) {
+if (_bxDesk === d && d.cid === myCid) {
+_bxDeskNote(_bxWhy(rs.failErr, bxApiFor(d.cid)));
+_bxFail(rs.failErr, true);
+} else {
+try { showToast('帮写字卡：' + _bxWhy(rs.failErr, bxApiFor(myCid))); } catch (e2) {}
+}
+} else {
+const e0 = new Error('这次没写出来（模型返回空）');
+if (_bxDesk === d && d.cid === myCid) { _bxDeskNote(_bxWhy(e0, bxApiFor(d.cid))); _bxFail(e0, true); }
+}
+return;
+}
+const _gone = rs.closed || _bxDesk !== d || d.cid !== myCid;
+if (_gone) {
+_bxHistAdd({ cid: myCid, req: useReq, group: '', cards: rCards.slice(), types: _rTypes.slice(), cat: d.cat, scope: d.scope });
+try {
+const stG = await _bxDeskAutoStore(myCid, rCards, myAutoGroup, '', { cid: myCid, cat: d.cat, scope: d.scope }, _rTypes);
+showToast(stG && stG.added
+? ('这一批写好了 ' + rCards.length + ' 张，已自动存进「' + stG.group + '」')
+: ('这一批写好了 ' + rCards.length + ' 张，已放进「最近写过」'));
 } catch (e) {}
 return;
 }
+let rGroup = '';
+if (myAutoGroup) {
+try {
+rGroup = await _bxGroupResolve(myCid, rCards, {
+cat: d.cat, scope: d.scope,
+onAsk: function () { if (_bxDesk === d && d.cid === myCid) _bxDeskNote('内容写好了，正在按内容归组…'); }
+});
+} catch (eG) { if (eG && (eG.canceled || eG.aborted)) rGroup = ''; }
+}
+let pend = { segs: [], n: 0 };
+if (rs.failErr || rs.canceled) {
+const rest = _segs.slice(rs.failAt >= 0 ? rs.failAt : 0);
+let rn = 0; rest.forEach(function (s) { rn += s.k || 0; });
+pend = { segs: rest, n: rn };
+} else if (rCards.length < _btTarget) {
+pend = _bxRemainSegs(_segs, _got);
+}
+if (rs.failErr) _bxFail(rs.failErr, true);
 _bxCmpAutoPrev(d);
-d.cards = r.cards;
-d.sel = r.cards.map(() => true);
+d.cards = rCards;
+d.sel = rCards.map(() => true);
 d.sat = [];
 d.cardTypes = _rTypes.slice();
-d.group = r.group;
+d.group = rGroup;
 d.lastFix = '';
-_bxFails = 0;
-_bxLast = { at: Date.now(), ok: true, why: '', text: r.cards[0], usage: r.usage || null };
-d.histAt = _bxHistAdd({ cid: d.cid, req: useReq, group: r.group, cards: r.cards.slice(), types: (d.cardTypes || []).slice(), cat: d.cat, scope: d.scope });
-const st = await _bxDeskAutoStore(d.cid, r.cards, myAutoGroup, r.group, d, d.cardTypes);
-_bxDeskNote('写好了 ' + r.cards.length + ' 张' + (r.group ? ' · 建议分组「' + r.group + '」' : '') + _bxUsageText(r.usage)
-+ (r.promptChars ? ' · 带了 ' + r.promptChars + ' 字上下文' : '')
-+ (st ? (st.added ? ' · 已自动存进「' + st.group + '」' + st.added + ' 张' : ' · 库里已经有了，没有新增') : ''));
+d.pending = pend.n ? pend : null;
+if (!rs.failErr && !rs.canceled) _bxFails = 0;
+_bxLast = { at: Date.now(), ok: !rs.failErr && !rs.canceled, why: '', text: rCards[0], usage: _got.usage || null };
+d.histAt = _bxHistAdd({ cid: d.cid, req: useReq, group: rGroup, cards: rCards.slice(), types: (d.cardTypes || []).slice(), cat: d.cat, scope: d.scope });
+const st = (rs.failErr || rs.canceled || rs.closed)
+? null
+: await _bxDeskAutoStore(d.cid, rCards, myAutoGroup, rGroup, d, d.cardTypes);
+let note;
+if (rs.failErr || rs.canceled) {
+note = (rs.canceled ? '已取消' : ('没写完：' + _bxWhy(rs.failErr, bxApiFor(myCid))))
++ (pend.n ? (' · 还差 ' + pend.n + ' 张，已写好的 ' + rCards.length + ' 张留着，点「接着写」补上') : '');
+} else {
+note = '写好了 ' + rCards.length + ' 张' + (rGroup ? ' · 建议分组「' + rGroup + '」' : '') + _bxUsageText(_got.usage)
++ (_got.promptChars ? ' · 带了 ' + _got.promptChars + ' 字上下文' : '')
++ (st ? (st.added ? ' · 已自动存进「' + st.group + '」' + st.added + ' 张' : ' · 库里已经有了，没有新增') : '')
++ (pend.n ? (' · 还差 ' + pend.n + ' 张，点「接着写」补上') : '');
+}
+_bxDeskNote(note);
 } catch (e) {
 if (e && (e.canceled || e.aborted)) {
 if (_bxDesk === d && d.cid === myCid) _bxDeskNote('已取消');
@@ -3242,6 +3440,117 @@ _bxDeskNote(_bxWhy(e, bxApiFor(d.cid)));
 _bxFail(e, true);
 } else {
 try { showToast('帮写字卡：' + _bxWhy(e, bxApiFor(myCid))); } catch (e2) {}
+}
+} finally {
+clearInterval(tick);
+d.busy = false;
+d.phase = '';
+d.streamRaw = '';
+_bxBusy = false;
+_bxDeskStreamPaint();
+}
+if (_bxDesk === d && d.cid === myCid) _bxDeskPaint();
+}
+async function _bxDeskFill() {
+const d = _bxDesk;
+if (!d || d.busy) return;
+if (_bxBusy) { showToast('上一个请求还在跑；点「停下」再写'); return; }
+const pend = d.pending;
+if (!pend || !pend.segs || !pend.segs.length) return;
+const segs = pend.segs.slice();
+const myCid = d.cid;
+const reqEl = document.getElementById('bxDeskReq');
+const req = String(reqEl ? reqEl.value : d.req || '').trim();
+d.req = req;
+const mlEl = document.getElementById('bxDeskMyLine');
+d.myLine = String(mlEl ? mlEl.value : d.myLine || '').trim();
+const ctxEl = document.getElementById('bxDeskCtx');
+if (ctxEl) d.ctx = !!ctxEl.checked;
+const useReq = req || _bxAutoReq(d);
+const _evNames = _bxEvTypeNames();
+const _evOn = d.cat === _bxEvCat()
+|| !!(d.inReq && d.inReq['tpl:' + BX_EV_TYPE_ID])
+|| req.indexOf('房间｜东西') >= 0
+|| segs.some(function (s) { return (s.types || []).some(function (x) { return _evNames.indexOf(x.name) >= 0; }); });
+const base = {
+req: useReq, myLine: d.myLine, event: _evOn, cat: d.cat, scope: d.scope,
+ctxN: d.ctx ? BX_CTX_N : 0, prev: [], fix: d.lastFix,
+avoid: (d.cards || []).slice()
+};
+d.pending = null;
+d.busy = true;
+_bxBusy = true;
+d.t0 = Date.now();
+d.streamRaw = '';
+_bxDeskNote('接着写 · 还差 ' + pend.n + ' 张…');
+_bxDeskPaint();
+let segNote = '';
+const tick = setInterval(function () {
+if (_bxDesk !== d) { clearInterval(tick); return; }
+const s = Math.round((Date.now() - d.t0) / 1000);
+_bxDeskNote('接着写… ' + s + ' 秒' + segNote + (d.streamRaw ? (' · 已写 ' + Array.from(d.streamRaw).length + ' 字') : ''));
+_bxDeskStreamPaint();
+}, 500);
+const got = { cards: [], types: [] };
+try {
+const rs = await _bxRunSegs(d, myCid, segs, base, got, function (si, total, doneN, totalN) {
+segNote = total > 1 ? (' · 第 ' + (si + 1) + '/' + total + ' 段') : '';
+_bxDeskNote('接着写…' + segNote + ' · 已写 ' + doneN + '/' + totalN + ' 张');
+});
+const add = got.cards, addT = got.types;
+const gone = rs.closed || _bxDesk !== d || d.cid !== myCid;
+if (gone) {
+if (add.length) {
+_bxHistAdd({ cid: myCid, req: useReq, group: '', cards: add.slice(), types: addT.slice(), cat: d.cat, scope: d.scope });
+try { showToast('补写了 ' + add.length + ' 张，已放进「最近写过」'); } catch (e) {}
+}
+return;
+}
+if (!add.length) {
+d.pending = pend;
+if (rs.canceled) _bxDeskNote('已取消');
+else if (rs.failErr) { _bxDeskNote(_bxWhy(rs.failErr, bxApiFor(myCid))); _bxFail(rs.failErr, true); }
+return;
+}
+add.forEach(function (c, i) {
+d.cards.push(c);
+d.sel.push(true);
+if (!d.cardTypes) d.cardTypes = [];
+d.cardTypes.push(addT[i] || '');
+if (!d.sat) d.sat = [];
+d.sat.push(null);
+});
+let next = { segs: [], n: 0 };
+if (rs.failErr || rs.canceled) {
+const rest = segs.slice(rs.failAt >= 0 ? rs.failAt : 0);
+let rn = 0; rest.forEach(function (s) { rn += s.k || 0; });
+next = { segs: rest, n: rn };
+} else {
+next = _bxRemainSegs(segs, got);
+}
+d.pending = next.n ? next : null;
+d.lastFix = '';
+if (d.histAt) { try { _bxHistSync(); } catch (e1) {} }
+else { d.histAt = _bxHistAdd({ cid: d.cid, req: useReq, group: d.group || '', cards: d.cards.slice(), types: (d.cardTypes || []).slice(), cat: d.cat, scope: d.scope }); }
+const st = (rs.failErr || rs.canceled) ? null : await _bxDeskAutoStore(d.cid, add, d.autoGroup, d.group, d, addT);
+if (rs.failErr) _bxFail(rs.failErr, true);
+else if (!rs.canceled) _bxFails = 0;
+const stNote = st ? (st.added ? ' · 已自动存进「' + st.group + '」' + st.added + ' 张' : ' · 库里已经有了，没有新增') : '';
+if (next.n) {
+_bxDeskNote('补上了 ' + add.length + ' 张 · 还差 ' + next.n + ' 张没写成'
++ (rs.failErr ? ('：' + _bxWhy(rs.failErr, bxApiFor(myCid))) : '')
++ '，点「接着写」再补' + stNote);
+} else {
+_bxDeskNote('补好了 ' + add.length + ' 张' + _bxUsageText(got.usage) + stNote);
+}
+} catch (e) {
+if (e && (e.canceled || e.aborted)) {
+d.pending = pend;
+_bxDeskNote('已取消');
+} else {
+d.pending = pend;
+_bxDeskNote(_bxWhy(e, bxApiFor(myCid)));
+_bxFail(e, true);
 }
 } finally {
 clearInterval(tick);
@@ -3311,17 +3620,24 @@ _bxTypeMgrPaint();
 const sum = document.getElementById('bxBatchSum');
 if (sum) sum.textContent = _bxBatchHint();
 }
+function _bxSegsCountOf(plan, n) {
+if (plan && plan.length) return plan.reduce(function (a, p) { return a + Math.ceil((p.k || 0) / BX_SEG_N); }, 0);
+return Math.max(1, Math.ceil((Number(n) || 0) / BX_SEG_N));
+}
 function _bxBatchHint() {
 const d = _bxDesk;
 if (!d || !d.btOn) return '';
 if (d.btMode === 'auto') {
 const n = Math.max(1, Math.min(BX_MAX_N, Math.round(Number(d.btTotal) || 0) || 12));
-return 'AI 自己分 · 约 ' + n + ' 张' + (Number(d.btKinds) > 0 ? ' · 分 ' + Math.round(Number(d.btKinds)) + ' 类' : '') + '（上限 ' + BX_MAX_N + '）';
+const segs = _bxSegsCountOf([], n);
+return 'AI 自己分 · 约 ' + n + ' 张' + (Number(d.btKinds) > 0 ? ' · 分 ' + Math.round(Number(d.btKinds)) + ' 类' : '')
++ (segs > 1 ? (' · 自动分 ' + segs + ' 段写') : '');
 }
 if (!d.btIds.length) return '';
 const plan = _bxTypePlan(d.btIds.map(id => BX_TYPES_OF().filter(x => x.id === id)[0]).filter(Boolean), d.btEach, d.btMode === 'total' ? d.btTotal : 0);
 const n = plan.reduce((a, b) => a + b.k, 0);
-return '共 ' + plan.length + ' 类 · ' + n + ' 张（上限 ' + BX_MAX_N + '）';
+const segs = _bxSegsCountOf(plan, n);
+return '共 ' + plan.length + ' 类 · ' + n + ' 张' + (segs > 1 ? (' · 自动分 ' + segs + ' 段写') : '');
 }
 async function _bxRedoType(typeName) {
 const d = _bxDesk;
@@ -3337,27 +3653,35 @@ const k = idxs.length;
 const myCid = d.cid;
 const reqEl = document.getElementById('bxDeskReq');
 const req = String(reqEl ? reqEl.value : d.req || '').trim();
-const each = {}; each[typeObj.id] = k;
+const _eachT = {}; _eachT[typeObj.id] = k;
+const _segsT = _bxSegsBuild({ types: [{ id: typeObj.id, name: typeObj.name, text: typeObj.text }], each: _eachT });
 d.busy = true; _bxBusy = true; d.t0 = Date.now(); d.streamRaw = '';
 _bxDeskNote('正在重写「' + typeName + '」' + k + ' 张…');
 _bxDeskPaint();
-try {
-const r = await _bxGenerate(myCid, {
-types: [{ id: typeObj.id, name: typeObj.name, text: typeObj.text }], each: each,
-req: req, autoGroup: false, myLine: d.myLine, event: _evT, cat: d.cat, scope: d.scope,
+const got = { cards: [], types: [] };
+const base = {
+req: req, myLine: d.myLine, event: _evT, cat: d.cat, scope: d.scope,
 ctxN: d.ctx ? BX_CTX_N : 0, prev: [], fix: ''
+};
+try {
+const rs = await _bxRunSegs(d, myCid, _segsT, base, got, function (si, total) {
+_bxDeskNote('正在重写「' + typeName + '」' + k + ' 张' + (total > 1 ? (' · 第 ' + (si + 1) + '/' + total + ' 段') : '') + '…');
 });
-if (_bxDesk === d && d.cid === myCid && r.cards.length) {
-idxs.forEach((pos, j) => { if (j < r.cards.length) d.cards[pos] = r.cards[j]; });
-for (let j = idxs.length; j < r.cards.length; j++) { d.cards.push(r.cards[j]); d.sel.push(true); d.cardTypes.push(typeName); }
+const rCards = got.cards;
+if (rs.failErr) {
+if (_bxDesk === d && d.cid === myCid) { _bxDeskNote(_bxWhy(rs.failErr, bxApiFor(myCid))); _bxFail(rs.failErr, true); }
+} else if (!rs.canceled && _bxDesk === d && d.cid === myCid && rCards.length) {
+idxs.forEach((pos, j) => { if (j < rCards.length) d.cards[pos] = rCards[j]; });
+for (let j = idxs.length; j < rCards.length; j++) { d.cards.push(rCards[j]); d.sel.push(true); d.cardTypes.push(typeName); }
 d.sat = [];
-_bxDeskNote('「' + typeName + '」重写好了 ' + r.cards.length + ' 张');
+d.pending = null;
+_bxDeskNote('「' + typeName + '」重写好了 ' + rCards.length + ' 张');
 try { _bxHistAdd({ cid: d.cid, req: req, group: d.group || '', cards: d.cards.slice(), sat: [], types: (d.cardTypes || []).slice(), cat: d.cat, scope: d.scope }); d.histAt = 0; } catch (e) {}
 }
 } catch (e) {
 if (!(e && (e.canceled || e.aborted))) { if (_bxDesk === d) _bxDeskNote(_bxWhy(e, bxApiFor(myCid))); }
 } finally {
-d.busy = false; _bxBusy = false; d.streamRaw = '';
+d.busy = false; _bxBusy = false; d.streamRaw = ''; d.phase = '';
 }
 if (_bxDesk === d && d.cid === myCid) _bxDeskPaint();
 }
@@ -3593,7 +3917,7 @@ const typesIn = Array.isArray(entry.types) ? entry.types : null;
 const isEv = entry.cat === evCat || !!(typesIn && typesIn.some(t => t && evNames.indexOf(t) >= 0));
 const lim = isEv ? 80 : bxCfg().maxLen;
 const pairs = entry.cards.map((x, i) => ({ t: _bxCleanCard(x, lim), ty: typesIn ? String(typesIn[i] || '') : '' }))
-.filter(p => p.t).slice(0, BX_MAX_N);
+.filter(p => p.t).slice(0, BX_HIST_CARDS);
 const cards = pairs.map(p => p.t);
 if (!cards.length) return 0;
 const list = _bxHistLoad();
@@ -3621,8 +3945,9 @@ if (!x) return;
 const evNames = _bxEvTypeNames();
 const isEv = d.cat === _bxEvCat() || (d.cardTypes || []).some(t => t && evNames.indexOf(t) >= 0);
 const lim = isEv ? 80 : bxCfg().maxLen;
-const cards = d.cards.map(c => _bxCleanCard(c, lim));
-if (cards.join('|') !== (x.cards || []).join('|')) x.ed = 1;
+const full = d.cards.map(c => _bxCleanCard(c, lim));
+if (full.join('|') !== (x.cards || []).join('|')) x.ed = 1;
+const cards = full.slice(0, BX_HIST_CARDS);
 x.cards = cards;
 if (Array.isArray(d.cardTypes) && d.cardTypes.some(Boolean)) x.types = d.cardTypes.slice(0, cards.length);
 if (d.cat === _bxEvCat()) x.cat = _bxEvCat();
@@ -3689,6 +4014,7 @@ if (xEvCat) d.scope = x.scope || d.scope || 'own';
 d.cardTypes = d.cards.map((c, i) => (x.types && x.types[i]) ? String(x.types[i]) : (xEvCat && !Array.isArray(x.types) ? _bxEvTypeNames()[0] : ''));
 d.histAt = x.at || 0;
 d.lastFix = '';
+d.pending = null;
 _bxDeskPaint(true);
 _bxDeskNote('从「最近写过」载入 ' + d.cards.length + ' 张' + ((x.sat || []).some(v => v != null) ? '（含当时的满意度）' : '') + '；可以改、发或存。');
 }
@@ -4410,7 +4736,7 @@ const redoType = e.target.closest('[data-bx-redotype]');
 if (redoType) { _bxRedoType(redoType.dataset.bxRedotype || ''); return; }
 if (e.target.closest('#bxBatchEachAllGo')) {
 const inp = document.getElementById('bxBatchEachAll');
-const v = Math.max(1, Math.min(BX_MAX_EACH, Math.round(Number(inp ? inp.value : 0) || 0) || 3));
+const v = Math.max(1, Math.round(Number(inp ? inp.value : 0) || 0) || 3);
 (d.btIds || []).forEach(id => { d.btEach[id] = v; });
 _bxBatchPaint();
 return;
@@ -4440,7 +4766,7 @@ if (e.target.closest('#bxManualSave')) { _bxManualSave(); return; }
 if (e.target.closest('#bxManualSend')) { _bxManualSend(); return; }
 if (e.target.closest('[data-bx-fillpersona]')) { _fillPersonaField(); return; }
 const who = e.target.closest('[data-bx-dwho]');
-if (who) { d.cid = who.dataset.bxDwho; _bxCid = d.cid; d.cards = []; d.sel = []; d.sat = []; d.cmp = []; d.picks = {}; d.lastFix = ''; d.groupPick = ''; d.inReq = {}; d.softOK = false; d.mGroup = ''; d.manualSat = []; _bxDeskPaint(true); return; }
+if (who) { d.cid = who.dataset.bxDwho; _bxCid = d.cid; d.cards = []; d.sel = []; d.sat = []; d.cmp = []; d.picks = {}; d.lastFix = ''; d.groupPick = ''; d.inReq = {}; d.softOK = false; d.mGroup = ''; d.manualSat = []; d.pending = null; _bxDeskPaint(true); return; }
 if (e.target.closest('[data-bx-gopersona]')) { _bxDeskToPersona(); return; }
 if (e.target.closest('[data-bx-softok]')) { d.softOK = true; _bxDeskGen(); return; }
 const _applyChip = (kind, x) => {
@@ -4541,6 +4867,7 @@ return;
 if (e.target.closest('#bxDeskGen')) { _bxDeskGen(); return; }
 if (e.target.closest('#bxDeskCancel')) { bxCancel(); return; }
 if (e.target.closest('#bxDeskRedo')) { _bxDeskRedo(); return; }
+if (e.target.closest('#bxDeskFill')) { _bxDeskFill(); return; }
 if (e.target.closest('#bxDeskSaveAll')) { _bxDeskSave(true); return; }
 if (e.target.closest('#bxDeskSaveSel')) { _bxDeskSave(false); return; }
 const send = e.target.closest('[data-bx-dsend]');
@@ -4983,6 +5310,14 @@ _bxBound = true;
 root.addEventListener('click', _bxPageClick);
 root.addEventListener('input', _bxPageInput);
 root.addEventListener('change', _bxPageChange);
+const aroot = document.getElementById('aisetView');
+if (aroot) {
+aroot.addEventListener('click', _bxPageClick);
+aroot.addEventListener('input', _bxPageInput);
+aroot.addEventListener('change', _bxPageChange);
+}
+const ga = document.getElementById('bxGoAiset');
+if (ga) ga.addEventListener('click', () => { if (typeof showView === 'function') showView('aiset'); });
 const desk = document.getElementById('bxDeskMask');
 if (desk) {
 desk.addEventListener('click', _bxDeskClick);

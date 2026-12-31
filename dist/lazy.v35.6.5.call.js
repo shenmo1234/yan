@@ -2203,69 +2203,91 @@ $('#vcEmoMask') && $('#vcEmoMask').addEventListener('click', e => { if (e.target
 document.querySelectorAll('#vcEmoTimeSw .vc-emo-tb').forEach(b => {
 b.addEventListener('click', () => _vcEmoTimeSet(b.getAttribute('data-vc-emo-time')));
 });
-$('#vcSyncLook') && $('#vcSyncLook').addEventListener('change', async e => {
+$('#vcBackBtn') && $('#vcBackBtn').addEventListener('click', () => { vcLeave(); });
+function _csShellBind() {
+const root = document.getElementById('callSetView');
+if (!root || root.__csBound) return;
+root.__csBound = true;
+root.addEventListener('change', async e => {
+const t = e.target;
+if (!t || !t.id) return;
+if (t.id === 'vcSyncLook') {
 data.videoCall = data.videoCall || { autoVoice: true, syncLook: true };
-data.videoCall.syncLook = !!e.target.checked;
+data.videoCall.syncLook = !!t.checked;
 _vcApplyLook();
 try { await flushSave(); } catch (e2) {}
-showToast(e.target.checked ? '视频里的气泡会跟聊天气泡 CSS 走' : '视频里用默认气泡：聊天页不受影响');
-});
-$('#vcAutoVoice') && $('#vcAutoVoice').addEventListener('change', async e => {
+showToast(t.checked ? '视频里的气泡会跟聊天气泡 CSS 走' : '视频里用默认气泡：聊天页不受影响');
+return;
+}
+if (t.id === 'vcAutoVoice') {
 data.videoCall = data.videoCall || { autoVoice: true };
-data.videoCall.autoVoice = !!e.target.checked;
+data.videoCall.autoVoice = !!t.checked;
 if (!data.videoCall.autoVoice) {
 _vcSpeakQ = []; _vcSpeaking = false; _vcSpeakHold = false;
 if (typeof mmStop === 'function') { try { mmStop(); } catch (e2) {} }
 }
 try { await flushSave(); } catch (e2) {}
-showToast(e.target.checked ? 'TA 的消息会自动念出来' : '已关闭自动播放：点气泡上的小喇叭再听');
-});
-$('#vcAutoTrans') && $('#vcAutoTrans').addEventListener('change', async e => {
+showToast(t.checked ? 'TA 的消息会自动念出来' : '已关闭自动播放：点气泡上的小喇叭再听');
+return;
+}
+if (t.id === 'vcAutoTrans') {
 data.videoCall = data.videoCall || {};
-data.videoCall.autoTrans = !!e.target.checked;
+data.videoCall.autoTrans = !!t.checked;
 _vcAsrSaid = false;
 try { await flushSave(); } catch (e2) {}
 _vcRestream();
-showToast(e.target.checked ? '已开启：用手机自带听写转成文字（免费）' : '已关闭：语音不再转文字，也不显示那些字');
-});
-$('#vcFillerProb') && $('#vcFillerProb').addEventListener('change', async e => {
-const raw = String(e.target.value || '').trim();
+showToast(t.checked ? '已开启：用手机自带听写转成文字（免费）' : '已关闭：语音不再转文字，也不显示那些字');
+return;
+}
+if (t.id === 'vcFillerProb') {
+const raw = String(t.value || '').trim();
 const v = (raw === '') ? 18 : Math.max(0, Math.min(100, Math.round(Number(raw))));
 const p = Number.isFinite(v) ? v : 18;
 data.videoCall = data.videoCall || { autoVoice: true, syncLook: true, fillerProb: 18 };
 data.videoCall.fillerProb = p;
-e.target.value = String(p);
+t.value = String(p);
 try { await flushSave(); } catch (e2) {}
 showToast(p > 0 ? ('TA 会先应一声的几率：' + p + '%') : '已关掉：TA 不再先应一声');
-});
-$('#vcBackBtn') && $('#vcBackBtn').addEventListener('click', () => { vcLeave(); });
-$('#vcHandsFree') && $('#vcHandsFree').addEventListener('change', e => { setVcHandsFree(!!e.target.checked); });
-$('#vcFootOn') && $('#vcFootOn').addEventListener('change', async e => {
+return;
+}
+if (t.id === 'vcHandsFree') { setVcHandsFree(!!t.checked); return; }
+if (t.id === 'vcFootOn') {
 data.videoCall = data.videoCall || {};
-data.videoCall.footOn = !!e.target.checked;
+data.videoCall.footOn = !!t.checked;
 try { await flushSave(); } catch (e2) {}
 if (_vc) {
 const s = $('#vcStream');
 if (s) s.innerHTML = '';
 _vc.lastId = 0; _vc.day = ''; _vc.stickPending = true;
 }
-showToast(e.target.checked ? '视频通话里显示气泡下方的注脚' : '视频通话里不显示气泡下方的注脚');
+showToast(t.checked ? '视频通话里显示气泡下方的注脚' : '视频通话里不显示气泡下方的注脚');
+return;
+}
+const exprKey = { vcExprEvery: 'exprEvery', vcExprHold: 'exprHold', vcExprOnConnect: 'exprOnConnect',
+vcExprOnMsg: 'exprOnMsg', vcExprOnReply: 'exprOnReply' }[t.id];
+if (exprKey) {
+const v = await _vcExprSet(exprKey, String(t.value || '').trim(), { quiet: true });
+t.value = String(v);
+}
 });
-document.querySelectorAll('#vcExprModes [data-vc-expr-mode]').forEach(b => {
-b.addEventListener('click', () => _vcExprSet('exprMode', b.getAttribute('data-vc-expr-mode')));
+root.addEventListener('click', e => {
+const m = e.target && e.target.closest ? e.target.closest('#vcExprModes [data-vc-expr-mode]') : null;
+if (m) { _vcExprSet('exprMode', m.getAttribute('data-vc-expr-mode')); return; }
+const r = e.target && e.target.closest ? e.target.closest('#vcExprRates [data-vc-expr-every]') : null;
+if (r) _vcExprSet('exprEvery', Number(r.getAttribute('data-vc-expr-every')));
 });
-document.querySelectorAll('#vcExprRates [data-vc-expr-every]').forEach(b => {
-b.addEventListener('click', () => _vcExprSet('exprEvery', Number(b.getAttribute('data-vc-expr-every'))));
-});
-[['vcExprEvery', 'exprEvery'], ['vcExprHold', 'exprHold'], ['vcExprOnConnect', 'exprOnConnect'],
-['vcExprOnMsg', 'exprOnMsg'], ['vcExprOnReply', 'exprOnReply']].forEach(([id, key]) => {
-const el = document.getElementById(id);
-if (!el) return;
-el.addEventListener('change', async e => {
-const v = await _vcExprSet(key, String(e.target.value || '').trim(), { quiet: true });
-e.target.value = String(v);
-});
-});
+}
+_csShellBind();
+try {
+if (typeof shellBind === 'function') shellBind('callSetView', _csShellBind);
+else {
+const m = window.__shellBinds = window.__shellBinds || {};
+const cur = m.callSetView;
+if (Array.isArray(cur)) { if (cur.indexOf(_csShellBind) < 0) cur.push(_csShellBind); }
+else if (typeof cur === 'function') { if (cur !== _csShellBind) m.callSetView = [cur, _csShellBind]; }
+else m.callSetView = [_csShellBind];
+}
+} catch (eCs) {}
 function _bindCallResumeHosts() {
 CALL_RESUME_HOSTS.forEach(sel => {
 const el = $(sel);
@@ -2277,14 +2299,16 @@ try { el.checked = _callResumeOn(); } catch (e2) {}
 }
 _bindCallResumeHosts();
 try {
-if (typeof shellBind === 'function') shellBind('settingsView', _bindCallResumeHosts);
-else {
+const _regCR = (sid) => {
+if (typeof shellBind === 'function') { shellBind(sid, _bindCallResumeHosts); return; }
 const m = window.__shellBinds = window.__shellBinds || {};
-const cur = m.settingsView;
+const cur = m[sid];
 if (Array.isArray(cur)) { if (cur.indexOf(_bindCallResumeHosts) < 0) cur.push(_bindCallResumeHosts); }
-else if (typeof cur === 'function') { if (cur !== _bindCallResumeHosts) m.settingsView = [cur, _bindCallResumeHosts]; }
-else m.settingsView = [_bindCallResumeHosts];
-}
+else if (typeof cur === 'function') { if (cur !== _bindCallResumeHosts) m[sid] = [cur, _bindCallResumeHosts]; }
+else m[sid] = [_bindCallResumeHosts];
+};
+_regCR('settingsView');
+_regCR('callSetView');
 } catch (e) {}
 $('#vcMicBtn') && $('#vcMicBtn').addEventListener('click', () => {
 if (_vcHandsFreeOn()) { setVcHandsFree(false); return; }

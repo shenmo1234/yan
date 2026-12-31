@@ -2404,20 +2404,34 @@ function openMomentsSettings() {
 const mask = $('#mmSetMask');
 if (!mask) return;
 _mmScope = (_mmFilter && _mmFilter !== 'all' && _mmFilter !== 'me' && _mmPeople().some(c => c && c.id === _mmFilter)) ? _mmFilter : 'default';
-document.querySelectorAll('#mmSetSheet .mm-set-group').forEach(g => {
-g.classList.remove('is-open');
-const h = g.querySelector('.mm-set-gt');
-if (h) h.setAttribute('aria-expanded', 'false');
-});
 const body = document.querySelector('#mmSetSheet .fs-sheet-body');
 if (body) body.scrollTop = 0;
 renderMomentsCover();
 renderMomentsSettings();
 mask.hidden = false;
+mmSetTabSet(_mmSetTab);
 }
 function closeMomentsSettings() {
 const mask = $('#mmSetMask');
 if (mask) mask.hidden = true;
+}
+var _mmSetTab = 'post';
+function mmSetTabSet(k) {
+const list = ['post', 'react', 'look'];
+const key = list.indexOf(k) >= 0 ? k : 'post';
+_mmSetTab = key;
+const tabs = document.getElementById('mmSetTabs');
+if (tabs) {
+Array.prototype.forEach.call(tabs.querySelectorAll('[data-mm-set]'), b => {
+const on = b.getAttribute('data-mm-set') === key;
+b.setAttribute('aria-selected', on ? 'true' : 'false');
+});
+}
+Array.prototype.forEach.call(document.querySelectorAll('#mmSetMask [data-mm-pane]'), p => {
+p.hidden = p.getAttribute('data-mm-pane') !== key;
+});
+const body = document.querySelector('#mmSetSheet .fs-sheet-body');
+if (body) body.scrollTop = 0;
 }
 function _mmBindShell() {
 const host = document.getElementById('momentsView');
@@ -2500,33 +2514,14 @@ _mmSetPostCats(cid, cur);
 renderMmPostCats();
 });
 }
-const jump = $('#mmSetJump');
-if (jump) jump.addEventListener('click', e => {
-const b = e.target.closest('[data-mm-jump]');
-if (!b) return;
-const g = $('#mmSet' + b.dataset.mmJump.toUpperCase());
-const body = document.querySelector('#mmSetSheet .fs-sheet-body');
-if (!g || !body) return;
-g.classList.add('is-open');
-const head = g.querySelector('.mm-set-gt');
-if (head) head.setAttribute('aria-expanded', 'true');
-requestAnimationFrame(() => {
-const top = g.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 48;
-body.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+const setTabs = $('#mmSetTabs');
+if (setTabs && setTabs.dataset.mmBound !== '1') {
+setTabs.dataset.mmBound = '1';
+setTabs.addEventListener('click', e => {
+const b = e.target.closest('[data-mm-set]');
+if (b) mmSetTabSet(b.dataset.mmSet);
 });
-});
-document.querySelectorAll('#mmSetSheet .mm-set-group').forEach(g => {
-const head = g.querySelector('.mm-set-gt');
-if (!head) return;
-const flip = () => {
-const open = g.classList.toggle('is-open');
-head.setAttribute('aria-expanded', open ? 'true' : 'false');
-};
-head.addEventListener('click', flip);
-head.addEventListener('keydown', ev => {
-if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(); }
-});
-});
+}
 const nameIn = $('#mmWallName');
 if (nameIn) nameIn.addEventListener('input', () => {
 _mmWallSet(nameIn.dataset.who || _mmScopeWho(), { name: nameIn.value.trim() });

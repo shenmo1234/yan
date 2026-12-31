@@ -586,7 +586,7 @@ return card ? { card, up: card.deck === 'lenormand' ? true : p.u !== false } : n
 }).filter(Boolean);
 const rows = cards.map((c, i) => ({
 pos: '第' + (i + 1) + '张',
-cn: c.card.cn, en: c.card.en, art: divineArtOf(c.card), art2x: divineArtHi(c.card), num: c.card.num,
+cn: c.card.cn, en: c.card.en, deck: c.card.deck, art: divineArtOf(c.card), art2x: divineArtHi(c.card), num: c.card.num,
 orient: c.card.deck === 'tarot' ? (c.up ? '正位' : '逆位') : '', rev: c.card.deck === 'tarot' && !c.up,
 lines: _dvLinesOf(c.card, c.up),
 }));
@@ -1104,18 +1104,18 @@ function _dvDrawnCardHTML(p, fresh) {
 const card = divineCard(p.k);
 if (!card) return '';
 const rev = card.deck === 'tarot' && p.u === false;
-return `<div class="dv-drawn-card${rev ? ' rev' : ''}${fresh ? ' fresh' : ''}"><img src="${divineArtOf(card)}" alt="${escapeHTML(card.cn)}" decoding="async" onerror="divineArtFail(this,'.dv-drawn-card')"><span class="dv-tile-fb" onclick="divineArtReload(this.parentElement)">牌面图没带上</span><b>${escapeHTML(card.cn)}</b>${rev ? '<small>逆位</small>' : ''}</div>`;
+return `<div class="dv-drawn-card${rev ? ' rev' : ''}${fresh ? ' fresh' : ''}"${card.deck === 'tarot' ? ' data-deck="tarot"' : ''}><img src="${divineArtOf(card)}" alt="${escapeHTML(card.cn)}" decoding="async" onerror="divineArtFail(this,'.dv-drawn-card')"><span class="dv-tile-fb" onclick="divineArtReload(this.parentElement)">牌面图没带上</span><b>${escapeHTML(card.cn)}</b>${rev ? '<small>逆位</small>' : ''}</div>`;
 }
 function _dvTileHTML(r, i, n) {
 const sz = n === 1 ? '210px' : (n === 2 ? '220px' : '33vw');
 const set = r.art2x ? ` srcset="${r.art} 320w, ${r.art2x} 640w" sizes="${sz}"` : '';
-return `<div class="dv-tile${r.rev ? ' rev' : ''}"><img data-src="${r.art}"${set} data-lazy-img="true" alt="${escapeHTML(r.cn)}" decoding="async" onerror="divineArtFail(this,'.dv-tile')"><span class="dv-tile-fb" onclick="divineArtReload(this.parentElement)">牌面图没带上</span><b><i class="dv-tile-no">${i + 1}</i>${escapeHTML(r.cn)}</b><small>${r.orient ? escapeHTML(r.orient) : '第 ' + r.num + ' 张'}</small></div>`;
+return `<div class="dv-tile${r.rev ? ' rev' : ''}"${r.deck === 'tarot' ? ' data-deck="tarot"' : ''}><img data-src="${r.art}"${set} data-lazy-img="true" alt="${escapeHTML(r.cn)}" decoding="async" onerror="divineArtFail(this,'.dv-tile')"><span class="dv-tile-fb" onclick="divineArtReload(this.parentElement)">牌面图没带上</span><b><i class="dv-tile-no">${i + 1}</i>${escapeHTML(r.cn)}</b><small>${r.orient ? escapeHTML(r.orient) : '第 ' + r.num + ' 张'}</small></div>`;
 }
 function _dvItemHTML(rec) {
 const rd = dvReading(rec);
 if (!rd.rows.length) return _dvBadItemHTML(rec);
 const thumbs = rd.rows.slice(0, 5).map(r =>
-`<img data-src="${r.art}" alt="" data-lazy-img="true" decoding="async"${r.rev ? ' class="rev"' : ''} onerror="divineArtFail(this,null,'display')">`).join('') +
+`<img data-src="${r.art}" alt="" data-lazy-img="true" decoding="async"${r.rev ? ' class="rev"' : ''}${r.deck === 'tarot' ? ' data-deck="tarot"' : ''} onerror="divineArtFail(this,null,'display')">`).join('') +
 (rd.rows.length > 5 ? `<i class="dv-thumbs-more">+${rd.rows.length - 5}</i>` : '');
 const qcls = rec.q ? '' : ' none';
 const qtx = rec.q ? escapeHTML(rec.q) : '（没写要问的事）';
@@ -1569,7 +1569,7 @@ const rd = dvReading(dv);
 const mine = m.from === 'me';
 const synth = rd.tail.filter(t => t.head === 'TA 在表达什么')[0];
 const says = synth ? _dvSayOf(synth.items) : [];
-const thumbs = rd.rows.map(r => `<img data-src="${r.art}" alt="${escapeHTML(r.cn)}" data-lazy-img="true" decoding="async"${r.rev ? ' class="rev"' : ''} onerror="divineArtFail(this)">`).join('');
+const thumbs = rd.rows.map(r => `<img data-src="${r.art}" alt="${escapeHTML(r.cn)}" data-lazy-img="true" decoding="async"${r.rev ? ' class="rev"' : ''}${r.deck === 'tarot' ? ' data-deck="tarot"' : ''} onerror="divineArtFail(this)">`).join('');
 const qtx = dv.q ? escapeHTML(String(dv.q)) : '';
 const nCards = rd.rows.length || 1;
 let cardW = Math.max(168, nCards * 48 + (nCards - 1) * 6 + 32);
@@ -2001,7 +2001,7 @@ return out.join('');
 function _dxArtHTML(c, cls) {
 const hi = cls === 'dx-hero-art' ? divineArtHi(c) : '';
 const set = hi ? ` srcset="${divineArtOf(c)} 320w, ${hi} 640w" sizes="230px"` : '';
-return `<span class="${cls}"><img data-src="${divineArtOf(c)}"${set} data-lazy-img="true" alt="${escapeHTML(c.cn)}" decoding="async" onerror="divineArtFail(this,'.${cls}')"><i class="dx-art-fb" onclick="divineArtReload(this.parentElement)">牌面图没带上</i></span>`;
+return `<span class="${cls}"${c.deck === 'tarot' ? ' data-deck="tarot"' : ''}><img data-src="${divineArtOf(c)}"${set} data-lazy-img="true" alt="${escapeHTML(c.cn)}" decoding="async" onerror="divineArtFail(this,'.${cls}')"><i class="dx-art-fb" onclick="divineArtReload(this.parentElement)">牌面图没带上</i></span>`;
 }
 function _dxItemHTML(c) {
 return `<button type="button" class="dx-item" data-dx-open="${divineKeyOf(c)}">` +

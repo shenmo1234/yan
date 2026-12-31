@@ -4,12 +4,20 @@ var UPDATE_NOTES = [
 date: '2026-12-31',
 label: '12.31',
 title: '照常更新',
-kicker: '流畅模式、兼容性与多项修复',
+kicker: '停更延期到 1.15，流畅模式、主页小组件与多项修复',
 body: `
+      <p class="upd-note"><b>停更延期</b></p>
+      <ol class="upd-ol">
+        <li class="upd-warn"><b>停更延期到 1.15</b>：言字卡停更延期，定在 1.15，和序字卡、yanio 一起统一停更，停更即完结。</li>
+        <li class="upd-warn"><b>停更前还在修</b>：停更前还在根据不同设备修 bug，停更后就不管了。万一有可能偷偷更新，但也是按作者自己手机做适配；不适配就换浏览器，或者自己按手机做适配。</li>
+        <li class="upd-warn"><b>设备情况</b>：iOS 不清楚，可能和 mochi 一样不能用；正常安卓不会卡。</li>
+      </ol>
       <p class="upd-note"><b>流畅模式与加载</b></p>
       <ol class="upd-ol">
-        <li data-cat="new"><b>新增流畅模式</b>：在「设置 → 外观 → 流畅模式」里可以开关，出厂已开启。开启后首页与聊天页关闭毛玻璃、背景模糊、大部分动画与投影，顶栏底栏也不再实时模糊，旧手机和旧 iPhone 拖动、切页更轻快；功能与数据不受影响，想恢复完整玻璃与动效可以随时关掉。自己亲手开启的气泡毛玻璃仍会保留。</li>
+        <li data-cat="new"><b>新增流畅模式</b>：在「设置 → 外观 → 流畅模式」里可以开关，出厂已开启。开启后全站关闭毛玻璃、背景模糊、大部分动画与投影，纸张噪点和长列表的大投影也一并去掉，顶栏底栏也不再实时模糊；翻页保留跟手滑动，但不再做整页横滑动画，闲时后台预热也更克制。旧手机和旧 iPhone 拖动、切页更轻快；功能与数据不受影响，想恢复完整玻璃与动效可以随时关掉。自己亲手开启的气泡毛玻璃仍会保留。</li>
         <li data-cat="improve"><b>现代机型加载更轻</b>：只有旧浏览器才需要的兼容样式单独拆出，现代手机和电脑打开不再多下载、多解析这一份；旧内核需要的颜色、圆角、高度等回退样式也一并补齐。</li>
+        <li data-cat="improve"><b>用着更省内存</b>：往期更新公告折起时不再把正文全部铺开，点开哪条才加载哪条；离开系统预设页会释放聊天情绪词表；通话设置改为进入页面才加载，首屏更轻。</li>
+        <li data-cat="fix"><b>聊天操作更跟手</b>：发消息时气泡先显示再保存，撤回、点签、编辑消息等操作不再先等保存；大存档保存更快，弹出提示时也不会再让整页卡一下。</li>
       </ol>
       <p class="upd-note"><b>旧手机与多机型兼容</b></p>
       <ol class="upd-ol">
@@ -44,7 +52,27 @@ body: `
         <li data-cat="fix"><b>比分对战能看到对方局面</b>：2048、合成、星星、连连看的对战行下方会画出对方的实时盘面、合成罐、关卡和连对进度，对方每拍的操作都看得见。</li>
         <li data-cat="improve"><b>设备体检更好用</b>：屏幕信息里新增设备体检摘要（系统与浏览器能力、最近页面错误），并多一枚「复制设备体检」按钮，报修时一键复制即可。</li>
       </ol>
-      <p class="upd-tail">本次新增流畅模式，修复旧安卓与旧 Safari 兼容、iPhone 键盘遮挡与滑动白屏、壁纸铺全站、聊天键盘让位、字卡称呼改写，并补上主动小签分组、自制贴纸与自由摆放、朋友圈图片版式与年份折叠、纪念日多选联系人和比分对战对方盘面。</p>
+      <p class="upd-note"><b>主页与设置</b></p>
+      <ol class="upd-ol">
+        <li data-cat="new"><b>主页小组件自由搭配</b>：在「外观 → 界面 → 主页小组件」里可以自由增删、排序主页卡片；除原来的连接留言、未拆的信、情侣空间、情侣小窝和 TA 最近的足迹外，还可添加「在一起的日子」以及字卡库、世界感知、音乐、信箱、日历、朋友圈、纪念日、聊天统计八枚功能入口；主页右下角新增一枚滑杆钮，点开可以边看主页边调，改一下立刻生效；出厂保持原来的五张卡不变。</li>
+        <li data-cat="improve"><b>聊天设置更好找</b>：顶部新增搜索，输入「字号」「撤回」「背景图」等词直接跳到对应设置；回话与通话两档顶部补上当前生效的摘要；全站共用的聊天版式、气泡尺寸、按钮与颜色四张卡收进「我的」一档；改过的设置卡片会标「已改」，展开可以只恢复这一张卡的默认。</li>
+        <li data-cat="improve"><b>信箱设置整屏分类</b>：信箱设置改为整屏，按「信件内容／主动写信／回你的信／夹的图」四档分类，一屏只调一类；一封信的默认字卡张数改为最少 10、最多 30，之前还停在旧默认 20／50／100 的会同步改过来。</li>
+        <li data-cat="improve"><b>朋友圈设置整屏分类</b>：朋友圈设置改为整屏，按「TA 发圈／TA 回应你／提醒与外观」三档分类，不用再一节节翻找。</li>
+      </ol>
+      <p class="upd-note"><b>聊天、小窝与占卜</b></p>
+      <ol class="upd-ol">
+        <li data-cat="fix"><b>撤回消息「查看」多图恢复原样</b>：撤回多张表情包后点「查看」，恢复成两列排列（三张上二下一居中），不再变成一行一张。</li>
+        <li data-cat="fix"><b>聊天图片完整显示</b>：聊天里的图片不再被裁成 220 方框，按原图比例完整显示；多图和撤回后的查看也不再裁切。</li>
+        <li data-cat="fix"><b>帮写草稿关闭钮</b>：帮写草稿面板右上角 × 的焦点框改为圆形，不再套一圈深色直角方框。</li>
+        <li data-cat="improve"><b>情侣小窝进门不再空墙</b>：小窝八间房的插画会在进站后空闲时提前加载好，点进小窝或换房不再临时等图。</li>
+        <li data-cat="fix"><b>占卜页脚与牌面</b>：占卜页边缘的「AI 解读 · 设定」和说明收回页边，不再飞出屏幕，抽牌时也不会再压住牌桌；塔罗牌面按原图比例完整显示，上下不再被裁一截。</li>
+      </ol>
+      <p class="upd-note"><b>声音与音乐</b></p>
+      <ol class="upd-ol">
+        <li data-cat="improve"><b>触点音与纸牌音更响</b>：触点音默认音量由 70% 提到 100%（开关仍出厂关闭），纸牌洗牌、翻牌、盖章以及游戏音效的默认音量也一并提高，不用把手机开很大声才听得到；自己拖过的音量不受影响。</li>
+        <li data-cat="fix"><b>音乐搜索页</b>：搜索框右侧的「搜索」按钮不再多出三边边线，搜索结果里的曲目分隔线也恢复显示。</li>
+      </ol>
+      <p class="upd-tail">本次新增流畅模式与主页小组件自由搭配，聊天、信箱和朋友圈设置改版更好找，并修复旧安卓与旧 Safari 兼容、iPhone 键盘遮挡与滑动白屏、壁纸铺全站、聊天图片裁切、占卜页脚与牌面、触点音与游戏音效等问题。另外，言字卡停更延期到 1.15，和序字卡、yanio 一起统一停更，停更即完结。</p>
     `
 },
 {
@@ -690,10 +718,11 @@ date: '2026-11-30',
 label: '11.30',
 title: '言字卡永久停更公告',
 mustRead: true,
-dailyUntil: '2026-12-31',
+dailyUntil: '2027-01-15',
 body: `
       <ol class="upd-ol upd-plain">
-        <li class="upd-warn"><b>通知</b>：言字卡 12 月底准备永久停更，解散报修群，所以自己设备有兼容问题、bug 之类的快报，过了时间不再帮修个人设备问题。（其实是 11 月 27 日做的决定，晚上没发公告）</li>
+        <li class="upd-warn"><b>延期说明</b>：言字卡停更延期，定在 1.15，和序字卡、yanio 一起统一停更，停更即完结。停更前还在根据不同设备修 bug，停更后就不管了；万一有可能偷偷更新，但也是按作者自己手机做适配，不适配就换浏览器，或者自己按手机做适配。iOS 不清楚，可能和 mochi 一样不能用；正常安卓不会卡。</li>
+        <li class="upd-warn"><b>通知</b>：言字卡原定 12 月底永久停更（现已延期到 1.15），解散报修群，所以自己设备有兼容问题、bug 之类的快报，过了时间不再帮修个人设备问题。（其实是 11 月 27 日做的决定，晚上没发公告）</li>
         <li class="upd-warn"><b>解释一下</b>：有些问题不是网站本身的硬性 bug，而是不同设备上的兼容问题。作者是按自己的设备做的，有问题我自己用手机能发现、也能测有没有修好，所以我这边使用是正常的。但其他人的设备我没有，无法知道你们设备上具体是什么问题、是否修好，所以只能靠你们自己报修和测试。</li>
         <li data-cat="fix">停更之前，这条公告每天会再提醒一次，免得有人没看到；当天点过「知道了」就不再弹。</li>
         <li data-cat="new">因为做新字卡，对旧字卡就没兴趣了，也没那么多时间，新的优化可能会放新网站里。这个字卡是一个简单的字卡，没什么好做的，也是一段时间没有更新功能了。</li>
@@ -2421,7 +2450,7 @@ const must = !!(u && u.mustRead);
 const mustLocked = must && !_updReadDone();
 const open = mustLocked || latest;
 const bodyId = (idp || 'updBd') + idx;
-return `<article class="upd-card${open ? ' is-open' : ''}${must ? ' is-must' : ''}${latest ? ' is-latest' : ''}" data-upd-card>
+return `<article class="upd-card${open ? ' is-open' : ''}${must ? ' is-must' : ''}${latest ? ' is-latest' : ''}" data-upd-card data-upd-idx="${idx}">
     <button type="button" class="upd-hd" data-upd-toggle aria-expanded="${open ? 'true' : 'false'}" aria-controls="${bodyId}">
       <span class="upd-when"><b>${escapeHTML(when.md)}</b><small>${escapeHTML(when.year)}</small>${lenText ? `<i class="upd-len">${lenText}</i>` : ''}${stats.text ? `<i class="upd-cnt">${escapeHTML(stats.text)}</i>` : ''}${verText ? `<i class="upd-ver">${escapeHTML(verText)}</i>` : ''}</span>
       <span class="upd-tx">
@@ -2430,8 +2459,24 @@ return `<article class="upd-card${open ? ' is-open' : ''}${must ? ' is-must' : '
       </span>
       <span class="upd-ar" aria-hidden="true"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5 6.5 7l-5 5.5"/></svg></span>
     </button>
-    <div class="upd-bd" id="${bodyId}"${open ? '' : ' hidden'}>${(u && u.body) || ''}</div>
+    <div class="upd-bd" id="${bodyId}"${open ? '' : ' hidden'}${open ? '' : ' data-upd-lazy="1"'}>${open ? ((u && u.body) || '') : ''}</div>
   </article>`;
+}
+function _updHydrateBd(card, bd) {
+if (!bd || bd.dataset.updLazy !== '1') return false;
+const idx = card ? Number(card.dataset.updIdx) : NaN;
+const list = _updSorted();
+const note = (isFinite(idx) && list[idx]) || null;
+delete bd.dataset.updLazy;
+if (!note || !note.body) return false;
+bd.innerHTML = String(note.body);
+_updSplitSections(bd);
+_updCatInit(bd);
+return true;
+}
+function updReleaseList() {
+const box = document.getElementById('updList');
+if (box && box.firstChild) box.innerHTML = '';
 }
 function _updListHTML(list, idp) {
 const parts = [];
@@ -2614,6 +2659,7 @@ function _updSections(box) {
 if (!box || !box.querySelectorAll) return;
 const bds = box.querySelectorAll('.upd-bd');
 for (let i = 0; i < bds.length; i++) {
+if (bds[i].dataset.updLazy === '1') continue;
 _updSplitSections(bds[i]);
 _updCatInit(bds[i]);
 }
@@ -2894,6 +2940,7 @@ const bd = card && card.querySelector('.upd-bd');
 if (!bd) return;
 if (card.classList.contains('is-must') && !_updReadDone()) return;
 const open = !card.classList.contains('is-open');
+if (open) _updHydrateBd(card, bd);
 card.classList.toggle('is-open', open);
 btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 bd.hidden = !open;

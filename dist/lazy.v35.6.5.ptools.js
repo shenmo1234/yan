@@ -1252,7 +1252,8 @@ if (_gs.readFail) out.push('读闸: ' + _gs.readFail + (_gs.readDetail ? ' · ' 
 try {
 const lt = (window.__ltStat && window.__ltStat.recent) ? window.__ltStat.recent : null;
 out.push('长任务(近 2 分钟): ' + (lt ? (lt.n + ' 次 · 最长 ' + lt.max + 'ms'
-+ (lt.maxTag ? '（' + lt.maxTag + '）' : '') + ' · 最近 ' + lt.last + 'ms') : '未采到（?moperf=off 或旧产物）'));
++ (lt.maxTag ? '（' + lt.maxTag + '）' : '') + ' · 最近 ' + lt.last + 'ms'
++ (lt.self ? ' · 自计时 ' + lt.self + ' 次（本机无 longtask 条目，同步热路径自量）' : '')) : '未采到（?moperf=off 或旧产物）'));
 if (lt && lt.rows && lt.rows.length) {
 out.push('  最近几发: ' + lt.rows.map(r => r.d + 'ms' + (r.tag ? '·' + r.tag : '')).join(' / '));
 }
@@ -2545,7 +2546,7 @@ go: { view: 'screen', label: '去屏幕信息看全文' } }
 ] },
 { sec: 'AI 接口通不通', rows: [
 { id: 'bxconf', k: '配置齐不齐', run: _ckBxConf,
-go: { view: 'bangxie', label: '去填那一页' } },
+go: { view: 'aiset', label: '去填那一页' } },
 { id: 'bxconn', k: '能不能连通 ∶ Key 认不认', cost: '只读模型名单', run: _ckBxConn },
 { id: 'bxgate', k: '两道总闸各开着没有', run: _ckBxGate,
 go: { view: 'bangxie', label: '去那两枚开关' } },
@@ -2572,7 +2573,7 @@ const head = '使用帮写字卡' + (c.on ? '开着' : '关着（不自动帮写
 + ' ∶ 地址' + (api.base ? '填了' : '没填')
 + ' ∶ Key' + (String(api.key || '').trim() ? '填了' : '没填（本地 Ollama 可以不填）')
 + ' ∶ 模型' + (api.model ? '是 ' + api.model : '没填');
-if (miss.length) return _ckR('bad', head, '。缺 ' + miss.join('与') + '：去「更多 → 帮写字卡 → 接口」补上');
+if (miss.length) return _ckR('bad', head, '。缺 ' + miss.join('与') + '：去「更多 → 设置与 AI → AI 接口」补上');
 return _ckR('ok', head);
 }
 async function _ckBxConn() {

@@ -931,7 +931,25 @@ const p = i => Math.round(A[i] * t + B[i] * (1 - t)).toString(16);
 return '#' + [0, 1, 2].map(i => { const s = p(i); return s.length < 2 ? '0' + s : s; }).join('');
 }
 function _sxAlpha(hex, a) { const p = _sxBytes(hex); return 'rgba(' + p.join(',') + ',' + a + ')'; }
-function _sxSetVar(k, v) { try { document.body.style.setProperty(k, v); } catch (e) {} }
+var _sxVarStyle = null;
+var _sxVarMap = {};
+function _sxVarFlush() {
+try {
+var fine = [], cst = [];
+for (var k in _sxVarMap) {
+(SX_FINE_BODY_VARS.indexOf(k) >= 0 ? fine : cst).push(k + ':' + _sxVarMap[k]);
+}
+if (!_sxVarStyle || !_sxVarStyle.isConnected) {
+_sxVarStyle = document.createElement('style');
+_sxVarStyle.id = 'sxVarStyle';
+(document.head || document.documentElement).appendChild(_sxVarStyle);
+}
+_sxVarStyle.textContent =
+(fine.length ? 'html body{' + fine.join(';') + '}' : '') +
+(cst.length ? 'html body[data-sx-theme="custom"]{' + cst.join(';') + '}' : '');
+} catch (e) {}
+}
+function _sxSetVar(k, v) { _sxVarMap[k] = v; _sxVarFlush(); }
 function _sxCustomColors() {
 const cid = (typeof sxCid === 'function') ? sxCid() : '';
 const b = cid ? sxBook(cid, true) : null;
@@ -961,7 +979,7 @@ _sxSetVar('--sx-hair', _sxAlpha(ink, .10));
 _sxSetVar('--sx-well', _sxAlpha(ink, .045));
 _sxSetVar('--sx-paper', c.bg);
 }
-function _sxClearCustom() { if (document.body) SX_CST_VARS.forEach(k => { try { document.body.style.removeProperty(k); } catch (e) {} }); }
+function _sxClearCustom() { SX_CST_VARS.forEach(k => { delete _sxVarMap[k]; }); _sxVarFlush(); }
 function _sxCstPaintRow() {
 const cid = sxCid();
 const b = cid ? sxBook(cid, true) : null;
@@ -1146,19 +1164,21 @@ function _sxApplyFine() {
 const b = document.body;
 if (!b) return;
 SX_FINE_BODY_ATTRS.forEach(a => { try { b.removeAttribute(a); } catch (e) {} });
-SX_FINE_BODY_VARS.forEach(k => { try { b.style.removeProperty(k); } catch (e) {} });
+SX_FINE_BODY_VARS.forEach(k => { delete _sxVarMap[k]; });
 const f = _sxFineRaw();
-if (f.bw != null) { b.setAttribute('data-sx-fine-bw', '1'); b.style.setProperty('--sx-bw', f.bw + '%'); }
-if (f.fs != null) { b.setAttribute('data-sx-fine-fs', '1'); b.style.setProperty('--sx-fsk', String(f.fs / 100)); }
-if (f.lh != null) { b.setAttribute('data-sx-fine-lh', '1'); b.style.setProperty('--sx-lhk', String(f.lh / 100)); }
-if (f.pad != null) { b.setAttribute('data-sx-fine-pad', '1'); b.style.setProperty('--sx-pk', String(f.pad / 100)); }
+if (f.bw != null) { b.setAttribute('data-sx-fine-bw', '1'); _sxSetVar('--sx-bw', f.bw + '%'); }
+if (f.fs != null) { b.setAttribute('data-sx-fine-fs', '1'); _sxSetVar('--sx-fsk', String(f.fs / 100)); }
+if (f.lh != null) { b.setAttribute('data-sx-fine-lh', '1'); _sxSetVar('--sx-lhk', String(f.lh / 100)); }
+if (f.pad != null) { b.setAttribute('data-sx-fine-pad', '1'); _sxSetVar('--sx-pk', String(f.pad / 100)); }
 if (f.shadow) b.setAttribute('data-sx-fine-shadow', f.shadow);
+_sxVarFlush();
 }
 function _sxClearFine() {
 const b = document.body;
 if (!b) return;
 SX_FINE_BODY_ATTRS.forEach(a => { try { b.removeAttribute(a); } catch (e) {} });
-SX_FINE_BODY_VARS.forEach(k => { try { b.style.removeProperty(k); } catch (e) {} });
+SX_FINE_BODY_VARS.forEach(k => { delete _sxVarMap[k]; });
+_sxVarFlush();
 }
 function _sxFinePaint() {
 const f = _sxFineRaw();
