@@ -1453,6 +1453,9 @@ async function _vcPlayOne(url, btn) {
 if (typeof imkResolveTok === 'function' && String(url || '').indexOf('imk:') === 0) {
 try { const real = await imkResolveTok(url); if (real) url = real; } catch (e0) {}
 }
+if (typeof mmIsRef === 'function' && mmIsRef(url) && typeof mmVoiceURL === 'function') {
+try { const real = await mmVoiceURL(url); if (real) url = real; } catch (e0b) {}
+}
 let wake = null;
 const fin = new Promise(res => { wake = res; });
 _vcSkipNow = () => { if (wake) { const f = wake; wake = null; try { f(); } catch (e) {} } };

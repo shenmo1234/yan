@@ -1439,7 +1439,7 @@ var XN_FREE_FALLBACK = { page: '#fcfcfc', cardBg: '#ffffff', cardLine: '#e6e6ea'
 var XN_FREE_FONTS = {
 song: '"Songti SC","SimSun",serif',
 kai: '"Kaiti SC","KaiTi",STKaiti,serif',
-mono: 'ui-monospace,"SF Mono",Consolas,Menlo,monospace'
+mono: 'ui-monospace,"SF Mono",Consolas,Menlo,var(--font-emoji),monospace'
 };
 function _xnFreeHex(v) {
 return (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) ? v.toLowerCase() : '';

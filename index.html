@@ -147,9 +147,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.6.7.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.6.7.js" fetchpriority="high"></script>
-  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.6.7.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v35.7.5.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.7.5.js" fetchpriority="high"></script>
+  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.7.5.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -439,7 +439,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.6.7.css','dist/app.v35.6.7.js'];
+      var BOOT_FILES = ['dist/app.v35.7.5.css','dist/app.v35.7.5.js'];
 
 
 
@@ -3173,6 +3173,14 @@
         </div>
 
          
+        <div class="setting-card fold flat" data-tab="desk">
+          <div class="fold-bd">
+            <div class="ap-row"><span>切换动画</span><div class="contact-chip-row" style="margin:0" data-ap-set="pageAnim"><button type="button" class="contact-chip" data-v="on">开</button><button type="button" class="contact-chip" data-v="off">关</button></div>
+            <p class="night-now-sub">关闭后切页不再播放淡入、滑动等过渡动画，新旧页面直接替换（多机型上切页瞬间的两页叠影、内容闪动会一并消失）；弹层、手势翻页等其它动效不受影响。</p></div>
+          </div>
+        </div>
+
+         
         <div class="setting-card ap-resetline" data-tab="desk">
           <span class="ap-reset-tx">恢复默认外观<small>把这一页改过的全站美化交回出厂（冷白）：主色 · 画布色 · 卡片通透 · 壁纸调法 · 栏面。每位 TA 自己的聊天气泡样式不在这管</small></span>
           <button type="button" class="ap-btn sm" id="apResetGlobal">恢复默认</button>
@@ -3924,6 +3932,9 @@
             </button>
             <label>最短回复（秒）<input type="text" id="rsMin" min="1" max="3600" inputmode="numeric"></label>
             <label>最长回复（秒）<input type="text" id="rsMax" min="1" max="3600" inputmode="numeric"></label>
+             
+            <label>TA 回话前顶栏那行字<input type="text" id="pendText" maxlength="60" placeholder="留空＝他正在想怎么回你"></label>
+            <p class="data-note" style="font-size:11px;color:var(--muted);margin:2px 0 8px">等待 TA 回话时，聊天页顶栏显示的那句小字。留空＝「他正在想怎么回你」；句子里写「TA」或「他」，会跟着这一位的称呼（他／她／TA）自动换字。</p>
             <div class="setting-subhead">一次回话几条</div>
              
             <label id="replyMinLab" class="mate-stp-row" for="replyMin">最少回复条数<button type="button" class="stp-min" data-stp="replyMin" data-d="-1" aria-label="少一条">−</button><input type="text" id="replyMin" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="replyMin" data-d="1" aria-label="多一条">+</button></label>
@@ -5250,7 +5261,7 @@
         </span>
       </div>
        
-      <div class="lay-row">
+      <div class="lay-row" id="wideRatioRow">
         <span class="lay-row-t">两栏比例</span>
         <span class="fchips" id="wideRatioChips">
           <button type="button" class="fchip" data-wide-ratio="half" aria-pressed="false">对半</button>
@@ -5258,7 +5269,7 @@
           <button type="button" class="fchip" data-wide-ratio="wide" aria-pressed="false">左宽右窄</button>
         </span>
       </div>
-      <p class="fs-sheet-note">两栏比例只在<b>宽屏（≥740）</b>生效——手机上整条分隔不出现，那是单栏。拖分隔线也能调，松手记住；想一步到位就点上面三档（对半／左窄右宽／左宽右窄）。</p>
+      <p class="fs-sheet-note" id="wideRatioNote">两栏比例只在<b>宽屏（≥740）</b>生效——手机上整条分隔不出现，那是单栏。拖分隔线也能调，松手记住；想一步到位就点上面三档（对半／左窄右宽／左宽右窄）。</p>
       <p class="fs-sheet-note" id="safeTopNote">屏幕最上面那条状态栏／刘海让出的位置，每一页头顶都吃它。默认「自动」＝听设备报的数。<b>顶栏上面多出一条空白、名字被顶下去</b>＝改「收窄」；<b>名字被状态栏压住、或状态栏那一带被顶栏盖住</b>（鸿蒙／QQ 浏览器这类内核报的 env() 是 0，但页面其实铺到了状态栏底下）＝改「加高」（补 28px，仍不够就再点一次「自动」换台设备试）。这一格只管手上这一台设备，不跟着备份走。</p>
       <div class="lay-sec" data-lay-sec-body="tabbar">
          

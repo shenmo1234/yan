@@ -52,15 +52,45 @@ if (q && opts.length >= TAQ_MIN_OPTS) out.push({ q, opts });
 });
 return out;
 }
-function _taAskPick(cid) {
+function _taAskPick(cid, avoid) {
 const pool = _taAskPool(cid);
-return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+if (!pool.length) return null;
+let list = pool;
+if (avoid && avoid.length) {
+const set = (typeof Set === 'function') ? new Set(avoid) : null;
+const rest = pool.filter(p => set ? !set.has(p.q) : avoid.indexOf(p.q) < 0);
+if (!rest.length) return null;
+list = rest;
+}
+return list[Math.floor(Math.random() * list.length)];
 }
 var _TAQ_ICO_ASK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.6 8.6 0 0 1-3.8-.9L3 21l2-5.5a8.3 8.3 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8 .9c0 1.6-2.4 1.9-2.4 3.3"/><path d="M12 16.4h.01"/></svg>';
 var _TAQ_ICO_SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-7-7 16-2.2-6.8z"/></svg>';
 var _taqEdit = null;
 var _taqTab = 'preset';
 function _taqTabReset() { _taqTab = 'preset'; }
+var TAQ_TARGET_KEY = 'ordinal-taq-target';
+var _taqTarget = (function () { try { return localStorage.getItem(TAQ_TARGET_KEY) || 'all'; } catch (e) { return 'all'; } })();
+function _taqSingles() { return (data.contacts || []).filter(c => c && c.kind !== 'group'); }
+function _taqTargetId() {
+const list = _taqSingles();
+const cur = String(_taqTarget || 'all');
+return (cur !== 'all' && list.some(c => c.id === cur)) ? cur : 'all';
+}
+function _taqTargetSet(v) {
+_taqTarget = (v && v !== 'all' && _taqSingles().some(c => c.id === v)) ? String(v) : 'all';
+try { localStorage.setItem(TAQ_TARGET_KEY, _taqTarget); } catch (e) {}
+}
+function _taqTargetContact() {
+const list = _taqSingles();
+if (!list.length) return null;
+const id = _taqTargetId();
+if (id !== 'all') return list.find(c => c.id === id) || null;
+const ok = list.filter(c => !(typeof _cjAskWaiting === 'function' && _cjAskWaiting(c.id))
+&& (typeof _taAskPool === 'function' ? _taAskPool(c.id).length > 0 : true));
+const pool = ok.length ? ok : list;
+return pool[Math.floor(Math.random() * pool.length)];
+}
 var _TAQ_SCOPE_LABEL = { public: '公用', own: '专属' };
 function _taqOwnerName(cid) {
 const c = (data.contacts || []).find(x => x.id === cid);
@@ -82,6 +112,10 @@ const prob = (typeof taAskProbOf === 'function') ? taAskProbOf() : 10;
 const pubN = own.filter(c => c && c.scope !== 'own').length;
 const lockAll = !!(g && g.off);
 const tab = _taqTab === 'own' ? 'own' : 'preset';
+const singles = _taqSingles();
+const tgt = _taqTargetId();
+const whoChips = `<button type="button" class="av-chip cj-ow${tgt === 'all' ? ' on' : ''}" data-taq-target="all"><span class="av-chip-name">全部联系人 · 随机</span></button>`
++ singles.map(c => `<button type="button" class="av-chip cj-ow${tgt === c.id ? ' on' : ''}" data-taq-target="${escapeHTML(c.id)}"><span class="av-chip-name">${escapeHTML(fixedNameOf(c) || 'TA')}</span></button>`).join('');
 let h = `<div class="taq-hero${on ? '' : ' off'}">
       <button type="button" class="taq-master" data-taq-master="1" aria-pressed="${on ? 'true' : 'false'}">
         <span class="taq-hero-ico" aria-hidden="true">${_TAQ_ICO_ASK}</span>
@@ -96,6 +130,10 @@ let h = `<div class="taq-hero${on ? '' : ' off'}">
           <button type="button" class="taq-pstep" data-taq-pstep="1" aria-label="多一点">+</button>
           <span class="taq-ppct">%</span>
         </span>
+      </div>
+      <div class="taq-who">
+        <div class="taq-who-h"><b>问谁</b><small>只管下面「现在问一次」；自动问仍按每位 TA 自己的时间走</small></div>
+        <div class="av-owners taq-targets" id="taqTargets" role="group" aria-label="现在问一次发给谁">${whoChips}</div>
       </div>
       <button type="button" class="taq-now" data-taq-now="1">${_TAQ_ICO_SEND}<span>让 TA 现在问一次</span></button>
     </div>`;
@@ -272,9 +310,16 @@ _taqDelete(id);
 }
 function _taqAskNow() {
 if (data.taAskOn === false) { showToast('先打开上面那个开关'); return; }
-const cid = (typeof mainChatId === 'function') ? mainChatId() : '';
+const singles = _taqSingles();
+if (!singles.length) { showToast('先去首页加一个 TA'); return; }
+const all = _taqTargetId() === 'all';
+const tgt = _taqTargetContact();
+const cid = tgt ? tgt.id : '';
 if (!cid) { showToast('先去首页加一个 TA'); return; }
-if (typeof _cjAskWaiting === 'function' && _cjAskWaiting(cid)) { showToast('上一张还没答，先去聊天里回它'); return; }
+if (typeof _cjAskWaiting === 'function' && _cjAskWaiting(cid)) {
+showToast(all && singles.length > 1 ? '这些联系人都还有一张没答，先去聊天里回它们' : '上一张还没答，先去聊天里回它');
+return;
+}
 const tc = (typeof _taAskPick === 'function') ? _taAskPick(cid) : null;
 if (!tc || !tc.q) { showToast('这里还没有题，先去「我加的」加一条'); return; }
 if (typeof _cjDeliver !== 'function' || typeof nextId !== 'function') { showToast('这张卡没发出去，等 TA 自己问吧'); return; }
@@ -283,7 +328,7 @@ if (!data.chats[cid] || !Array.isArray(data.chats[cid].msgs)) data.chats[cid] = 
 try {
 _cjDeliver({ id: nextId(), from: 'partner', text: tc.q, unread: true, taAsk: { opts: tc.opts, status: 'waiting' } }, cid, 'ask');
 save();
-showToast('问出去了，去聊天里看');
+showToast('问给「' + (_taqOwnerName(cid) || 'TA') + '」了，去聊天里看');
 } catch (e) { showToast('这张卡没发出去，等 TA 自己问吧'); }
 }
 function _taqProbWrite(v) {
@@ -325,6 +370,8 @@ document.addEventListener('blur', e => { const el = _taqProbFrom(e.target); if (
 document.addEventListener('click', e => {
 const t = e.target;
 if (!t || !t.closest) return;
+const tgtBtn = t.closest('[data-taq-target]');
+if (tgtBtn) { _taqTargetSet(tgtBtn.getAttribute('data-taq-target')); renderTaAskPage(); return; }
 const tabBtn = t.closest('[data-taq-tab]');
 if (tabBtn) { _taqTab = tabBtn.dataset.taqTab === 'own' ? 'own' : 'preset'; renderTaAskPage(); return; }
 if (t.closest('[data-taq-now]')) { _taqAskNow(); return; }

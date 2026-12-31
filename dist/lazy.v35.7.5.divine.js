@@ -1661,12 +1661,6 @@ const hit = _dvMsgOf(msgId);
 if (!hit || !hit.m || !hit.m.dv) return;
 const m = hit.m;
 dvOpenRec(m.dv, m.from === 'me' ? '' : ((typeof chatPartnerName === 'function' ? chatPartnerName() : 'TA') + ' 抽的'), false, { cid: hit.cid, lines: _dvCtxOf(hit) });
-if (typeof aidvHasRead !== 'function' || !aidvHasRead(m.dv.at)) {
-setTimeout(() => {
-const sl = document.getElementById('dvAiSlot');
-if (sl && sl.scrollIntoView) { try { sl.scrollIntoView({ block: 'center' }); } catch (e) {} }
-}, 80);
-}
 }
 function _dvPageActsHTML(rec) {
 return `<div class="dv-acts">` +

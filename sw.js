@@ -1450,12 +1450,34 @@ self.addEventListener('message', (e) => {
 });
 
 // 用户手动划掉 / 关闭了系统通知：通知页面重置该会话的合并计数。
+// 2026-12-31 BUGS #5016：合并通知改用稳定 tag 原位替换后，Chrome 对被换下的旧通知**也会发 close**——
+// 那不是用户划掉，不能回执重置合并计数（否则「共 N 条」永远数不起来）。先查同会话是否还有活通知：
+// 有＝刚被替换顶下来的一枚，跳过回执；没有（真被划掉／进聊天收掉）才照旧回执。
 self.addEventListener('notificationclose', (e) => {
   const tag = (e.notification && e.notification.tag) || '';
   if (!tag) return;
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => {
+  e.waitUntil((async () => {
+    const p = tag.split('|');
+    if (p[0] === 'nk' && p.length >= 4 && self.registration && typeof self.registration.getNotifications === 'function') {
+      try {
+        const kind = p[1], cid = p[2];
+        const list = await self.registration.getNotifications();
+        const alive = (list || []).some((n) => {
+          if (!n) return false;
+          const nd = (n.data && typeof n.data === 'object') ? n.data : {};
+          let nk = String(nd.kind || ''), ncid = String(nd.cid || '');
+          if (!nk || !ncid) {
+            const tp = String(n.tag || '').split('|');
+            if (tp[0] === 'nk' && tp.length >= 4) { nk = tp[1]; ncid = tp[2]; }
+          }
+          return nk === kind && ncid === cid;
+        });
+        if (alive) return;
+      } catch (x) {}
+    }
+    const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }).catch(() => []);
     (cs || []).forEach((c) => {
       try { c.postMessage({ type: 'MOCHI_NOTIFY_CLOSED', tag: tag }); } catch (x) {}
     });
-  }).catch(() => {}));
+  })());
 });

@@ -711,7 +711,7 @@ const ch = data.chats && data.chats[cid];
 const msgs = (ch && Array.isArray(ch.msgs)) ? ch.msgs : [];
 return msgs.some(m => m && m.taAsk && m.taAsk.status === 'waiting');
 }
-var _taqPickChunkAsked = 0;
+var _taqWaitSince = 0;
 function _cjSayCandidates(cid, en) {
 const r = _cjRoot(), out = [];
 const add = (line, text, extra) => { if (text) out.push(Object.assign({ line, text }, extra || {})); };
@@ -746,10 +746,9 @@ const _aqp = (typeof taAskProbOf === 'function') ? taAskProbOf() : 10;
 if (data.taAskOn !== false && _aqp > 0 && !_cjAskWaiting(cid)
 && !(typeof featOff === 'function' && featOff('taask'))) {
 if (typeof _taAskPick === 'function') {
-const tc = _taAskPick(cid);
+const tc = _taAskPick(cid, Array.isArray(en.spoken) ? en.spoken : null);
 if (tc && tc.q) add('ask', tc.q, { card: { opts: tc.opts, status: 'waiting' }, probW: _aqp });
-} else if (!_taqPickChunkAsked && typeof ensureChunk === 'function') {
-_taqPickChunkAsked = 1;
+} else if (typeof ensureChunk === 'function') {
 try { ensureChunk('taask'); } catch (e) {}
 }
 }
@@ -780,6 +779,18 @@ function _cjSayTick(cid, en, now) {
 const next = typeof en.sayNext === 'number' && isFinite(en.sayNext) ? en.sayNext : 0;
 if (!next) { en.sayNext = now + _cjRi(CJ_SAY_MIN_MIN, CJ_SAY_MAX_MIN) * 60000; return true; }
 if (now < next) return false;
+const _taqWant = data.taAskOn !== false
+&& (typeof taAskProbOf === 'function' ? taAskProbOf() : 10) > 0
+&& !_cjAskWaiting(cid)
+&& !(typeof featOff === 'function' && featOff('taask'));
+if (_taqWant && typeof _taAskPick !== 'function') {
+try { if (typeof ensureChunk === 'function') ensureChunk('taask'); } catch (e) {}
+if (!_taqWaitSince) _taqWaitSince = now;
+if (now - _taqWaitSince < 90000) { en.sayNext = now + 15000; return true; }
+_taqWaitSince = 0;
+} else {
+_taqWaitSince = 0;
+}
 const spoken = Array.isArray(en.spoken) ? en.spoken : (en.spoken = []);
 const pool = _cjSayCandidates(cid, en).filter(c => !spoken.includes(c.text) && !(c.follow && spoken.includes(c.follow)));
 en.sayNext = now + _cjRi(CJ_SAY_MIN_MIN, CJ_SAY_MAX_MIN) * 60000;
@@ -2376,6 +2387,19 @@ else renderMessages();
 const reply = _cjGroupText('TA的回答');
 if (reply) setTimeout(() => _cjDeliver({ id: nextId(), from: 'partner', text: reply, unread: true }, cardCid), 2200 + Math.random() * 2600);
 });
+})();
+(function _cjWarmTaaskChunk() {
+try {
+if (typeof ensureChunk !== 'function') return;
+var go = function () {
+if (typeof featOff === 'function' && featOff('taask')) return;
+if (typeof data === 'object' && data && data.taAskOn === false) return;
+ensureChunk('taask');
+};
+var ready = window.__ordinalDataReady;
+if (ready && typeof ready.then === 'function') ready.then(go);
+else go();
+} catch (e) {}
 })();
 var _CJO_STORE = 'ordinal-cjown-pool';
 var _cjoPool = '';
