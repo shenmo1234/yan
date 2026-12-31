@@ -2,7 +2,8 @@
 var BX_MAX_N = 100000;
 var BX_MAX_EACH = 100000;
 var BX_SEG_N = 20;
-var BX_HIST_CARDS = 500;
+var BX_BIG_CONFIRM = 100;
+var BX_LIST_N = 60;
 var BX_CTX_N = 12;
 var BX_COOL_REPLY = 60000;
 var BX_COOL_MY = 45000;
@@ -690,7 +691,8 @@ var BX_MARKS = [
 var BX_PERSONA_WIZ = ['身份／职业：', '跟我的关系：', '性格：', '在意什么：', '有过什么经历：'];
 var BX_HABIT_WIZ = ['怎么称呼我：', '说话的口癖：', '常用语气：', '绝不会说的话：'];
 var BX_HIST_KEY = 'ordinal-bx-history';
-var BX_HIST_MAX = 30;
+var BX_HIST_MAX = 200;
+var BX_HIST_CARDS_TOTAL = 20000;
 var BX_CMP_MAX = 4;
 function _bxProfs() {
 const b = _bxObj();
@@ -1467,6 +1469,21 @@ out.push(who + '：' + Array.from(t).slice(0, 60).join(''));
 }
 return out.reverse();
 }
+var BX_LIB_AVOID_N = 120;
+function _bxLibAvoidLines(cid, o) {
+try {
+const cats = [(o && o.cat) || '帮写字卡'];
+const evCat = _bxEvCat();
+if (cats.indexOf(evCat) < 0) cats.push(evCat);
+const lines = [];
+cats.forEach(c => _bxGroupsOf(cid, c, o && o.scope).forEach(g => (g.cards || []).forEach(card => {
+const t = String((typeof cardText === 'function') ? cardText(card) : '').replace(/\s+/g, ' ').trim();
+if (t) lines.push(t);
+})));
+if (!lines.length) return [];
+return lines.slice(-BX_LIB_AVOID_N).map(t => '· ' + Array.from(t).slice(0, 40).join(''));
+} catch (e) { return []; }
+}
 function _bxTypePlan(types, each, total) {
 const list = (types || []).filter(Boolean);
 if (!list.length) return [];
@@ -1541,6 +1558,8 @@ L.push('【' + who + ' 的人设】\n' + (_p || _emptyP)
 + (_p ? '\n（从这段里找：身份 ∶ 与我的关系 ∶ 性格 ∶ 在意什么 ∶ 怎么称呼我 ∶ 绝不会说的话；没写到的项不许补。）' : ''));
 L.push('【' + who + ' 的说话习惯】\n' + (_h || _emptyH));
 if (said.length) L.push('【' + who + ' 以前真的用过的卡（口吻样本：只学语气、句长与用词，别照抄原句）】\n' + said.map(x => '· ' + x).join('\n'));
+const _libAvoid = _bxLibAvoidLines(cid, o);
+if (_libAvoid.length) L.push('【' + who + ' 库里已经有的卡（一句都别重复，也别换个说法重复）】\n' + _libAvoid.join('\n'));
 const satH = _bxSatHistory(cid);
 if (satH.hi.length || satH.lo.length) {
 const blk = [];
@@ -1611,7 +1630,14 @@ if (banRe) s = s.replace(banRe, '').replace(/\s{2,}/g, ' ').trim();
 if (!s || s === '[表情包]') return '';
 const lim = _bxNum(maxLen, 6, 80, 40);
 const arr = Array.from(s);
-if (arr.length > lim) s = arr.slice(0, lim).join('');
+if (arr.length > lim) {
+const PAUSE = '，、；：！？,.!?;:　 —…';
+let cut = -1;
+for (let i = lim - 1; i >= Math.floor(lim * 0.5); i--) {
+if (PAUSE.indexOf(arr[i]) >= 0) { cut = i; break; }
+}
+s = (cut > 0 ? arr.slice(0, cut) : arr.slice(0, lim)).join('').trim();
+}
 return s;
 }
 function _bxMsgText(msg) {
@@ -2710,7 +2736,9 @@ btEach: (keep && keep.btEach && typeof keep.btEach === 'object') ? JSON.parse(JS
 btTotal: (keep && Number(keep.btTotal) > 0) ? Math.round(Number(keep.btTotal)) : 12,
 btKinds: (keep && Number(keep.btKinds) > 0) ? Math.round(Number(keep.btKinds)) : 0,
 pending: (keep && keep.pending && Array.isArray(keep.pending.segs) && keep.pending.segs.length)
-? JSON.parse(JSON.stringify(keep.pending)) : null
+? JSON.parse(JSON.stringify(keep.pending)) : null,
+showAll: !!(keep && keep.showAll),
+bigOK: 0
 };
 const mask = document.getElementById('bxDeskMask');
 if (!mask) return;
@@ -2742,7 +2770,8 @@ histAt: d.histAt || 0, softOK: !!d.softOK,
 btOn: !!d.btOn, btIds: (d.btIds || []).slice(), btMode: d.btMode || 'each',
 btEach: JSON.parse(JSON.stringify(d.btEach || {})), btTotal: d.btTotal || 12, btKinds: d.btKinds || 0,
 pending: (d.pending && Array.isArray(d.pending.segs) && d.pending.segs.length)
-? JSON.parse(JSON.stringify(d.pending)) : null
+? JSON.parse(JSON.stringify(d.pending)) : null,
+showAll: !!d.showAll
 };
 if (d.cards && d.cards.length) {
 if (d.histAt) _bxHistSync();
@@ -3234,15 +3263,24 @@ gr.innerHTML = '<button type="button" class="contact-chip' + (d.autoGroup ? ' ac
 const list = document.getElementById('bxDeskList');
 if (list) {
 if (!d.cards.length) list.innerHTML = '';
-else list.innerHTML = d.cards.map((c, i) => {
+else {
+const _libSet = _bxCmpLibSet(d.cid, d.cat, d.scope);
+const showN = d.showAll ? d.cards.length : Math.min(BX_LIST_N, d.cards.length);
+let _lhtml = d.cards.slice(0, showN).map((c, i) => {
 const satv = (d.sat || [])[i];
 const satTag = '<span class="bx-card-no bx-sat" data-bx-dsattag="' + i + '"' + (satv != null ? '' : ' hidden') + '>' + (satv != null ? '满意度 ' + satv + '/10' : '') + '</span>';
 const _typeTag = (d.cardTypes && d.cardTypes[i]) ? ' · ' + escapeHTML(d.cardTypes[i]) : '';
+const _libTag = _libSet[c] ? ' · 在库' : '';
 const _sendBtn = _isEv ? '' : '<button type="button" class="bx-act" data-bx-dsend="' + i + '">发到聊天</button>';
-return '<div class="bx-card" data-bx-card="' + i + '"><div class="bx-card-hd"><span class="bx-card-no">第 ' + (i + 1) + ' 张' + _typeTag + '</span>' + satTag
-+ '<div class="bx-card-acts">' + _sendBtn + '<button type="button" class="bx-act" data-bx-dedit="' + i + '">编辑</button><button type="button" class="bx-act" data-bx-dsat="' + i + '">TA的满意度</button><button type="button" class="bx-act" data-bx-ddrop="' + i + '">丢掉</button></div></div>'
+return '<div class="bx-card" data-bx-card="' + i + '"><div class="bx-card-hd"><span class="bx-card-no">第 ' + (i + 1) + ' 张' + _typeTag + _libTag + '</span>' + satTag
++ '<div class="bx-card-acts">' + _sendBtn + '<button type="button" class="bx-act" data-bx-dedit="' + i + '">编辑</button><button type="button" class="bx-act" data-bx-dredo="' + i + '">换这张</button><button type="button" class="bx-act" data-bx-dsat="' + i + '">TA的满意度</button><button type="button" class="bx-act" data-bx-ddrop="' + i + '">丢掉</button></div></div>'
 + '<textarea class="bx-ta" data-bx-dtext="' + i + '" rows="2" aria-label="第 ' + (i + 1) + ' 张（可直接改）">' + escapeHTML(c) + '</textarea><label class="bx-card-sel"><input type="checkbox" data-bx-dsel="' + i + '"' + (d.sel[i] ? ' checked' : '') + '> 存这张</label></div>';
 }).join('');
+const restN = d.cards.length - showN;
+if (restN > 0) _lhtml += '<button type="button" class="ap-btn bx-list-more" id="bxDeskMore">还有 ' + restN + ' 张没显示 · 全部展开</button>';
+else if (d.showAll && d.cards.length > BX_LIST_N) _lhtml += '<button type="button" class="ap-btn bx-list-more" id="bxDeskMore">收起（只显前 ' + BX_LIST_N + ' 张）</button>';
+list.innerHTML = _lhtml;
+}
 }
 const cnt = document.getElementById('bxDeskCount');
 if (cnt) cnt.textContent = d.cards.length ? d.cards.length + ' 张' : '';
@@ -3259,6 +3297,8 @@ const fillBtn = document.getElementById('bxDeskFill');
 if (fillBtn) fillBtn.textContent = pendN > 0 ? ('接着写 · 还差 ' + pendN + ' 张') : '接着写';
 const fillHint = document.getElementById('bxDeskFillHint');
 if (fillHint && pendN > 0) fillHint.textContent = '只补缺的这几张；已经写好的 ' + d.cards.length + ' 张不动';
+const sendSel = document.getElementById('bxDeskSendSel');
+if (sendSel) sendSel.hidden = _isEv || !d.cards.length;
 _bxBatchPaint();
 _bxDeskModeApply(d);
 _bxManualGroupPaint();
@@ -3307,13 +3347,6 @@ _bxDeskNoteHTML('<div class="bx-line">这位 TA 还没写过人设，也没有�
 try { showToast('先看一眼人设，写出来才像他'); } catch (e) {}
 return;
 }
-d.busy = true;
-_bxBusy = true;
-d.t0 = Date.now();
-d.streamRaw = '';
-d.pending = null;
-_bxDeskNote(req ? '生成中…' : '没写要求，照最近聊天来写…');
-_bxDeskPaint();
 let btOpts = {};
 if (d.btOn) {
 if (d.btMode === 'auto') {
@@ -3327,6 +3360,19 @@ else btOpts.each = d.btEach;
 }
 const _segs = _bxSegsBuild(Object.assign({ n: d.n }, btOpts));
 const _btTarget = _segs.reduce((a, s) => a + (s.k || 0), 0);
+if (_btTarget > BX_BIG_CONFIRM && d.bigOK !== _btTarget) {
+d.bigOK = _btTarget;
+_bxDeskNote('这次要写 ' + _btTarget + ' 张＝' + _segs.length + ' 段请求，每段都花额度、大约要几分钟。确定就再点一次「生成」。');
+try { showToast('张数不少：' + _segs.length + ' 段请求；再点一次「生成」确认开始'); } catch (e) {}
+return;
+}
+d.busy = true;
+_bxBusy = true;
+d.t0 = Date.now();
+d.streamRaw = '';
+d.pending = null;
+_bxDeskNote(req ? '生成中…' : '没写要求，照最近聊天来写…');
+_bxDeskPaint();
 let _segNote = '';
 const tick = setInterval(() => {
 if (_bxDesk !== d) { clearInterval(tick); return; }
@@ -3900,14 +3946,110 @@ if (!text) { showToast('这张是空的'); return; }
 _bxSendNow(d.cid, text, d.group, { timing: 'desk', from: 'partner', original: text, noAutoSave: true, pin: true });
 showToast('已发进聊天');
 }
-function _bxHistLoad() {
+function _bxDeskSendSel() {
+const d = _bxDesk;
+if (!d) return;
+if (d.cat === _bxEvCat()) { showToast('小窝事件存进字卡库，不发进聊天'); return; }
+const items = [];
+d.cards.forEach((c, i) => {
+if (!d.sel[i]) return;
+const t = _bxCleanCard(c, bxCfg().maxLen);
+if (t) items.push(t);
+});
+if (!items.length) { showToast('先勾选要发的卡'); return; }
+items.forEach(t => _bxSendNow(d.cid, t, d.group, { timing: 'desk', from: 'partner', original: t, noAutoSave: true, pin: true }));
+showToast('已发 ' + items.length + ' 张进聊天');
+}
+async function _bxDeskRedoOne(i) {
+const d = _bxDesk;
+if (!d || d.busy) return;
+if (_bxBusy) { showToast('上一个请求还在跑；等它完再换'); return; }
+if (!d.cards[i]) return;
+const myCid = d.cid;
+const reqEl = document.getElementById('bxDeskReq');
+const req = String(reqEl ? reqEl.value : d.req || '').trim();
+d.req = req;
+const useReq = req || _bxAutoReq(d);
+const old = d.cards[i];
+const others = d.cards.filter((c, j) => j !== i).slice(-80);
+d.busy = true;
+_bxBusy = true;
+d.t0 = Date.now();
+d.streamRaw = '';
+_bxDeskNote('正在换第 ' + (i + 1) + ' 张…');
+_bxDeskPaint();
+const tick = setInterval(function () {
+if (_bxDesk !== d) { clearInterval(tick); return; }
+const s = Math.round((Date.now() - d.t0) / 1000);
+_bxDeskNote('正在换第 ' + (i + 1) + ' 张… ' + s + ' 秒' + (d.streamRaw ? (' · 已写 ' + Array.from(d.streamRaw).length + ' 字') : ''));
+_bxDeskStreamPaint();
+}, 500);
 try {
-const a = JSON.parse(localStorage.getItem(BX_HIST_KEY) || '[]');
-return Array.isArray(a) ? a.filter(x => x && Array.isArray(x.cards) && x.cards.length) : [];
-} catch (e) { return []; }
+const r = await _bxGenerate(myCid, {
+n: 1, req: useReq, autoGroup: false, myLine: d.myLine,
+event: d.cat === _bxEvCat() || !!(d.inReq && d.inReq['tpl:' + BX_EV_TYPE_ID]) || req.indexOf('房间｜东西') >= 0,
+cat: d.cat, scope: d.scope, ctxN: d.ctx ? BX_CTX_N : 0,
+prev: [], fix: '', avoid: others.concat([old])
+});
+if (!r.cards.length) throw new Error('这次没写出来（模型返回空）');
+if (_bxDesk === d && d.cid === myCid && d.cards[i] === old) {
+d.cards[i] = r.cards[0];
+if (d.sat) d.sat[i] = null;
+_bxFails = 0;
+_bxLast = { at: Date.now(), ok: true, why: '', text: r.cards[0], usage: r.usage || null };
+_bxDeskNote('第 ' + (i + 1) + ' 张换好了' + _bxUsageText(r.usage));
+if (d.histAt) { try { _bxHistSync(); } catch (e1) {} }
+else { d.histAt = _bxHistAdd({ cid: d.cid, req: useReq, group: d.group || '', cards: d.cards.slice(), types: (d.cardTypes || []).slice(), cat: d.cat, scope: d.scope }); }
+}
+} catch (e) {
+if (!(e && (e.canceled || e.aborted))) {
+if (_bxDesk === d && d.cid === myCid) { _bxDeskNote(_bxWhy(e, bxApiFor(myCid))); _bxFail(e, true); }
+}
+} finally {
+clearInterval(tick);
+d.busy = false;
+d.phase = '';
+d.streamRaw = '';
+_bxBusy = false;
+_bxDeskStreamPaint();
+}
+if (_bxDesk === d && d.cid === myCid) _bxDeskPaint();
+}
+function _bxHistMigrate() {
+const b = _bxObj();
+if (!b || b.histMigrated === true) return;
+b.histMigrated = true;
+let old = [];
+try { old = JSON.parse(localStorage.getItem(BX_HIST_KEY) || '[]'); } catch (e) {}
+if (Array.isArray(old) && old.length) {
+const cur = Array.isArray(b.hist) ? b.hist : [];
+const seen = {};
+cur.forEach(x => { if (x && x.at) seen[x.at] = 1; });
+old.forEach(x => { if (x && Array.isArray(x.cards) && x.cards.length && !seen[x.at]) cur.push(x); });
+cur.sort((a, b2) => (b2.at || 0) - (a.at || 0));
+b.hist = cur;
+try { _bxSaveSoon(); } catch (e) {}
+}
+try { localStorage.removeItem(BX_HIST_KEY); } catch (e) {}
+}
+function _bxHistLoad() {
+_bxHistMigrate();
+const b = _bxObj();
+const a = (b && Array.isArray(b.hist)) ? b.hist : [];
+return a.filter(x => x && Array.isArray(x.cards) && x.cards.length);
 }
 function _bxHistSave(list) {
-try { localStorage.setItem(BX_HIST_KEY, JSON.stringify((list || []).slice(0, BX_HIST_MAX))); } catch (e) {}
+const b = _bxObj();
+if (!b) return;
+const out = (list || []).filter(x => x && Array.isArray(x.cards) && x.cards.length);
+let total = 0;
+out.forEach(x => { total += (x.cards || []).length; });
+while (out.length > 1 && total > BX_HIST_CARDS_TOTAL) {
+const drop = out.pop();
+total -= (drop.cards || []).length;
+}
+b.hist = out.slice(0, BX_HIST_MAX);
+try { _bxSaveSoon(); } catch (e) {}
 }
 function _bxHistAdd(entry) {
 if (!entry || !entry.cards || !entry.cards.length) return 0;
@@ -3917,7 +4059,7 @@ const typesIn = Array.isArray(entry.types) ? entry.types : null;
 const isEv = entry.cat === evCat || !!(typesIn && typesIn.some(t => t && evNames.indexOf(t) >= 0));
 const lim = isEv ? 80 : bxCfg().maxLen;
 const pairs = entry.cards.map((x, i) => ({ t: _bxCleanCard(x, lim), ty: typesIn ? String(typesIn[i] || '') : '' }))
-.filter(p => p.t).slice(0, BX_HIST_CARDS);
+.filter(p => p.t);
 const cards = pairs.map(p => p.t);
 if (!cards.length) return 0;
 const list = _bxHistLoad();
@@ -3947,7 +4089,7 @@ const isEv = d.cat === _bxEvCat() || (d.cardTypes || []).some(t => t && evNames.
 const lim = isEv ? 80 : bxCfg().maxLen;
 const full = d.cards.map(c => _bxCleanCard(c, lim));
 if (full.join('|') !== (x.cards || []).join('|')) x.ed = 1;
-const cards = full.slice(0, BX_HIST_CARDS);
+const cards = full;
 x.cards = cards;
 if (Array.isArray(d.cardTypes) && d.cardTypes.some(Boolean)) x.types = d.cardTypes.slice(0, cards.length);
 if (d.cat === _bxEvCat()) x.cat = _bxEvCat();
@@ -4019,7 +4161,10 @@ _bxDeskPaint(true);
 _bxDeskNote('从「最近写过」载入 ' + d.cards.length + ' 张' + ((x.sat || []).some(v => v != null) ? '（含当时的满意度）' : '') + '；可以改、发或存。');
 }
 function _bxHistClear() {
+const b = _bxObj();
+if (b) b.hist = [];
 try { localStorage.removeItem(BX_HIST_KEY); } catch (e) {}
+try { _bxSaveSoon(); } catch (e) {}
 _bxHistRender();
 showToast('已清空最近写过');
 }
@@ -4193,7 +4338,12 @@ const root = document.getElementById('bangxieView');
 if (!root) return;
 root.querySelectorAll('[data-bx-tab]').forEach(b => b.classList.toggle('on', b.dataset.bxTab === _bxTab));
 root.querySelectorAll('[data-bx-pane]').forEach(p => { p.hidden = p.dataset.bxPane !== _bxTab; });
+try { _bxPaintTabBits(_bxTab); } catch (e) {}
 _bxGrowPersona();
+}
+function _bxPaintTabBits(t) {
+if (t === 'api') { _bxPaintUsage(); }
+else if (t === 'lib') { _bxLibReconcile(); _bxLibPaint(); }
 }
 function bxSettingsSum() {
 const el = document.getElementById('sumBxSet');
@@ -4300,7 +4450,6 @@ mmBtn.hidden = !hasMm;
 if (mmRow) mmRow.hidden = !hasMm;
 }
 _bxProfPaint();
-_bxPaintUsage();
 const _memIds = _bxModelsGet();
 if (_memIds && _memIds.length) {
 const mchips = document.getElementById('bxModelChips');
@@ -4310,11 +4459,11 @@ const mnote = document.getElementById('bxModelNote');
 if (mnote && !mnote.textContent) mnote.textContent = '上次拉到的 ' + _memIds.length + ' 个；「拉取模型名单」会重新问接口。';
 }
 }
+_bxPaintTabBits(_bxTab);
 _bxTabApply();
 _bxPaintCheck();
 _bxPaintTry();
 _bxPaintLast();
-try { if (_bxTab === 'lib') _bxLibReconcile(); _bxLibPaint(); } catch (e) {}
 bxSettingsSum();
 }
 async function _bxPullModels() {
@@ -4868,6 +5017,10 @@ if (e.target.closest('#bxDeskGen')) { _bxDeskGen(); return; }
 if (e.target.closest('#bxDeskCancel')) { bxCancel(); return; }
 if (e.target.closest('#bxDeskRedo')) { _bxDeskRedo(); return; }
 if (e.target.closest('#bxDeskFill')) { _bxDeskFill(); return; }
+if (e.target.closest('#bxDeskSendSel')) { _bxDeskSendSel(); return; }
+if (e.target.closest('#bxDeskMore')) { d.showAll = !d.showAll; _bxDeskPaint(); return; }
+const dredo = e.target.closest('[data-bx-dredo]');
+if (dredo) { _bxDeskRedoOne(Number(dredo.dataset.bxDredo)); return; }
 if (e.target.closest('#bxDeskSaveAll')) { _bxDeskSave(true); return; }
 if (e.target.closest('#bxDeskSaveSel')) { _bxDeskSave(false); return; }
 const send = e.target.closest('[data-bx-dsend]');
@@ -4919,7 +5072,7 @@ clearInterval(iv);
 d._satBusy[i] = false;
 if (d.cards[i] === txt) {
 d.sat[i] = last;
-_bxDeskPaint();
+if (tag) { tag.hidden = false; tag.textContent = '满意度 ' + last + '/10'; }
 _bxHistSync();
 }
 }

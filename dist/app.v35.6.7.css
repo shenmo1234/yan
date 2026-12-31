@@ -2819,6 +2819,11 @@ display:flex;align-items:center;justify-content:center;
 font-size:var(--fs-sm);line-height:1;color:var(--muted);
 }
 .hw-mini:active .hw-mini-plus{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.hw-ico{
+flex:none;width:26px;height:26px;border-radius:8px;background:var(--well);
+display:flex;align-items:center;justify-content:center;color:var(--ink);
+}
+.hw-ico svg{width:15px;height:15px}
 .fmg-page{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;
 padding:calc(var(--topbar-h,56px) + var(--safe-t,env(safe-area-inset-top,0px)) + 8px) var(--gutter) calc(32px + env(safe-area-inset-bottom,0px))}
 .fmg-page::-webkit-scrollbar{width:0;height:0;display:none}
@@ -16698,6 +16703,28 @@ color:var(--ink);font-variant-numeric:tabular-nums;
 }
 .chome-days-big i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted)}
 .chome-dayscard[hidden]{display:none}
+.chome-days-mile{display:block;margin-top:12px}
+.chome-days-mile[hidden]{display:none}
+.chome-days-bar{display:block;height:3px;border-radius:2px;background:var(--well);overflow:hidden}
+.chome-days-bar b{display:block;height:100%;border-radius:2px;background:var(--ink);opacity:.72}
+.chome-days-mile em{
+display:block;margin-top:7px;font-style:normal;font-size:var(--fs-2xs);line-height:1.5;
+letter-spacing:.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body[data-view=chathome] .chome-empty{
+margin:24px var(--gutter) 0;padding:30px 18px 22px;
+display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+border:1px dashed var(--line);border-radius:var(--r-card);background:var(--surface);
+}
+body[data-view=chathome] .chome-empty[hidden]{display:none}
+.chome-empty-ico{
+width:44px;height:44px;border-radius:50%;background:var(--well);color:var(--muted);
+display:flex;align-items:center;justify-content:center;
+}
+.chome-empty-ico svg{width:21px;height:21px}
+.chome-empty b{font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.chome-empty p{margin:0;font-size:var(--fs-xs);line-height:1.65;color:var(--muted)}
+.chome-empty .soft-btn{margin-top:8px}
 body[data-view=chathome] .chome-ent{display:flex;align-items:center;gap:12px;flex-direction:row;min-height:64px}
 .chome-ent-ico{
 flex:none;width:38px;height:38px;border-radius:11px;background:var(--well);

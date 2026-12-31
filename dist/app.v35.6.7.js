@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.6.5.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.6.5.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.6.5.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.6.5.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.6.5.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.6.5.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.6.5.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.6.5.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.6.5.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.6.5.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.6.5.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.6.5.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.6.5.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.6.5.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.6.5.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.6.5.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.6.5.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.6.5.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.6.5.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.6.5.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.6.5.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.6.5.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.6.5.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.6.5.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.6.5.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.6.5.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.6.5.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.6.7.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.6.7.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.6.7.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.6.7.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.6.7.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.6.7.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.6.7.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.6.7.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.6.7.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.6.7.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.6.7.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.6.7.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.6.7.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.6.7.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.6.7.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.6.7.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.6.7.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.6.7.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.6.7.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.6.7.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.6.7.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.6.7.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.6.7.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.6.7.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.6.7.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.6.7.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.6.7.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -2007,6 +2007,8 @@ btTypes: [],
 profiles: [],
 usage: { n: 0, tin: 0, tout: 0, all: 0 },
 logs: [],
+hist: [],
+histMigrated: false,
 mates: {}
 },
 bxLib: { migrated: false, groups: [] },
@@ -4775,12 +4777,12 @@ const l = annList();
 return (cid ? l.find(a => a.main && annHasContact(a, cid)) : null) || l.find(a => a.main && !annContactIds(a).length) || null;
 }
 var CHOME_WIDGET_BASE_DEFS = [
-{ id: 'daily',   name: '连接留言',      el: 'homeDailyCard' },
-{ id: 'letters', name: '未拆的信',      el: 'homeLettersCard' },
-{ id: 'space',   name: '情侣空间',      el: 'homeSpaceCard' },
-{ id: 'home',    name: '情侣小窝',      el: 'homeHomeCard' },
-{ id: 'days',    name: '在一起的日子',  el: 'homeDaysCard' },
-{ id: 'foot',    name: 'TA 最近的足迹', el: 'homeFootCard' }
+{ id: 'daily',   name: '连接留言',      el: 'homeDailyCard', icon: '<path d="M4.6 7A2.9 2.9 0 0 1 7.5 4.1h9a2.9 2.9 0 0 1 2.9 2.9v6.1a2.9 2.9 0 0 1-2.9 2.9H9.6l-3.5 3.1v-3.4A2.9 2.9 0 0 1 4.6 13.1z"/>' },
+{ id: 'letters', name: '未拆的信',      el: 'homeLettersCard', icon: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="m5.5 8 6.5 4.6L18.5 8"/>' },
+{ id: 'space',   name: '情侣空间',      el: 'homeSpaceCard', icon: '<circle cx="9" cy="12" r="4.6"/><circle cx="15" cy="12" r="4.6"/>' },
+{ id: 'home',    name: '情侣小窝',      el: 'homeHomeCard', icon: '<path d="M4 10.4 12 4l8 6.4"/><path d="M6.2 9.2v8.6A1.2 1.2 0 0 0 7.4 19h9.2a1.2 1.2 0 0 0 1.2-1.2V9.2"/>' },
+{ id: 'days',    name: '在一起的日子',  el: 'homeDaysCard', icon: '<path d="M12 20s-7-4.4-8.7-8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.7 5c-1.7 4-8.7 8.4-8.7 8.4z"/>' },
+{ id: 'foot',    name: 'TA 最近的足迹', el: 'homeFootCard', icon: '<circle cx="6" cy="18" r="2.1"/><circle cx="18" cy="6" r="2.1"/><path d="M8.1 17.4C13 15.5 11 8.5 15.9 6.6"/>' }
 ];
 var CHOME_ENTRY_DEFS = [
 { id: 'cards',    kind: 'entry', name: '字卡库',   view: 'cards',      feat: '',            icon: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h4"/>', line: '写一张 · 抽一张' },
@@ -4797,8 +4799,8 @@ var CHOME_WIDGETS_FACTORY = ['daily', 'letters', 'space', 'home', 'foot'];
 function _chomeWidgetOrder() {
 const a = (typeof data !== 'undefined' && data && data.appearance && Array.isArray(data.appearance.homeWidgets))
 ? data.appearance.homeWidgets : null;
-const ok = a ? a.filter((id, i) => CHOME_WIDGET_DEFS.some(w => w.id === id) && a.indexOf(id) === i) : [];
-return ok.length ? ok : CHOME_WIDGETS_FACTORY.slice();
+if (a) return a.filter((id, i) => CHOME_WIDGET_DEFS.some(w => w.id === id) && a.indexOf(id) === i);
+return CHOME_WIDGETS_FACTORY.slice();
 }
 function _chomeWidgetOn(id) { return _chomeWidgetOrder().indexOf(id) >= 0; }
 function _hwAddHtml(rest) {
@@ -8821,6 +8823,15 @@ b.autoGroup = b.autoGroup !== false;
 const _bl = Number(b.maxLen);
 b.maxLen = (isFinite(_bl) && b.maxLen !== '' && b.maxLen !== null)
 ? Math.max(6, Math.min(80, Math.round(_bl))) : def.bangxie.maxLen;
+if (!Array.isArray(b.hist)) b.hist = [];
+b.hist = b.hist.filter(x => x && typeof x === 'object' && Array.isArray(x.cards));
+b.hist.forEach(x => {
+x.at = Number(x.at) || 0;
+x.cid = _bs(x.cid, '');
+x.req = _bs(x.req, '').slice(0, 300);
+x.group = _bs(x.group, '');
+});
+b.histMigrated = b.histMigrated === true;
 if (!Array.isArray(b.profiles)) b.profiles = [];
 if (b.profiles.length > 12) b.profiles.length = 12;
 b.profiles = b.profiles.filter(p => p && typeof p === 'object');
@@ -19114,10 +19125,25 @@ if (!card || card.hidden) return;
 if (typeof featOff === 'function' && featOff('anniversary')) { card.hidden = true; return; }
 const num = document.getElementById('homeDaysNum');
 const meta = document.getElementById('homeDaysMeta');
+const mile = document.getElementById('homeDaysMile');
 const main = (typeof annMainFor === 'function') ? annMainFor(cid) : null;
 const dateOk = !!(main && !main.yearly && /^\d{4}-\d{2}-\d{2}$/.test(String(main.date || '')));
 if (num) num.textContent = (dateOk && typeof _annDays === 'function') ? String(_annDays(main.date)) : '–';
 if (meta) meta.textContent = dateOk ? (main.name ? main.name + ' · ' : '') + main.date : '还没记在一起的日子 · 去纪念日页记一条';
+if (mile) {
+const bar = mile.querySelector('.chome-days-bar b');
+const txt = mile.querySelector('em');
+if (dateOk && typeof _annDays === 'function' && typeof ANN_MILE !== 'undefined' && Array.isArray(ANN_MILE)) {
+const d = _annDays(main.date);
+const next = ANN_MILE.find(m => m > d);
+if (next) {
+const prev = (function () { let p = 0; ANN_MILE.forEach(m => { if (m <= d && m > p) p = m; }); return p; })();
+if (bar) bar.style.width = Math.min(100, Math.max(2, Math.round((d - prev) / (next - prev) * 100))) + '%';
+if (txt) txt.textContent = '还有 ' + (next - d) + ' 天到「在一起 ' + next + ' 天」';
+mile.hidden = false;
+} else { mile.hidden = true; }
+} else { mile.hidden = true; }
+}
 if (dateOk && typeof _annDays !== 'function' && typeof ensureChunk === 'function' && !_chomeDaysKicked) {
 _chomeDaysKicked = true;
 ensureChunk('anniv').then(ok => { if (ok && typeof _annDays === 'function') _chomeRenderDays(cid); });
@@ -19152,6 +19178,7 @@ list.innerHTML = order.map(function (id, i) {
 const w = (typeof _hwDef === 'function') ? _hwDef(id) : (CHOME_WIDGET_DEFS.find(x => x.id === id) || null);
 if (!w) return '';
 return '<div class="hw-item">'
++ '<span class="hw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (w.icon || '') + '</svg></span>'
 + '<span class="hw-name">' + escapeHTML(w.name) + '</span>'
 + '<span class="hw-ops">'
 + '<button type="button" class="hw-op" data-hw-up="' + id + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="上移">↑</button>'
@@ -19183,6 +19210,8 @@ if (_chomeWidgetOn('foot')) _chomeRenderFoot();
 if (typeof CHOME_ENTRY_DEFS !== 'undefined') {
 CHOME_ENTRY_DEFS.forEach(w => { if (_chomeWidgetOn(w.id)) _chomeRenderEntry(w); });
 }
+const emptyEl = document.getElementById('chomeEmpty');
+if (emptyEl) emptyEl.hidden = _chomeWidgetOrder().length > 0;
 }
 (function bindHomeTuneOnce() {
 const fab = document.getElementById('homeTuneFab');
@@ -19250,6 +19279,7 @@ return;
 }
 const ent = e.target.closest('.chome-ent');
 if (ent && ent.dataset.entView) { showView(ent.dataset.entView); return; }
+if (e.target.closest('#chomeEmptyBtn')) { openHomeTune(); return; }
 if (e.target.closest('#homeLettersCard')) { showView('mailbox'); return; }
 if (e.target.closest('#homeDaysCard')) { showView('anniversary'); return; }
 const space = e.target.closest('#homeSpaceCard');
@@ -44320,6 +44350,7 @@ list.innerHTML = order.map(function (id, i) {
 const w = _hwDef(id);
 if (!w) return '';
 return '<div class="hw-item">'
++ '<span class="hw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (w.icon || '') + '</svg></span>'
 + '<span class="hw-name">' + escapeHTML(w.name) + '</span>'
 + '<span class="hw-ops">'
 + '<button type="button" class="hw-op" data-hw-up="' + id + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="上移">↑</button>'
@@ -53976,8 +54007,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.6.5';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.6.5' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v35.6.7';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.6.7' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

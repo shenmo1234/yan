@@ -147,9 +147,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.6.5.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.6.5.js" fetchpriority="high"></script>
-  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.6.5.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v35.6.7.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.6.7.js" fetchpriority="high"></script>
+  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.6.7.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -439,7 +439,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.6.5.css','dist/app.v35.6.5.js'];
+      var BOOT_FILES = ['dist/app.v35.6.7.css','dist/app.v35.6.7.js'];
 
 
 
@@ -1500,6 +1500,8 @@
           <span class="chome-t" id="homeDaysTitle">在一起</span>
           <span class="chome-days-big"><b id="homeDaysNum">–</b><i>天</i></span>
           <span class="chome-meta" id="homeDaysMeta"></span>
+           
+          <span class="chome-days-mile" id="homeDaysMile" hidden><i class="chome-days-bar" aria-hidden="true"><b></b></i><em></em></span>
         </button>
 
          
@@ -1507,6 +1509,14 @@
           <div class="chome-t chome-foot-t" id="homeFootTitle" data-ta-skip>TA 最近的足迹</div>
           <div class="chome-chips" id="homeFootChips"></div>
           <div class="chome-foot-list" id="homeFootList"></div>
+        </div>
+
+         
+        <div class="chome-empty" id="chomeEmpty" hidden>
+          <span class="chome-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h5.6M14.4 8H19M5 16h3.6M12.4 16H19"/><circle cx="12" cy="8" r="2.1"/><circle cx="10" cy="16" r="2.1"/></svg></span>
+          <b>主页空着</b>
+          <p>小组件都收起来了。点下面那枚钮摆几枚，或者去 外观 → 界面 →「主页小组件」慢慢挑</p>
+          <button type="button" class="soft-btn" id="chomeEmptyBtn">摆几枚小组件</button>
         </div>
       </div>
        
@@ -2379,7 +2389,7 @@
             <div class="bx-actrow" id="bxDeskFillRow" hidden><button type="button" class="ap-btn pri" id="bxDeskFill">接着写</button><span class="bx-hint" id="bxDeskFillHint">只补缺的这几张；已经写好的不动</span></div>
             <textarea id="bxDeskFix" class="bx-ta" rows="2" placeholder="哪儿不对？例：太书面了，短一点；不要用感叹号。"></textarea>
             <div class="bx-actrow"><button type="button" class="ap-btn" id="bxDeskRedo">再写一版</button><span class="bx-hint">带着上一版与这句纠正重写；上一版还在「最近写过」里。</span></div>
-            <div class="bx-actrow"><button type="button" class="ap-btn" id="bxDeskSaveSel">存勾选的</button><button type="button" class="ap-btn pri" id="bxDeskSaveAll">全部存入</button><button type="button" class="ap-btn" id="bxCmpAddNow">加入对比</button></div>
+            <div class="bx-actrow"><button type="button" class="ap-btn" id="bxDeskSaveSel">存勾选的</button><button type="button" class="ap-btn pri" id="bxDeskSaveAll">全部存入</button><button type="button" class="ap-btn" id="bxDeskSendSel" hidden>发勾选的到聊天</button><button type="button" class="ap-btn" id="bxCmpAddNow">加入对比</button></div>
           </div>
           </div>
            
@@ -2405,7 +2415,7 @@
           <details class="bx-hist-sec" id="bxHistSec">
             <summary>最近写过 <span class="bx-hist-cnt" id="bxHistCount"></span></summary>
             <div class="bx-hist" id="bxHistList"></div>
-            <p class="bx-hint">点整行＝载回台面；点「对比」＝摆上去并排比。只在这台设备上，不进备份，最多 30 批。</p>
+            <div class="bx-hint">点整行＝载回台面；点「对比」＝摆上去并排比。跟着数据备份走，最多留 200 批（更早的自动让位）。</div>
             <button type="button" class="ap-btn" id="bxHistClear">清空</button>
           </details>
         </div>
