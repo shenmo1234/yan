@@ -269,6 +269,7 @@ var _cjSel = '';
 var _cjSelPinned = '';
 var _cjLastApproach = 0;
 var _cjPerceiveCd = 0;
+var _cjDirForce = false;
 var _cjEvCd = 0;
 function _cjPad(n) { return (n < 10 ? '0' : '') + n; }
 function _cjRi(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
@@ -1285,7 +1286,7 @@ lines.push('你叫了一声，「' + _cjName(cid) + '」好像重新愿意让你
 }
 if (mode === 'dir') {
 const oldD = en.dir;
-if (!wasHidden && now - en.sinceD > 15 * 60000) {
+if (!wasHidden && (_cjDirForce || now - en.sinceD > 15 * 60000)) {
 en.dir = _cjRollDir(CJ_PRESENCE[en.p] ? en.p : 'nearby');
 en.sinceD = now;
 if (en.dir !== 'none') {
@@ -1973,6 +1974,8 @@ root.innerHTML = `<div class="cj-tabs" id="cjTabs">${CJ_TABS.map(t => `<button t
     <div class="cj-card" data-cj-card="dir">
       <div class="cj-card-title">方位感知 <span class="cj-card-tag">模糊感觉 · 不是精确定位</span></div>
       <div id="cjDirLive">${_cjDirLiveHTML(en)}</div>
+      <div class="cj-dir-act"><button type="button" class="cj-btn" id="cjDirSenseBtn">感知方位</button></div>
+      <div class="cj-perceive-result cj-dir-res" id="cjDirSenseResult" hidden></div>
     </div>
     <div class="cj-card" data-cj-card="conn">
       <div class="cj-card-title">连接感知 <span class="cj-card-tag">${_cjEsc(conn.tag)}</span></div>
@@ -2018,6 +2021,17 @@ if (!box) return;
 box.innerHTML = lines.map(l => `<p>${_cjEsc(l)}</p>`).join('');
 box.hidden = false;
 }
+function _cjDirSense() {
+_cjDirForce = true;
+let lines;
+try { lines = cjianPerceive('dir'); } finally { _cjDirForce = false; }
+if (!lines) return;
+_cjNowPatch();
+const html = lines.map(l => `<p>${_cjEsc(l)}</p>`).join('');
+const local = $('#cjDirSenseResult'), shared = $('#cjPerceiveResult');
+if (local) { local.innerHTML = html; local.hidden = false; }
+if (shared) { shared.innerHTML = html; shared.hidden = false; }
+}
 function bindCjianView() {
 $('#cjOwners').addEventListener('click', e => {
 const chip = e.target.closest('[data-cj-cid]');
@@ -2044,8 +2058,8 @@ return;
 }
 const pv = e.target.closest('#cjPerceiveBtn');
 if (pv) { _cjPerceiveShow('now'); return; }
-const pdv = e.target.closest('#cjPerceiveDirBtn');
-if (pdv) { _cjPerceiveShow('dir'); return; }
+const pdv = e.target.closest('#cjPerceiveDirBtn, #cjDirSenseBtn');
+if (pdv) { _cjDirSense(); return; }
 const hc = e.target.closest('#cjHistClear');
 if (hc) {
 const sel = _cjSel;

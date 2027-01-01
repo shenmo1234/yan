@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.9.5.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.9.5.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.9.5.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.9.5.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.9.5.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.9.5.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.9.5.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.9.5.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.9.5.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.9.5.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.9.5.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.9.5.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.9.5.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.9.5.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.9.5.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.9.5.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.9.5.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.9.5.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.9.5.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.9.5.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.9.5.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.9.5.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.9.5.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.9.5.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.9.5.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.9.5.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.9.5.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.9.7.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.9.7.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.9.7.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.9.7.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.9.7.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.9.7.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.9.7.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.9.7.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.9.7.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.9.7.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.9.7.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.9.7.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.9.7.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.9.7.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.9.7.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.9.7.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.9.7.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.9.7.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.9.7.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.9.7.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.9.7.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.9.7.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.9.7.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.9.7.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.9.7.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.9.7.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.9.7.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -7713,7 +7713,7 @@ const why = _dbReadFail
 : _mirrorUntrusted
 ? { msg: _mirrorUntrusted, act: 'export' }
 : (_imkWipe && _imkWipeSeenAt() !== _imkWipe.assets)
-? { msg: '图库里的 ' + _imkWipe.assets + ' 张原图都还在，但当前数据里没有一处用到它们——多半是旧版「一键体检」误清了图片引用（这一版已修复）。聊天里的图打开后会自动找回；头像、背景、字卡图要重新设置，或到数据页导回出事前的备份', act: 'imk' }
+? { msg: '图库里的 ' + _imkWipe.assets + ' 张原图都还在，但当前数据里没有一处用到它们——多半是旧版「一键体检」误清了图片引用（这一版已修复）。按「一键找回聊天图」当场把聊天里的图补回来；头像、背景、字卡图那几本要重新设置或到数据页导回备份', act: 'imk' }
 : null;
 let bar = document.getElementById('dbGuardBar');
 if (!why) { if (bar) bar.hidden = true; return; }
@@ -7739,8 +7739,31 @@ try { if (typeof showToast === 'function') showToast('已导出这份备用副�
 _mirrorDismiss();
 };
 } else if (why.act === 'imk') {
+if (_splitMode) {
+go.textContent = '一键找回聊天图';
+go.onclick = async () => {
+go.disabled = true;
+go.textContent = '找回中…';
+try { if (typeof showToast === 'function') showToast('正在从本机找回聊天图片（图多会等一会）…', 6000); } catch (e0) {}
+const r = await Promise.resolve(imkRecoverFromDisk()).catch(() => null);
+go.disabled = false;
+go.textContent = '一键找回聊天图';
+if (r && r.ok && r.fixed > 0) {
+try { localStorage.setItem(IMK_WIPE_SEEN_KEY, String(_imkWipe ? _imkWipe.assets : 0)); } catch (e1) {}
+_imkWipe = null;
+_dbGuardBar();
+try { if (typeof flushSave === 'function') await Promise.resolve(flushSave()); } catch (e2) {}
+try { if (typeof showToast === 'function') showToast('已找回 ' + r.fixed + ' 处聊天图片，屏上当场补上', 8000); } catch (e3) {}
+} else if (r && r.ok) {
+try { if (typeof showToast === 'function') showToast('盘上的旧消息块里没有可找回的图：头像、背景、字卡图要到数据页重设或导回备份', 8000); } catch (e4) {}
+} else {
+try { if (typeof showToast === 'function') showToast('这一趟没读动本机库：稍等一下再按一次试试', 6000); } catch (e5) {}
+}
+};
+} else {
 go.textContent = '去数据页';
 go.onclick = () => { try { if (typeof showView === 'function') showView('data'); } catch (e) {} };
+}
 } else {
 go.textContent = '导出备份';
 go.onclick = () => { try { if (typeof _bkGoBackup === 'function') _bkGoBackup(); } catch (e) {} };
@@ -7801,6 +7824,11 @@ let okGo = true;
 try { okGo = window.confirm(_repQ); } catch (e0) {}
 if (okGo) _repGo();
 };
+} else if (why.act === 'imk' && _splitMode) {
+rep.hidden = false;
+rep.disabled = false;
+rep.textContent = '去数据页';
+rep.onclick = () => { try { if (typeof showView === 'function') showView('data'); } catch (e) {} };
 } else { rep.hidden = true; rep.disabled = false; rep.onclick = null; }
 }
 bar.hidden = false;
@@ -12336,6 +12364,64 @@ try { if (typeof _dbGuardBar === 'function') _dbGuardBar(); } catch (eB) {}
 rq.onerror = function () {};
 } catch (e) {}
 }
+async function imkRecoverFromDisk() {
+if (!_splitMode) return { ok: false, why: 'nosplit', fixed: 0 };
+let db = null;
+try { db = await getDB(); } catch (e) { return { ok: false, why: 'db', fixed: 0 }; }
+const recs = await _idbReadMsgsAll(db, 12000);
+if (!recs) return { ok: false, why: 'read', fixed: 0 };
+const byId = new Map();
+for (const r of recs) {
+if (!r || !r.cid || !Array.isArray(r.msgs)) continue;
+for (let i = 0; i < r.msgs.length; i++) {
+const m = r.msgs[i];
+if (m && m.id != null) byId.set(String(m.id), m);
+}
+}
+let fixed = 0;
+const _isMediaStr = (v) => typeof v === 'string' && (v.indexOf('data:image') === 0 || v.indexOf('data:audio') === 0 || _imkIsTok(v));
+const fill = (disk, live) => {
+if (fixed > 4000) return live;
+if (typeof live === 'string') {
+if (live === '' && _isMediaStr(disk)) { fixed++; return disk; }
+return live;
+}
+if (Array.isArray(live) && Array.isArray(disk)) {
+const n = Math.min(live.length, disk.length);
+for (let i = 0; i < n; i++) { const r2 = fill(disk[i], live[i]); if (r2 !== undefined && r2 !== live[i]) live[i] = r2; }
+return live;
+}
+if (live && disk && typeof live === 'object' && typeof disk === 'object') {
+for (const k in live) {
+if (!Object.prototype.hasOwnProperty.call(disk, k)) continue;
+const r2 = fill(disk[k], live[k]);
+if (r2 !== undefined && r2 !== live[k]) live[k] = r2;
+}
+}
+return live;
+};
+try {
+const chats = (typeof data !== 'undefined' && data && data.chats) || {};
+for (const cid in chats) {
+const msgs = (chats[cid] && Array.isArray(chats[cid].msgs)) ? chats[cid].msgs : null;
+if (!msgs) continue;
+for (let i = 0; i < msgs.length; i++) {
+const m = msgs[i];
+const dm = (m && m.id != null) ? byId.get(String(m.id)) : null;
+if (dm) fill(dm, m);
+}
+}
+} catch (eW) { return { ok: false, why: 'walk', fixed: fixed }; }
+if (!fixed) return { ok: true, fixed: 0 };
+try { imkInternTree(typeof data !== 'undefined' ? data : null); } catch (eI) {}
+try { await _imkHydrate(db, (typeof data !== 'undefined' ? data : null), {}); } catch (eH) {}
+const keys = [];
+try { _imkWalkStr(typeof data !== 'undefined' ? data : null, s => { if (_imkIsTok(s)) keys.push(s.slice(IMK_PREFIX.length)); }); } catch (eK) {}
+try { _imkPaintScreenTok(keys); _imkPaintRecoveredLook(); } catch (eP) {}
+try { imkResumeKick(800); } catch (eR) {}
+try { if (typeof fxLog === 'function') fxLog('recover', { fixed: fixed }, true); } catch (eF) {}
+return { ok: true, fixed: fixed };
+}
 function _imkSweepOrphans(st, refs) {
 try {
 try { if (typeof fxLog === 'function') fxLog('sweep', { refs: refs ? refs.size : -1, keep: _imkKeepKeys.size, armed: _imkSweepArmed === true ? 1 : 0 }, true); } catch (e) {}
@@ -16817,7 +16903,8 @@ const body = img
 : voice
 ? `<span class="card-text card-voice"><span class="voice-name">${_cardHlHTML(voice.name, hl)}</span></span>`
 : (evBody || `<span class="card-text">${_cardHlHTML(entry, hl)}</span>`);
-const badgeHtml = (badge ? `<span class="card-badge">${escapeHTML(badge)}</span>` : '') + (coff ? '<em class="card-off-tag">已停用</em>' : '');
+const _goffTag = (gObj && !gObj.preset && gObj.off) || (gObj && gObj.preset && gObj.off) ? '<em class="card-grp-off-tag" title="所在分组已停用">分组已停用</em>' : '';
+const badgeHtml = (badge ? `<span class="card-badge">${escapeHTML(badge)}</span>` : '') + (coff ? '<em class="card-off-tag">已停用</em>' : '') + _goffTag;
 const bindHtml = !batch && bind ? `<button class="card-bind${bind.name ? '' : ' free'}" data-group-bind="${gi}" title="${bind.name ? '已绑定：' + escapeHTML(bind.name) : '未绑定联系人 · 这组字卡任何会话都用不到，点这里绑定'}">${bind.name ? '@' + escapeHTML(bind.name) : 'TA用不到'}</button>` : '';
 const voiceOut = voice ? `<button class="card-voice-out" data-card-voice-export data-group="${gi}" data-card="${ci}" title="导出这句音频">${_ICON_DOWN}</button>` : '';
 const offBtn = `<button class="card-off" data-card-off data-group="${gi}" data-card="${ci}" title="${coff ? '恢复使用' : '停用这张'}">${coff ? _ICON_EYE_OFF : _ICON_EYE}</button>`;
@@ -16828,7 +16915,13 @@ const actions = ro
 : `<div class="card-actions">${voiceOut}${offBtn}<button class="card-edit" data-card-edit data-group="${gi}" data-card="${ci}" title="编辑">${_ICON_EDIT}</button><button class="card-delete" data-card-delete data-group="${gi}" data-card="${ci}" title="删除">${_ICON_TRASH}</button></div>`;
 const selAttr = batch && cardsBatchSel.has(selKey) ? ' data-sel="1"' : '';
 const itemCls = (img ? 'card-item card-img-item' : 'card-item') + (coff ? ' off has-off' : '') + (bindHtml ? ' has-bind' : '') + (batch ? ' has-check' : '');
-const foot = grp ? `<div class="card-foot"><span class="card-grp" title="${escapeHTML(grp)}">${escapeHTML(grp)}</span>${batch ? '' : actions}</div>` : (batch ? '' : actions);
+const _canGrpMenu = !!(grp && gObj && !gObj.preset && !gObj.system);
+const _grpInner = grp
+? (_canGrpMenu
+? `<button type="button" class="card-grp card-grp-btn" data-group-menu="${gi}" title="分组操作 · ${escapeHTML(grp)}">${escapeHTML(grp)}</button>`
+: ((gObj && gObj.preset) ? `<button type="button" class="card-grp card-grp-btn" data-group-search-open="${gi}" title="打开这一组">${escapeHTML(grp)}</button>` : `<span class="card-grp" title="${escapeHTML(grp)}">${escapeHTML(grp)}</span>`))
+: '';
+const foot = grp ? `<div class="card-foot">${_grpInner}${batch ? '' : actions}</div>` : (batch ? '' : actions);
 if (batch) {
 const check = '<span class="card-check"></span>';
 return `<div class="${itemCls}" data-sel-key="${selKey}"${selAttr}>${check}<div class="card-main">${body}${badgeHtml}</div></div>`;
@@ -17006,6 +17099,37 @@ return out;
 let _rgMemoKey = '';
 let _rgScrollCtx = '';
 let _rgRestoreTop = 0;
+function _unifiedGroupSearchHits(q) {
+const out = [];
+if (!q) return out;
+for (let gi = 0; gi < data.groups.length; gi++) {
+const g = data.groups[gi];
+if (!g || g.system) continue;
+if (String(g.name || '').toLowerCase().indexOf(q) < 0) continue;
+out.push({ gi, g, src: g.preset ? '系统预设' : (cardScope(g) === 'public' ? '公用' : '专属') });
+}
+return out;
+}
+function _searchGroupBindHTML(gi, g) {
+if (g.preset || g.system || cardScope(g) !== 'own') return '';
+const contact = g.contactId ? (data.contacts || []).find(c => c.id === g.contactId) : null;
+return `<button type="button" class="gbind cards-search-gbind${contact ? '' : ' free'}" data-group-bind="${gi}">${contact ? '@' + escapeHTML(fixedNameOf(contact) || '未命名') : '未绑定'}</button>`;
+}
+function _searchGroupRowHTML(gi, g, src) {
+const off = !!g.off;
+const n = (g.cards || []).length;
+const offTag = off ? '<em class="g-off-tag">已停用</em>' : '';
+const bind = _searchGroupBindHTML(gi, g);
+const offBtn = `<button type="button" class="group-bar-off cards-search-goff${off ? ' off' : ''}" data-group-off="${gi}" title="${off ? '启用该分组' : '停用该分组'}">${off ? _ICON_EYE_OFF : _ICON_EYE}</button>`;
+const menu = (g.preset || g.system) ? '' : `<button type="button" class="cards-sec-menu cards-search-gmenu" data-group-menu="${gi}" aria-label="分组操作" title="分组操作"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>`;
+return `<div class="cards-search-grow${off ? ' g-off' : ''}" data-sec-gi="${gi}">`
++ `<button type="button" class="cards-search-gname" data-group-search-open="${gi}" title="打开这一组">${escapeHTML(g.name || '未命名')}</button>`
++ `<span class="cards-search-gsrc">${escapeHTML(src)}</span>`
++ offTag
++ `<span class="cards-search-gn">${n} 张</span>`
++ bind + offBtn + menu
++ `</div>`;
+}
 function _unifiedCardSearchHits(q) {
 const out = [];
 if (!q) return out;
@@ -17281,19 +17405,25 @@ let listHtml = '', pending = null, badgeText = '';
 const _searchPreset = searching && presetOnly;
 if (searching) {
 const hits = _unifiedCardSearchHits(q);
-const nHit = hits.length;
+const ghits = _unifiedGroupSearchHits(q);
+const nHit = hits.length, nG = ghits.length;
 const _sm = document.getElementById('cardsSearchMeta');
-if (_sm) { _sm.hidden = true; const _sn = document.getElementById('cardsSearchMetaN'); if (_sn) _sn.textContent = `全库命中 ${nHit} 张字卡`; }
-badgeText = `${nHit} 张命中`;
-listHtml = nHit
-? `<div class="all-cards"><div class="all-cards-tip">全库搜索 · 系统预设 / 公用 / 专属，卡角是来源与分组</div><div class="${gridCls}"></div><div class="cards-pager"></div></div>`
+if (_sm) { _sm.hidden = true; const _sn = document.getElementById('cardsSearchMetaN'); if (_sn) _sn.textContent = `全库命中 ${nHit} 张字卡` + (nG ? ` · ${nG} 个分组` : ''); }
+badgeText = `${nHit} 张命中` + (nG ? ` · ${nG} 个分组` : '');
+const _grpHtml = nG
+? `<div class="cards-search-groups"><div class="cards-search-ghd">匹配的分组</div>${ghits.map(h => _searchGroupRowHTML(h.gi, h.g, h.src)).join('')}</div>`
+: '';
+listHtml = (nHit || nG)
+? `<div class="all-cards">${_grpHtml}${nHit ? `<div class="all-cards-tip">全库搜索 · 系统预设 / 公用 / 专属，卡角是来源与分组</div><div class="${gridCls}"></div><div class="cards-pager"></div>` : ''}</div>`
 : `<div class="empty-cards" style="margin:18px 0 4px">三本字卡里都没有匹配的句子</div>`;
 if (nHit) {
 const kOf = n => {
 const h = hits[n], g = h.g;
 if (h.self) return _sysOwnRowHTML(h.gi, g, h.self, h.cidx);
 const _sb = batch && !g.preset ? true : false;
-return _cardItemHTML(h.gi, h.ci, g.cards[h.ci], `${h.gi}:${h.ci}`, _sb, h.src, g.name, null, presetOnly ? true : !!g.preset, q);
+const _bind = (!g.preset && !g.system && cardScope(g) === 'own')
+? { name: fixedNameOf((data.contacts || []).find(c => c.id === g.contactId) || {}) } : null;
+return _cardItemHTML(h.gi, h.ci, g.cards[h.ci], `${h.gi}:${h.ci}`, _sb, h.src, g.name, _bind, presetOnly ? true : !!g.preset, q);
 };
 pending = { count: nHit, at: kOf };
 }
@@ -31652,6 +31782,7 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: '更多 → 设置与 AI → 通知与弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M15.5 4.5 17 6l2.5-3"/>', name: '弹窗来源四类勾选', desc: '桌面前台弹窗与后台系统通知各存一份：聊天 ∶ 时讯 ∶ 信箱 ∶ 朋友圈四类分别勾选，出厂全开；勾掉某类只是这类不再弹，消息本身照常落账（检测页会报「哪一类被勾掉了」）。两处分别在「通知与弹窗」页的「浏览器后台通知弹窗」档与「前台桌面弹窗」档里各有自己那排', nav: '#popsrc' },
 { where: '更多 → 设置与 AI → 通知与弹窗 · 后台保活', ico: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0020.5 15"/>', name: '后台保活', desc: '切后台也活着，消息不会漏掉。那一格里还有两格：「不抢其他 App 的声音」∶ 「iPhone 前台省电」——「不抢」勾着时优先走静音通道不压低你在听的音乐，安卓上静音通道被系统挂起会先忍约 20 秒，还没声音就临时换回出声通道把后台保下来（那段时间可能压低你在听的音乐），回前台自动换回静音通道；后者出厂开着＝你正在用这一页时也不放那一声静音保活声（iPhone 上它原本从进页起一直跑，是「手机发烫」里的那一半；手停 15 秒或切后台自动接上，安卓前台本来就不放＝这一格在安卓上什么都不改）。真遇到 iPhone 后台收不到消息，就把前台省电那一格取消', sw: () => !!(data.appearance || {}).bgKeepAlive, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgKeepAlive = v; } },
 { where: '更多 → 设置与 AI → 通知与弹窗 · 夜间免打扰', ico: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', name: '夜间免打扰', desc: '夜里 23:00–07:00 那一档，TA 不主动发消息、也不主动打来；三档（每晚问我／到点自动开／不用了）以及「现在开启」在通知与弹窗页里选，只有直达不做第二份开关', nav: '#night', more: { o: 49, tool: true, d: '夜里不主动打扰' } },
+{ where: '更多 → 系统 · 设置 → 外观 → 界面', ico: '<path d="M4.5 16a8 8 0 1115 0"/><path d="M12 12l3.5-3.5"/><circle cx="12" cy="12" r="1.2"/>', name: '流畅模式', desc: '旧 iPhone / 卡顿时保持开启：关掉全站毛玻璃与背景虚化、壁纸与卡片模糊、大部分动画过渡、纸张噪点和长列表大投影，底栏翻页不做整页横滑动画，闲时预热更克制；手动开启的气泡磨砂保留，功能与数据不受影响。开关在本页「设置 → 外观 → 界面」的「流畅模式」那一格，这里只直达不做第二份开关', nav: '#flow', more: { o: 47, tool: true, d: '旧 iPhone · 关毛玻璃与动效' } },
 { where: '通知与弹窗 / 更多 → 主动消息管理', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M4 4l16 16"/>', name: '主动消息管理', desc: '批量关闭哪些联系人和群不再有 TA 主动发消息；单聊群聊是同一道限制，回话与来电不受影响', nav: 'silent', more: { o: 48, tool: true, d: '关掉谁的主动消息' } },
 { where: '更多 → 长按快捷方式', ico: '<path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 11V4.5a1.5 1.5 0 013 0V11"/><path d="M15 11V6.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-1.2a6 6 0 01-4.5-2L3 16.2a1.7 1.7 0 012.6-2.1L9 17"/>', name: '长按快捷方式', desc: '聊天页三处长按各自开什么：发送按钮（输入框空着时）· TA 的头像 · 我的头像。出厂是抽一张 · 占卜 · 心讯，三处都能对调或换成别的功能，也能整处关掉', nav: 'shortcuts', more: { o: 50, tool: true, d: '三处长按各开什么' } },
 { where: '更多 → 设置与 AI → 通知与弹窗', ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>', name: '单人模式', desc: '挑一位当主页：打开 App 直达那一本聊天，其余联系人不再主动发消息；聊天页不画底部导航栏', nav: '#solo' },
@@ -31968,6 +32099,15 @@ if (row && row.scrollIntoView) row.scrollIntoView({ block: 'center' });
 return;
 }
 if (nav === '#night') { _hubGoFold('notify', 'night'); return; }
+if (nav === '#flow') {
+showView('look');
+if (typeof _lookTabSet === 'function') { try { _lookTabSet('interface', true); } catch (e) {} }
+setTimeout(function () {
+const c = document.getElementById('flowModeCard');
+if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' });
+}, 80);
+return;
+}
 if (nav === '#solo') { _hubGoFold('notify', 'solo'); return; }
 if (nav === '#uifont') { showView('fontcss'); return; }
 if (nav === '#diag') { _hubGoDataFold('diag'); return; }
@@ -32026,7 +32166,7 @@ var MORE_TOOL_ORDER = {
 chat: ['greply', 'replyset', 'callset', 'notifypop', 'soundset', '#cjset', '#connectdraw'],
 look: ['fontcss', 'screenlayout'],
 ai: ['mxset', 'aidvset', 'aiset', 'bangxie', 'bxusage'],
-sys: ['feat', 'update', 'silent', '#night', 'shortcuts', 'looklib', '#icons', '#diag', '#install']
+sys: ['feat', 'update', 'silent', '#night', '#flow', 'shortcuts', 'looklib', '#icons', '#diag', '#install']
 };
 function _moreSplit() {
 const rows = [];
@@ -54954,8 +55094,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.9.5';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.9.5' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v35.9.7';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.9.7' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

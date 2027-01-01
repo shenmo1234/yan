@@ -89,7 +89,8 @@ if (x && !x.preset && !x.system && x !== data.groups[_bindGi] && cardScope(x) ==
 });
 }
 save();
-renderGroups();
+if (document.body && document.body.dataset && document.body.dataset.view === 'syscards' && typeof renderSysCards === 'function') renderSysCards();
+else renderGroups();
 const nm = (data.contacts || []).find(c => c.id === id);
 showToast(!id ? '已解绑 · TA 用不到这组字卡'
 : '已绑定：' + (fixedNameOf(nm) || '未命名') + (extra ? `（连同另外 ${extra} 组一起给了 TA）` : ''));
@@ -479,6 +480,31 @@ i.className = 'toff';
 i.textContent = '停用';
 const n = chip.querySelector('.n');
 if (n) chip.insertBefore(i, n); else chip.appendChild(i);
+} else if (!off && old) old.remove();
+});
+(root || document).querySelectorAll('.cards-search-grow').forEach(row => {
+if (Number(row.dataset.secGi) !== gi) return;
+row.classList.toggle('g-off', !!off);
+const oldTag = row.querySelector('.g-off-tag');
+if (off && !oldTag) {
+const em = document.createElement('em');
+em.className = 'g-off-tag';
+em.textContent = '已停用';
+const nm = row.querySelector('.cards-search-gname');
+if (nm) nm.insertAdjacentElement('afterend', em); else row.insertBefore(em, row.firstChild);
+} else if (!off && oldTag) oldTag.remove();
+});
+(root || document).querySelectorAll('.card-item[data-sel-key]').forEach(item => {
+if (Number(String(item.dataset.selKey || '').split(':')[0]) !== gi) return;
+const main = item.querySelector('.card-main');
+if (!main) return;
+const old = main.querySelector('.card-grp-off-tag');
+if (off && !old) {
+const em = document.createElement('em');
+em.className = 'card-grp-off-tag';
+em.title = '所在分组已停用';
+em.textContent = '分组已停用';
+main.appendChild(em);
 } else if (!off && old) old.remove();
 });
 return true;
@@ -910,6 +936,33 @@ cardsSelectGroup(-1, ''); _clearCardsSearch(); cardsBatchSel.clear(); paint(); u
 }
 if (e.target.closest('[data-cards-group-all]')) { _openGroupPick(e.target.closest('[data-cards-group-all]')); return; }
 if (e.target.closest('[data-cards-tidy]')) { showView('cardtidy'); return; }
+const sOpen = e.target.closest('[data-group-search-open]');
+if (sOpen) {
+const sgi = Number(sOpen.dataset.groupSearchOpen);
+const sg = data.groups[sgi];
+if (!sg) return;
+if (sg.preset) {
+currentSysCardsTab = (typeof presetFeatureOf === 'function') ? presetFeatureOf(sg) : currentSysCardsTab;
+sysCardSearch = '';
+const si = document.getElementById('sysCardSearchInput');
+if (si) si.value = '';
+cardsSelectGroup(sgi, sg.name || '');
+if (document.body.dataset.view === 'syscards') paint();
+else if (typeof showView === 'function') showView('syscards');
+else paint();
+return;
+}
+currentCardsScope = cardScope(sg);
+saveCardsScope();
+currentCardsTab = sg.category || '主字卡';
+saveCardsTab(currentCardsTab);
+if (currentCardsWho && currentCardsWho !== 'all' && currentCardsWho !== '_none' && (sg.contactId || '_none') !== currentCardsWho) saveCardsWho('all');
+cardsSelectGroup(sgi, sg.name || '');
+_clearCardsSearch();
+if (document.body.dataset.view === 'syscards') { if (typeof showView === 'function') showView('cards'); }
+else paint();
+return;
+}
 const secOpen = e.target.closest('[data-group-open]');
 if (secOpen) { cardsSelectGroup(Number(secOpen.dataset.groupOpen), secOpen.dataset.groupOpenName || ''); paint(); return; }
 const chip = e.target.closest('[data-group-chip]');
@@ -3257,7 +3310,7 @@ function _cardsGroupMenuClose() {
 if (_cardsGroupMenuEl) { _cardsGroupMenuEl.remove(); _cardsGroupMenuEl = null; }
 }
 function _cardsGroupMenuTrigger(gi, act) {
-const root = document.getElementById('groupList');
+const root = document.getElementById((document.body && document.body.dataset && document.body.dataset.view === 'syscards') ? 'sysCardList' : 'groupList');
 const g = data.groups[gi];
 if (!root || !g) return;
 const cat = g.category || '主字卡';
@@ -3266,6 +3319,7 @@ if (act === 'add') attr = (cat === '表情包' || cat === '图片') ? 'data-grou
 else if (act === 'rename') attr = 'data-group-rename';
 else if (act === 'bind') attr = 'data-group-bind';
 else if (act === 'off') attr = 'data-group-off';
+else if (act === 'scope') attr = 'data-group-scope';
 else if (act === 'delete') attr = 'data-group-delete';
 if (!attr) return;
 const b = document.createElement('button');
@@ -3284,7 +3338,8 @@ const nm = String(g.name || '未命名');
 const cat = g.category || '主字卡';
 const isImg = cat === '表情包' || cat === '图片';
 const n = (g.cards || []).length;
-const own = currentCardsScope === 'own';
+const own = cardScope(g) === 'own';
+const canScope = own && !(typeof OWN_ONLY_CATEGORIES !== 'undefined' && OWN_ONLY_CATEGORIES.includes(cat));
 const c = (own && g.contactId) ? (data.contacts || []).find(x => x && x.id === g.contactId) : null;
 const bindTx = g.contactId ? ('@' + (c ? (fixedNameOf(c) || '未命名') : '已不在通讯录')) : '未绑定';
 const meta = n + ' 张' + (own ? ' · ' + bindTx : '') + (g.off ? ' · 已停用' : '');
@@ -3303,6 +3358,7 @@ mask.innerHTML = '<div class="fs-sheet gmenu-sheet" role="dialog" aria-label="�
 + '<button type="button" class="cards-menu-item" data-gmenu-act="add" data-gi="' + gi + '"><span class="menu-label">' + addLabel + '</span><small class="menu-tip">' + addTip + '</small></button>'
 + '<button type="button" class="cards-menu-item" data-gmenu-act="rename" data-gi="' + gi + '"><span class="menu-label">重命名分组</span><small class="menu-tip">' + escapeHTML(nm) + '</small></button>'
 + (own ? '<button type="button" class="cards-menu-item" data-gmenu-act="bind" data-gi="' + gi + '"><span class="menu-label">' + (g.contactId ? '换绑联系人' : '绑定联系人') + '</span><small class="menu-tip">' + escapeHTML(bindTx) + '</small></button>' : '')
++ (canScope ? '<button type="button" class="cards-menu-item" data-gmenu-act="scope" data-gi="' + gi + '"><span class="menu-label">改成公用</span><small class="menu-tip">所有会话都用得到</small></button>' : '')
 + '<button type="button" class="cards-menu-item" data-gmenu-act="off" data-gi="' + gi + '"><span class="menu-label">' + (g.off ? '启用分组' : '停用分组') + '</span><small class="menu-tip">' + (g.off ? '恢复让 TA 取这组' : 'TA 不再取这组') + '</small></button>'
 + '<button type="button" class="cards-menu-item danger" data-gmenu-act="delete" data-gi="' + gi + '">删除分组</button>'
 + '</div></div></div>';

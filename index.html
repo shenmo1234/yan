@@ -147,9 +147,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.9.5.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.9.5.js" fetchpriority="high"></script>
-  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px')&&CSS.supports('selector(:has(*))'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.9.5.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v35.9.7.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.9.7.js" fetchpriority="high"></script>
+  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px')&&CSS.supports('selector(:has(*))'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.9.7.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -439,7 +439,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.9.5.css','dist/app.v35.9.5.js'];
+      var BOOT_FILES = ['dist/app.v35.9.7.css','dist/app.v35.9.7.js'];
 
 
 
@@ -4917,7 +4917,7 @@
 <div class="data-actions"><button type="button" class="soft-btn" id="chatIoJson">导出 JSON</button><button type="button" class="soft-btn" id="chatIoTxt">导出 TXT</button></div>
             <div class="data-actions" style="margin-top:8px"><button type="button" class="soft-btn" id="chatIoImport">导入聊天记录</button><button type="button" class="soft-btn" id="chatIoSearch">搜索聊天记录</button></div>
             <div class="data-actions" style="margin-top:8px"><button type="button" class="soft-btn danger" id="chatIoClear" hidden>清空聊天记录（TA 留着）</button></div>
-            <input type="file" id="chatIoFile" accept=".json,application/json" hidden>
+            <input type="file" id="chatIoFile" accept=".json,application/json,text/plain,*/*" hidden>
           </div>
         </div>
          
@@ -7153,7 +7153,7 @@
                     <button type="button" class="sx-io-btn" id="sxIoSearch">搜索聊天记录</button>
                   </div>
                   <button type="button" class="sx-io-clear" id="sxClear">清空聊天记录（TA 留着）</button>
-                  <input type="file" id="sxIoFile" accept=".json,application/json" hidden>
+                  <input type="file" id="sxIoFile" accept=".json,application/json,text/plain,*/*" hidden>
                   <p class="sx-rng">导出的只有这一本，别的 TA 一个字都不进去。JSON 那一份是备份（时刻、说话人、「用时」都在），换设备或误清了，再点「导入聊天记录」就能并回来：同一秒同一人说的同一句会自动认成一条，不会堆两份。TXT 那一份给人读。「清空」只删这一本的记录——这位 TA、字卡库、主题和上面那几组区间都不动；还没到的那一发回话也一并取消。</p>
                 </div>
               </div>

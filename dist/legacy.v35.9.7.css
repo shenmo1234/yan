@@ -1623,6 +1623,7 @@ body[data-ap-stickerbubble=off] .message.mine .bubble-wrap.has-quote{display:fle
 .chat-head.typing-on .cj-chip{display:none}
 .sticker-message.sticker-photo.has-imgs{max-width:min(249px,calc(100% - 20px))}
 .category-grid .card-img-item.has-off .card-grp{display:none}
+.category-grid .card-img-item.has-off .card-grp-off-tag{display:none}
 .card-item.has-check{padding-top:38px}
 .card-item:not(.card-img-item).has-bind{padding-top:35px}
 .dl-card.has-mini-img::after{content:none}
