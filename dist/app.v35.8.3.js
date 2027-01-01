@@ -17218,7 +17218,7 @@ const metaTip = (whoTip + bindTip).replace(/^ · /, '');
 const sortHtml = viewGroups.length > 1 ? `<div class="cards-sortrow">${[['default', '库内序'], ['bind', '按绑定'], ['n', '按张数']].map(([v, t]) => `<button type="button" class="cards-sort-chip"${cardsSort === v ? ' data-active="true"' : ''} data-cards-sort="${v}">${t}</button>`).join('')}</div>` : '';
 listHtml = presetOnly
 ? `<div class="all-cards"><div class="${gridCls}"></div><div class="cards-pager"></div></div>`
-: `<div class="all-cards">${sortHtml ? `<div class="cards-metabar"><span class="all-cards-tip">${metaTip}</span>${sortHtml}</div>` : ''}<div class="${gridCls}"></div><div class="cards-pager"></div></div>`;
+: `<div class="all-cards">${sortHtml ? `<div class="cards-metabar"><span class="all-cards-tip">${metaTip}</span>${sortHtml}</div>` : `<span class="all-cards-tip sr-only">共 ${(isEvTab && currentEvRoom) ? evMatchN : catTotal} 张</span>`}<div class="${gridCls}"></div><div class="cards-pager"></div></div>`;
 pending = src;
 } else {
 let pubHint = '';

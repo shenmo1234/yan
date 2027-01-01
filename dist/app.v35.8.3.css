@@ -18680,6 +18680,9 @@ color:rgba(var(--ink-rgb),.84);
 body[data-view=cardtidy] .lib-hero-ct .ct-head{margin:0 0 5px}
 body[data-view=cardtidy] .lib-hero-ct .ct-head .lib-hero-t{margin:0}
 body[data-view=cardtidy] .lib-hero-ct .ct-rescan{min-height:28px;padding:3px 12px;line-height:1.25}
+html:not([data-dark=on]) body[data-ap-desk=on][data-ap-deskpages~="cards"][data-view=cards] .lib-hero-t{
+color:rgba(var(--ink-rgb),.86);
+}
 body[data-ap-accent="on"] .tab-item.active{
 color:var(--accent)!important;
 background:transparent !important;background:color-mix(in srgb,var(--accent) 10%,transparent)!important}
