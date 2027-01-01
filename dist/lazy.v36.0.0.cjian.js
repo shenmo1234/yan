@@ -270,6 +270,7 @@ var _cjSelPinned = '';
 var _cjLastApproach = 0;
 var _cjPerceiveCd = 0;
 var _cjDirForce = false;
+var _cjNowForce = false;
 var _cjEvCd = 0;
 function _cjPad(n) { return (n < 10 ? '0' : '') + n; }
 function _cjRi(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
@@ -1314,8 +1315,10 @@ save();
 return lines;
 }
 const rLuck = _cjRoot();
+const force = _cjNowForce;
 const chance = _cjChance(cid, en, '', ({ near: 95, nearby: 75, far: 40, gone: 25, unfelt: 12 }[en.p] || 12), now, rLuck);
 const hit = Math.random() * 100 < chance;
+if (!force) {
 if (hit) {
 lines.push('你安静了一会儿。', '好像有人就在附近。');
 const senseHit = presetSayPick('感知的话', '感觉到了');
@@ -1324,16 +1327,20 @@ if (senseHit) lines.push(senseHit);
 const senseMiss = presetSayPick('感知的话', '没感觉到');
 if (senseMiss) lines.push(senseMiss, '但这并不代表 TA 不在。');
 }
+}
 let changed = false;
-if (now - en.sinceP > 15 * 60000 && Math.random() * 100 < _cjChance(cid, en, '', CJ_PERCEIVE_PROB.p, now, rLuck)) {
-const r = Math.random();
-en.p = r < 0.45 ? 'nearby' : (r < 0.75 ? 'unfelt' : (r < 0.9 ? 'near' : 'far'));
+if (force || (now - en.sinceP > 15 * 60000 && Math.random() * 100 < _cjChance(cid, en, '', CJ_PERCEIVE_PROB.p, now, rLuck))) {
+const w = _cjPresenceWeights(_cjWorldHour(en));
+if (w[en.p] != null) delete w[en.p];
+if (Object.keys(w).some(k => w[k] > 0)) {
+en.p = _cjPickWeighted(w);
 en.sinceP = now;
 _cjHist(cid, { k: 'p', t: CJ_PRESENCE[en.p].label, ts: now });
 lines.push('「' + _cjName(cid) + '」似乎改变了状态——现在' + CJ_PRESENCE[en.p].label + '。');
 changed = true;
 }
-if (Math.random() * 100 < _cjChance(cid, en, '', CJ_PERCEIVE_PROB.a, now, rLuck) && _cjTurnActivity(cid, en, now)) {
+}
+if ((force || Math.random() * 100 < _cjChance(cid, en, '', CJ_PERCEIVE_PROB.a, now, rLuck)) && _cjTurnActivity(cid, en, now)) {
 lines.push('「' + _cjName(cid) + '」好像换了换气——现在' + _cjActLabelOf(en) + '。');
 changed = true;
 }
@@ -1341,7 +1348,7 @@ if (Math.random() * 100 < _cjChance(cid, en, '', CJ_PERCEIVE_PROB.s, now, rLuck)
 lines.push('签名像是换了：「' + en.status + '」。');
 changed = true;
 }
-if (!changed) lines.push('你安静地感受了一下，TA 那边没什么变化。');
+if (!changed && !force) lines.push('你安静地感受了一下，TA 那边没什么变化。');
 if (hit && Math.random() * 100 < _cjChance(cid, en, '', 4, now, rLuck)) {
 const tt = presetSayPick('碰到的触感');
 if (tt) {
@@ -1953,9 +1960,10 @@ root.innerHTML = `<div class="cj-tabs" id="cjTabs">${CJ_TABS.map(t => `<button t
     <div class="cj-card" data-cj-card="now">
       <div class="cj-card-title">此刻感知</div>
       <div id="cjNowLive">${_cjNowLiveHTML(en)}</div>
-
+      <div class="cj-perceive-result cj-now-res" id="cjNowSenseResult" hidden></div>
     </div>
     <div class="cj-perceive-block">
+      <div class="cj-perceive-hint">主动感应 · 点一下当场重新感应一次</div>
       <div class="cj-perceive-bar">
         <button type="button" class="cj-btn" id="cjPerceiveBtn">感知此刻</button>
         <button type="button" class="cj-btn cj-btn-sec" id="cjPerceiveDirBtn">感知方位</button>
@@ -2021,6 +2029,17 @@ if (!box) return;
 box.innerHTML = lines.map(l => `<p>${_cjEsc(l)}</p>`).join('');
 box.hidden = false;
 }
+function _cjNowSense() {
+_cjNowForce = true;
+let lines;
+try { lines = cjianPerceive('now'); } finally { _cjNowForce = false; }
+if (!lines) return;
+_cjNowPatch();
+const html = lines.map(l => `<p>${_cjEsc(l)}</p>`).join('');
+const local = $('#cjNowSenseResult'), shared = $('#cjPerceiveResult');
+if (local) { local.innerHTML = html; local.hidden = false; }
+if (shared) { shared.innerHTML = html; shared.hidden = false; }
+}
 function _cjDirSense() {
 _cjDirForce = true;
 let lines;
@@ -2057,7 +2076,7 @@ if (pg) pg.scrollTop = 0;
 return;
 }
 const pv = e.target.closest('#cjPerceiveBtn');
-if (pv) { _cjPerceiveShow('now'); return; }
+if (pv) { _cjNowSense(); return; }
 const pdv = e.target.closest('#cjPerceiveDirBtn, #cjDirSenseBtn');
 if (pdv) { _cjDirSense(); return; }
 const hc = e.target.closest('#cjHistClear');

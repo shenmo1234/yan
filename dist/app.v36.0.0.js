@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.9.7.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.9.7.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.9.7.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.9.7.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.9.7.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.9.7.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.9.7.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.9.7.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.9.7.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.9.7.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.9.7.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.9.7.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.9.7.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.9.7.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.9.7.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.9.7.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.9.7.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.9.7.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.9.7.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.9.7.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.9.7.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.9.7.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.9.7.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.9.7.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.9.7.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.9.7.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.9.7.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.0.0.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.0.0.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.0.0.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.0.0.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.0.0.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.0.0.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.0.0.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.0.0.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.0.0.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.0.0.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.0.0.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.0.0.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.0.0.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.0.0.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.0.0.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.0.0.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.0.0.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.0.0.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.0.0.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.0.0.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.0.0.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.0.0.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.0.0.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.0.0.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.0.0.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.0.0.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.0.0.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -4606,6 +4606,7 @@ if (staticEl) { staticEl.hidden = !opts.staticText; staticEl.textContent = opts.
 input.hidden = !!opts.noInput;
 input.value = v || '';
 okBtn.textContent = opts.okText || '确定';
+if (cancelBtn) cancelBtn.textContent = opts.cancelText || '取消';
 okBtn.classList.toggle('danger', !!opts.danger);
 if (midBtn) {
 midBtn.hidden = !opts.midBtn;
@@ -7713,7 +7714,7 @@ const why = _dbReadFail
 : _mirrorUntrusted
 ? { msg: _mirrorUntrusted, act: 'export' }
 : (_imkWipe && _imkWipeSeenAt() !== _imkWipe.assets)
-? { msg: '图库里的 ' + _imkWipe.assets + ' 张原图都还在，但当前数据里没有一处用到它们——多半是旧版「一键体检」误清了图片引用（这一版已修复）。按「一键找回聊天图」当场把聊天里的图补回来；头像、背景、字卡图那几本要重新设置或到数据页导回备份', act: 'imk' }
+? { msg: '图库里的 ' + _imkWipe.assets + ' 张原图都还在，但当前数据里没有一处用到它们——多半是旧版「一键体检」误清了图片引用（这一版已修复）。按「一键找回图片」把聊天里的图与字卡图补回来；头像、背景那几本没有线索可对，要重新设置或到数据页导回备份', act: 'imk' }
 : null;
 let bar = document.getElementById('dbGuardBar');
 if (!why) { if (bar) bar.hidden = true; return; }
@@ -7739,31 +7740,35 @@ try { if (typeof showToast === 'function') showToast('已导出这份备用副�
 _mirrorDismiss();
 };
 } else if (why.act === 'imk') {
-if (_splitMode) {
-go.textContent = '一键找回聊天图';
+go.textContent = '一键找回图片';
 go.onclick = async () => {
 go.disabled = true;
 go.textContent = '找回中…';
-try { if (typeof showToast === 'function') showToast('正在从本机找回聊天图片（图多会等一会）…', 6000); } catch (e0) {}
+try { if (typeof showToast === 'function') showToast('正在从本机找回图片（聊天图与字卡图，图多会等一会）…', 6000); } catch (e0) {}
 const r = await Promise.resolve(imkRecoverFromDisk()).catch(() => null);
 go.disabled = false;
-go.textContent = '一键找回聊天图';
+go.textContent = '一键找回图片';
 if (r && r.ok && r.fixed > 0) {
 try { localStorage.setItem(IMK_WIPE_SEEN_KEY, String(_imkWipe ? _imkWipe.assets : 0)); } catch (e1) {}
 _imkWipe = null;
 _dbGuardBar();
 try { if (typeof flushSave === 'function') await Promise.resolve(flushSave()); } catch (e2) {}
-try { if (typeof showToast === 'function') showToast('已找回 ' + r.fixed + ' 处聊天图片，屏上当场补上', 8000); } catch (e3) {}
+const bits = [];
+if (r.chats > 0) bits.push('聊天图 ' + r.chats + ' 处');
+if (r.cards > 0) bits.push('字卡图 ' + r.cards + ' 张');
+let msg = '已找回 ' + (bits.length ? bits.join(' · ') : (r.fixed + ' 处图片')) + '，屏上当场补上';
+if (r.cardsLeft > 0) msg += '；字卡库还有 ' + r.cardsLeft + ' 张没有可对上的线索，要重新添加或导回出事前的备份';
+try { if (typeof showToast === 'function') showToast(msg, 10000); } catch (e3) {}
 } else if (r && r.ok) {
-try { if (typeof showToast === 'function') showToast('盘上的旧消息块里没有可找回的图：头像、背景、字卡图要到数据页重设或导回备份', 8000); } catch (e4) {}
+try {
+if (typeof showToast === 'function') showToast(r.cardsLeft > 0
+? ('没有能直接对回去的图：字卡库还有 ' + r.cardsLeft + ' 张要重新添加，头像、背景请到数据页重设或导回备份')
+: '盘上的旧消息块与字卡里没有可找回的图：头像、背景要到数据页重设或导回出事前的备份', 9000);
+} catch (e4) {}
 } else {
 try { if (typeof showToast === 'function') showToast('这一趟没读动本机库：稍等一下再按一次试试', 6000); } catch (e5) {}
 }
 };
-} else {
-go.textContent = '去数据页';
-go.onclick = () => { try { if (typeof showView === 'function') showView('data'); } catch (e) {} };
-}
 } else {
 go.textContent = '导出备份';
 go.onclick = () => { try { if (typeof _bkGoBackup === 'function') _bkGoBackup(); } catch (e) {} };
@@ -7824,7 +7829,7 @@ let okGo = true;
 try { okGo = window.confirm(_repQ); } catch (e0) {}
 if (okGo) _repGo();
 };
-} else if (why.act === 'imk' && _splitMode) {
+} else if (why.act === 'imk') {
 rep.hidden = false;
 rep.disabled = false;
 rep.textContent = '去数据页';
@@ -11473,6 +11478,7 @@ mem: (function () { const o = {}; for (const cc in _wantOf) o[cc] = (result.chat
 } else {
 _msgsAudit = { at: Date.now(), split: false };
 }
+try { _imkWipeScan(db, result); } catch (eW) {}
 try {
 const _imkMiss = await _imkHydrate(db, result, { budget: IMK_BOOT_BUDGET });
 if (_imkMiss !== 0) {
@@ -11483,7 +11489,6 @@ try { imkResumeKick(3000); } catch (e2) {}
 } catch (e) { try { imkResumeKick(3000); } catch (e2) {} }
 try { if (window.__bootMark) window.__bootMark('imk 水合毕'); } catch (e) {}
 try { if (typeof fxBootAudit === 'function') fxBootAudit(_fxBootScan(db, result)); } catch (e) {}
-try { _imkWipeScan(db, result); } catch (eW) {}
 const ls = lsGet();
 _treeFull = true;
 if (ls && ls._full === 1 && _stamp(ls) > _stamp(result)) {
@@ -12364,12 +12369,189 @@ try { if (typeof _dbGuardBar === 'function') _dbGuardBar(); } catch (eB) {}
 rq.onerror = function () {};
 } catch (e) {}
 }
-async function imkRecoverFromDisk() {
-if (!_splitMode) return { ok: false, why: 'nosplit', fixed: 0 };
+function _imkCardMediaStr(v) {
+return typeof v === 'string' && (v.indexOf('data:image') === 0 || _imkIsTok(v));
+}
+function _imkCardMediaOf(c) {
+if (typeof c === 'string') return _imkCardMediaStr(c) ? c : '';
+if (c && typeof c === 'object' && !Array.isArray(c) && _imkCardMediaStr(c.img)) return c.img;
+return '';
+}
+function _imkCardGetImg(it) {
+if (it.isStr) {
+const v = it.g && it.g.cards ? it.g.cards[it.ci] : '';
+return typeof v === 'string' ? v : '';
+}
+return (it.c && typeof it.c.img === 'string') ? it.c.img : '';
+}
+function _imkCardSetImg(it, val) {
+if (it.isStr) { it.g.cards[it.ci] = val; return; }
+it.c.img = val;
+}
+function imkEmptyCardList(tree) {
+const out = [];
+const groups = (tree && Array.isArray(tree.groups)) ? tree.groups : [];
+for (let gi = 0; gi < groups.length; gi++) {
+const g = groups[gi];
+if (!g || !Array.isArray(g.cards)) continue;
+const cat = g.category || '主字卡';
+const imgCat = (typeof isImageCat === 'function') ? isImageCat(cat) : (cat === '表情包' || cat === '图片');
+for (let ci = 0; ci < g.cards.length; ci++) {
+const c = g.cards[ci];
+if (typeof c === 'string') {
+if (imgCat && c === '') out.push({ gi: gi, ci: ci, g: g, c: null, isStr: true });
+continue;
+}
+if (!c || typeof c !== 'object' || Array.isArray(c)) continue;
+const hasImg = Object.prototype.hasOwnProperty.call(c, 'img');
+const hasThumbSlot = Object.prototype.hasOwnProperty.call(c, 'thumb') && (typeof c.thumb === 'string');
+if (!hasImg && !hasThumbSlot) continue;
+if (!imgCat && !hasImg) continue;
+const im = c.img;
+if (typeof im === 'string' && im.trim()) continue;
+out.push({ gi: gi, ci: ci, g: g, c: c, isStr: false });
+}
+}
+return out;
+}
+function imkEmptyCardImgCount(tree) { return imkEmptyCardList(tree).length; }
+function _imkAssetKeys(db, ms) {
+return new Promise(resolve => {
+let rq = null, settled = false, timer = null;
+const fin = v => { if (settled) return; settled = true; if (timer) { clearTimeout(timer); timer = null; } resolve(v); };
+timer = setTimeout(() => fin(null), ms || 8000);
+try { rq = db.transaction(ASSET_STORE).objectStore(ASSET_STORE).getAllKeys(); } catch (e) { fin(null); return; }
+try { const tx = rq.transaction; if (tx) tx.onabort = () => fin(null); } catch (e) {}
+rq.onsuccess = () => fin(rq.result || []);
+rq.onerror = () => fin(null);
+});
+}
+async function imkRecoverCardImages(opts) {
+const tree = (typeof data !== 'undefined') ? data : null;
+const out = { ok: true, fixed: 0, left: 0, fromMirror: 0, fromAsset: 0, low: 0 };
+if (!tree || typeof tree !== 'object' || _imkOff) return out;
+const cands = imkEmptyCardList(tree);
+if (!cands.length) return out;
+let mirror = null;
+try {
+if (typeof localStorage !== 'undefined') {
+const rawM = localStorage.getItem('ordinal-data');
+if (rawM) mirror = JSON.parse(rawM);
+}
+} catch (eM) { mirror = null; }
+const tokJobs = [];
+if (mirror && Array.isArray(mirror.groups)) {
+const mGroups = mirror.groups;
+for (const it of cands) {
+const g = it.g;
+const same = x => !!(x && typeof x === 'object'
+&& (x.name || '') === (g.name || '')
+&& (x.category || '主字卡') === (g.category || '主字卡')
+&& (x.scope || 'own') === (g.scope || 'own')
+&& (x.contactId || '') === (g.contactId || ''));
+let mg = (mGroups[it.gi] && same(mGroups[it.gi])) ? mGroups[it.gi] : null;
+if (!mg) for (let i = 0; i < mGroups.length; i++) { if (same(mGroups[i])) { mg = mGroups[i]; break; } }
+if (!mg || !Array.isArray(mg.cards) || mg.cards.length !== g.cards.length) continue;
+const mc = mg.cards[it.ci];
+const mv = _imkCardMediaOf(mc);
+if (mv) {
+if (mv.indexOf(IMK_PREFIX) === 0) tokJobs.push({ it: it, kind: 'img', key: mv.slice(IMK_PREFIX.length) });
+else { _imkCardSetImg(it, mv); out.fromMirror++; }
+}
+if (!it.isStr && mc && typeof mc === 'object' && _imkCardMediaStr(mc.thumb) && !it.c.thumb) {
+if (mc.thumb.indexOf(IMK_PREFIX) === 0) tokJobs.push({ it: it, kind: 'thumb', key: mc.thumb.slice(IMK_PREFIX.length) });
+else it.c.thumb = mc.thumb;
+}
+}
+}
+for (const it of cands) {
+if (!it.isStr && typeof it.c.thumb === 'string' && it.c.thumb.indexOf(IMK_PREFIX) === 0) {
+tokJobs.push({ it: it, kind: 'thumb', key: it.c.thumb.slice(IMK_PREFIX.length) });
+}
+}
 let db = null;
-try { db = await getDB(); } catch (e) { return { ok: false, why: 'db', fixed: 0 }; }
+if (tokJobs.length || cands.some(it => !_imkCardGetImg(it) && !it.isStr && typeof it.c.thumb === 'string' && it.c.thumb.indexOf('data:image') === 0)) {
+try { db = await getDB(); } catch (eD) { db = null; }
+}
+if (db && tokJobs.length) {
+const seenKey = Object.create(null);
+const keys = [];
+tokJobs.forEach(j => { if (j.key && !seenKey[j.key]) { seenKey[j.key] = 1; keys.push(j.key); } });
+const got = new Map();
+for (let i = 0; i < keys.length; i += 16) {
+let part = null;
+try { part = await _imkGetChunk(db, keys.slice(i, i + 16), 0); } catch (eG) { part = null; }
+if (part) part.forEach((v, k) => got.set(k, v));
+}
+for (const j of tokJobs) {
+const v = got.get(j.key);
+if (typeof v !== 'string' || v.indexOf('data:image') !== 0) continue;
+if (j.kind === 'img') {
+if (!_imkCardGetImg(j.it)) { _imkCardSetImg(j.it, v); out.fromMirror++; }
+} else if (!j.it.isStr && !j.it.c.thumb) j.it.c.thumb = v;
+}
+}
+const unresolved = cands.filter(it => !_imkCardGetImg(it));
+const thumbMap = new Map();
+for (const it of unresolved) {
+if (it.isStr) continue;
+const th = it.c.thumb;
+if (typeof th === 'string' && th.indexOf('data:image') === 0) {
+if (!thumbMap.has(th)) thumbMap.set(th, []);
+thumbMap.get(th).push(it);
+}
+}
+const matched = new Map();
+if (db && thumbMap.size && typeof msgThumbMake === 'function' && typeof _imkAssetKeys === 'function') {
+try {
+const keysA = await _imkAssetKeys(db, 8000);
+if (keysA && keysA.length) {
+const edge = (typeof CARD_THUMB_EDGE !== 'undefined') ? CARD_THUMB_EDGE : 320;
+const deadline = Date.now() + ((opts && opts.matchMs > 0) ? opts.matchMs : 18000);
+for (let i = 0; i < keysA.length && matched.size < thumbMap.size && Date.now() < deadline; i += 4) {
+let part = null;
+try { part = await _imkGetChunk(db, keysA.slice(i, i + 4), 0); } catch (eA) { part = null; }
+if (!part) continue;
+const vals = [];
+part.forEach(v => { if (typeof v === 'string' && v.indexOf('data:image') === 0) vals.push(v); });
+for (let vi = 0; vi < vals.length; vi++) {
+let t = null;
+try { t = await msgThumbMake(vals[vi], edge); } catch (eT) { t = null; }
+if (t && thumbMap.has(t) && !matched.has(t)) {
+matched.set(t, vals[vi]);
+if (matched.size >= thumbMap.size) break;
+}
+}
+try { await new Promise(r => setTimeout(r, 0)); } catch (eY) {}
+}
+}
+} catch (eMatch) {}
+}
+for (const it of unresolved) {
+if (it.isStr) continue;
+const th = it.c.thumb;
+if (typeof th !== 'string' || th.indexOf('data:image') !== 0) continue;
+const hit = matched.get(th);
+if (hit) { _imkCardSetImg(it, hit); out.fromAsset++; }
+else { _imkCardSetImg(it, th); out.low++; }
+}
+for (const it of cands) { if (_imkCardGetImg(it)) out.fixed++; }
+out.left = cands.length - out.fixed;
+if (out.fixed > 0) {
+try { imkInternTree(tree); } catch (eI) {}
+try {
+if (typeof document !== 'undefined' && document.body && document.body.dataset && document.body.dataset.view === 'cards' && typeof renderGroups === 'function') renderGroups();
+} catch (eR) {}
+}
+return out;
+}
+async function imkRecoverFromDisk() {
+let db = null;
+try { db = await getDB(); } catch (e) { return { ok: false, why: 'db', fixed: 0, chats: 0, cards: 0, cardsLeft: 0 }; }
+let fixed = 0;
+if (_splitMode) {
 const recs = await _idbReadMsgsAll(db, 12000);
-if (!recs) return { ok: false, why: 'read', fixed: 0 };
+if (!recs) return { ok: false, why: 'read', fixed: 0, chats: 0, cards: 0, cardsLeft: 0 };
 const byId = new Map();
 for (const r of recs) {
 if (!r || !r.cid || !Array.isArray(r.msgs)) continue;
@@ -12378,7 +12560,6 @@ const m = r.msgs[i];
 if (m && m.id != null) byId.set(String(m.id), m);
 }
 }
-let fixed = 0;
 const _isMediaStr = (v) => typeof v === 'string' && (v.indexOf('data:image') === 0 || v.indexOf('data:audio') === 0 || _imkIsTok(v));
 const fill = (disk, live) => {
 if (fixed > 4000) return live;
@@ -12411,16 +12592,26 @@ const dm = (m && m.id != null) ? byId.get(String(m.id)) : null;
 if (dm) fill(dm, m);
 }
 }
-} catch (eW) { return { ok: false, why: 'walk', fixed: fixed }; }
-if (!fixed) return { ok: true, fixed: 0 };
+} catch (eW) { return { ok: false, why: 'walk', fixed: fixed, chats: fixed, cards: 0, cardsLeft: 0 }; }
+}
+let cardR = null;
+if (typeof imkRecoverCardImages === 'function') {
+try { cardR = await imkRecoverCardImages(); } catch (eC) { cardR = null; }
+}
+const cardsFixed = (cardR && cardR.fixed) || 0;
+const cardsLeft = (cardR && cardR.left) || 0;
+const total = fixed + cardsFixed;
+if (!total) return { ok: true, fixed: 0, chats: 0, cards: 0, cardsLeft: cardsLeft };
 try { imkInternTree(typeof data !== 'undefined' ? data : null); } catch (eI) {}
+if (fixed > 0) {
 try { await _imkHydrate(db, (typeof data !== 'undefined' ? data : null), {}); } catch (eH) {}
 const keys = [];
 try { _imkWalkStr(typeof data !== 'undefined' ? data : null, s => { if (_imkIsTok(s)) keys.push(s.slice(IMK_PREFIX.length)); }); } catch (eK) {}
 try { _imkPaintScreenTok(keys); _imkPaintRecoveredLook(); } catch (eP) {}
 try { imkResumeKick(800); } catch (eR) {}
-try { if (typeof fxLog === 'function') fxLog('recover', { fixed: fixed }, true); } catch (eF) {}
-return { ok: true, fixed: fixed };
+}
+try { if (typeof fxLog === 'function') fxLog('recover', { fixed: total, chats: fixed, cards: cardsFixed }, true); } catch (eF) {}
+return { ok: true, fixed: total, chats: fixed, cards: cardsFixed, cardsLeft: cardsLeft };
 }
 function _imkSweepOrphans(st, refs) {
 try {
@@ -16903,7 +17094,7 @@ const body = img
 : voice
 ? `<span class="card-text card-voice"><span class="voice-name">${_cardHlHTML(voice.name, hl)}</span></span>`
 : (evBody || `<span class="card-text">${_cardHlHTML(entry, hl)}</span>`);
-const _goffTag = (gObj && !gObj.preset && gObj.off) || (gObj && gObj.preset && gObj.off) ? '<em class="card-grp-off-tag" title="所在分组已停用">分组已停用</em>' : '';
+const _goffTag = (gObj && gObj.off) ? '<em class="card-grp-off-tag" title="所在分组已停用">分组已停用</em>' : '';
 const badgeHtml = (badge ? `<span class="card-badge">${escapeHTML(badge)}</span>` : '') + (coff ? '<em class="card-off-tag">已停用</em>' : '') + _goffTag;
 const bindHtml = !batch && bind ? `<button class="card-bind${bind.name ? '' : ' free'}" data-group-bind="${gi}" title="${bind.name ? '已绑定：' + escapeHTML(bind.name) : '未绑定联系人 · 这组字卡任何会话都用不到，点这里绑定'}">${bind.name ? '@' + escapeHTML(bind.name) : 'TA用不到'}</button>` : '';
 const voiceOut = voice ? `<button class="card-voice-out" data-card-voice-export data-group="${gi}" data-card="${ci}" title="导出这句音频">${_ICON_DOWN}</button>` : '';
@@ -23833,11 +24024,13 @@ let _stGridToken = 0;
 let _stViewCards = [];
 const ST_GRID_FIRST = 20;
 const ST_GRID_STEP = 24;
-function _stImgHTML(s, i, key) {
+function _stImgHTML(p, i, key) {
 const k = key + '\u0001' + i;
+const s = (p && typeof p === 'object') ? p.src : p;
+const t = (p && typeof p === 'object') ? (p.thumb || '') : '';
 const lazy = i < ST_GRID_FIRST ? 'eager' : 'lazy';
 const rp = /^https?:\/\//i.test(s) ? ' referrerpolicy="no-referrer"' : '';
-return `<img src="${escapeHTML(s)}" data-si="${i}" data-skey="${escapeHTML(k)}" loading="${lazy}" decoding="async"${rp} class="${_sBatch && _sSel.has(k) ? 'sel' : ''}" alt="表情">`;
+return `<img src="${escapeHTML(t || s)}" data-si="${i}" data-skey="${escapeHTML(k)}" loading="${lazy}" decoding="async"${rp} class="${_sBatch && _sSel.has(k) ? 'sel' : ''}" alt="表情">`;
 }
 function _stGridFill(grid, cards, key, token, wantTop) {
 let i = 0;
@@ -24046,11 +24239,17 @@ function _stCatNames() { return _scat === 'sticker' ? ['表情包', '图片'] : 
 function _stWhoCid() { return (typeof window.__stickerScopeCid === 'string' && window.__stickerScopeCid) || data.activeChat; }
 function _stWhoName() { return typeof chatPartnerNameOf === 'function' ? chatPartnerNameOf(_stWhoCid()) : chatPartnerName(); }
 function _stWhoContact() { const id = _stWhoCid(); return (data.contacts || []).find(c => c && c.id === id) || null; }
+function _stImgPair(c) {
+const src = cardImage(c);
+if (!src) return null;
+return { src: src, thumb: (c && typeof c === 'object') ? (typeof imgThumbOf === 'function' ? imgThumbOf(c) : '') : '' };
+}
+function _stImgPairStr(s) { return { src: s, thumb: '' }; }
 function _stScopeGroups(catNames, scope) {
 return data.groups
 .filter(g => catNames.includes(g.category || '主字卡') && Array.isArray(g.cards) && g.cards.length)
 .filter(g => scope === 'public' ? cardScope(g) === 'public' : (cardScope(g) !== 'public' && groupUsableFor(g, _stWhoCid())))
-.map(g => ({ key: g.name, label: g.name, cards: _scat === 'sticker' ? (g.cards || []).map(cardImage).filter(Boolean) : g.cards.map(cardText).filter(Boolean), mineImg: _scat === 'sticker' }));
+.map(g => ({ key: g.name, label: g.name, cards: _scat === 'sticker' ? (g.cards || []).map(_stImgPair).filter(Boolean) : g.cards.map(cardText).filter(Boolean), mineImg: _scat === 'sticker' }));
 }
 function _stUnboundGroups(catNames) {
 return data.groups.filter(g => catNames.includes(g.category || '主字卡') && cardScope(g) !== 'public' && !g.contactId
@@ -24064,7 +24263,7 @@ return order.find(t => pick(t).some(g => g.cards.length)) || 'partner';
 }
 function _stMyGroups() {
 const okImg = x => typeof x === 'string' && x && !(typeof imkPtrOf === 'function' && imkPtrOf(x));
-if (_scat === 'sticker') return (data.stickerGroups || []).filter(g => g && Array.isArray(g.imgs)).map(g => ({ key: g.name, label: g.name, cards: g.imgs.slice().filter(okImg), mineImg: true }));
+if (_scat === 'sticker') return (data.stickerGroups || []).filter(g => g && Array.isArray(g.imgs)).map(g => ({ key: g.name, label: g.name, cards: g.imgs.slice().filter(okImg).map(_stImgPairStr), mineImg: true }));
 const arr = (data.myText && data.myText[_scat]) || [];
 return arr.filter(g => g && Array.isArray(g.items)).map(g => ({ key: g.name, label: g.name, cards: g.items.slice(), mineImg: false }));
 }
@@ -24073,7 +24272,7 @@ if (_scat !== 'sticker' || !(data.stickerRecent || []).length) return null;
 const okImg = x => typeof x === 'string' && x && !(typeof imkPtrOf === 'function' && imkPtrOf(x));
 const rec = data.stickerRecent.slice(0, 12).filter(okImg);
 if (!rec.length) return null;
-return { key: ST_RECENT_KEY, label: '最近', cards: rec, mineImg: true, recent: true };
+return { key: ST_RECENT_KEY, label: '最近', cards: rec.map(_stImgPairStr), mineImg: true, recent: true };
 }
 function _stkEmptyHTML(o) {
 o = o || {};
@@ -24975,7 +25174,8 @@ _stGoBindCards(jump.dataset.cardsJump); return;
 }
 const img = e.target.closest('img[data-si]');
 if (img) {
-const src = _stViewCards[Number(img.dataset.si)] || '';
+const _svp = _stViewCards[Number(img.dataset.si)] || '';
+const src = (_svp && typeof _svp === 'object') ? _svp.src : _svp;
 if (!src) return;
 if (inLetter) { window.__letterStickerPick(src, typeof stickerKindOfSrc === 'function' && stickerKindOfSrc(src) === 'image', false); return; }
 if (_sBatch && _stab === 'mine') {
@@ -25067,13 +25267,13 @@ const name = _sgCur.mine;
 const cards = _stViewCards || [];
 const idxs = [..._sSel].map(k => Number(k.split('\u0001')[1])).filter(i => isFinite(i) && i >= 0 && i < cards.length);
 if (name === ST_RECENT_KEY) {
-const drop = new Set(idxs.map(i => cards[i]));
+const drop = new Set(idxs.map(i => { const p = cards[i]; return (p && typeof p === 'object') ? p.src : p; }));
 data.stickerRecent = (data.stickerRecent || []).filter(s => !drop.has(s));
 recentRemoved = drop.size;
 } else {
 const g = (data.stickerGroups || []).find(x => x && x.name === name);
 if (g && Array.isArray(g.imgs)) {
-const drop = new Set(idxs.map(i => cards[i]));
+const drop = new Set(idxs.map(i => { const p = cards[i]; return (p && typeof p === 'object') ? p.src : p; }));
 g.imgs = g.imgs.filter(s => !drop.has(s));
 }
 }
@@ -31764,7 +31964,7 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: '设置 → 外观 → 气泡 CSS', ico: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 6.5l-3 11"/>', name: '气泡 CSS', desc: '给这一位 TA 自己写一段 CSS：预览用的是真类名（两枚普通气泡 ＋ 问问TA ∶ 占卜牌 ∶ 一起听 ∶ 歌词 ∶ 纸牌 ∶ 收藏 ∶ 世界感知 ∶ 日历那几张卡），改哪一行屏上立刻是哪一行。卡片跟不跟气泡一起被改是八枚独立开关（两张互动卡 ∶ 占卜牌 ∶ 一起听 ∶ 摘一句 ∶ 纸牌 ∶ 收藏回响 ∶ 世界感知 ∶ 日历），另有「减弱动态效果时也保留这段动效」一枚；存下来的整套方案在【美化库】那一页管', nav: 'apcss' },
 { where: '更多 → 设置与 AI → 全站字体', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：全站字号 80~140% ∶ 上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览 ＋ 字体样式库（可存多份 .css 一键切换，2026-12-16 整本从美化库搬来这页，数据仍住 data.apAssets.font）；想让某个 TA 只改气泡里的字去【气泡 CSS】。入口＝更多 → 设置与 AI → 全站字体', nav: 'fontcss', more: { o: 41, tool: true, d: '字号 · 字体文件 · 预览' } },
 { where: '更多 → 设置与 AI → 全站字体', ico: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', name: '字号', desc: '全站文字 80~140% 拖杆调节，拖到哪当场变多大（住在全站字体页「字号」那一格）', nav: 'fontcss' },
-{ where: '设置 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏：安卓与电脑上即时生效、重启仍记得；iPhone 受系统限制拿不到。同一张卡里还有「添加到主屏幕 / 安装应用」——从桌面图标打开＝没有浏览器工具栏，是手机上最接近全屏的形态。⚠ 换用法（浏览器 ↔ 桌面图标）多数浏览器共用同一份存储，但不保证：动手前先导出备份', nav: '#fullscreen' },
+{ where: '设置 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏：安卓与电脑上即时生效、重启仍记得；iPhone 受系统限制拿不到。同一张卡里还有「添加到主屏幕 / 安装应用」——从桌面图标打开＝没有浏览器工具栏，是手机上最接近全屏的形态。切换后台会自动退出全屏、状态栏也会回来（浏览器限制）；换用法（浏览器 ↔ 桌面图标）多数浏览器共用同一份存储，但不保证：动手前先导出备份', nav: '#fullscreen', more: { o: 46, tool: true, d: '铺满整屏 · 切后台会自动退出' } },
 { where: 'TA 的设置 → 外观最底', ico: '<path d="M4 4v6h6"/><path d="M3.5 13a8.5 8.5 0 1015-6.5L20 9"/>', name: '恢复默认外观', desc: 'TA 的设置 → 外观底部那枚「恢复默认」：把这一位的气泡/文字/时间/背景/两栏与 CSS，连同全站外观（排版 ∶ 毛玻璃 ∶ 头像形状 ∶ 全站字体）一起交回出厂。桌面壁纸图与朋友圈头像形状刻意不动', nav: 'mate' },
 { where: '更多 → 头像昵称', ico: '<path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>', name: '头像昵称', desc: '互相换形象（TA 的 ∶ 你的，头像池与昵称池都在这一页），TA 会留下印象；多久换一次两档＝按聊天热度攒够才换（出厂）∶ 按时间（每换一次重抽 1~8 小时，夜里仍不换）', nav: 'avatarlib' },
 { where: '更多页页头 · 图标', ico: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" opacity=".55"/>', name: '自定义图标', desc: '给底部导航 ∶「更多」那一列 ∶ 聊天页顶栏的按钮换一张自己的图：按「底部导航／更多页／聊天顶栏」分三档逐枚上传，居中裁成方图、缩到 160px 存进自己的存档（跟着备份走），背景透明的 PNG 最好看、图上别带字。三处渲染共用一个出口＝同一个功能在哪一面都是同一张图；「聊天页顶栏也用」是整份表一枚总开关，还有「全部还原成默认图标」一键撤干净', nav: '#icons', more: { o: 52, tool: true, d: '导航与顶栏换图' } },
@@ -32166,7 +32366,7 @@ var MORE_TOOL_ORDER = {
 chat: ['greply', 'replyset', 'callset', 'notifypop', 'soundset', '#cjset', '#connectdraw'],
 look: ['fontcss', 'screenlayout'],
 ai: ['mxset', 'aidvset', 'aiset', 'bangxie', 'bxusage'],
-sys: ['feat', 'update', 'silent', '#night', '#flow', 'shortcuts', 'looklib', '#icons', '#diag', '#install']
+sys: ['feat', 'update', 'silent', '#night', '#flow', '#fullscreen', 'shortcuts', 'looklib', '#icons', '#diag', '#install']
 };
 function _moreSplit() {
 const rows = [];
@@ -54867,6 +55067,23 @@ else say('tip', '固定存储这一趟没批下来：多用几天、加到桌面
 }
 } catch (e) {}
 const tokN = (typeof imkTokNum === 'function') ? imkTokNum(data) : 0;
+const emptyCards = (typeof imkEmptyCardImgCount === 'function') ? imkEmptyCardImgCount(data) : 0;
+if (emptyCards > 0 && typeof imkRecoverCardImages === 'function') {
+say('run', '发现 ' + emptyCards + ' 张字卡图没图了，正在找回（对本机旧镜像与图库原图，图多会等一会）…');
+const cr = await Promise.resolve(imkRecoverCardImages()).catch(() => null);
+if (cr && cr.fixed > 0) {
+touched = true;
+let s = '找回字卡图 ' + cr.fixed + ' 张';
+const how = [];
+if (cr.fromMirror) how.push('按旧镜像 ' + cr.fromMirror);
+if (cr.fromAsset) how.push('认出原图 ' + cr.fromAsset);
+if (cr.low) how.push('其中只有小图 ' + cr.low);
+if (how.length) s += '（' + how.join(' · ') + '）';
+say('ok', s);
+}
+if (cr && cr.left > 0) say('tip', '字卡库还有 ' + cr.left + ' 张图找不回原图：原图还在本机图库，但认不出对应哪张卡——到字卡库重新添加那几张，或到数据页导回出事前的备份');
+else if (!cr) say('tip', '字卡图这一趟没修成（读不动本机库）：把本站完全关掉再打开，回来再体检一次');
+}
 if (tokN > 0 && typeof imkRepairTree === 'function') {
 say('run', '发现 ' + tokN + ' 张缺图占位，正在从本机库取回（图多会等一会，别关页面）…');
 const stripped = await imkRepairTree(data).catch(() => 0);
@@ -54876,8 +55093,13 @@ if (fixed > 0) { touched = true; say('ok', '取回缺图 ' + fixed + ' 张，屏
 if (stripped > 0) { touched = true; say('ok', '另有 ' + stripped + ' 张确认不在本机库（读那一发干净走完仍然没有＝真缺口），已清成空位'); }
 const _rest = tokN - fixed - stripped;
 if (_rest > 0) say('tip', '还有 ' + _rest + ' 张这一趟没读动，不会动它们：把本站完全关掉再打开，回来再体检一次');
-} else if (tokN <= 0) {
+} else if (tokN <= 0 && emptyCards === 0) {
+const _wipeNow = (typeof imkWipeSuspect === 'function') ? imkWipeSuspect() : null;
+if (_wipeNow && _wipeNow.assets > 0) {
+say('tip', '图库里还有 ' + _wipeNow.assets + ' 张原图没挂在任何地方（多半是旧版一键体检误清了引用）：头像、背景那几本没法自动对回去，要到设置里重新选，或到数据页导回出事前的备份');
+} else {
 say('ok', '图片完整（没有缺图占位，也没有死指针）');
+}
 }
 const legacyLs = [];
 try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(ST_LEGACY_PREFIX) === 0) legacyLs.push(k); } } catch (e) {}
@@ -55094,8 +55316,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.9.7';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.9.7' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v36.0.0';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.0.0' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -56358,9 +56580,17 @@ if (typeof legacy === 'function') { try { legacy.call(screen, 'portrait'); } cat
 } catch (e) {}
 }
 let _fsLandTimer = 0;
+function fullTip() {
+try { if (localStorage.getItem('ordinal-fullscreen-tip-off') === '1') return; } catch (e) {}
+const msg = '已进入全屏。\n\n注意：把浏览器切到后台会自动退出全屏模式，手机系统自带的顶部栏（状态栏）也会跟着回来——这是浏览器的限制，不是网站的问题。\n\n想长期使用全屏模式：把网页「添加到主屏幕」后从桌面图标打开，就是不带地址栏的独立全屏应用。';
+const markOff = () => { try { localStorage.setItem('ordinal-fullscreen-tip-off', '1'); } catch (e) {} if (typeof showToast === 'function') showToast('已关闭自动提醒'); };
+if (typeof openModal === 'function') openModal('已进入全屏', '', () => {}, { noInput: true, staticText: msg, okText: '知道了', cancelText: '不再提醒', onCancel: markOff });
+else if (typeof showToast === 'function') showToast('已进入全屏：切到后台会自动退出（浏览器限制）；想长期全屏请「添加到主屏幕」', 4200);
+}
 function afterFsIn() {
 if (!fsActive()) return;
 lockPortrait();
+if (!isIOS()) fullTip();
 if (!isMobileOS()) return;
 clearTimeout(_fsLandTimer);
 _fsLandTimer = setTimeout(checkForcedLandscape, 900);
