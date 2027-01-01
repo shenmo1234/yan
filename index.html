@@ -147,9 +147,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.8.9.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.8.9.js" fetchpriority="high"></script>
-  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px')&&CSS.supports('selector(:has(*))'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.8.9.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v35.9.4.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.9.4.js" fetchpriority="high"></script>
+  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px')&&CSS.supports('selector(:has(*))'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.9.4.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -439,7 +439,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.8.9.css','dist/app.v35.8.9.js'];
+      var BOOT_FILES = ['dist/app.v35.9.4.css','dist/app.v35.9.4.js'];
 
 
 
@@ -1835,7 +1835,7 @@
         <p>还没有可以聊的联系人</p>
         <button type="button" id="chatEmptyGo">回首页添加一位</button>
       </div>
-      <div class="composer" id="composer"><div class="at-pick" id="atPick" hidden aria-label="选择要点名的人"><div class="member-pick-list" id="atPickList"></div></div><div class="reply-target" id="replyTarget" hidden><img class="reply-target-thumb" id="replyTargetThumb" hidden alt="引用的图片"><span id="replyTargetText"></span><button type="button" id="replyCancel" aria-label="取消回复">×</button></div><div class="composer-attach" id="composerAttach" hidden><div class="attach-list" id="attachList"></div><span class="attach-info" id="attachInfo">已插入图片/表情包，可继续输入文字一起发送</span><button type="button" class="attach-remove" id="attachRemove" aria-label="移除全部">×</button></div><div class="bx-run-hint" id="bxRunHint" hidden role="status" aria-live="polite"><span class="bx-run-dot" aria-hidden="true"></span><span id="bxRunHintText">TA 正在写一张卡…</span><button type="button" id="bxRunHintX" aria-label="停掉这一发">×</button></div><div class="composer-row"><button type="button" class="compose-icon" id="askBtn" title="问问TA" aria-label="问问TA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><path d="M9.5 9.5a2.6 2.6 0 015 1c0 1.7-2.5 2-2.5 3.5"/><path d="M12 16.6h.01"/></svg></button><button type="button" class="compose-icon" id="openStickers" title="表情包" aria-label="打开表情包"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/></svg></button><textarea id="messageInput" rows="1" autocomplete="off" enterkeyhint="send" maxlength="5000" placeholder=" "></textarea><button type="button" class="compose-icon" id="batchBtn" title="批量发送" aria-label="批量发送" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button type="button" class="compose-icon" id="chatImageBtn" title="插入图片" aria-label="插入图片"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></button><button type="button" class="compose-icon" id="chatVideoBtn" title="发送视频" aria-label="发送视频" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></svg></button><input type="file" id="chatVideoInput" accept="video/*" hidden><button type="button" class="compose-icon" id="voiceBtn" title="按住说话（松手发送，上滑取消）" aria-label="按住说话：松手发送，上滑取消" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v3"/></svg></button><button type="button" class="compose-icon" id="chatBigPadBtn" title="写长文" aria-label="写长文"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="send-btn" type="button" aria-label="发送消息"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div><div class="voice-rec" id="voiceRec" hidden><button type="button" class="voice-rec-x" id="voiceRecCancel" aria-label="取消录音">×</button><button type="button" class="voice-rec-wave" id="voiceRecWave" aria-label="试听这段录音"></button><span class="voice-rec-t" id="voiceRecTime">0'00"</span><button type="button" class="voice-rec-go ghost" id="voiceRecRe" hidden>重录</button><button type="button" class="voice-rec-go" id="voiceRecGo">停止</button></div></div>
+      <div class="composer" id="composer"><div class="at-pick" id="atPick" hidden aria-label="选择要点名的人"><div class="member-pick-list" id="atPickList"></div></div><div class="reply-target" id="replyTarget" hidden><img class="reply-target-thumb" id="replyTargetThumb" hidden alt="引用的图片"><span id="replyTargetText"></span><button type="button" id="replyCancel" aria-label="取消回复">×</button></div><div class="composer-attach" id="composerAttach" hidden><div class="attach-list" id="attachList"></div><span class="attach-info" id="attachInfo">已插入图片/表情包，可继续输入文字一起发送</span><button type="button" class="attach-remove" id="attachRemove" aria-label="移除全部">×</button></div><div class="bx-run-hint" id="bxRunHint" hidden role="status" aria-live="polite"><span class="bx-run-dot" aria-hidden="true"></span><span id="bxRunHintText">TA 正在写一张卡…</span><button type="button" id="bxRunHintX" aria-label="停掉这一发">×</button></div><div class="composer-row"><button type="button" class="compose-icon" id="askBtn" title="问问TA" aria-label="问问TA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><path d="M9.5 9.5a2.6 2.6 0 015 1c0 1.7-2.5 2-2.5 3.5"/><path d="M12 16.6h.01"/></svg></button><button type="button" class="compose-icon" id="openStickers" title="表情包" aria-label="打开表情包"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/></svg></button><textarea id="messageInput" rows="1" autocomplete="off" enterkeyhint="send" maxlength="5000" placeholder=" "></textarea><button type="button" class="compose-icon" id="batchBtn" title="批量发送" aria-label="批量发送" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button type="button" class="compose-icon" id="chatImageBtn" title="插入图片" aria-label="插入图片"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></button><button type="button" class="compose-icon" id="chatVideoBtn" title="发送视频" aria-label="发送视频" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></svg></button><input type="file" id="chatVideoInput" accept="video/*" hidden><button type="button" class="compose-icon" id="voiceBtn" title="按住说话（松手发送，上滑取消）" aria-label="按住说话：松手发送，上滑取消" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v3"/></svg></button><button type="button" class="compose-icon" id="chatBigPadBtn" title="写长文" aria-label="写长文" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="send-btn" type="button" aria-label="发送消息"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div><div class="voice-rec" id="voiceRec" hidden><button type="button" class="voice-rec-x" id="voiceRecCancel" aria-label="取消录音">×</button><button type="button" class="voice-rec-wave" id="voiceRecWave" aria-label="试听这段录音"></button><span class="voice-rec-t" id="voiceRecTime">0'00"</span><button type="button" class="voice-rec-go ghost" id="voiceRecRe" hidden>重录</button><button type="button" class="voice-rec-go" id="voiceRecGo">停止</button></div></div>
        
       <div class="chat-bigpad" id="chatBigPad" hidden aria-label="写长文">
         <div class="chat-bigpad-grip" id="chatBigGrip" role="separator" aria-label="拖动调整高度" title="拖动调整高度 · 双击最大/还原"></div>
@@ -3871,7 +3871,7 @@
                   <button type="button" class="ap-btn" id="clkCssUpload">选择 .css 文件</button>
                   <button type="button" class="ap-btn" id="clkCssClear">清空</button>
                 </div>
-                <input type="file" id="clkCssInput" accept=".css,text/css" hidden>
+                <input type="file" id="clkCssInput" accept=".css,text/css,text/plain,application/octet-stream,*/*" hidden>
                 <div class="ap-frow"><span class="ap-status" id="clkCssStatus">未设置（视频里跟聊天页那段一样）</span></div>
               </div>
 
@@ -4966,7 +4966,7 @@
           </div>
           <div class="mate-group">
             <div class="set-sec"><span>我的聊天开关</span><small>全站一份 · 不分 TA</small></div>
-            <div class="setting-card" data-search-title="我的聊天开关" data-search-keys="悬浮小框 通话小框 音乐小框 回车发送 批量发送 发送语音 发送视频 合并气泡 文字和图片合成一条 允许删除消息">
+            <div class="setting-card" data-search-title="我的聊天开关" data-search-keys="悬浮小框 通话小框 音乐小框 回车发送 批量发送 发送语音 发送视频 写长文 合并气泡 文字和图片合成一条 允许删除消息">
                
               <div class="setting-subhead">悬浮小框</div>
               <div class="ap-row"><span>通话小框与音乐小框显示在</span><div class="contact-chip-row" style="margin:0" id="floatScopeRow"><button type="button" class="contact-chip" data-v="chat">只在聊天页</button><button type="button" class="contact-chip" data-v="all">全部页面</button></div></div>
@@ -4978,6 +4978,7 @@
               <div class="check-row"><label class="check-item"><input type="checkbox" id="batchSend"><span>批量发送<span style="display:block;font-size:11px;color:var(--muted)">聊天输入栏显示「批量发送」按钮：面板里逐项添加文字 / 表情包 / 图片，每一项就是一条消息，可删可清空；点「发送全部」按顺序一次发出，TA 等这批说完才回。</span></span></label></div>
               <div class="check-row"><label class="check-item"><input type="checkbox" id="meMergeSend"><span>文字和图片合成一条气泡<span style="display:block;font-size:11px;color:var(--muted)">开启＝输入框有字时选图，两样合成一条发出去（和 TA 一样）；关闭＝图片当场单独发出，输入框里的字留着</span></span></label></div>
               <div class="setting-subhead">输入栏的按钮</div>
+              <div class="check-row"><label class="check-item"><input type="checkbox" id="longTextBtn"><span>写长文<span style="display:block;font-size:11px;color:var(--muted)">默认开着：只有输入框打了字之后，输入栏才出现「写长文」按钮（点开半屏纸卡写长消息）；输入框空着不显示。关掉＝聊天与时讯的「写长文」按钮整族不画。</span></span></label></div>
                
               <div class="check-row"><label class="check-item"><input type="checkbox" id="voiceSend"><span>发送语音<span style="display:block;font-size:11px;color:var(--muted)">默认关着。打开后聊天输入栏多一枚麦克风：点一下开始录音，停止后能试听／重录，确认才发出去；关掉＝那枚钮整族不画。浏览器不支持录音时这枚钮不画。</span></span></label></div>
               <div class="check-row"><label class="check-item"><input type="checkbox" id="videoSend"><span>发送视频<span style="display:block;font-size:11px;color:var(--muted)">默认关着。打开后聊天输入栏多一枚视频钮：选一段视频独立成条发出（自动抓首帧当封面），<b>不限大小</b>，只受本机还能写多少管∶装不下会当场说一句。整段字节只存在这台设备上，<b>不随 JSON 备份走</b>（导出只带走首帧：换机或清过缓存后只剩这一帧，那段视频播不出来）。关掉＝那枚钮整族不画。</span></span></label></div>
@@ -6799,7 +6800,7 @@
            
           <textarea id="sxInput" class="sx-in" rows="1" placeholder="说一句…" autocomplete="off" autocorrect="off"
                     autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="5000"></textarea>
-          <button type="button" class="sx-expand" id="sxBigBtn" aria-label="写长文" title="写长文"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button type="button" class="sx-expand" id="sxBigBtn" aria-label="写长文" title="写长文" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button type="button" class="sx-send" id="sxSend" disabled>发送</button>
         </div>
          
@@ -6976,6 +6977,13 @@
               <button type="button" class="sx-tgl" id="sxEnterRow" aria-pressed="true">
                 <span class="sx-tgl-tx"><b>回车就发送</b><small>关闭后回车只换行，点右边那枚发送键才发出去；与聊天设置共用同一格</small></span>
                 <span class="hub-tg" id="sxEnterTg" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="sx-sec">
+              <div class="sx-lb"><span>写长文按钮</span><i id="sxBigBtnSum">已开启</i></div>
+              <button type="button" class="sx-tgl" id="sxBigBtnRow" aria-pressed="true">
+                <span class="sx-tgl-tx"><b>输入框有字时显示</b><small>默认输入框有字后才出现「写长文」按钮；与聊天设置共用同一格</small></span>
+                <span class="hub-tg" id="sxBigBtnTg" aria-hidden="true"></span>
               </button>
             </div>
             <div class="sx-sec">
@@ -7328,7 +7336,7 @@
       <textarea id="customBubbleCssText" class="ap-ta ac-ta" rows="10" spellcheck="false" placeholder=".bubble{ border-radius:20px; box-shadow:0 4px 14px rgba(0,0,0,.18); }
 .mine .bubble{ background:#111; color:#fff; }"></textarea>
       <div class="ap-btnrow"><button type="button" class="ap-btn pri" id="customBubbleCssApply">应用气泡 CSS</button><button type="button" class="ap-btn" id="customBubbleCssUpload">选择 .css 文件</button><button type="button" class="ap-btn" id="customBubbleCssClear">清空</button></div>
-      <input type="file" id="customBubbleCssInput" accept=".css,text/css" hidden>
+      <input type="file" id="customBubbleCssInput" accept=".css,text/css,text/plain,application/octet-stream,*/*" hidden>
       <div class="ap-frow"><span class="ap-status" id="customBubbleCssStatus">未加载</span><button type="button" class="ap-btn sm" id="customBubbleCssRemove">移除</button></div>
        
       <div class="check-row"><label class="check-item"><input type="checkbox" id="bubcssMotionKeep"><span>开了系统「减弱动态效果」也保留这段动效</span></label></div>
@@ -7469,8 +7477,30 @@
           <button type="button" class="ll-act" id="apPvEdit">管理</button>
         </span>
       </div>
+      <p class="ll-tip">一套方案会记下这一位此刻的整套外观：气泡 CSS、背景图、配色与形状、引用框、贴纸摆法，以及全站字体与排版。点「存一套」存下，之后点任意一套就整套换回来；想边看聊天边调着存，点「边看边存」去聊天设置 → 外观把全部调好再存。背景图和气泡 CSS 等素材在下面几档里上传。</p>
       <div class="ap-pv-list" id="apPvList"></div>
       <p class="ll-empty" id="apPvEmpty">还没有方案。先去「聊天设置 → 外观」把样子调成你喜欢的（或者直接用下面几本素材库换几样），回来点「存一套」——以后一点就整套换回来。想边看聊天边存，点「边看边存」。</p>
+       
+      <div class="ll-plan-rand" id="llPlanRand">
+        <div class="ll-hd">
+          <span class="ll-t">让 TA 自己换方案<i class="ll-scope">按这一位 TA · 只换这一位，不动你的全站设置</i></span>
+        </div>
+        <div class="ap-row ll-rand-row">
+          <span>允许 TA 自己换</span>
+          <button type="button" class="hub-tg" id="llPlanRandEn" role="switch" aria-pressed="false" aria-label="允许 TA 自己换方案"></button>
+        </div>
+        <div class="ap-row ll-rand-row">
+          <span>多久换</span>
+          <div class="contact-chip-row" style="margin:0" id="llPlanRandRate">
+            <button type="button" class="contact-chip" data-v="1">很少</button>
+            <button type="button" class="contact-chip" data-v="2">偶尔</button>
+            <button type="button" class="contact-chip" data-v="3">常换</button>
+          </div>
+        </div>
+        <div class="ll-rand-sub">TA 可以换的方案 · 点一下勾上（没勾＝不会换方案）</div>
+        <div class="contact-chip-row ll-rand-chips" id="llPlanRandPool"></div>
+        <p class="ll-rand-note" id="llPlanRandNote"></p>
+      </div>
        
       <div class="ll-io">
         <button type="button" class="ll-addrow" id="llIoExport">导出整套美化</button>
@@ -7487,6 +7517,7 @@
           <button type="button" class="ll-act" id="llBgEdit">管理</button>
         </span>
       </div>
+      <p class="ll-tip">你自己传的背景图都存在这里，点一张就换到这一位 TA：聊天页和桌面背景一起跟着换；换图不会重置你调好的压暗、焦点和放大。</p>
       <div class="ll-grid" id="llBgGrid"></div>
       <div class="ll-edit" id="llBgEditRow" hidden></div>
       <p class="ll-empty" id="llBgEmpty">还没有图。点「添加」传几张，点哪张就换哪张。</p>
@@ -7501,6 +7532,7 @@
           <button type="button" class="ll-act" id="llBubEdit">管理</button>
         </span>
       </div>
+      <p class="ll-tip">气泡 CSS 文件都存在这里，点一行就换到这一位 TA；点「添加」选 .css 文件传入。作者自带的那几款也在最上面，点一下同样换上。</p>
        
       <div class="ll-filter">
         <input type="search" class="ll-q" id="llBubQ" placeholder="搜气泡样式的名字" aria-label="搜气泡样式">
@@ -7513,7 +7545,7 @@
       <div class="ap-pv-list" id="llBubList"></div>
       <div class="ll-edit" id="llBubEditRow" hidden></div>
       <p class="ll-empty" id="llBubEmpty">你还没有存自己的样式。点「添加」选 .css 文件，或者点上面一款作者自带的试试。</p>
-      <input type="file" id="llBubInput" accept=".css,text/css" multiple hidden>
+      <input type="file" id="llBubInput" accept=".css,text/css,text/plain,application/octet-stream,*/*" multiple hidden>
     </div>
 
      
@@ -7525,6 +7557,7 @@
           <button type="button" class="ll-act" id="llQuoteEdit">管理</button>
         </span>
       </div>
+      <p class="ll-tip">一套引用框样式＝引用块那一组设置，点一套就整套换上；想存现在的样子，点「管理 → 把这一位的引用框样式存进来」。</p>
       <div class="ll-filter">
         <input type="search" class="ll-q" id="llQuoteQ" placeholder="搜引用框样式的名字" aria-label="搜引用框样式">
       </div>
@@ -7541,6 +7574,7 @@
           <button type="button" class="ll-act" id="llStkEdit">管理</button>
         </span>
       </div>
+      <p class="ll-tip">这里放贴纸素材和摆法：点一枚勾上、点一套摆法就贴上，上面那一框看到的就是贴上后的样子。</p>
        
       <div class="ll-filter">
         <input type="search" class="ll-q" id="llStkQ" placeholder="搜贴纸的名字" aria-label="搜贴纸">
@@ -7627,10 +7661,11 @@
     </div>
 
     <div class="ll-sec" data-ll-tab="rand" hidden>
+      <p class="ll-tip">这里的开关打开后，TA 会按你设的节奏自己换气泡、背景或整套方案；贴纸、两栏也在这一档里。</p>
        
       <div id="llRandSec">
         <div class="ll-hd">
-          <span class="ll-t">TA 自己换气泡和背景<i class="ll-n" id="llRandN"></i><i class="ll-scope">按 TA 各存一份</i></span>
+          <span class="ll-t">TA 自己换方案和样式<i class="ll-n" id="llRandN"></i><i class="ll-scope">按 TA 各存一份</i></span>
         </div>
         <div class="ap-row ll-rand-row"><span>开关</span><div class="contact-chip-row" style="margin:0" id="llRandEn"><button type="button" class="contact-chip" data-v="on">开</button><button type="button" class="contact-chip" data-v="off">关</button></div></div>
         <div class="ap-row ll-rand-row"><span>多久换</span><div class="contact-chip-row" style="margin:0" id="llRandRate"><button type="button" class="contact-chip" data-v="1">很少</button><button type="button" class="contact-chip" data-v="2">偶尔</button><button type="button" class="contact-chip" data-v="3">常换</button></div></div>
@@ -7653,6 +7688,7 @@
         <div class="ll-hd">
           <span class="ll-t">TA 每天自己贴贴纸<i class="ll-scope">按 TA 各存一份 · 没单独调的跟全站</i></span>
         </div>
+        <p class="ll-tip">每天随机给这一位换一批贴纸：开关、几率和贴纸池都在下面这一节。</p>
         <div id="dzStkPoolWrap">
           <div class="ll-rand-sub">贴纸池 · 点一下＝TA 可能贴这枚（没勾＝每一枚都可能）</div>
           <div class="ll-grid ll-grid-stk" id="llRandStkPool"></div>
@@ -7903,7 +7939,7 @@
       <div class="ap-pv-list" id="llFontList"></div>
       <div class="ll-edit" id="llFontEditRow" hidden></div>
       <p class="ll-empty" id="llFontEmpty">还没有样式。点「添加」选 .css 文件。</p>
-      <input type="file" id="llFontInput" accept=".css,text/css" multiple hidden>
+      <input type="file" id="llFontInput" accept=".css,text/css,text/plain,application/octet-stream,*/*" multiple hidden>
     </div>
   </div>
 </section>

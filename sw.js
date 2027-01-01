@@ -330,6 +330,7 @@ self.addEventListener('fetch', (event) => {
 
 const NAV_TIMEOUT = 4500;
 const CODE_MIRROR_MS = 15000, CODE_SRC_MS = 45000;
+const CODE_MIRROR_HEAD_MS = 3000;   // 2027-01-01（BUGS #5034）：镜像先跑 3 秒，还没回就并行起原站——不许镜像卡死把弱网页拖过页面取片上限
 const STATIC_MIRROR_MS = 12000, STATIC_SRC_MS = 20000;    // 导航网络那一发的硬超时：github.io 挂起时是白屏到天亮，等 4.5 秒没到就走缓存
 const SYNC_MIN = 50000;      // 代码件完整性下限：入口 249KB∶css 636KB∶js 2.2MB，低于 50KB 必是截断或错误页
 
@@ -436,6 +437,41 @@ async function _validatePutUrl(code, key, url, minLen, ms) {
   const carrier = { ok: true, status: f.res.status, statusText: f.res.statusText, headers: f.res.headers,
     arrayBuffer: function () { return Promise.resolve(f.buf); } };
   return await streamValidatePut(code, key, carrier, minLen);
+}
+// 2027-01-01（BUGS #5034·音乐打不开）：代码件「镜像＋原站」改成谁先到用谁——
+// 旧写法镜像先等 15 秒、失败才回源（页面取片上限 9 秒，镜像一慢就必弹「网络好了再点一次」）。
+// 现在镜像先跑 CODE_MIRROR_HEAD_MS（3 秒）：快败（404／断网／不完整）当场起原站；3 秒还没回
+// 也把原站并行起跑；哪一路先拿到完整字节用哪一路。镜像正常时原站根本不会发；两路都败才 null。
+function fetchCodeEither(mu, src, key, minLen, mirrorMs, srcMs) {
+  return new Promise(function (resolve) {
+    let done = false, pending = 0, originStarted = false, head = null;
+    const finish = function (v) { if (done) return; done = true; if (head) clearTimeout(head); resolve(v); };
+    const launch = function (u, ms, onFail) {
+      pending++;
+      fetchBufSafe(u, ms).then(function (f) {
+        if (done) return;
+        if (f && f.buf && _completeCodeBuf(key, f.buf, minLen)) {
+          pending--; finish({ buf: f.buf, res: f.res, url: u }); return;
+        }
+        pending--;
+        if (onFail) onFail();
+        if (originStarted && pending === 0) finish(null);
+      }, function () {
+        if (done) return;
+        pending--;
+        if (onFail) onFail();
+        if (originStarted && pending === 0) finish(null);
+      });
+    };
+    const startOrigin = function () {
+      if (originStarted || done) return;
+      originStarted = true;
+      launch(src, srcMs, null);
+    };
+    if (!mu) { startOrigin(); return; }
+    head = setTimeout(startOrigin, typeof CODE_MIRROR_HEAD_MS === 'number' ? CODE_MIRROR_HEAD_MS : 3000);
+    launch(mu, mirrorMs, function () { if (head) { clearTimeout(head); head = null; } startOrigin(); });
+  });
 }
 
 async function navWithBundle(event) {
@@ -878,40 +914,22 @@ async function codeCacheFirst(request, event) {
     }
   } catch (e) {}
   try {
-    // 原版 github.io 站点的合并/分片件（内容寻址）先走 jsDelivr 镜像，失败再回源（#4979）。
-    let res0 = null;
+    // 原版 github.io 站点的合并/分片件（内容寻址）走 jsDelivr 镜像＋原站竞速（#4979∶#5034）：
+    // fetchCodeEither 内部已过 _completeCodeBuf 校验，谁先拿到完整字节用谁。
     const mu = updMirrorUrl(key, true);
-    if (mu) {
-      try {
-        const mf = await fetchBufSafe(mu, CODE_MIRROR_MS);
-        if (mf && mf.buf && _completeCodeBuf(key, mf.buf, minLen)) {
-          const rm = mf.res, mb = mf.buf;
-          const carrierM = { ok: true, status: rm.status, statusText: rm.statusText, headers: rm.headers,
-            arrayBuffer: function () { return Promise.resolve(mb); } };
-          const jobM = streamValidatePut(code, key, carrierM, minLen);
-          if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(jobM); } catch (e) {} }
-          return pageGuardResponse(_codeResponseFromBuf(mb, rm, key), key, minLen);
-        }
-      } catch (e) {}
+    const got = await fetchCodeEither(mu, request.url, key, minLen, CODE_MIRROR_MS, CODE_SRC_MS);
+    if (got && got.buf) {
+      const gr = got.res, gb = got.buf;
+      const carrier = { ok: true, status: gr.status, statusText: gr.statusText, headers: gr.headers,
+        arrayBuffer: function () { return Promise.resolve(gb); } };
+      const job = streamValidatePut(code, key, carrier, minLen);
+      if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(job); } catch (e) {} }
+      const res = _codeResponseFromBuf(gb, gr, key);
+      return pageGuardResponse(res, key, minLen);
     }
-    const of = await fetchBufSafe(request.url, CODE_SRC_MS);
-    res0 = of && of.res;
-    if (res0 && res0.ok) {
-      let buf = of.buf || null;
-      if (buf && _completeCodeBuf(key, buf, minLen)) {
-        // 缓存那一发用「已经读好的 buf」当载体（不再二次读网络）；页面那一发拿另一份新 Response。
-        // 两份响应头都去掉 Content-Encoding/Content-Length：body 已是解码后的原文，留着原头＝假话。
-        const carrier = { ok: true, status: res0.status, statusText: res0.statusText, headers: res0.headers,
-          arrayBuffer: function () { return Promise.resolve(buf); } };
-        const job = streamValidatePut(code, key, carrier, minLen);
-        if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(job); } catch (e) {} }
-        const res = _codeResponseFromBuf(buf, res0, key);
-        return pageGuardResponse(res, key, minLen);
-      }
-      try { await code.delete(key); } catch (e) {}
-      await codeMetaDel(key);
-      return new Response('Offline', { status: 503 });
-    }
+    try { await code.delete(key); } catch (e) {}
+    await codeMetaDel(key);
+    return new Response('Offline', { status: 503 });
   } catch (e) {}
   return new Response('Offline', { status: 503 });
 }
@@ -1329,11 +1347,13 @@ self.addEventListener('message', (e) => {
       } catch (x) {}
       try {
         const mu = updMirrorUrl(key, true);
-        let done = false;
-        if (mu) {
-          try { done = await _validatePutUrl(code, key, mu, 8000, CODE_MIRROR_MS); } catch (x) {}
+        const got = await fetchCodeEither(mu, key, key, 8000, CODE_MIRROR_MS, CODE_SRC_MS);
+        if (got && got.buf) {
+          const gr = got.res, gb = got.buf;
+          const carrier = { ok: true, status: gr.status, statusText: gr.statusText, headers: gr.headers,
+            arrayBuffer: function () { return Promise.resolve(gb); } };
+          await streamValidatePut(code, key, carrier, 8000);
         }
-        if (!done) await _validatePutUrl(code, key, key, 8000, CODE_SRC_MS);
       } catch (x) {}
     }
   };
