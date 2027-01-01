@@ -1603,7 +1603,7 @@ if (bigRow) bigRow.addEventListener('click', () => {
 if (typeof data === 'undefined' || !data) return;
 data.longTextBtn = !_sxBigBtnAllowed();
 save();
-_sxSyncBigBtn();
+_syncSxBigBtn();
 _sxPaintSet();
 if (typeof renderProfile === 'function') { try { renderProfile(); } catch (e) {} }
 if (typeof showToast === 'function') showToast(data.longTextBtn ? '写长文按钮：已开启（输入框有字时才显示）' : '写长文按钮：已关闭');

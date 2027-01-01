@@ -2953,7 +2953,7 @@ _hmApplyLook();
 const stg1 = document.getElementById('hmStage');
 if (stg1) stg1.hidden = false;
 if (typeof _cjEntry !== 'function' && typeof ensureChunk === 'function') {
-ensureChunk('cjian', 9000).then(ok => { if (ok && typeof _cjEntry === 'function') _hmRepaint(cid); });
+ensureChunk('cjian', 25000).then(ok => { if (ok && typeof _cjEntry === 'function') _hmRepaint(cid); });
 }
 }
 const visitN = fresh ? _hmVisitBump(cid) : ((_hmVisit && _hmVisit.n) || 1);

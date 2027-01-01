@@ -521,10 +521,15 @@ const cur = now ? _apPvSame(p, now) : false;
 const dirty = !cur && _apPvLast === p.id;
 const bits = _apPvBits(p);
 bits.push(_apPvDate(p.at));
-const thStyle = bg.img ? ' style="background-image:url(' + bg.img + ')"' : '';
+const pvCss = String(p.css || '').trim();
+const thCls = 'ap-pv-th' + (pvCss ? ' ll-th-pv' : (bg.img ? ' has-img' : ''));
+const thStyle = (!pvCss && bg.img) ? ' style="background-image:url(' + bg.img + ')"' : '';
+const thInner = pvCss
+? '<iframe class="ll-pv-plan" tabindex="-1" data-plan-pv="' + escapeHTML(p.id) + '"></iframe>'
+: '<i class="ap-pv-b ap-pv-b1"></i><i class="ap-pv-b ap-pv-b2"></i>';
 return '<div class="ap-pv-row' + (cur ? ' on' : '') + '" data-pv="' + escapeHTML(p.id) + '">'
 + '<button type="button" class="ap-pv-main" aria-pressed="' + (cur ? 'true' : 'false') + '">'
-+ '<span class="ap-pv-th' + (bg.img ? ' has-img' : '') + '"' + thStyle + ' aria-hidden="true"><i class="ap-pv-b ap-pv-b1"></i><i class="ap-pv-b ap-pv-b2"></i></span>'
++ '<span class="' + thCls + '"' + thStyle + ' aria-hidden="true">' + thInner + '</span>'
 + '<span class="ap-pv-tx"><span class="ap-pv-nm">' + escapeHTML(p.name || '未命名方案') + '</span>'
 + '<span class="ap-pv-meta">' + bits.map(b => escapeHTML(b)).join(' · ') + '</span></span>'
 + '<span class="ap-pv-cur">' + (cur ? '当前' : (dirty ? '已改' : '')) + '</span>'
@@ -536,6 +541,110 @@ return '<div class="ap-pv-row' + (cur ? ' on' : '') + '" data-pv="' + escapeHTML
 + '</span>' : '')
 + '</div>';
 }).join('');
+_apPvPvAttach(host);
+}
+function _apPvPvDoc() {
+if (typeof _llPvDoc === 'function') { try { return _llPvDoc('bub'); } catch (e) {} }
+return '<!doctype html><html><head><meta charset="utf-8"><style>'
++ 'html,body{margin:0;height:100%;overflow:hidden}'
++ 'body{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:5px;background:var(--page,#F7F8FA);'
++ 'font-family:var(--font-ui,"Microsoft YaHei","PingFang SC",sans-serif);color:var(--ink,#1c1c1e);font-size:10px;line-height:1.35}'
++ '.message{display:flex;min-width:0}.message.mine{justify-content:flex-end}'
++ '.bubble{position:relative;max-width:100%;min-width:0;padding:4px 7px;border-radius:10px;background:var(--surface,#fff);'
++ 'color:var(--ink,#1c1c1e);font-size:9px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'
++ 'box-shadow:0 1px 2px rgba(0,0,0,.08)}'
++ '.message.mine .bubble{background:var(--well,#ececef)}'
++ '</style></head><body data-ap-bubble="tail">'
++ '<div class="message mine"><div class="bubble">Aa 你好</div></div>'
++ '<div class="message"><div class="bubble">早安</div></div>'
++ '</body></html>';
+}
+function _apPvPvAttach(host) {
+if (!host) return;
+const frames = [].slice.call(host.querySelectorAll('iframe.ll-pv-plan[data-plan-pv]'));
+if (host._apPvPvIO) { try { host._apPvPvIO.disconnect(); } catch (e) {} host._apPvPvIO = null; }
+if (!frames.length) return;
+const build = fr => {
+if (!fr || fr.dataset.done) return;
+fr.dataset.done = '1';
+const p = _apPvLib()[fr.dataset.planPv];
+const css = String((p && p.css) || '');
+const bgImg = (p && p.bg && p.bg.img) ? String(p.bg.img) : '';
+fr.srcdoc = _apPvPvDoc();
+fr.addEventListener('load', () => {
+try {
+const doc = fr.contentDocument;
+if (!doc || !doc.head) return;
+if (bgImg) {
+try {
+doc.body.style.backgroundImage = 'url("' + bgImg + '")';
+doc.body.style.backgroundSize = 'cover';
+doc.body.style.backgroundPosition = 'center';
+} catch (e) {}
+}
+const base = (typeof _llPvBase === 'function') ? _llPvBase() : '';
+const st = doc.createElement('style');
+st.textContent = base + css;
+doc.head.appendChild(st);
+} catch (e) {}
+}, { once: true });
+};
+if (typeof IntersectionObserver !== 'function') { frames.forEach(build); return; }
+const io = new IntersectionObserver(entries => {
+entries.forEach(en => {
+if (!en.isIntersecting) return;
+build(en.target);
+try { io.unobserve(en.target); } catch (e) {}
+});
+}, { root: null, rootMargin: '120px' });
+host._apPvPvIO = io;
+frames.forEach(fr => io.observe(fr));
+}
+function _apPvDeep(v) {
+try { return JSON.parse(JSON.stringify(v)); } catch (e) { return v; }
+}
+function _apPvUndoSnap() {
+const cid = (data && data.activeChat) || '';
+const caAll = (data && data.chatAppearance && typeof data.chatAppearance === 'object') ? data.chatAppearance : null;
+const hadCa = !!(caAll && cid && Object.prototype.hasOwnProperty.call(caAll, cid));
+return {
+cid: cid,
+hadCa: hadCa,
+ca: hadCa ? _apPvDeep(caAll[cid]) : null,
+appearance: (data && data.appearance && typeof data.appearance === 'object') ? _apPvDeep(data.appearance) : {},
+avatarShape: data ? data.avatarShape : undefined,
+myAvatarShape: data ? data.myAvatarShape : undefined,
+momentsAvatarShape: data ? data.momentsAvatarShape : undefined,
+floatScope: data ? data.floatScope : undefined,
+pvLast: _apPvLast
+};
+}
+async function _apPvUndoPlan(u) {
+if (!data || !u) return;
+const prev = u.prev || {};
+const cid = prev.cid || u.cid || ((data && data.activeChat) || '');
+if (!data.chatAppearance || typeof data.chatAppearance !== 'object' || Array.isArray(data.chatAppearance)) data.chatAppearance = {};
+if (prev.hadCa && prev.ca && cid) data.chatAppearance[cid] = prev.ca;
+else if (cid) delete data.chatAppearance[cid];
+data.appearance = (prev.appearance && typeof prev.appearance === 'object') ? prev.appearance : {};
+if ('avatarShape' in prev) data.avatarShape = prev.avatarShape; else delete data.avatarShape;
+if ('myAvatarShape' in prev) data.myAvatarShape = prev.myAvatarShape; else delete data.myAvatarShape;
+if ('momentsAvatarShape' in prev) data.momentsAvatarShape = prev.momentsAvatarShape; else delete data.momentsAvatarShape;
+if ('floatScope' in prev) data.floatScope = prev.floatScope; else delete data.floatScope;
+_apPvLast = prev.pvLast || '';
+try { _llUndoLast = null; } catch (e) {}
+if (typeof applyAppearance === 'function') applyAppearance();
+if (typeof resetMessageRender === 'function') resetMessageRender();
+if (typeof renderMessages === 'function') renderMessages();
+if (typeof renderApCssPage === 'function') renderApCssPage();
+else if (typeof renderApSettings === 'function') renderApSettings();
+if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
+_apPvRender();
+if (typeof _llRender === 'function') { try { _llRender(); } catch (e) {} }
+if (typeof _llUndoPaint === 'function') _llUndoPaint();
+if (typeof showToast === 'function') showToast('已换回刚才那一套');
+if (typeof save === 'function') save();
+if (typeof flushSave === 'function') await flushSave();
 }
 function _apPvSave() {
 const lib = _apPvLib();
@@ -562,6 +671,8 @@ const p = _apPvLib()[id];
 if (!p) return;
 if (typeof _caSh !== 'function' || typeof _apSh !== 'function') return;
 const foreign = (typeof cid === 'string' && cid && cid !== data.activeChat) ? cid : '';
+const _manual = !cid && !taOnly;
+const _prevSnap = _manual ? _apPvUndoSnap() : null;
 let ca, ap = _apSh();
 if (foreign) {
 if (!data.chatAppearance) data.chatAppearance = {};
@@ -617,12 +728,16 @@ data.momentsAvatarShape = p.glob.momentsAvatarShape || ((typeof defaults === 'ob
 data.floatScope = (p.glob.floatScope === 'all') ? 'all' : 'chat';
 }
 _apPvLast = foreign ? '' : id;
+if (_manual) {
+try { _llUndoLast = { kind: 'plan', cid: (data && data.activeChat) || '', name: p.name || '未命名', prev: _prevSnap }; } catch (e) {}
+}
 if (typeof applyAppearance === 'function') applyAppearance();
 if (!foreign) {
 if (typeof renderApCssPage === 'function') renderApCssPage();
 else if (typeof renderApSettings === 'function') renderApSettings();
 if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
 if (typeof _apPvTrayRender === 'function') _apPvTrayRender();
+if (typeof _llUndoPaint === 'function') _llUndoPaint();
 showToast('已换上「' + (p.name || '未命名方案') + '」');
 }
 save();
@@ -736,6 +851,8 @@ const plans = _apPvList();
 const planSet = {};
 plans.forEach(p => { planSet[p.id] = 1; });
 const selIds = (Array.isArray(pool.plan) ? pool.plan : []).filter(id => planSet[id]);
+const acts = $('#llPlanRandPoolActs');
+if (acts) acts.hidden = !plans.length;
 const host = $('#llPlanRandPool');
 if (host) {
 host.hidden = !plans.length;
@@ -746,18 +863,56 @@ return '<button type="button" class="contact-chip' + (hit ? ' active' : '') + '"
 }
 const note = $('#llPlanRandNote');
 if (!note) return;
+const otherN = ['bub', 'bg', 'bar'].reduce((n, k) => n + (Array.isArray(pool[k]) ? pool[k].length : 0), 0);
+const otherTip = otherN ? '（这个总开关也管随机换装里勾的气泡、背景和两栏：目前还有 ' + otherN + ' 项会一起随机）' : '';
 if (!plans.length) {
-note.textContent = '还没有方案——先在上面存一套，回来勾上它，TA 就会自己换。';
+note.textContent = '还没有方案——先在上面存一套，回来勾上它，TA 就会自己换。' + otherTip;
 } else if (!selIds.length) {
-note.textContent = '还没勾方案：点上面方案的名字勾上，TA 换的时候只会从勾上的里面挑。';
+note.textContent = '还没勾方案：点上面方案的名字勾上，TA 换的时候只会从勾上的里面挑。' + otherTip;
 } else if (!en) {
-note.textContent = '已勾 ' + selIds.length + ' 套。把上面的开关打开，TA 回你话时会按节奏自己换——只换这一位，不动你的全站设置。';
+note.textContent = '已勾 ' + selIds.length + ' 套。把上面的开关打开，TA 回你话时会按节奏自己换——只换这一位，不动你的全站设置。' + otherTip;
 } else {
 const cfg = (typeof _apRandCfg === 'function') ? _apRandCfg(pool) : { need: 25, max: 2 };
 const heat = (typeof AP_RAND_HEAT_MSG === 'number' && AP_RAND_HEAT_MSG > 0) ? AP_RAND_HEAT_MSG : 3;
 const needN = Math.max(1, Math.round((Number(cfg.need) || 25) / heat));
-note.textContent = '开着：TA 回你大约 ' + needN + ' 句话的工夫，可能从勾上的 ' + selIds.length + ' 套里换一套；一天最多 ' + cfg.max + ' 次，夜里（23:00–08:00）不换。';
+note.textContent = '开着：TA 回你大约 ' + needN + ' 句话的工夫，可能从勾上的 ' + selIds.length + ' 套里换一套；一天最多 ' + cfg.max + ' 次，夜里（23:00–08:00）不换。' + otherTip;
 }
+}
+function _llBubPasteOpen() {
+const mask = $('#llBubPasteMask');
+if (!mask) return;
+const nm = $('#llBubPasteName'), tx = $('#llBubPasteText');
+if (nm) nm.value = '';
+if (tx) tx.value = '';
+mask.hidden = false;
+if (tx) { try { setTimeout(() => { try { tx.focus(); } catch (e) {} }, 60); } catch (e) {} }
+}
+function _llBubPasteClose() {
+const mask = $('#llBubPasteMask');
+if (mask) mask.hidden = true;
+}
+async function _llBubPasteCommit() {
+const tx = $('#llBubPasteText'), nmInp = $('#llBubPasteName');
+if (!tx) return;
+const css = String(tx.value || '').trim();
+if (!css) { if (typeof showToast === 'function') showToast('先粘贴一段 CSS'); return; }
+const maxLen = (typeof MAX_FILE_SIZE === 'number' && MAX_FILE_SIZE > 0) ? MAX_FILE_SIZE : 5 * 1024 * 1024;
+if (css.length > maxLen) { if (typeof showToast === 'function') showToast('这段 CSS 超过 5MB，装不进存档'); return; }
+if (typeof _llList !== 'function' || typeof _llAdd !== 'function' || typeof _llFind !== 'function') return;
+const maxN = (typeof LL_MAX === 'object' && LL_MAX && LL_MAX.bub) ? LL_MAX.bub : 32;
+const dup = _llFind('bub', css);
+if (dup) {
+_llBubPasteClose();
+if (typeof _llApply === 'function') await _llApply('bub', dup);
+return;
+}
+if (_llList('bub').length >= maxN) { if (typeof showToast === 'function') showToast('最多存 ' + maxN + ' 份，先删一份再存'); return; }
+const name = String((nmInp && nmInp.value) || '').trim().slice(0, 20) || ('粘贴样式 ' + (_llList('bub').length + 1));
+const id = _llAdd('bub', { name: name, css: css });
+if (!id) return;
+_llBubPasteClose();
+if (typeof _llRender === 'function') _llRender();
+if (typeof _llApply === 'function') await _llApply('bub', id);
 }
 if (!document.__llPlanRandBound) {
 document.__llPlanRandBound = 1;
@@ -768,6 +923,18 @@ const saveAll = () => {
 if (typeof save === 'function') save();
 if (typeof flushSave === 'function') flushSave();
 };
+if (t.closest('#llUndoBtn')) {
+const u = (typeof _llUndoLast !== 'undefined') ? _llUndoLast : null;
+if (u && u.kind === 'plan') {
+const same = typeof _llUndoSameCid === 'function' ? _llUndoSameCid(u) : (u.cid === ((data && data.activeChat) || ''));
+if (same) _apPvUndoPlan(u);
+}
+return;
+}
+if (t.closest('#llBubPasteOpen')) { _llBubPasteOpen(); return; }
+if (t.closest('#llBubPasteClose') || t.closest('#llBubPasteCancel')) { _llBubPasteClose(); return; }
+if (t.closest('#llBubPasteOk')) { _llBubPasteCommit(); return; }
+if (t.id === 'llBubPasteMask') { _llBubPasteClose(); return; }
 if (t.closest('#llPlanRandEn')) {
 if (typeof _apRandPool !== 'function' || typeof _apRandCid !== 'function') return;
 const cid = _apRandCid();
@@ -811,6 +978,29 @@ if (i >= 0) p.plan.splice(i, 1); else p.plan.push(id);
 if (typeof _apRandRender === 'function') _apRandRender();
 _llPlanRandRender();
 saveAll();
+return;
+}
+const allBtn = t.closest('[data-plan-rand-all]');
+if (allBtn) {
+if (typeof _apRandPool !== 'function' || typeof _apRandCid !== 'function') return;
+const cid = _apRandCid();
+if (!cid) return;
+_apRandPool(cid).plan = _apPvList().map(x => x.id);
+if (typeof _apRandRender === 'function') _apRandRender();
+_llPlanRandRender();
+saveAll();
+return;
+}
+const noneBtn = t.closest('[data-plan-rand-none]');
+if (noneBtn) {
+if (typeof _apRandPool !== 'function' || typeof _apRandCid !== 'function') return;
+const cid = _apRandCid();
+if (!cid) return;
+_apRandPool(cid).plan = [];
+if (typeof _apRandRender === 'function') _apRandRender();
+_llPlanRandRender();
+saveAll();
+return;
 }
 });
 }
@@ -1383,7 +1573,11 @@ const say = nm + ' ' + what;
 if (typeof apSwapNote === 'function') { try { apSwapNote(cid, say, why, before); } catch (e) {} }
 if (cid === data.activeChat) {
 if (typeof applyAppearance === 'function') applyAppearance();
-if (document.body.dataset.view === 'looklib') { _llMarkCur(); _apRandRender(); }
+if (document.body.dataset.view === 'looklib') {
+_llMarkCur();
+_apRandRender();
+if (typeof _apPvRender === 'function') _apPvRender();
+}
 showToast(say);
 }
 if (typeof apSwapReceipt === 'function') { try { apSwapReceipt(cid, say.split(nm).join('我')); } catch (e) {} }

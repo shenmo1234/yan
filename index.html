@@ -147,9 +147,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.9.4.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.9.4.js" fetchpriority="high"></script>
-  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px')&&CSS.supports('selector(:has(*))'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.9.4.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v35.9.5.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.9.5.js" fetchpriority="high"></script>
+  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px')&&CSS.supports('selector(:has(*))'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.9.5.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -439,7 +439,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.9.4.css','dist/app.v35.9.4.js'];
+      var BOOT_FILES = ['dist/app.v35.9.5.css','dist/app.v35.9.5.js'];
 
 
 
@@ -2320,7 +2320,7 @@
             <p class="bx-hint">这里单独收 AI 帮写与手写的字卡，跟字卡库的普通分类分开存放。可以导进来，也能导出去给别人或存到别的网站。</p>
             <div class="bx-actrow">
               <button type="button" class="ap-btn pri" id="bxLibImportBtn">导入 JSON / TXT</button>
-              <input type="file" id="bxLibFile" accept=".json,.txt,application/json,text/plain" hidden>
+              <input type="file" id="bxLibFile" accept=".json,.txt,application/json,text/plain,*/*" hidden>
               <button type="button" class="ap-btn" id="bxLibExportJson">导出 JSON</button>
               <button type="button" class="ap-btn" id="bxLibExportTxt">导出 TXT</button>
             </div>
@@ -5224,7 +5224,7 @@
     <p class="fb-foot">这一页只说明怎么报修：不发消息、不上传任何内容。</p>
   </div>
 </section>
-    <input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="avatarInput" class="av-file-native" accept="image/*"><input type="file" id="chatBgInput" accept="image/*" hidden><input type="file" id="deskBgInput" accept="image/*" hidden><input type="file" id="xnBgInput" accept="image/*" hidden><input type="file" id="momentImageInput" accept="image/*" multiple hidden><input type="file" id="momentCommentImageInput" accept="image/*" hidden><input type="file" id="momentsCoverInput" accept="image/*" hidden><input type="file" id="momentsAvatarInput" accept="image/*" hidden><input type="file" id="cardsImgInput" accept="image/*" multiple hidden data-srcmenu="1"><input type="file" id="cardsAudioInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.webm" multiple hidden><input type="file" id="cardsInput" accept="application/json,.json" hidden><input type="file" id="txtCardsInput" accept=".txt,text/plain" hidden><input type="file" id="dataInput" accept="application/json,.json" multiple hidden><input type="file" id="avFileInput" class="av-file-native" accept="image/*" multiple>
+    <input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="avatarInput" class="av-file-native" accept="image/*"><input type="file" id="chatBgInput" accept="image/*" hidden><input type="file" id="deskBgInput" accept="image/*" hidden><input type="file" id="xnBgInput" accept="image/*" hidden><input type="file" id="momentImageInput" accept="image/*" multiple hidden><input type="file" id="momentCommentImageInput" accept="image/*" hidden><input type="file" id="momentsCoverInput" accept="image/*" hidden><input type="file" id="momentsAvatarInput" accept="image/*" hidden><input type="file" id="cardsImgInput" accept="image/*" multiple hidden data-srcmenu="1"><input type="file" id="cardsAudioInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.webm" multiple hidden><input type="file" id="cardsInput" accept="application/json,.json,text/plain,*/*" hidden><input type="file" id="txtCardsInput" accept=".txt,text/plain,*/*" hidden><input type="file" id="dataInput" accept="application/json,.json,text/plain,*/*" multiple hidden><input type="file" id="avFileInput" class="av-file-native" accept="image/*" multiple>
  
 
  
@@ -7486,7 +7486,7 @@
           <span class="ll-t">让 TA 自己换方案<i class="ll-scope">按这一位 TA · 只换这一位，不动你的全站设置</i></span>
         </div>
         <div class="ap-row ll-rand-row">
-          <span>允许 TA 自己换</span>
+          <span>允许 TA 自己换（总开关）</span>
           <button type="button" class="hub-tg" id="llPlanRandEn" role="switch" aria-pressed="false" aria-label="允许 TA 自己换方案"></button>
         </div>
         <div class="ap-row ll-rand-row">
@@ -7497,7 +7497,13 @@
             <button type="button" class="contact-chip" data-v="3">常换</button>
           </div>
         </div>
-        <div class="ll-rand-sub">TA 可以换的方案 · 点一下勾上（没勾＝不会换方案）</div>
+        <div class="ll-plan-pool-hd">
+          <div class="ll-rand-sub">TA 可以换的方案 · 点一下勾上（没勾＝不会换方案）</div>
+          <span class="ll-plan-pool-acts" id="llPlanRandPoolActs" hidden>
+            <button type="button" class="ll-act" data-plan-rand-all="1">全选</button>
+            <button type="button" class="ll-act" data-plan-rand-none="1">清空</button>
+          </span>
+        </div>
         <div class="contact-chip-row ll-rand-chips" id="llPlanRandPool"></div>
         <p class="ll-rand-note" id="llPlanRandNote"></p>
       </div>
@@ -7506,7 +7512,7 @@
         <button type="button" class="ll-addrow" id="llIoExport">导出整套美化</button>
         <button type="button" class="ll-addrow" id="llIoImport">从文件导入</button>
       </div>
-      <input type="file" id="llIoInput" accept=".json,application/json" hidden>
+      <input type="file" id="llIoInput" accept=".json,application/json,text/plain,*/*" hidden>
     </div>
 
     <div class="ll-sec" data-ll-tab="bg" hidden>
@@ -7528,11 +7534,12 @@
       <div class="ll-hd">
         <span class="ll-t">气泡样式<i class="ll-n" id="llBubN"></i><i class="ll-scope">换到这一位 TA</i></span>
         <span class="ll-acts">
+          <button type="button" class="ll-act" id="llBubPasteOpen">粘贴 CSS</button>
           <button type="button" class="ll-act" id="llBubUpload">添加</button>
           <button type="button" class="ll-act" id="llBubEdit">管理</button>
         </span>
       </div>
-      <p class="ll-tip">气泡 CSS 文件都存在这里，点一行就换到这一位 TA；点「添加」选 .css 文件传入。作者自带的那几款也在最上面，点一下同样换上。</p>
+      <p class="ll-tip">气泡 CSS 文件都存在这里，点一行就换到这一位 TA；点「添加」选 .css 文件传入，或点「粘贴 CSS」直接把一段 CSS 存进来。作者自带的那几款也在最上面，点一下同样换上。</p>
        
       <div class="ll-filter">
         <input type="search" class="ll-q" id="llBubQ" placeholder="搜气泡样式的名字" aria-label="搜气泡样式">
@@ -7546,6 +7553,24 @@
       <div class="ll-edit" id="llBubEditRow" hidden></div>
       <p class="ll-empty" id="llBubEmpty">你还没有存自己的样式。点「添加」选 .css 文件，或者点上面一款作者自带的试试。</p>
       <input type="file" id="llBubInput" accept=".css,text/css,text/plain,application/octet-stream,*/*" multiple hidden>
+       
+      <div class="fs-sheet-mask" id="llBubPasteMask" hidden>
+        <div class="fs-sheet">
+          <div class="fs-sheet-bar">
+            <div class="fs-sheet-t"><span class="fs-sheet-ti">粘贴气泡 CSS</span></div>
+            <button type="button" class="fs-sheet-close" id="llBubPasteClose" aria-label="关闭">×</button>
+          </div>
+          <div class="fs-sheet-body">
+            <p class="ll-rand-note">把一段气泡 CSS 粘贴到下面，存进气泡样式库并当场换上；和上传 .css 文件同等，后面可以改名或删除。</p>
+            <input type="text" class="ll-paste-name" id="llBubPasteName" maxlength="20" placeholder="样式名字（可不填）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <textarea id="llBubPasteText" class="ll-paste-ta" rows="8" spellcheck="false" placeholder=".bubble{ border-radius:20px; }"></textarea>
+            <div class="ll-paste-acts">
+              <button type="button" class="soft-btn" id="llBubPasteCancel">取消</button>
+              <button type="button" class="soft-btn" id="llBubPasteOk">存进库并换上</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
      
@@ -7667,7 +7692,7 @@
         <div class="ll-hd">
           <span class="ll-t">TA 自己换方案和样式<i class="ll-n" id="llRandN"></i><i class="ll-scope">按 TA 各存一份</i></span>
         </div>
-        <div class="ap-row ll-rand-row"><span>开关</span><div class="contact-chip-row" style="margin:0" id="llRandEn"><button type="button" class="contact-chip" data-v="on">开</button><button type="button" class="contact-chip" data-v="off">关</button></div></div>
+        <div class="ap-row ll-rand-row"><span>总开关</span><div class="contact-chip-row" style="margin:0" id="llRandEn"><button type="button" class="contact-chip" data-v="on">开</button><button type="button" class="contact-chip" data-v="off">关</button></div></div>
         <div class="ap-row ll-rand-row"><span>多久换</span><div class="contact-chip-row" style="margin:0" id="llRandRate"><button type="button" class="contact-chip" data-v="1">很少</button><button type="button" class="contact-chip" data-v="2">偶尔</button><button type="button" class="contact-chip" data-v="3">常换</button></div></div>
         <div class="ll-rand-sub">气泡样式 · 点一下勾上</div>
         <div class="contact-chip-row ll-rand-chips" id="llRandBubPool"></div>
@@ -7914,7 +7939,7 @@
 
     <div class="setting-card">
       <div class="setting-subhead">字体文件</div>
-      <div class="ap-frow"><input type="file" id="customFontInput" accept=".ttf,.otf,.woff,.woff2" hidden><button type="button" class="ap-btn" id="customFontUpload">上传字体文件</button><span class="ap-status" id="customFontStatus">未加载</span><button type="button" class="ap-btn sm" id="customFontRemove">移除</button></div>
+      <div class="ap-frow"><input type="file" id="customFontInput" accept=".ttf,.otf,.woff,.woff2,font/*,*/*" hidden><button type="button" class="ap-btn" id="customFontUpload">上传字体文件</button><span class="ap-status" id="customFontStatus">未加载</span><button type="button" class="ap-btn sm" id="customFontRemove">移除</button></div>
     </div>
 
     <div class="setting-card">
@@ -8462,7 +8487,7 @@
           </div>
           <div class="ckx-sum" id="ckSum"></div>
           <div class="ckx-body" id="ckBody"></div>
-          <input type="file" id="ckFile" accept="application/json,.json" hidden>
+          <input type="file" id="ckFile" accept="application/json,.json,text/plain,*/*" hidden>
           <p class="ckx-foot">要问接口的两族不在这一页：声音去 设置 → AI 按「检测为什么没声音」（八道门），歌词去播放器那一屏的设置里按「查」。</p>
         </div>
       </div>

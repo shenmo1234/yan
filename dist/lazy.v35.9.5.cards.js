@@ -787,8 +787,10 @@ if (e.target.closest('[data-empty-ai]')) {
 const ce = document.getElementById('cardsBxEntry');
 if (ce && !ce.hidden) { ce.click(); return; }
 if (typeof bxDeskOpen === 'function') { bxDeskOpen({ from: 'cards' }); return; }
-if (typeof ensureChunk === 'function') {
-ensureChunk('bangxie', 9000).then(ok => {
+if (typeof ensureChunkTap === 'function') {
+ensureChunkTap('bangxie', () => { if (typeof bxDeskOpen === 'function') bxDeskOpen({ from: 'cards' }); }, '帮写台没打开，网络好了再点一次');
+} else if (typeof ensureChunk === 'function') {
+ensureChunk('bangxie').then(ok => {
 if (ok && typeof bxDeskOpen === 'function') bxDeskOpen({ from: 'cards' });
 else if (typeof showToast === 'function') showToast('帮写台没打开，网络好了再点一次');
 });

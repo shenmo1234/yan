@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.9.4.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.9.4.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.9.4.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.9.4.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.9.4.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.9.4.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.9.4.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.9.4.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.9.4.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.9.4.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.9.4.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.9.4.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.9.4.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.9.4.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.9.4.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.9.4.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.9.4.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.9.4.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.9.4.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.9.4.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.9.4.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.9.4.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.9.4.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.9.4.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.9.4.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.9.4.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.9.4.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.9.5.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.9.5.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.9.5.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.9.5.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.9.5.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.9.5.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.9.5.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.9.5.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.9.5.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.9.5.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.9.5.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.9.5.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.9.5.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.9.5.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.9.5.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.9.5.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.9.5.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.9.5.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.9.5.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.9.5.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.9.5.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.9.5.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.9.5.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.9.5.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.9.5.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.9.5.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.9.5.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -539,6 +539,48 @@ const t = setTimeout(function () { if (!done) { done = true; resolve(false); } }
 ready.then(function () { if (!done) { done = true; clearTimeout(t); resolve(true); } });
 });
 }
+const CHUNK_GATE_WAIT = 25000;
+function ensureChunkTap(id, onOk, failText, onFail) {
+if (id && typeof featChunkOff === 'function' && featChunkOff(id)) return;
+if (!id || _lazyOk[id]) { try { if (typeof onOk === 'function') onOk(); } catch (e) {} return; }
+const fromV = document.body ? (document.body.dataset.view || '') : '';
+let slowT = setTimeout(function () {
+if (typeof showToast === 'function') showToast('正在载入这一页…', 1800);
+}, 450);
+let slowT2 = setTimeout(function () {
+if (typeof showToast === 'function') showToast('网络有点慢，还在载入这一页…', 8000);
+}, 6000);
+const stop = function () { try { clearTimeout(slowT); clearTimeout(slowT2); } catch (e) {} };
+const failTell = function () {
+if (typeof showToast === 'function') showToast(failText || '这一页没打开，网络好了再点一次');
+try { if (typeof _chunkSelfHeal === 'function') _chunkSelfHeal(); } catch (e) {}
+try { if (typeof onFail === 'function') onFail(); } catch (e) {}
+};
+const ticket = ensureChunk(id);
+if (!ticket || typeof ticket.then !== 'function') { stop(); return; }
+let settled = false;
+const waitT = setTimeout(function () {
+if (settled) return;
+settled = true;
+stop();
+if (_lazyP[id] === ticket) _lazyP[id] = null;
+failTell();
+ticket.then(function (ok) {
+if (!ok) return;
+const curV = document.body ? (document.body.dataset.view || '') : '';
+if (curV !== fromV) return;
+try { if (typeof onOk === 'function') onOk(); } catch (e) {}
+});
+}, CHUNK_GATE_WAIT);
+ticket.then(function (ok) {
+if (settled) return;
+settled = true;
+clearTimeout(waitT);
+stop();
+if (!ok) { failTell(); return; }
+try { if (typeof onOk === 'function') onOk(); } catch (e) {}
+});
+}
 function chunkGate(view) {
 const id = chunkOfView(view);
 if (id && typeof featChunkOff === 'function' && featChunkOff(id)) return false;
@@ -551,7 +593,6 @@ let slowT2 = setTimeout(function () {
 if (typeof showToast === 'function') showToast('网络有点慢，还在载入这一页…', 8000);
 }, 6000);
 const slowDone = function () { try { clearTimeout(slowT); clearTimeout(slowT2); } catch (e) {} };
-const CHUNK_GATE_WAIT = 25000;
 _dataReadyGate(25000).then(function (dataOk) {
 if (!dataOk) {
 slowDone();
@@ -636,10 +677,7 @@ if (!t) return;
 e.stopPropagation();
 var m = document.getElementById('cardsMoreMask');
 if (m) m.hidden = true;
-ensureChunk('cardtidy', 9000).then(function (ok) {
-if (ok && typeof showView === 'function') showView('cardtidy');
-else if (typeof showToast === 'function') showToast('这一页没打开，网络好了再点一次');
-});
+ensureChunkTap('cardtidy', function () { if (typeof showView === 'function') showView('cardtidy'); }, '这一页没打开，网络好了再点一次');
 } catch (e2) {}
 }, true);
 document.addEventListener('click', function (e) {
@@ -648,10 +686,7 @@ if (typeof chooseCallKind === 'function') return;
 var t = e.target && e.target.closest ? e.target.closest('#callBtn') : null;
 if (!t) return;
 e.stopPropagation();
-ensureChunk('call', 9000).then(function (ok) {
-if (ok && typeof chooseCallKind === 'function') chooseCallKind();
-else if (typeof showToast === 'function') showToast('电话没拨出去，网络好了再试');
-});
+ensureChunkTap('call', function () { if (typeof chooseCallKind === 'function') chooseCallKind(); }, '电话没拨出去，网络好了再试');
 } catch (e2) {}
 }, true);
 document.addEventListener('click', function (e) {
@@ -660,10 +695,7 @@ if (typeof bxDeskOpen === 'function') return;
 var t = e.target && e.target.closest ? e.target.closest('#cardsBxBtn,#cardsBxEntry,#cardsBxDesk') : null;
 if (!t) return;
 e.stopPropagation();
-ensureChunk('bangxie', 9000).then(function (ok) {
-if (ok && typeof bxDeskOpen === 'function') bxDeskOpen({ from: 'cards' });
-else if (typeof showToast === 'function') showToast('帮写台没打开，网络好了再点一次');
-});
+ensureChunkTap('bangxie', function () { if (typeof bxDeskOpen === 'function') bxDeskOpen({ from: 'cards' }); }, '帮写台没打开，网络好了再点一次');
 } catch (e2) {}
 }, true);
 let _beautyEntryBusy = false;
@@ -678,11 +710,8 @@ e.stopPropagation();
 const aim = t.id === 'soloFramePageBtn' ? 'soloframe'
 : (t.id === 'quoteFramePageBtn' || t.id === 'apQuoteLibBtn') ? 'quoteframe' : 'looklib';
 _beautyEntryBusy = true;
-ensureChunk('beauty', 9000).then(function (ok) {
-_beautyEntryBusy = false;
-if (ok && typeof showView === 'function') showView(aim);
-else if (typeof showToast === 'function') showToast('这一页没打开，网络好了再点一次');
-});
+ensureChunkTap('beauty', function () { _beautyEntryBusy = false; if (typeof showView === 'function') showView(aim); },
+'这一页没打开，网络好了再点一次', function () { _beautyEntryBusy = false; });
 } catch (e2) { _beautyEntryBusy = false; }
 }, true);
 let _diagChunkBusy = false;
@@ -695,15 +724,12 @@ e.preventDefault();
 e.stopPropagation();
 var id = t.id;
 _diagChunkBusy = true;
-ensureChunk('ptools', 9000).then(function (ok) {
+ensureChunkTap('ptools', function () {
 _diagChunkBusy = false;
-if (!ok || typeof getDiagnosticInfo !== 'function') {
-if (typeof showToast === 'function') showToast('诊断信息没加载回来，网络好了再点一次');
-return;
-}
+if (typeof getDiagnosticInfo !== 'function') { if (typeof showToast === 'function') showToast('诊断信息没加载回来，网络好了再点一次'); return; }
 var b = document.getElementById(id);
 if (b) b.click();
-});
+}, '诊断信息没加载回来，网络好了再点一次', function () { _diagChunkBusy = false; });
 } catch (e2) { _diagChunkBusy = false; }
 }, true);
 (function () {
@@ -22294,7 +22320,8 @@ return;
 }
 closeMsgActions();
 if (typeof bxDeskOpen === 'function') bxDeskOpen({ cid: data.activeChat, seed: m.text });
-else if (typeof ensureChunk === 'function') ensureChunk('bangxie', 9000).then(ok => {
+else if (typeof ensureChunkTap === 'function') ensureChunkTap('bangxie', () => { if (typeof bxDeskOpen === 'function') bxDeskOpen({ cid: data.activeChat, seed: m.text }); }, '帮写台没打开，网络好了再试');
+else if (typeof ensureChunk === 'function') ensureChunk('bangxie').then(ok => {
 if (ok && typeof bxDeskOpen === 'function') bxDeskOpen({ cid: data.activeChat, seed: m.text });
 else if (typeof showToast === 'function') showToast('帮写台没打开，网络好了再试');
 });
@@ -22823,7 +22850,7 @@ let done = false;
 const wait = setTimeout(() => {
 if (!done) _bxHintWait(sec => '正在取帮写（网络有点慢）· ' + sec + ' 秒');
 }, 2500);
-ensureChunk('bangxie', 9000).then(ok => {
+ensureChunk('bangxie', 25000).then(ok => {
 done = true;
 clearTimeout(wait);
 _bxHintHide();
@@ -51861,7 +51888,7 @@ if (!_agDvAllowed(cand)) { cb(null); return; }
 var d = _agBuildDv(cand);
 if (d) { cb(d); return; }
 if (typeof ensureChunk !== 'function') { cb(null); return; }
-ensureChunk('divine', 8000).then(function (ok) {
+ensureChunk('divine', 25000).then(function (ok) {
 cb((ok && typeof dvTaDraw === 'function') ? _agBuildDv(cand) : null);
 }, function () { cb(null); });
 }
@@ -54927,8 +54954,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.9.4';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.9.4' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v35.9.5';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.9.5' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

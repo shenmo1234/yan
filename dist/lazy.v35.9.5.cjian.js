@@ -596,150 +596,8 @@ return `<div class="cj-compass">${dots}<span class="cj-dir-me">你</span></div>
       </div>
       <div class="cj-note">不是精确定位，是你对 TA 的模糊感觉——离得远或感觉不到时，方向自然读不出来，读不到就不猜。</div>`;
 }
-var CJ_NORTH_DIRS = ['北', '东北', '东', '东南', '南', '西南', '西', '西北'];
-var CJ_NORTH_SVG = (function () {
-const C = 160, ticks = [];
-for (let i = 0; i < 72; i++) {
-const deg = i * 5, rad = deg * Math.PI / 180;
-const main = deg % 90 === 0, major = deg % 45 === 0;
-const r1 = main ? 108 : major ? 116 : 123;
-ticks.push('<line class="cj-nr-t' + (main ? ' m' : major ? ' M' : '') + '" x1="' +
-(C + Math.sin(rad) * r1).toFixed(1) + '" y1="' + (C - Math.cos(rad) * r1).toFixed(1) +
-'" x2="' + (C + Math.sin(rad) * 131).toFixed(1) + '" y2="' + (C - Math.cos(rad) * 131).toFixed(1) + '"/>');
-}
-const labels = CJ_NORTH_DIRS.map((name, i) => {
-const rad = i * 45 * Math.PI / 180, r = i % 2 === 0 ? 100 : 104;
-return '<text class="cj-nr-l' + (i === 0 ? ' n' : '') + '" x="' + (C + Math.sin(rad) * r).toFixed(1) +
-'" y="' + (C - Math.cos(rad) * r).toFixed(1) + '" text-anchor="middle" dy=".35em">' + name + '</text>';
-}).join('');
-return '<svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">' +
-'<circle class="cj-nr-ring" cx="160" cy="160" r="136"/><g>' + ticks.join('') + '</g>' + labels +
-'<polygon class="cj-nr-needle-n" points="160,78 174,160 146,160"/>' +
-'<polygon class="cj-nr-needle-s" points="160,242 146,160 174,160"/>' +
-'<circle class="cj-nr-hub" cx="160" cy="160" r="10"/><circle class="cj-nr-hub-d" cx="160" cy="160" r="3.2"/></svg>';
-})();
-var _cjN = { mode: 'ta', heading: 0, shown: 0, sensorSeen: false, absSeen: false, listening: false, timeout: 0, granted: false };
-function _cjNormDeg(v) { let n = Number(v); if (!isFinite(n)) return 0; n = n % 360; return n < 0 ? n + 360 : n; }
-function _cjScreenAngle() {
-try { if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') return window.screen.orientation.angle; } catch (e) {}
-return typeof window.orientation === 'number' ? window.orientation : 0;
-}
-function _cjNorthPaint(snap) {
-const deg = _cjNormDeg(_cjN.heading), rounded = Math.round(deg) % 360;
-const rose = $('#cjNorthRose'), face = $('#cjNorthFace');
-if (rose) {
-if (snap) rose.classList.add('no-anim');
-rose.style.transform = 'rotate(' + (-_cjN.shown).toFixed(2) + 'deg)';
-if (snap) { void rose.offsetWidth; rose.classList.remove('no-anim'); }
-}
-const dir = $('#cjNorthDir'), num = $('#cjNorthDeg'), rng = $('#cjNorthRange');
-if (dir) dir.textContent = CJ_NORTH_DIRS[Math.round(deg / 45) % 8];
-if (num) num.textContent = String(rounded);
-if (rng) rng.value = String(rounded);
-if (face) face.setAttribute('aria-label', '指南针表盘，当前朝向' + CJ_NORTH_DIRS[Math.round(deg / 45) % 8] + ' ' + rounded + ' 度');
-}
-function _cjNorthSetMode(mode, sub) {
-_cjN.mode = mode;
-const box = $('#cjNorthPane'), en = $('#cjNorthEnable'), mn = $('#cjNorthManual'), sb = $('#cjNorthSub');
-if (box) box.dataset.mode = mode;
-if (en) en.hidden = mode !== 'prompt';
-if (mn) mn.hidden = mode !== 'manual';
-if (sb) sb.textContent = sub || '';
-}
-function _cjNorthStop() {
-if (_cjN.timeout) { clearTimeout(_cjN.timeout); _cjN.timeout = 0; }
-if (_cjN.listening) {
-window.removeEventListener('deviceorientationabsolute', _cjNorthOnOrient);
-window.removeEventListener('deviceorientation', _cjNorthOnOrient);
-}
-_cjN.listening = false;
-}
-function _cjNorthApply(raw) {
-const next = _cjNormDeg(raw);
-if (!_cjN.sensorSeen) {
-_cjN.sensorSeen = true;
-if (_cjN.timeout) { clearTimeout(_cjN.timeout); _cjN.timeout = 0; }
-_cjNorthSetMode('live', '实时方向 · 磁北（把手机平放更准）');
-_cjN.heading = _cjN.shown = next;
-_cjNorthPaint(true);
-return;
-}
-let delta = next - _cjNormDeg(_cjN.shown);
-if (delta > 180) delta -= 360; else if (delta < -180) delta += 360;
-_cjN.shown += delta;
-_cjN.heading = next;
-_cjNorthPaint(false);
-}
-function _cjNorthOnOrient(e) {
-if (!_cjN.listening || (_cjN.mode !== 'checking' && _cjN.mode !== 'live')) return;
-let heading = null;
-if (typeof e.webkitCompassHeading === 'number' && isFinite(e.webkitCompassHeading)) {
-heading = _cjNormDeg(e.webkitCompassHeading + _cjScreenAngle());
-} else if (typeof e.alpha === 'number' && isFinite(e.alpha)) {
-const absolute = e.type === 'deviceorientationabsolute' || e.absolute === true;
-if (!absolute && _cjN.absSeen) return;
-if (absolute) _cjN.absSeen = true;
-heading = _cjNormDeg(360 - e.alpha + _cjScreenAngle());
-}
-if (heading != null) _cjNorthApply(heading);
-}
-function _cjNorthHeading(deg, sub) {
-_cjNorthStop();
-_cjN.heading = _cjN.shown = _cjNormDeg(deg);
-_cjNorthSetMode('manual', sub || '手动模式 · 拖动表盘或滑杆调整方向。');
-_cjNorthPaint(true);
-}
-function _cjNorthManual(reason) {
-_cjNorthStop();
-_cjNorthSetMode('manual', reason || '手动模式 · 拖动表盘或滑杆调整方向。');
-_cjNorthPaint(true);
-}
-function _cjNorthListen() {
-_cjNorthStop();
-_cjN.sensorSeen = false; _cjN.absSeen = false;
-_cjNorthSetMode('checking', '正在读取方向传感器…');
-_cjN.listening = true;
-window.addEventListener('deviceorientationabsolute', _cjNorthOnOrient);
-window.addEventListener('deviceorientation', _cjNorthOnOrient);
-_cjN.timeout = setTimeout(function () {
-_cjN.timeout = 0;
-if (_cjN.sensorSeen || _cjN.mode !== 'checking') return;
-_cjNorthManual('没有检测到方向传感器，已切换为手动模式。');
-}, 1800);
-}
-function _cjNorthStart() {
-_cjNorthStop();
-const D = window.DeviceOrientationEvent;
-if (!D) { _cjNorthManual('本机没有方向传感器，已切换为手动模式。'); return; }
-if (typeof D.requestPermission === 'function' && !_cjN.granted) {
-_cjNorthSetMode('prompt', '点一下「开启方向传感器」授权读取手机朝向。');
-return;
-}
-_cjNorthListen();
-}
-function _cjNorthAsk() {
-const D = window.DeviceOrientationEvent;
-if (!D || typeof D.requestPermission !== 'function') { _cjNorthListen(); return; }
-_cjNorthSetMode('checking', '正在请求方向权限…');
-let p;
-try { p = D.requestPermission(); } catch (e) { _cjNorthManual('没有拿到方向权限，已切换为手动模式。'); return; }
-Promise.resolve(p).then(function (res) {
-if (res === 'granted') { _cjN.granted = true; _cjNorthListen(); }
-else _cjNorthManual('没有拿到方向权限，已切换为手动模式。');
-}, function () { _cjNorthManual('没有拿到方向权限，已切换为手动模式。'); });
-}
-function _cjDirModeSet(mode) {
-_cjN.mode = mode === 'north' ? 'north' : 'ta';
-const bar = $('#cjDirMode'), live = $('#cjDirLive'), north = $('#cjNorthPane'), tag = $('#cjDirTag');
-if (tag) tag.textContent = _cjN.mode === 'north' ? '磁北 · 真实朝向' : '模糊感觉 · 不是精确定位';
-if (bar) bar.querySelectorAll('[data-cj-dirmode]').forEach(b => b.classList.toggle('on', b.dataset.cjDirmode === _cjN.mode));
-if (live) live.hidden = _cjN.mode === 'north';
-if (north) north.hidden = _cjN.mode !== 'north';
-if (_cjN.mode === 'north') { _cjNorthPaint(true); _cjNorthStart(); }
-else _cjNorthStop();
-}
 function _cjNowPatch() {
-if (!document.body || document.body.dataset.view !== 'cjian') { _cjNorthStop(); return; }
+if (!document.body || document.body.dataset.view !== 'cjian') return;
 const box = $('#cjNowLive');
 if (!box || !_cjSel || _cjIsGroup(_cjSel) || !_cjContact(_cjSel)) return;
 const en = _cjEntry(_cjSel);
@@ -2113,21 +1971,8 @@ root.innerHTML = `<div class="cj-tabs" id="cjTabs">${CJ_TABS.map(t => `<button t
       }
     </div>
     <div class="cj-card" data-cj-card="dir">
-      <div class="cj-card-title">方位感知 <span class="cj-card-tag" id="cjDirTag">${_cjN.mode === 'north' ? '磁北 · 真实朝向' : '模糊感觉 · 不是精确定位'}</span></div>
-      <div class="cj-dir-mode" id="cjDirMode"><button type="button" class="cj-dir-mode-btn${_cjN.mode === 'ta' ? ' on' : ''}" data-cj-dirmode="ta">TA 方位</button><button type="button" class="cj-dir-mode-btn${_cjN.mode === 'north' ? ' on' : ''}" data-cj-dirmode="north">磁北指南针</button></div>
-      <div id="cjDirLive"${_cjN.mode === 'north' ? ' hidden' : ''}>${_cjDirLiveHTML(en)}</div>
-      <div class="cj-north" id="cjNorthPane"${_cjN.mode === 'north' ? '' : ' hidden'}>
-        <div class="cj-north-dial" id="cjNorthFace" role="img" aria-label="指南针表盘，当前朝向正北 0 度"><span class="cj-north-index" aria-hidden="true"></span><div class="cj-north-rose" id="cjNorthRose">${CJ_NORTH_SVG}</div></div>
-        <div class="cj-north-read"><b id="cjNorthDir">北</b><span class="cj-north-deg"><i id="cjNorthDeg">0</i>°</span></div>
-        <p class="cj-north-sub" id="cjNorthSub">等待方向传感器…</p>
-        <div class="cj-north-enable" id="cjNorthEnable" hidden><p>点一下授权读取手机朝向，就能显示真实指南针。</p><button type="button" class="cj-btn" id="cjNorthAsk">开启方向传感器</button></div>
-        <div class="cj-north-manual" id="cjNorthManual" hidden>
-          <div class="cj-north-manual-h"><span>手动拨动方向</span><em>拖表盘或滑杆</em></div>
-          <input class="cj-north-range" id="cjNorthRange" type="range" min="0" max="359" step="1" value="0" aria-label="手动拨动方向">
-          <div class="cj-north-acts"><button type="button" class="cj-btn" id="cjNorthZero">回到正北</button><button type="button" class="cj-btn cj-btn-sec" id="cjNorthRetry">重新检测传感器</button></div>
-        </div>
-        <div class="cj-note">顶部小三角是手机正前方，针尖指向磁北；平放手机、远离磁铁和金属时更准。方向只在当前页面计算，不上传、不写入本地存储。</div>
-      </div>
+      <div class="cj-card-title">方位感知 <span class="cj-card-tag">模糊感觉 · 不是精确定位</span></div>
+      <div id="cjDirLive">${_cjDirLiveHTML(en)}</div>
     </div>
     <div class="cj-card" data-cj-card="conn">
       <div class="cj-card-title">连接感知 <span class="cj-card-tag">${_cjEsc(conn.tag)}</span></div>
@@ -2163,7 +2008,6 @@ root.innerHTML = `<div class="cj-tabs" id="cjTabs">${CJ_TABS.map(t => `<button t
 const _g = {}; CJ_TABS.forEach(t => t.cards.forEach(c => { _g[c] = t.k; }));
 root.querySelectorAll('[data-cj-card]').forEach(el => { el.dataset.cjGroup = _g[el.dataset.cjCard] || 'state'; });
 root.dataset.cjCur = _cjTab;
-if (document.getElementById('cjDirMode')) _cjDirModeSet(_cjN.mode);
 }
 function _cjPerceiveShow(mode) {
 const lines = cjianPerceive(mode);
@@ -2185,11 +2029,6 @@ renderCjianPage();
 $('#cjBody').addEventListener('click', e => {
 const tbt = e.target.closest('[data-cj-talkblink]');
 if (tbt) { cjSetTalkBlink(_cjRoot().talkBlinkOn === false); return; }
-const dm = e.target.closest('[data-cj-dirmode]');
-if (dm) { _cjDirModeSet(dm.dataset.cjDirmode); return; }
-if (e.target.closest('#cjNorthAsk')) { _cjNorthAsk(); return; }
-if (e.target.closest('#cjNorthZero')) { _cjNorthHeading(0, '手动模式 · 已回到正北。'); return; }
-if (e.target.closest('#cjNorthRetry')) { _cjNorthStart(); return; }
 const tb = e.target.closest('[data-cj-tab]');
 if (tb) {
 const k = tb.dataset.cjTab;
@@ -2259,23 +2098,6 @@ if (ev && cap) cap.textContent = ev.t + ' · ' + _cjClock(ev.ts);
 return;
 }
 });
-$('#cjBody').addEventListener('input', e => {
-if (e.target && e.target.id === 'cjNorthRange') {
-_cjNorthHeading(e.target.value, '手动模式 · 拖动表盘或滑杆调整方向。');
-}
-});
-let _cjDialDrag = false;
-const _cjDialTo = ev => {
-const dial = $('#cjNorthFace'); if (!dial) return;
-const r = dial.getBoundingClientRect();
-const x = ev.clientX - (r.left + r.width / 2), y = ev.clientY - (r.top + r.height / 2);
-_cjNorthHeading((Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, '手动模式 · 拖动表盘或滑杆调整方向。');
-};
-$('#cjBody').addEventListener('pointerdown', ev => {
-if (ev.target && ev.target.closest && ev.target.closest('#cjNorthFace')) { _cjDialDrag = true; _cjDialTo(ev); }
-});
-window.addEventListener('pointermove', ev => { if (_cjDialDrag && _cjN.mode === 'manual') _cjDialTo(ev); });
-window.addEventListener('pointerup', () => { _cjDialDrag = false; });
 const setClose = $('#cjSetClose');
 if (setClose) setClose.addEventListener('click', _cjCloseSet);
 const setMask = $('#cjSetMask');
