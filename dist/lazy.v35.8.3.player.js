@@ -4919,6 +4919,7 @@ const _lEl = document.getElementById('plmLeft'); if (_lEl && _lEl.textContent !=
 const _pgEl = document.getElementById('plmpProg');
 if (_pgEl) _pgEl.style.setProperty('--pl-p', (_dragP / 100).toFixed(4));
 const pb = document.getElementById('plmPlay'); if (pb) pb.dataset.on = playing ? '1' : '0';
+pg.dataset.playing = playing ? '1' : '0';
 const lr = document.getElementById('plmLrc');
 if (lr) {
 let line = '';

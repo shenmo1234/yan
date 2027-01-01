@@ -80,6 +80,7 @@ if (!b || typeof b !== 'object' || Array.isArray(b)) {
 if (!create) return null;
 b = by[cid] = { theme: 'white', active: true, perMin: 1, perMax: 3, cardMin: 1, cardMax: 3,
 actPerMin: 1, actPerMax: 3, actCardMin: 1, actCardMax: 5,
+longTextProb: 20,
 msgs: [], nextAt: 0, nextFrom: 0, replyAt: 0, replyFrom: 0, unread: 0 };
 }
 if (SX_THEMES.indexOf(b.theme) < 0) b.theme = 'white';
@@ -104,6 +105,7 @@ b.punct = b.punct === undefined ? true : b.punct === true;
 b.punctKeys = Array.isArray(b.punctKeys)
 ? b.punctKeys.filter(k => SX_PUNCT_KEYS.indexOf(k) >= 0)
 : SX_PUNCT_KEYS.slice();
+b.longTextProb = _sxInt(b.longTextProb === undefined ? 20 : b.longTextProb, 0, 100, 20);
 b.bg = (typeof b.bg === 'string' && /^data:image\//.test(b.bg)) ? b.bg : '';
 b.bgVeil = _sxInt(b.bgVeil === undefined ? 35 : b.bgVeil, 0, 85, 35);
 b.css = typeof b.css === 'string' ? b.css.slice(0, 20000) : '';
@@ -162,6 +164,22 @@ const bag = pool.slice(), segs = [];
 for (let i = 0; i < want && bag.length; i++) segs.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0]);
 return String(pyJoinCards(segs, join || _sxJoinCfg({})) || '').trim();
 }
+function _sxLongLine(pool, join) {
+if (!pool || !pool.length) return '';
+const total = Math.max(1, Math.min(pool.length, _sxPick(4, 9)));
+const bag = pool.slice(), segs = [];
+for (let i = 0; i < total && bag.length; i++) segs.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0]);
+const paras = total >= 6 ? 3 : 2;
+const out = [];
+let idx = 0;
+for (let p = 0; p < paras && idx < segs.length; p++) {
+const take = Math.ceil((segs.length - idx) / (paras - p));
+const part = String(pyJoinCards(segs.slice(idx, idx + take), join || _sxJoinCfg({})) || '').trim();
+if (part) out.push(part);
+idx += take;
+}
+return out.join('\n');
+}
 function sxSpeak(cid, n, lo, hi, took, via) {
 const b = sxBook(cid, true);
 if (!b) return 0;
@@ -170,10 +188,12 @@ if (!pool.length) return 0;
 const l = _sxInt(lo === undefined ? b.cardMin : lo, SX_CARD_MIN, SX_CARD_MAX, b.cardMin);
 const h = _sxInt(hi === undefined ? b.cardMax : hi, SX_CARD_MIN, SX_CARD_MAX, b.cardMax);
 const join = _sxJoinCfg(b);
+const longProb = _sxInt(b.longTextProb === undefined ? 20 : b.longTextProb, 0, 100, 20);
+const longHit = longProb > 0 && Math.random() * 100 < longProb;
 const t0 = Date.now();
 let k = 0, firstIdx = -1;
 for (let i = 0; i < n; i++) {
-const line = _sxLine(pool, l, h, join);
+const line = (longHit && i === 0) ? _sxLongLine(pool, join) : _sxLine(pool, l, h, join);
 if (!line) break;
 if (firstIdx < 0) firstIdx = b.msgs.length;
 b.msgs.push({ id: nextId(), from: 'partner', text: line, ts: t0 + i });
@@ -461,6 +481,79 @@ box.style.height = h + 'px';
 box.style.overflowY = box.scrollHeight > MAX ? 'auto' : 'hidden';
 if (list && _near) list.scrollTop = list.scrollHeight;
 }
+var SX_BIG_H_KEY = 'ordinal-sx-bigpad-h';
+var SX_BIG_H_MIN = 0.34, SX_BIG_H_MAX = 0.88, SX_BIG_H_DEF = 0.54;
+var _sxBigHRatio = SX_BIG_H_DEF, _sxBigHSaved = SX_BIG_H_DEF;
+try {
+var _sxbh = parseFloat(localStorage.getItem(SX_BIG_H_KEY));
+if (isFinite(_sxbh) && _sxbh >= SX_BIG_H_MIN && _sxbh <= SX_BIG_H_MAX) { _sxBigHRatio = _sxbh; _sxBigHSaved = _sxbh; }
+} catch (e) {}
+function _sxBigCount() {
+const big = document.getElementById('sxBigInput'), wc = document.getElementById('sxBigWc'), btn = document.getElementById('sxBigSend');
+if (!big) return;
+const raw = String(big.value || '');
+const n = raw ? Array.from(raw.replace(/\s+/g, '')).length : 0;
+if (wc) { wc.hidden = !n; wc.textContent = n ? (n + ' 字') : ''; }
+if (btn) btn.disabled = !raw.trim();
+}
+function _sxBigToMain() {
+const big = document.getElementById('sxBigInput'), main = document.getElementById('sxInput');
+if (!big || !main) return;
+if (main.value !== big.value) main.value = big.value;
+_sxSyncSend();
+_sxBigCount();
+}
+function _sxBigReset() {
+const p = document.getElementById('sxBigPad'); if (p) p.hidden = true;
+const big = document.getElementById('sxBigInput'), main = document.getElementById('sxInput');
+if (big && main) big.value = main.value || '';
+_sxBigCount();
+}
+function _sxBigApplyH() {
+const p = document.getElementById('sxBigPad'); if (!p) return;
+p.style.height = (_sxBigHRatio * 100).toFixed(2) + '%';
+}
+function _sxBigSaveH() {
+try { localStorage.setItem(SX_BIG_H_KEY, String(Math.round(_sxBigHRatio * 1000) / 1000)); } catch (e) {}
+}
+function _sxBigOpen() {
+const p = document.getElementById('sxBigPad'), big = document.getElementById('sxBigInput'), main = document.getElementById('sxInput');
+if (!p || !big || !main) return;
+big.value = main.value || '';
+_sxBigApplyH();
+p.hidden = false;
+_sxBigCount();
+try { big.focus({ preventScroll: true }); } catch (e) { try { big.focus(); } catch (e2) {} }
+try { big.setSelectionRange(big.value.length, big.value.length); big.scrollTop = big.scrollHeight; } catch (e) {}
+}
+function _sxBigHide(back) {
+const p = document.getElementById('sxBigPad'); if (!p || p.hidden) return;
+if (back !== false) _sxBigToMain();
+p.hidden = true;
+if (back !== false) {
+const main = document.getElementById('sxInput');
+try { main.focus({ preventScroll: true }); } catch (e) { try { main.focus(); } catch (e2) {} }
+}
+}
+function _sxBigSend() {
+_sxBigToMain();
+const ok = sxSend();
+if (ok) {
+const big = document.getElementById('sxBigInput'); if (big) big.value = '';
+const p = document.getElementById('sxBigPad'); if (p) p.hidden = true;
+} else _sxBigCount();
+return ok;
+}
+function _sxBigNewline() {
+const inp = document.getElementById('sxBigInput'); if (!inp) return;
+const v = String(inp.value || '');
+const a = (typeof inp.selectionStart === 'number') ? inp.selectionStart : v.length;
+const b = (typeof inp.selectionEnd === 'number') ? inp.selectionEnd : a;
+inp.value = v.slice(0, a) + '\n' + v.slice(b);
+try { inp.setSelectionRange(a + 1, a + 1); } catch (e) {}
+_sxBigToMain();
+try { inp.focus(); } catch (e) {}
+}
 function sxEnterSendOn() {
 return !!(typeof data !== 'undefined' && data && data.behavior && data.behavior.enterSend);
 }
@@ -488,6 +581,14 @@ put('sxPerLoShow', b.perMin); put('sxPerHiShow', b.perMax);
 put('sxCrdLoShow', b.cardMin); put('sxCrdHiShow', b.cardMax);
 put('sxPerSum', b.perMin + ' ~ ' + b.perMax + ' 条');
 put('sxCrdSum', b.cardMin + ' ~ ' + b.cardMax + ' 张');
+const enterOn = sxEnterSendOn();
+const enRow = document.getElementById('sxEnterRow');
+if (enRow) { enRow.setAttribute('aria-pressed', enterOn ? 'true' : 'false'); enRow.classList.toggle('on', enterOn); }
+const enTg = document.getElementById('sxEnterTg'); if (enTg) enTg.classList.toggle('off', !enterOn);
+put('sxEnterSum', enterOn ? '已开启' : '关闭 · 回车只换行');
+const lt = _sxInt(b.longTextProb === undefined ? 20 : b.longTextProb, 0, 100, 20);
+const ltEl = document.getElementById('sxLongProb'); if (ltEl) ltEl.value = String(lt);
+put('sxLongOut', lt + '%');
 const dis = (id, v) => { const el = document.getElementById(id); if (el) el.disabled = !!v; };
 dis('sxPerLoCut', b.perMin <= SX_PER_MIN);
 dis('sxPerLoAdd', b.perMin >= SX_PER_MAX);
@@ -829,6 +930,7 @@ const view = document.getElementById('shixunView');
 if (!view) return;
 _sxCloseSet();
 _sxFindClose();
+if (typeof _sxBigReset === 'function') _sxBigReset();
 _sxWin = SX_PAGE;
 sxApplyStyle();
 sxApplyRad();
@@ -864,15 +966,15 @@ _sxPaintSet();
 sxBadge();
 }
 function sxSend() {
-if (typeof featOff === 'function' && featOff('shixun')) return;
+if (typeof featOff === 'function' && featOff('shixun')) return false;
 const cid = sxCid();
-if (!cid) return;
+if (!cid) return false;
 const el = document.getElementById('sxInput');
-if (!el) return;
+if (!el) return false;
 const text = String(el.value || '').trim();
-if (!text) return;
+if (!text) return false;
 const b = sxEnsure(cid);
-if (!b) return;
+if (!b) return false;
 const now = Date.now();
 b.msgs.push({ id: nextId(), from: 'me', text: text, ts: now });
 el.value = '';
@@ -881,6 +983,8 @@ if (!b.replyAt || b.replyAt <= now) { b.replyFrom = now; b.replyAt = now + sxGap
 if (b.active && _sxActAllOn() && !b.nextAt) { b.nextFrom = now; b.nextAt = now + sxGap(); }
 save();
 _sxPaintList(true);
+if (typeof _sxBigHide === 'function') _sxBigHide(false);
+return true;
 }
 var _sxSetTab = 'look';
 function sxSetTabSet(k) {
@@ -1407,6 +1511,82 @@ sxSend();
 });
 }
 if (send) send.addEventListener('click', sxSend);
+(function _bindSxBigPad() {
+const p = document.getElementById('sxBigPad'), big = document.getElementById('sxBigInput'), grip = document.getElementById('sxBigGrip');
+const btn = document.getElementById('sxBigBtn'), cls = document.getElementById('sxBigClose'), snd = document.getElementById('sxBigSend'), nl = document.getElementById('sxBigNl');
+if (!p || !big) return;
+if (btn) btn.addEventListener('click', () => { if (p.hidden) _sxBigOpen(); else _sxBigHide(true); });
+if (cls) cls.addEventListener('click', () => _sxBigHide(true));
+if (snd) snd.addEventListener('click', _sxBigSend);
+if (nl) nl.addEventListener('click', _sxBigNewline);
+big.addEventListener('input', _sxBigToMain);
+big.addEventListener('keydown', e => {
+if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+if (!sxEnterSendOn()) return;
+if (e.shiftKey) return;
+e.preventDefault();
+_sxBigSend();
+});
+if (grip) {
+grip.addEventListener('pointerdown', e => {
+if (e.button && e.button !== 0) return;
+e.preventDefault();
+const host = p.parentNode;
+const hostH = (host && host.clientHeight) || window.innerHeight || 1;
+const startH = p.getBoundingClientRect().height;
+const startY = e.clientY;
+const minH = Math.max(220, hostH * SX_BIG_H_MIN), maxH = hostH * SX_BIG_H_MAX;
+const move = ev => {
+const h = Math.min(maxH, Math.max(minH, startH + (startY - ev.clientY)));
+p.style.height = Math.round(h) + 'px';
+};
+const up = () => {
+document.removeEventListener('pointermove', move);
+document.removeEventListener('pointerup', up);
+document.removeEventListener('pointercancel', up);
+const h = p.getBoundingClientRect().height;
+_sxBigHRatio = Math.min(SX_BIG_H_MAX, Math.max(SX_BIG_H_MIN, h / hostH));
+_sxBigApplyH();
+_sxBigSaveH();
+};
+document.addEventListener('pointermove', move);
+document.addEventListener('pointerup', up);
+document.addEventListener('pointercancel', up);
+try { grip.setPointerCapture(e.pointerId); } catch (e2) {}
+});
+grip.addEventListener('dblclick', e => {
+e.preventDefault();
+if (_sxBigHRatio >= SX_BIG_H_MAX - 0.001) _sxBigHRatio = _sxBigHSaved;
+else { _sxBigHSaved = _sxBigHRatio; _sxBigHRatio = SX_BIG_H_MAX; }
+_sxBigApplyH();
+_sxBigSaveH();
+});
+}
+})();
+const enterRow = document.getElementById('sxEnterRow');
+if (enterRow) enterRow.addEventListener('click', () => {
+if (typeof data === 'undefined' || !data) return;
+if (!data.behavior || typeof data.behavior !== 'object') data.behavior = {};
+data.behavior.enterSend = !sxEnterSendOn();
+save();
+_sxSyncSend();
+_sxPaintSet();
+if (typeof renderProfile === 'function') { try { renderProfile(); } catch (e) {} }
+if (typeof showToast === 'function') showToast(data.behavior.enterSend ? '回车键发送消息：已开启' : '回车键发送消息：已关闭（回车只换行）');
+});
+const longProb = document.getElementById('sxLongProb');
+if (longProb) {
+const upd = persist => {
+const b = sxBook(sxCid(), true);
+if (!b) return;
+b.longTextProb = _sxInt(parseInt(longProb.value, 10), 0, 100, 20);
+const out = document.getElementById('sxLongOut');
+if (out) out.textContent = b.longTextProb + '%';
+if (persist) save();
+};
+longProb.addEventListener('input', () => upd(false));
+longProb.addEventListener('change', () => upd(true));
+}
 const listEl = document.getElementById('sxList');
 if (listEl) {
 if (typeof ResizeObserver === 'function' && !listEl.__sxHtRO) {

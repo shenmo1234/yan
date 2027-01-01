@@ -776,6 +776,13 @@ if (e.target.closest('[data-cards-batch-toggle]')) {
 if (cardsBatchMode) exitCardsBatch(); else enterCardsBatch('');
 return;
 }
+const _gmenuBtn = e.target.closest('[data-group-menu]');
+if (_gmenuBtn) { _cardsGroupMenuOpen(Number(_gmenuBtn.dataset.groupMenu)); return; }
+if (e.target.closest('[data-empty-focus-quick]')) {
+const _qinp = document.getElementById('cardsQuickInput');
+if (_qinp) { try { _qinp.scrollIntoView({ block: 'center' }); _qinp.focus(); } catch (err) {} }
+return;
+}
 if (e.target.closest('[data-empty-ai]')) {
 const ce = document.getElementById('cardsBxEntry');
 if (ce && !ce.hidden) { ce.click(); return; }
@@ -3050,14 +3057,14 @@ const _evTab = cat === _evCat;
 const tgt = document.getElementById('cardsQuickTarget');
 if (tgt) {
 tgt.innerHTML = g
-? '存到「<b>' + escapeHTML(g.name || '未命名') + '</b>」'
-: '自动新建「<b>' + escapeHTML('新' + cat + '组') + '</b>」';
-tgt.title = g ? '点一下切换目标分组' : '还没有分组：存的时候自动新建一组';
+? '<b>' + escapeHTML(g.name || '未命名') + '</b>'
+: '<b>' + escapeHTML('新' + cat + '组') + '</b>';
+tgt.title = g ? '存到「' + (g.name || '未命名') + '」· 点一下切换目标分组' : '还没有分组：存的时候自动新建一组';
 }
 const inp = document.getElementById('cardsQuickInput');
 if (inp) inp.placeholder = _evTab
 ? (g ? `写一条事件 · 例：客厅｜沙发｜窝着看手机｜10~40` : `写一条事件 · 回车自动新建「新${cat}组」`)
-: (g ? `写一句 · 回车存「${g.name || '未命名'}」` : `写一句 · 回车自动新建「新${cat}组」`);
+: (g ? `写一句，回车存入` : `写一句，回车新建分组`);
 }
 function _qaFillEvExample(txt) {
 const _evCat = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
@@ -3184,7 +3191,86 @@ showToast(`已添加 ${added} 段语音到「${g.name || '未命名'}」` + tail
 } else showToast(files.length > 1 ? `这几段都没进库${tail}` : `这一段没进库${tail}`);
 }
 if ($('#plusAddVoice')) $('#plusAddVoice').onclick = () => _addVoiceFlow($('#plusAddVoice'));
-
+if (!$('#cardsScopeRow') || $('#cardsScopeRow').dataset.whoBound !== '1') {
+var _scopeRowEl = $('#cardsScopeRow');
+if (_scopeRowEl) {
+_scopeRowEl.dataset.whoBound = '1';
+_scopeRowEl.addEventListener('click', e => {
+if (!e.target.closest('[data-cards-who-open]')) return;
+e.preventDefault();
+_cardsWhoOpen = !_cardsWhoOpen;
+if (typeof renderGroups === 'function') renderGroups();
+});
+}
+}
+var _cardsGroupMenuEl = null;
+function _cardsGroupMenuClose() {
+if (_cardsGroupMenuEl) { _cardsGroupMenuEl.remove(); _cardsGroupMenuEl = null; }
+}
+function _cardsGroupMenuTrigger(gi, act) {
+const root = document.getElementById('groupList');
+const g = data.groups[gi];
+if (!root || !g) return;
+const cat = g.category || '主字卡';
+let attr = '';
+if (act === 'add') attr = (cat === '表情包' || cat === '图片') ? 'data-group-add-img' : (cat === '语音' ? 'data-group-voice-add' : 'data-group-idx');
+else if (act === 'rename') attr = 'data-group-rename';
+else if (act === 'bind') attr = 'data-group-bind';
+else if (act === 'off') attr = 'data-group-off';
+else if (act === 'delete') attr = 'data-group-delete';
+if (!attr) return;
+const b = document.createElement('button');
+b.type = 'button';
+b.hidden = true;
+b.setAttribute(attr, String(gi));
+root.appendChild(b);
+b.click();
+b.remove();
+}
+function _cardsGroupMenuOpen(gi) {
+const g = data.groups[gi];
+if (!g || g.preset || g.system) return;
+_cardsGroupMenuClose();
+const nm = String(g.name || '未命名');
+const cat = g.category || '主字卡';
+const isImg = cat === '表情包' || cat === '图片';
+const n = (g.cards || []).length;
+const own = currentCardsScope === 'own';
+const c = (own && g.contactId) ? (data.contacts || []).find(x => x && x.id === g.contactId) : null;
+const bindTx = g.contactId ? ('@' + (c ? (fixedNameOf(c) || '未命名') : '已不在通讯录')) : '未绑定';
+const meta = n + ' 张' + (own ? ' · ' + bindTx : '') + (g.off ? ' · 已停用' : '');
+const addLabel = isImg ? ('添加' + (cat === '图片' ? '图片' : '表情包')) : (cat === '语音' ? '添加语音' : '添加字卡');
+const addTip = cat === '语音' ? '给本组加一段录音' : isImg ? '给本组加一张图' : '给本组加一句';
+const mask = document.createElement('div');
+mask.className = 'fs-sheet-mask';
+mask.id = 'cardsGroupMenuMask';
+mask.style.zIndex = '30';
+mask.innerHTML = '<div class="fs-sheet gmenu-sheet" role="dialog" aria-label="分组操作">'
++ '<div class="fs-sheet-bar"><div class="fs-sheet-t"><span class="fs-sheet-ti">' + escapeHTML(nm) + '</span></div>'
++ '<button type="button" class="fs-sheet-close" aria-label="关闭">×</button></div>'
++ '<div class="fs-sheet-body gmenu-body">'
++ '<p class="gmenu-meta">' + escapeHTML(meta) + '</p>'
++ '<div class="gmenu-list">'
++ '<button type="button" class="cards-menu-item" data-gmenu-act="add" data-gi="' + gi + '"><span class="menu-label">' + addLabel + '</span><small class="menu-tip">' + addTip + '</small></button>'
++ '<button type="button" class="cards-menu-item" data-gmenu-act="rename" data-gi="' + gi + '"><span class="menu-label">重命名分组</span><small class="menu-tip">' + escapeHTML(nm) + '</small></button>'
++ (own ? '<button type="button" class="cards-menu-item" data-gmenu-act="bind" data-gi="' + gi + '"><span class="menu-label">' + (g.contactId ? '换绑联系人' : '绑定联系人') + '</span><small class="menu-tip">' + escapeHTML(bindTx) + '</small></button>' : '')
++ '<button type="button" class="cards-menu-item" data-gmenu-act="off" data-gi="' + gi + '"><span class="menu-label">' + (g.off ? '启用分组' : '停用分组') + '</span><small class="menu-tip">' + (g.off ? '恢复让 TA 取这组' : 'TA 不再取这组') + '</small></button>'
++ '<button type="button" class="cards-menu-item danger" data-gmenu-act="delete" data-gi="' + gi + '">删除分组</button>'
++ '</div></div></div>';
+document.body.appendChild(mask);
+_cardsGroupMenuEl = mask;
+mask.addEventListener('click', e => {
+if (e.target === mask || e.target.closest('.fs-sheet-close')) { _cardsGroupMenuClose(); return; }
+const act = e.target.closest('[data-gmenu-act]');
+if (!act) return;
+e.preventDefault();
+e.stopPropagation();
+const gi2 = Number(act.dataset.gi);
+const kind = act.dataset.gmenuAct;
+_cardsGroupMenuClose();
+_cardsGroupMenuTrigger(gi2, kind);
+});
+}
 var DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 var DOCX_W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
 var DOCX_PKG = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';

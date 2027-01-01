@@ -257,9 +257,10 @@ return true;
 }
 var CJ_HIDE_EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5c2.2-2.6 5-4 8.5-4s6.3 1.4 8.5 4"/><path d="M6.2 14.8 4.8 17M12 15.2V18M17.8 14.8l1.4 2.2"/></svg>';
 var CJ_TABS = [
-{ k: 'state', name: '状态', cards: ['now', 'energy', 'dir', 'conn', 'mood'] },
-{ k: 'world', name: '世界', cards: ['time', 'today'] },
-{ k: 'log',   name: '记录', cards: ['moodstrip', 'hist'] }
+{ k: 'all',   name: '总览', sub: '全部读数', cards: ['time', 'now', 'energy', 'dir', 'conn', 'mood', 'today', 'moodstrip', 'hist'] },
+{ k: 'state', name: '状态', sub: '此刻与情绪', cards: ['now', 'energy', 'dir', 'conn', 'mood'] },
+{ k: 'world', name: '世界', sub: '时间与今日', cards: ['time', 'today'] },
+{ k: 'log',   name: '记录', sub: '轨迹与历史', cards: ['moodstrip', 'hist'] }
 ];
 var CJ_TAB_KEY = 'ordinal-cjian-tab';
 var _cjTab = 'state';
@@ -1932,7 +1933,7 @@ const skyBand = `<div class="cj-skyband" data-dp="${_cjDaypart(_cjWorldHour(en))
       <span class="cj-sky-cap">${_cjEsc(CJ_WEATHER[wxK])}</span>
       <div class="cj-sky-ghost"></div>
     </div>`;
-root.innerHTML = `<div class="cj-tabs" id="cjTabs">${CJ_TABS.map(t => `<button type="button" class="cj-tab${t.k === _cjTab ? ' on' : ''}" data-cj-tab="${t.k}">${t.name}</button>`).join('')}</div>
+root.innerHTML = `<div class="cj-tabs" id="cjTabs">${CJ_TABS.map(t => `<button type="button" class="cj-tab${t.k === _cjTab ? ' on' : ''}" data-cj-tab="${t.k}"><span class="cj-tab-t">${t.name}</span><span class="cj-tab-s">${t.sub}</span></button>`).join('')}</div>
     ${!timeOn ? `<div class="cj-card" data-cj-card="time">
       <div class="cj-card-title">时间感知 <span class="cj-card-tag">已关闭</span></div>
       <div class="cj-time-off">这一位的 TA 那边的时间不再显示：这张卡的时刻、聊天顶栏那行时刻、速览小框里的时间与时辰，以及 TA 按时辰说出的那句话都停着。天气和其余读数不受影响，重新打开就原样回来。

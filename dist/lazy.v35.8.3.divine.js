@@ -337,21 +337,18 @@ var DIVINE_SPREADS = [
 { id: 'five', name: '五张', n: 5, use: '五张并起来读一句' },
 { id: 'free', name: '自由', n: null, use: '想抽几张抽几张，抽够了自己收' },
 ];
-var DIVINE_ART = { lenormand: 'img/leno', tarot: 'img/tarot' };
+var DIVINE_ART = { lenormand: 'img/leno2x', tarot: 'img/tarot' };
 var DIVINE_ALL = DIVINE_CARDS.map(c => ({ ...c, deck: 'lenormand' })).concat(DIVINE_TAROT);
 var DIVINE_PILES = { lenormand: DIVINE_ALL.filter(c => c.deck === 'lenormand'), tarot: DIVINE_ALL.filter(c => c.deck === 'tarot') };
 var DIVINE_BY_KEY = {};
 DIVINE_ALL.forEach(c => { DIVINE_BY_KEY[divineKeyOf(c)] = c; });
 function divineKeyOf(c) { return c.deck === 'lenormand' ? 'l' + c.num : c.id; }
-var _LENO_ART_VER = 4;
-var DIVINE_ART2X = { lenormand: 'img/leno2x' };
-var _LENO_ART2X_VER = 1;
+var _LENO_ART_VER = 1;
 function divineArtOf(c, hi) {
-const use2x = !!(hi && DIVINE_ART2X[c.deck]);
-const v = c.deck === 'lenormand' ? '?v=' + (use2x ? _LENO_ART2X_VER : _LENO_ART_VER) : '';
-return (use2x ? DIVINE_ART2X[c.deck] : DIVINE_ART[c.deck]) + '/' + (c.deck === 'lenormand' ? c.num : c.id) + '.webp' + v;
+const v = c.deck === 'lenormand' ? '?v=' + _LENO_ART_VER : '';
+return DIVINE_ART[c.deck] + '/' + (c.deck === 'lenormand' ? c.num : c.id) + '.webp' + v;
 }
-function divineArtHi(c) { return DIVINE_ART2X[c.deck] ? divineArtOf(c, true) : ''; }
+function divineArtHi(c) { return ''; }
 var divineCard = (key) => DIVINE_BY_KEY[key] || null;
 var divineSpread = (id, n) => {
 const hit = DIVINE_SPREADS.filter(s => s.id === id)[0] || null;

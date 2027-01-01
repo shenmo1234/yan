@@ -8,6 +8,30 @@ var G_NAMES = { merge: '合成大西瓜', g2048: '2048', pop: '消灭星星', li
 var G_MODES = {};
 function _gModesOf(game) { return G_MODES[game] || ['solo', 'coop', 'vs']; }
 var G_SAY_LBL = { beat: '破了我的数', best: '又创新高', lose: '输得有点多', mid: '还差一点' };
+var G_VS_DIFFS = [
+{ id: 'easy', name: '轻松', rate: [4200, 5800], target: .75, mergeMax: 3, noise: .72, popMax: 4, linkMax: 1, tip: '约每 4~6 秒一手 · 落子随意' },
+{ id: 'normal', name: '普通', rate: [2400, 3400], target: 1, mergeMax: 6, noise: .34, popMax: 6, linkMax: 2, tip: '约每 2~3 秒一手 · 接近真人节奏' },
+{ id: 'hard', name: '认真', rate: [1400, 2000], target: 1.25, mergeMax: 9, noise: .12, popMax: 8, linkMax: 3, tip: '约每 1.5~2 秒一手 · 走法更稳' }
+];
+function _gTaDiff() {
+const d = data && data.games && data.games.vsDiff;
+return G_VS_DIFFS.some(x => x.id === d) ? d : 'normal';
+}
+function _gTaDiffCfg() { return G_VS_DIFFS.find(x => x.id === _gTaDiff()) || G_VS_DIFFS[1]; }
+function _gTaInterval() { const r = _gTaDiffCfg().rate; return Math.round(r[0] + Math.random() * (r[1] - r[0])); }
+function _gTaDiffHTML() {
+const cur = _gTaDiff(), tip = _gTaDiffCfg().tip;
+return `<div class="gr-diff" id="grDiff"><span class="gr-diff-lab">TA 难度</span>`
++ G_VS_DIFFS.map(d => `<button type="button" class="gdiff-chip${d.id === cur ? ' on' : ''}" data-gdiff="${d.id}">${d.name}</button>`).join('')
++ `<button type="button" class="gspec-chip" data-gspectate="1">先观战 TA</button>`
++ `<span class="gr-diff-tip">${tip} · 观战可看 TA 的实景盘面</span></div>`;
+}
+function _gTaToolsHTML() {
+const cur = _gTaDiff();
+return `<div class="ta-tools"><span class="ta-tools-lab">难度</span>`
++ G_VS_DIFFS.map(d => `<button type="button" class="gdiff-chip${d.id === cur ? ' on' : ''}" data-gdiff="${d.id}">${d.name}</button>`).join('')
++ `<button type="button" class="gspec-chip" data-gspectate="1">观战 TA</button></div>`;
+}
 var G_MODE_CN = { solo: '自己玩', coop: '一起合作', vs: '比分对战' };
 function _gPick(arr, r) { return arr[Math.floor(r * arr.length) % arr.length]; }
 function _gContact(cid) { return (data.contacts || []).find(c => c.id === cid) || (data.contacts || [])[0] || null; }
@@ -142,6 +166,7 @@ _gamesRenderWho();
 const tabs = $$('#gamesTabs .games-tab');
 tabs.forEach(t => t.classList.toggle('active', t.dataset.game === data.games.tab));
 const tab = data.games.tab;
+if (_gSpec.open && _gSpec.game !== tab) _gSpecClose();
 const on = _gPhaseOf(tab) === 'playing';
 $('#gameMerge').hidden = tab !== 'merge' || !on;
 $('#game2048').hidden = tab !== 'g2048' || !on;
@@ -180,6 +205,7 @@ box.innerHTML =
         `<button type="button" class="games-ow${x.id === data.games.with ? ' on' : ''}" data-gwho="${x.id}"><span class="avatar">${avatarHTML(x.avatar)}</span>${escapeHTML(fixedNameOf(x) || 'TA')}</button>`).join('')}</div>`)
 + `<div class="gr-modes" id="grModes">${_gModesOf(game).map(m =>
         `<button type="button" class="merge-scheme${m === mode ? ' on' : ''}" data-grmode="${m}">${G_MODE_CN[m]}</button>`).join('') + _gFullBtnHTML()}</div>`
++ (mode === 'vs' ? _gTaDiffHTML() : '')
 + `<div class="gr-note" id="grNote">${solo
         ? '自己玩 · 不惊动任何人，局终只在屏上报一声'
         : (mode === 'coop' ? '一起合作 · ' + nm + ' 答应才开局' : '比分对战 · ' + nm + ' 答应才开局')}</div>`
@@ -356,6 +382,7 @@ const hit = !!(L && L.playing && L.actAt && Date.now() - L.actAt < 1000);
 box.innerHTML = `<span class="avatar">${avatarHTML(c.avatar)}</span>`
 + `<div class="ta-tt"><b>${escapeHTML(_gName(data.games.with))}</b><span>${escapeHTML(note)}</span></div>`
 + `<div class="ta-score${hot ? ' live' : ''}"><b${hit ? ' class="hit"' : ''}>${right}</b><span>${cap}</span></div>`
++ _gTaToolsHTML()
 + _taBoardHTML(game, L);
 }
 function _gamesSetTab(g) {
@@ -390,7 +417,7 @@ var _gLiveTimer = 0;
 function _gTaTarget(game) {
 const sc = _gScore(data.games.with, game);
 const base = sc.ta > 0 ? sc.ta : ({ g2048: 300, merge: 160, pop: 900, link: 260 }[game]);
-return Math.max(1, Math.round(base * (0.75 + Math.random() * 0.5)));
+return Math.max(1, Math.round(base * _gTaDiffCfg().target * (0.75 + Math.random() * 0.5)));
 }
 var _gLiveRaf = 0, _gLiveStamp = 0;
 function _gLiveInForeground(game) {
@@ -421,9 +448,19 @@ const g = new Array(16).fill(0);
 [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => { g[i] = [2, 2, 4, 4, 8, 8, 16, 16][i]; });
 return { grid: g };
 }
-if (game === 'merge') return { counts: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], peak: 0 };
-if (game === 'pop') return { lvl: 1, lvlScore: 0 };
-if (game === 'link') return { left: 80 };
+if (game === 'merge') return { counts: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], peak: 0, slots: [0] };
+if (game === 'pop') {
+const cells = [];
+const cn = POP_LVL_C(1);
+for (let i = 0; i < POP_N * POP_N; i++) cells.push(Math.floor(Math.random() * cn));
+return { lvl: 1, lvlScore: 0, cells };
+}
+if (game === 'link') {
+const tiles = [];
+for (let k = 0; k < LINK_ROWS * LINK_COLS / 2; k++) { const icon = k % 10; tiles.push(icon, icon); }
+for (let i = tiles.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = tiles[i]; tiles[i] = tiles[j]; tiles[j] = t; }
+return { left: LINK_ROWS * LINK_COLS, tiles };
+}
 return {};
 }
 function _gTaStep2048(L) {
@@ -436,7 +473,7 @@ if (r.moved) legal.push({ dir, g: r.g, gain: r.gain, v: _g2048Eval(r.g, r.gain) 
 }
 if (!legal.length) return { delta: 0, act: '推不动了，这局收手', stop: true };
 let pick;
-if (Math.random() < 0.12) pick = legal[Math.floor(Math.random() * legal.length)];
+if (Math.random() < _gTaDiffCfg().noise) pick = legal[Math.floor(Math.random() * legal.length)];
 else {
 legal.sort((a, b) => b.v - a.v);
 const near = legal.filter(x => legal[0].v - x.v <= 1200);
@@ -450,22 +487,54 @@ return { delta: pick.gain, act: '往' + (G2048_DIR_CN[pick.dir] || '') + '推了
 }
 function _gTaStepMerge(L) {
 const sim = L.sim || (L.sim = _gTaSimNew('merge'));
-let t = Math.floor(Math.random() * 4);
+const t = Math.floor(Math.random() * (_gTaDiffCfg().mergeMax + 1));
 if (!sim.counts[t]) sim.counts[t] = 1;
 sim.counts[t]++;
+const slots = sim.slots || (sim.slots = []);
+slots.push(t);
 if (sim.counts[t] >= 2 && t < 10) {
 sim.counts[t] -= 2;
 const nt = t + 1;
 sim.counts[nt] = (sim.counts[nt] || 0) + 1;
 if (nt > sim.peak) sim.peak = nt;
+let rm = 0;
+for (let i = slots.length - 1; i >= 0 && rm < 2; i--) if (slots[i] === t) { slots.splice(i, 1); rm++; }
+slots.push(nt);
 const gain = G_MERGE_VAL[nt];
 return { delta: gain, act: '合出了 ' + G_FRUITS[nt].n + ' +' + gain };
 }
+if (slots.length > 24) slots.splice(0, slots.length - 24);
 return { delta: 0, act: '丢下一颗 ' + G_FRUITS[t].n };
 }
 function _gTaStepPop(L) {
 const sim = L.sim || (L.sim = _gTaSimNew('pop'));
-const n = 2 + Math.floor(Math.random() * 6);
+const cfg = _gTaDiffCfg();
+const cells = sim.cells || (sim.cells = _gTaSimNew('pop').cells);
+const cn = POP_LVL_C(sim.lvl);
+const n = Math.min(2 + Math.floor(Math.random() * (cfg.popMax - 1)), 12);
+const order = [];
+for (let i = 0; i < cells.length; i++) order.push(i);
+for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = order[i]; order[i] = order[j]; order[j] = t; }
+const seed = order[0];
+const col = cells[seed];
+const pick = [seed], q = [seed], seen = new Set([seed]);
+while (q.length && pick.length < n) {
+const p = q.shift(), r = Math.floor(p / POP_N);
+const nb = [p - 1, p + 1, p - POP_N, p + POP_N].filter(k =>
+k >= 0 && k < cells.length && !seen.has(k) &&
+((k === p - 1 || k === p + 1) ? Math.floor(k / POP_N) === r : true));
+for (const k of nb) {
+if (pick.length >= n) break;
+if (cells[k] === col) { seen.add(k); pick.push(k); q.push(k); }
+}
+}
+for (const i of order) { if (pick.length >= n) break; if (!seen.has(i)) { seen.add(i); pick.push(i); } }
+pick.forEach(i => { cells[i] = -1; });
+for (let c = 0; c < POP_N; c++) {
+let w = POP_N - 1;
+for (let r = POP_N - 1; r >= 0; r--) if (cells[r * POP_N + c] >= 0) cells[w-- * POP_N + c] = cells[r * POP_N + c];
+while (w >= 0) cells[w-- * POP_N + c] = Math.floor(Math.random() * cn);
+}
 const gain = n * n * 5;
 sim.lvlScore += gain;
 let act = '消掉 ' + n + ' 颗星 +' + gain;
@@ -480,14 +549,24 @@ return { delta, act };
 }
 function _gTaStepLink(L) {
 const sim = L.sim || (L.sim = _gTaSimNew('link'));
-const pairs = 1 + Math.floor(Math.random() * 2);
+const pairs = 1 + Math.floor(Math.random() * _gTaDiffCfg().linkMax);
 let gain = pairs * LINK_PAIR_PT + (Math.random() < 0.35 ? LINK_COMBO_PT : 0);
 sim.left -= pairs * 2;
+const tiles = sim.tiles || (sim.tiles = _gTaSimNew('link').tiles);
+const cnt = {};
+tiles.forEach(k => { if (k >= 0) cnt[k] = (cnt[k] || 0) + 1; });
+const icons = Object.keys(cnt).filter(k => cnt[k] >= 2);
+for (let p = 0; p < pairs && icons.length; p++) {
+const k = +icons.splice(Math.floor(Math.random() * icons.length), 1)[0];
+let n = 0;
+for (let i = 0; i < tiles.length && n < 2; i++) if (tiles[i] === k) { tiles[i] = -1; n++; }
+}
 let act = '连走 ' + pairs + ' 对 +' + gain;
 if (sim.left <= 0) {
-sim.left = 80;
+sim.left = LINK_ROWS * LINK_COLS;
 gain += LINK_CLEAR_PT;
 act += ' · 连完整盘 +' + LINK_CLEAR_PT;
+sim.tiles = _gTaSimNew('link').tiles;
 }
 return { delta: gain, act };
 }
@@ -502,17 +581,30 @@ function _gTaLiveStart(game) {
 if (typeof featOff === 'function' && featOff('games')) return;
 const L = _gLive[game];
 if (L && L.playing) {
+L.diff = _gTaDiff();
 if (!_gLiveTimer) _gLiveTimer = setInterval(_gLiveTick, 1000);
 _gLiveStamp = Date.now();
 _gLiveArmPump();
 if (_gLiveInForeground(game)) _gamesRenderTaLine(game);
 return;
 }
-_gLive[game] = { score: 0, target: _gTaTarget(game), playing: true, done: false, note: '', act: '', actAt: 0, t: 0, sim: _gTaSimNew(game) };
+_gLive[game] = { score: 0, target: _gTaTarget(game), playing: true, done: false, note: '', act: '', actAt: 0, t: 0,
+diff: _gTaDiff(), nextAt: Date.now() + Math.round(_gTaInterval() * .6), log: [], sim: _gTaSimNew(game) };
 if (!_gLiveTimer) _gLiveTimer = setInterval(_gLiveTick, 1000);
 _gLiveStamp = Date.now();
 _gLiveArmPump();
 if (_gLiveInForeground(game)) _gamesRenderTaLine(game);
+}
+function _gSetDiff(d) {
+if (!G_VS_DIFFS.some(x => x.id === d) || d === _gTaDiff()) return;
+data.games.vsDiff = d;
+save();
+const tab = data.games.tab, L = _gLive[tab];
+if (L) { L.diff = d; L.nextAt = Date.now() + Math.round(_gTaInterval() * .6); }
+_gamesRenderReady();
+if (_gLiveInForeground(tab)) _gamesRenderTaLine(tab);
+if (_gSpec.open) _gSpecRender(_gSpec.game);
+showToast('TA 难度：' + _gTaDiffCfg().name + ' · ' + _gTaDiffCfg().tip);
 }
 function _gLiveTick() {
 _gLiveStamp = Date.now();
@@ -521,17 +613,25 @@ if (_gLiveTimer) { clearInterval(_gLiveTimer); _gLiveTimer = 0; }
 return;
 }
 let any = false;
+const now = Date.now();
 for (const game of G_SKILLS) {
 const L = _gLive[game];
 if (!L || !L.playing) continue;
 if (!_gLiveInForeground(game)) continue;
 any = true;
+if (L.nextAt && now < L.nextAt) continue;
+L.nextAt = now + _gTaInterval();
 L.t++;
 const r = _gTaLiveStep(game, L);
 if (r.delta) L.score += r.delta;
-if (r.act) { L.act = r.act; L.actAt = Date.now(); L.note = r.act; }
+if (r.act) {
+L.act = r.act; L.actAt = now; L.note = r.act;
+(L.log || (L.log = [])).unshift(r.act);
+if (L.log.length > 6) L.log.length = 6;
+}
 if (r.stop) { L.playing = false; L.done = true; }
 _gamesRenderTaLine(game);
+if (_gSpec.open && _gSpec.game === game) _gSpecRender(game);
 }
 if (!any && _gLiveTimer) { clearInterval(_gLiveTimer); _gLiveTimer = 0; }
 if (any) _gLiveArmPump();
@@ -544,6 +644,93 @@ return L.score;
 }
 function _gTaLiveResume(game) {
 if (_gSkillMode(game) === 'vs' && _gPhaseOf(game) === 'playing') _gTaLiveStart(game);
+}
+var _gSpec = { open: false, game: '', only: false };
+function _gSpecBoardHTML(game, L) {
+const sim = (L && L.sim) || _gTaSimNew(game);
+if (game === 'g2048') {
+const g = sim.grid || [];
+let h = '<div class="gs-2048">';
+for (let i = 0; i < 16; i++) {
+const v = Number(g[i]) || 0;
+let lv = 0, x = v; while (x > 1) { x /= 2; lv++; }
+const al = v ? Math.min(.84, .10 + lv * .085).toFixed(2) : '';
+h += `<i style="background:rgba(var(--ink-rgb),${al});color:${lv >= 4 ? 'var(--on-ink)' : 'var(--ink)'}">${v || ''}</i>`;
+}
+return h + '</div>';
+}
+if (game === 'merge') {
+return '<div class="gs-merge">' + (sim.slots || []).map(t => {
+const f = G_FRUITS[t] || G_FRUITS[0];
+const sz = Math.round(24 + t * 4.2);
+return `<i style="width:${sz}px;height:${sz}px;background:radial-gradient(circle at 34% 30%,${f.c[0]},${f.c[1]});border-color:${f.c[1]}" title="${f.n}">${t >= 3 ? f.n : ''}</i>`;
+}).join('') + '</div>';
+}
+if (game === 'pop') {
+const cells = sim.cells || [];
+let h = '<div class="gs-pop">';
+for (let i = 0; i < POP_N * POP_N; i++) {
+const col = cells[i] >= 0 ? G_POP_COLORS[cells[i] % G_POP_COLORS.length] : null;
+h += col ? `<i style="background:radial-gradient(circle at 34% 30%,${col.c[0]},${col.c[1]})"></i>` : '<i class="off"></i>';
+}
+return h + '</div>';
+}
+if (game === 'link') {
+const tiles = sim.tiles || [];
+let h = '<div class="gs-link">';
+for (let i = 0; i < LINK_ROWS * LINK_COLS; i++) {
+const k = tiles[i];
+if (k == null || k < 0) { h += '<i class="off"></i>'; continue; }
+const t = G_LINK_TINTS[k % G_LINK_TINTS.length];
+h += `<i style="background:linear-gradient(155deg,${t[0]},${t[1]})">${k + 1}</i>`;
+}
+return h + '</div>';
+}
+return '';
+}
+function _gSpecRender(game) {
+const mask = $('#gSpectateMask');
+if (!mask || !_gSpec.open) return;
+const L = _gLive[game], cfg = _gTaDiffCfg();
+const nm = escapeHTML(_gName(data.games.with));
+const act = L && L.act ? '刚' + L.act : (L && L.playing ? '准备开局…' : (L && L.done ? 'TA 已收手' : '正在想下一手…'));
+const log = ((L && L.log) || []).map((s, i) => `<i><u>${i + 1}</u><span>${escapeHTML(s)}</span></i>`).join('');
+mask.innerHTML = '<div class="gs-in">'
++ `<div class="gs-hd"><b>观战 · ${escapeHTML(G_LABELS[game] || '游戏')}</b><span>${nm}</span><button type="button" class="gs-close" id="gSpectateClose" aria-label="关闭观战">返回</button></div>`
++ '<div class="gs-diff"><span class="ta-tools-lab">TA 难度</span>'
++ G_VS_DIFFS.map(d => `<button type="button" class="gdiff-chip${d.id === cfg.id ? ' on' : ''}" data-gdiff="${d.id}">${d.name}</button>`).join('')
++ '</div>'
++ `<div class="gs-score"><b>${L ? L.score : 0}</b><span>${cfg.name} · ${cfg.tip}<br>${escapeHTML(act)}</span></div>`
++ `<div class="gs-board">${_gSpecBoardHTML(game, L)}</div>`
++ `<div class="gs-act"><b>最近一手</b> · ${escapeHTML(act)}</div>`
++ (log ? `<div class="gs-log">${log}</div>` : '')
++ '<div class="gs-foot"><button type="button" class="game-btn primary" id="gSpectateBack">回到我的棋盘</button></div>'
++ '</div>';
+}
+function _gSpecOpen(game, only) {
+if (!G_PANE[game]) return;
+const L = _gLive[game];
+if ((!L || !L.playing) && (only || _gPhaseOf(game) === 'playing')) _gTaLiveStart(game);
+_gSpec.open = true; _gSpec.game = game; _gSpec.only = !!only;
+const mask = $('#gSpectateMask');
+if (mask) mask.hidden = false;
+_gSpecRender(game);
+}
+function _gSpecClose() {
+if (!_gSpec.open) return;
+const game = _gSpec.game, L = _gLive[game];
+if (L && L.playing) {
+if (_gSpec.only) { L.playing = false; L.done = true; }
+else L.nextAt = Date.now() + _gTaInterval();
+}
+_gSpec.open = false; _gSpec.only = false;
+const mask = $('#gSpectateMask');
+if (mask) mask.hidden = true;
+if (game && _gLiveInForeground(game)) { _gamesRenderTaLine(game); _gFitBoards(game); }
+}
+if (typeof MutationObserver === 'function') {
+new MutationObserver(() => { if (document.body.dataset.view !== 'games' && _gSpec.open) _gSpecClose(); })
+.observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
 }
 var _gLast = {};
 var _gTaTimers = {};
@@ -2658,6 +2845,11 @@ if (tab) { _gamesSetTab(tab.dataset.game); return; }
 const grm = e.target.closest('#gamesReady [data-grmode]');
 if (grm) { _gSetModeOf(data.games.tab, grm.dataset.grmode); _gSetPhase('', ''); renderGames(); return; }
 if (e.target.closest('#grGo')) { _gStart(data.games.tab); return; }
+const gd = e.target.closest('[data-gdiff]');
+if (gd) { _gSetDiff(gd.dataset.gdiff); return; }
+const gsp = e.target.closest('[data-gspectate]');
+if (gsp) { _gSpecOpen(data.games.tab, e.target.closest('#gamesReady') != null); return; }
+if (e.target.closest('#gSpectateClose, #gSpectateBack') || e.target === $('#gSpectateMask')) { _gSpecClose(); return; }
 if (e.target.closest('[data-gfull]')) { _gSetFull(!_gFull); return; }
 const mm = e.target.closest('[data-mmode]');
 if (mm) { _gMergeSetMode(mm.dataset.mmode); return; }

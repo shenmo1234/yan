@@ -601,6 +601,7 @@ return _xnHand;
 }
 function xnCardSrc(c) {
 if (!c) return '';
+if (c.merged) return '你写的 · 合并 ' + (Number(c.merged) || 1) + ' 张';
 if (c.divine) return String(c.src || '牌面图鉴');
 if (c.emo || c.conn || c.cat === '聊天情绪' || c.cat === '逻辑连接词') return String(c.src || c.cat || '聊天情绪');
 const g = c.src ? ' · ' + c.src : '';
@@ -748,6 +749,7 @@ return;
 if (card.cat === 'emoji' || card.cat === '颜文字') box.classList.add('emo');
 if (card.cat === '颜文字') box.classList.add('kao');
 if (kind === 'poke') box.classList.add('poke');
+if (card.merged) box.classList.add('merged');
 box.textContent = card.t || card.text || '';
 }
 var XN_FLIP_MS = 520;
@@ -789,6 +791,7 @@ id: 'xn' + (_xnSeq.length + 1), by: by, kind: kind, key: key, at: at,
 text: card.t || (card.voice && card.voice.text) || '', img: card.img || '',
 voice: card.voice || null, cat: card.cat || '', src: card.src || '', n: said + 1,
 grp: card.emoGroup || card.grp || '', scopeCat: card.scopeCat || '',
+merged: Number(card.merged) || 0,
 divine: !!card.divine, dkey: card.dkey || '',
 up: by === 'me', retracted: false, retracting: false, rot: base + (Math.random() * 1.5 - 0.75)
 };
@@ -1034,6 +1037,56 @@ return true;
 }
 function xnPlayCard(m) { return xnPlayCards([m]); }
 function xnPlayMine(i) { xnPlayCard(_xnHand[i]); }
+function xnMergeText(cards) {
+return (cards || []).filter(Boolean).map(function (c) {
+var k = c.kind || 'text';
+if (k === 'img') return String(c.t || c.text || '[图片]').trim();
+if (k === 'voice') return String(c.text || (c.voice && (c.voice.text || c.voice.name)) || '').trim();
+return String(c.t || c.text || '').trim();
+}).filter(function (t) { return !!t; }).join('\n');
+}
+function xnMergeTake(cards) {
+var list = (cards || []).filter(Boolean);
+if (list.length < 2) { if (typeof showToast === 'function') showToast('至少选两张卡再合并'); return null; }
+var text = xnMergeText(list);
+if (!text) { if (typeof showToast === 'function') showToast('选中的卡没有可合并的文字'); return null; }
+return { kind: 'text', t: text, text: text, cat: '合并', grp: '合并', src: '合并', merged: list.length };
+}
+function xnMergeView(cards) {
+var m = xnMergeTake(cards);
+if (!m) return false;
+xnCardViewOpen(Object.assign({ by: 'me', at: Date.now(), n: 1 }, m));
+return true;
+}
+function xnMergeSend(cards) {
+var m = xnMergeTake(cards);
+if (!m) return false;
+if (_xnBusy) {
+if (typeof showToast === 'function') showToast('等 ' + xnTaPhrase('接完这一手再推'));
+return false;
+}
+if (!xnPlayCards([m])) {
+if (typeof showToast === 'function') showToast('等 ' + xnTaPhrase('接完这一手再推'));
+return false;
+}
+return true;
+}
+function xnQMergeViewPicked() {
+if (!_xnQPicks.length) return;
+xnMergeView(_xnQPicks);
+}
+function xnQMergePicked() {
+if (!_xnQPicks.length) return;
+if (xnMergeSend(_xnQPicks.slice())) { _xnQPicks = []; xnCloseQDrawer(); }
+}
+function xnPushMergedView() {
+if (!_xnPicked.length) return;
+xnMergeView(_xnPicked);
+}
+function xnPushMerged() {
+if (!_xnPicked.length) return;
+if (xnMergeSend(_xnPicked.slice())) { _xnPicked = []; xnSyncPick(); xnCloseDrawer(); }
+}
 function xnTogglePick(card, el) {
 if (!card) return;
 if (!xnSrcAllowedOf(card)) {
@@ -1066,8 +1119,11 @@ if (clear) clear.disabled = !n;
 const push = xn$('xnPushBtn');
 if (push) {
 push.disabled = !n;
-push.textContent = n > 1 ? '合并推到牌桌（' + n + '）' : '推到牌桌';
+push.textContent = n > 1 ? '一起推到牌桌（' + n + '）' : '推到牌桌';
 }
+const mv = xn$('xnPickMergeView'), ms = xn$('xnPickMerge');
+if (mv) mv.disabled = n < 2;
+if (ms) ms.disabled = n < 2;
 }
 function xnOpenDrawer() {
 _xnDrawerOpen = true;
@@ -1152,6 +1208,9 @@ push.hidden = !multi;
 push.disabled = !n;
 push.textContent = n > 1 ? '一起推（' + n + '）' : '推到牌桌';
 }
+const mv = xn$('xnQMergeView'), ms = xn$('xnQMerge');
+if (mv) { mv.hidden = !multi; mv.disabled = n < 2; }
+if (ms) { ms.hidden = !multi; ms.disabled = n < 2; }
 const tip = document.querySelector('#xnQPane .xn-qtip');
 if (tip) tip.textContent = multi ? (n ? '已选 ' + n + ' 张 · 再点一张可取消' : '点一张选中，可多选') : '点一张推过去';
 }
@@ -2053,6 +2112,7 @@ const o = { by: c.by, kind: c.kind, text: c.text || '', src: c.src || '', cat: c
 grp: c.grp || '', scopeCat: c.scopeCat || '',
 up: !!c.up, retracted: !!c.retracted, n: c.n || 1, rot: typeof c.rot === 'number' ? c.rot : 0,
 at: Number(c.at) || 0 };
+if (c.merged) o.merged = Number(c.merged) || 1;
 if (c.kind === 'img') o.img = c.img || '';
 if (c.divine) { o.divine = true; o.dkey = c.dkey || ''; }
 if (c.kind === 'voice') o.voice = { name: (c.voice && c.voice.name) || c.text || '语音', tts: (c.voice && c.voice.tts) || '', text: (c.voice && c.voice.text) || c.text || '' };
@@ -2080,6 +2140,7 @@ rec.cards.forEach(snap => {
 const card = { kind: snap.kind || 'text', t: snap.text || '', img: snap.img || '',
 voice: null, cat: snap.cat || '', src: snap.src || '',
 grp: snap.grp || '', scopeCat: snap.scopeCat || '',
+merged: Number(snap.merged) || 0,
 divine: !!snap.divine, dkey: snap.dkey || '',
 at: Number(snap.at) || Number(rec.at) || 0 };
 if (snap.kind === 'voice') {
@@ -2700,12 +2761,20 @@ const qMode = xn$('xnQMode');
 if (qMode) qMode.addEventListener('click', () => { xnPickModeSet(xnPickMode() === 'multi' ? 'one' : 'multi'); });
 const qPush = xn$('xnQPush');
 if (qPush) qPush.addEventListener('click', xnQPushPicked);
+const qMergeView = xn$('xnQMergeView');
+if (qMergeView) qMergeView.addEventListener('click', xnQMergeViewPicked);
+const qMerge = xn$('xnQMerge');
+if (qMerge) qMerge.addEventListener('click', xnQMergePicked);
 const qFold = xn$('xnQFold');
 if (qFold) qFold.addEventListener('click', xnCloseQDrawer);
 const pclear = xn$('xnPickClear');
 if (pclear) pclear.addEventListener('click', () => { _xnPicked = []; xnRenderFan(); xnSyncPick(); });
 const psh = xn$('xnPushBtn');
 if (psh) psh.addEventListener('click', xnPushPicked);
+const pmv = xn$('xnPickMergeView');
+if (pmv) pmv.addEventListener('click', xnPushMergedView);
+const pms = xn$('xnPickMerge');
+if (pms) pms.addEventListener('click', xnPushMerged);
 const grpClose = xn$('xnGrpClose');
 if (grpClose) grpClose.addEventListener('click', xnCloseGrpPick);
 const grpMask = xn$('xnGrpMask');

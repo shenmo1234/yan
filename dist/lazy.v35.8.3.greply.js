@@ -5,7 +5,7 @@ var _GR_SCID = '';
 var _GR_RANGE = {
 rsMin: [1, 3600], rsMax: [1, 3600], replyMin: [1, 10], replyMax: [1, 10],
 rnProb: [0, 100], rnTipProb: [0, 100], strayProb: [0, 100], referProb: [0, 100], meantProb: [0, 100],
-pyProb: [0, 100], pyMin: [1, 20], pyMax: [1, 20], tsMin: [1, 10], tsMax: [1, 10],
+pyProb: [0, 100], pyMin: [1, 20], pyMax: [1, 20], longTextProb: [0, 100], tsMin: [1, 10], tsMax: [1, 10],
 touchProb: [0, 100], stickerProb: [0, 100], emojiProb: [0, 100], emojiBigProb: [0, 100], emojiBigMode: [0, 2], kaomojiProb: [0, 100],
 imageProb: [0, 100], voiceProb: [0, 100], quoteProb: [0, 100], rcProb: [0, 100], rcRefix: [0, 100],
 asProb: [0, 100], asMin: [1, 720], asMax: [1, 720], asCountMin: [1, 10], asCountMax: [1, 10],
@@ -870,6 +870,7 @@ _grChkRow('pyEnabled', '开启多字卡回复', _grBhOn('pyEnabled'))
 + _grNumRow('pyProb', '多字卡概率（%）', _grNumV('pyProb'))
 + _grNumRow('pyMin', '最少张数', _grNumV('pyMin'))
 + _grNumRow('pyMax', '最多张数', _grNumV('pyMax'))
++ _grNumRow('longTextProb', 'TA 写长文概率（%）', _grNumV('longTextProb'))
 + _grChkRow('pyPunctEnabled', '拼接随机标点', _grBhOn('pyPunctEnabled'))
 + '<div class="gr-sub">拼接符号（至少留一枚）</div><div class="gr-chips" data-gr-punct>' + punct + '</div>'
 + _grChkRow('csNormal', '让对方继续说 · 按正常回复时间', _grBhOn('csNormal'))

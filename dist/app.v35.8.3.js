@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.7.5.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.7.5.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.7.5.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.7.5.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.7.5.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.7.5.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.7.5.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.7.5.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.7.5.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.7.5.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.7.5.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.7.5.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.7.5.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.7.5.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.7.5.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.7.5.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.7.5.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.7.5.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.7.5.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.7.5.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.7.5.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.7.5.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.7.5.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.7.5.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.7.5.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.7.5.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.7.5.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v35.8.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.8.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.8.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.8.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.8.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.8.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.8.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.8.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.8.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.8.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.8.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.8.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.8.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.8.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.8.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.8.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.8.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.8.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.8.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.8.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.8.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.8.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.8.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.8.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.8.3.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.8.3.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.8.3.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -1876,6 +1876,7 @@ csNormal: false, csTriggerName: true,
 tsEnabled: true,
 meMerge: true,
 tsMin: 1, tsMax: 3,
+longTextProb: 20,
 enterSend: true,
 asEnabled: true, asProb: 30, asMin: 1, asMax: 5,
 asCountMin: 1, asCountMax: 2, dndEnabled: false, asBadge: true,
@@ -2937,7 +2938,8 @@ g2048Mode: 'solo',
 popMode: 'solo',
 linkMode: 'solo',
 linkSkins: {},
-linkSkinSchemes: []
+linkSkinSchemes: [],
+vsDiff: 'normal'
 },
 player: {
 tracks: [], playlists: [], favs: [], queue: [], current: '', mode: 'order', ncmCookie: '', ncmApi: '', invites: [], withCid: '', volume: 0.8,
@@ -10984,6 +10986,7 @@ if (typeof x.plays === 'number' && isFinite(x.plays) && x.plays > 0) to.plays +=
 });
 }
 if (raw.games.tab !== 'merge' && raw.games.tab !== 'g2048' && raw.games.tab !== 'pop' && raw.games.tab !== 'link') raw.games.tab = 'merge';
+if (raw.games.vsDiff !== 'easy' && raw.games.vsDiff !== 'normal' && raw.games.vsDiff !== 'hard') raw.games.vsDiff = 'normal';
 delete raw.games.sugarMode;
 delete raw.games.towerMode;
 delete raw.games.puzzleMode;
@@ -16350,6 +16353,7 @@ window.setNumSafe(e, v, dv);
 };
 const _setChk = (id, v) => { const e = $(id); if (e) e.checked = !!v; };
 _setNum('#rnProb', bh.rnProb); _setNum('#strayProb', bh.strayProb); _setNum('#rsMin', bh.rsMin); _setNum('#rsMax', bh.rsMax);
+_setNum('#longTextProb', bh.longTextProb);
 { const _pe = $('#pendText'); if (_pe && !inputBusy(_pe)) { const _pv = (typeof bh.pendText === 'string') ? bh.pendText : ''; if (_pe.value !== _pv) _pe.value = _pv; } }
 _setNum('#referProb', bh.referProb); _setNum('#meantProb', bh.meantProb);
 _setChk('#askReferOn', data.referOn !== false); _setChk('#askMeantOn', data.meantOn !== false);
@@ -16369,6 +16373,7 @@ _setNum('#asGroupProb', _asb.asGroupProb);
 _setChk('#pyEnabled', bh.pyEnabled); _setChk('#asEnabled', _asb.asEnabled);
 _setNum('#tsMin', bh.tsMin); _setNum('#tsMax', bh.tsMax);
 _setChk('#tsEnabled', bh.tsEnabled); _setChk('#meMergeSend', bh.meMerge !== false); _setChk('#enterSend', bh.enterSend); _setChk('#batchSend', data.batchSend);
+{ const _esRow = $('#enterSendRow'); if (_esRow) _esRow.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', (c.dataset.es === 'on') === (bh.enterSend !== false))); }
 _setChk('#voiceSend', data.voiceSend === true);
 _setChk('#videoSend', data.videoSend === true);
 _setChk('#dndEnabled', _asb.dndEnabled); _setChk('#asBadge', _asb.asBadge);
@@ -16661,7 +16666,7 @@ evBody = `<span class="card-text ev-card" title="${escapeHTML(String(cardText(en
 const body = img
 ? `<span class="card-img"><img data-src="${escapeHTML(imgThumb)}" alt="表情包" data-lazy-img="true"></span>`
 : voice
-? `<span class="card-text card-voice">${_iconVoice()}<span class="voice-name">${_cardHlHTML(voice.name, hl)}</span></span>`
+? `<span class="card-text card-voice"><span class="voice-name">${_cardHlHTML(voice.name, hl)}</span></span>`
 : (evBody || `<span class="card-text">${_cardHlHTML(entry, hl)}</span>`);
 const badgeHtml = (badge ? `<span class="card-badge">${escapeHTML(badge)}</span>` : '') + (coff ? '<em class="card-off-tag">已停用</em>' : '');
 const bindHtml = !batch && bind ? `<button class="card-bind${bind.name ? '' : ' free'}" data-group-bind="${gi}" title="${bind.name ? '已绑定：' + escapeHTML(bind.name) : '未绑定联系人 · 这组字卡任何会话都用不到，点这里绑定'}">${bind.name ? '@' + escapeHTML(bind.name) : 'TA用不到'}</button>` : '';
@@ -16699,10 +16704,7 @@ bind = `<button type="button" class="gbind cards-sec-bind${c ? '' : ' free'}" da
 }
 let add = '';
 if (!presetOnly) {
-const cat = g.category || '主字卡';
-if (isImageCat(cat)) add = `<button type="button" class="cards-sec-add" data-group-add-img="${gi}" title="加一张到本组">＋</button>`;
-else if (cat === '语音') add = `<button type="button" class="cards-sec-add" data-group-voice-add="${gi}" title="加一段语音到本组">＋</button>`;
-else add = `<button type="button" class="cards-sec-add" data-group-idx="${gi}" title="加一张到本组">＋</button>`;
+add = `<button type="button" class="cards-sec-menu" data-group-menu="${gi}" aria-label="分组操作" title="分组操作"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>`;
 } else if (typeof presetOwnAllowed === 'function' && presetOwnAllowed(nm)) {
 const ownN = typeof presetOwnCards === 'function' ? (presetOwnCards(nm) || []).length : 0;
 const only = typeof presetOwnOnly === 'function' && presetOwnOnly(nm);
@@ -17034,23 +17036,9 @@ if (!cnt) emptyAttr = ' disabled data-empty="1"';
 return `<button class="cards-tab" data-cards-tab="${escapeHTML(c)}"${c === tab ? ' data-active="true"' : ''}${nAttr}${emptyAttr}>${label}</button>`;
 }
 const n = `<span class="n">${_catCount[c] || 0}</span>`;
-return `<button class="cards-tab" data-cards-tab="${escapeHTML(c)}"${c === tab ? ' data-active="true"' : ''}>${label}${n}</button>`;
+return `<button class="cards-tab${_catCount[c] ? '' : ' is-empty'}" data-cards-tab="${escapeHTML(c)}"${c === tab ? ' data-active="true"' : ''}>${label}${n}</button>`;
 };
-let tabsHtml = '';
-if (presetOnly) {
-tabsHtml = cats.map(_tabBtnOf).join('');
-} else {
-const _primaryCats = ['主字卡', '帮写字卡', '颜文字', 'emoji'];
-const _mainCats = cats.filter(c => _primaryCats.indexOf(c) >= 0);
-const _moreCats = cats.filter(c => _primaryCats.indexOf(c) < 0);
-const _activeMore = _moreCats.indexOf(tab) >= 0;
-const _moreOpen = _cardsMoreOpen || _activeMore;
-tabsHtml = _mainCats.map(_tabBtnOf).join('')
-+ (_moreCats.length
-? `<button type="button" class="cards-more-btn${_activeMore ? ' on' : ''}" data-cards-more-cats aria-expanded="${_moreOpen ? 'true' : 'false'}">更多分类<span class="n">${_moreCats.length}</span></button>`
-+ `<div class="cards-more-cats"${_moreOpen ? '' : ' hidden'}>${_moreCats.map(_tabBtnOf).join('')}</div>`
-: '');
-}
+let tabsHtml = cats.map(_tabBtnOf).join('');
 const tabsCls = 'cards-tabs' + ((presetOnly || cats.length > 4) ? ' many' : '');
 const catTotal = viewGroups.reduce((s, x) => s + x.g.cards.length, 0);
 cardsPickTotal = catTotal;
@@ -17131,11 +17119,13 @@ const _emptyActs = (withAdd) => {
 if (batch) return '';
 const out = [];
 if (withAdd) {
-const lbl = isImgCat ? ('添加' + (tab === '图片' ? '图片' : '表情包')) : (tab === '语音' ? '添加语音' : '添加第一条');
+if (isImgCat || tab === '语音') {
+const lbl = isImgCat ? ('添加' + (tab === '图片' ? '图片' : '表情包')) : '添加语音';
 out.push(`<button type="button" class="cards-empty-btn pri" ${addAttr}>${lbl}</button>`);
+} else {
+out.push('<button type="button" class="cards-empty-btn pri" data-empty-focus-quick="1">写第一张</button>');
 }
-if (_aiWriteOk) out.push('<button type="button" class="cards-empty-btn" data-empty-ai="1">用 AI 写几条</button>');
-if (isEvTab) out.push('<button type="button" class="cards-empty-btn" data-empty-ev-sample="客厅｜沙发｜窝着看手机｜10~40">插入示例事件</button>');
+}
 return out.length ? `<div class="cards-empty-acts">${out.join('')}</div>` : '';
 };
 let listHtml = '', pending = null, badgeText = '';
@@ -17225,10 +17215,10 @@ if (src.count) {
 const bindTip = currentCardsScope === 'own' && !presetOnly ? ' · 点组头可换绑' : '';
 const whoTip = who === 'all' ? '' : `只看 ${escapeHTML(_cardsWhoLabel(whoBuckets.find(b => b.id === who) || { id: who }))}`;
 const metaTip = (whoTip + bindTip).replace(/^ · /, '');
-const sortHtml = `<div class="cards-sortrow">${[['default', '库内序'], ['bind', '按绑定'], ['n', '按张数']].map(([v, t]) => `<button type="button" class="cards-sort-chip"${cardsSort === v ? ' data-active="true"' : ''} data-cards-sort="${v}">${t}</button>`).join('')}</div>`;
+const sortHtml = viewGroups.length > 1 ? `<div class="cards-sortrow">${[['default', '库内序'], ['bind', '按绑定'], ['n', '按张数']].map(([v, t]) => `<button type="button" class="cards-sort-chip"${cardsSort === v ? ' data-active="true"' : ''} data-cards-sort="${v}">${t}</button>`).join('')}</div>` : '';
 listHtml = presetOnly
 ? `<div class="all-cards"><div class="${gridCls}"></div><div class="cards-pager"></div></div>`
-: `<div class="all-cards"><div class="cards-metabar"><span class="all-cards-tip">${metaTip}</span>${sortHtml}</div><div class="${gridCls}"></div><div class="cards-pager"></div></div>`;
+: `<div class="all-cards">${sortHtml ? `<div class="cards-metabar"><span class="all-cards-tip">${metaTip}</span>${sortHtml}</div>` : ''}<div class="${gridCls}"></div><div class="cards-pager"></div></div>`;
 pending = src;
 } else {
 let pubHint = '';
@@ -17241,31 +17231,42 @@ const _otherRows = (data.groups || []).filter(g => g && !g.preset && !g.system
 if (_otherRows.length) {
 const _byCat = {};
 _otherRows.forEach(g => { const c = g.category || '主字卡'; _byCat[c] = (_byCat[c] || 0) + g.cards.length; });
-const _cats = CARD_CATEGORIES.filter(c => !PRESET_ONLY_CATEGORIES.includes(c)
-&& !(_other === 'public' && OWN_ONLY_CATEGORIES.includes(c)));
-let _target = _byCat[tab] ? tab : '';
-if (!_target) _target = _cats.reduce((best, c) => ((_byCat[c] || 0) > (_byCat[best] || 0) ? c : best), _cats[0] || '主字卡');
+const _target = tab;
 if (_byCat[_target]) {
 const _n = _byCat[_target];
 const _asc = _other === 'public' ? '公用' : '专属';
-pubHint = `<button type="button" class="empty-cards-link" data-cards-scope="${_other}" data-cards-scope-tab="${escapeHTML(_target)}">${_target === tab ? `${_asc}字卡这一档还有 ${_n} 张` : `${_asc}字卡里还有 ${_n} 张在「${escapeHTML(_target)}」`} · 去那边看</button>`;
+pubHint = `<button type="button" class="empty-cards-link cards-empty-btn pri" data-cards-scope="${_other}" data-cards-scope-tab="${escapeHTML(_target)}">看${_asc}字卡里「${escapeHTML(_target)}」的 ${_n} 张</button>`;
 }
 }
 }
 const _evCat0 = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
-const _emptyMsg = q ? '没有匹配的字卡' : (who !== 'all' && who !== '_none' ? `TA 名下这一类还没有专属卡，点下面「${addName}」会建在 TA 名下` : (catGroups.length ? '当前分类暂无字卡' : (presetOnly ? '这一类没有预置字卡' : (tab === '帮写字卡' && currentCardsScope === 'own' ? '还没有帮写字卡。点上面那行「让 AI 写几张」，或按 ＋ 手动建一组。' : (tab === _evCat0 ? '还没有小窝事件。点上面那行「让 AI 写些事件」，或按 ＋ 手动建一组。' : `该${currentCardsScope === 'public' ? '公用' : '专属'}分类暂无分组，点下面「${addName}」会顺手建一组`)))));
-listHtml = '<div class="empty-cards" style="margin:18px 0 4px"><div class="empty-cards-tx">' + _emptyMsg + '</div>' + _emptyActs(!presetOnly) + pubHint + '</div>';
+const _emptyMsg = q ? '没有匹配的字卡'
+: presetOnly ? '这一类没有预置字卡'
+: (who !== 'all' && who !== '_none') ? '这位联系人名下还没有这一类字卡'
+: isImgCat ? ('还没有' + tab)
+: tab === '语音' ? '还没有语音'
+: tab === _evCat0 ? '还没有小窝事件'
+: tab === '帮写字卡' ? '还没有帮写字卡'
+: '这一档还没有字卡';
+const _emptyActsHtml = pubHint
+? `<div class="cards-empty-acts">${pubHint}</div>`
+: _emptyActs(!presetOnly);
+listHtml = '<div class="empty-cards" style="margin:18px 0 4px"><div class="empty-cards-tx">' + _emptyMsg + '</div>' + _emptyActsHtml + '</div>';
 }
 }
-const addAllHtml = (!sel && !batch && !presetOnly)
-? `<div class="cards-addbar"><button type="button" class="group-bar-add cards-tidy-link" data-cards-tidy="1">整理字卡 ›</button><button type="button" class="group-bar-add" ${addAttr}>${addName}</button></div>`
+const toolsBarHtml = (!batch && !presetOnly)
+? `<div class="cards-toolsbar"><button type="button" class="cards-tool-btn" data-cards-batch-toggle>${batch ? '退出批量' : '批量管理'}</button><button type="button" class="cards-tool-btn" data-cards-pct-open="1">取卡比例</button><button type="button" class="cards-tool-btn" data-cards-tidy="1">整理字卡</button></div>`
 : '';
+const addAllHtml = (!sel && !batch && !presetOnly)
+? `<div class="cards-addbar"><button type="button" class="group-bar-add cards-tidy-link" ${addAttr}>${addName}</button></div>`
+: '';
+const toolsRowHtml = (toolsBarHtml || addAllHtml) ? `<div class="cards-toolrow">${toolsBarHtml}${addAllHtml}</div>` : '';
 const _smOff = document.getElementById('cardsSearchMeta');
 if (_smOff && !searching) _smOff.hidden = true;
 const _batchToggleHtml = (!presetOnly)
 ? `<button type="button" class="cards-select-btn${batch ? ' on' : ''}" data-cards-batch-toggle>${batch ? '退出批量' : '选择'}</button>`
 : '';
-const deckHtml = presetOnly ? '' : `<div class="cards-filterbar${_batchToggleHtml ? ' has-select' : ''}${_whoBarHtml ? ' has-who' : ''}">${_batchToggleHtml}${scopesHtml}${_whoBarHtml}</div>`;
+const deckHtml = presetOnly ? '' : `<div class="cards-filterbar${_batchToggleHtml ? ' has-select' : ''}${_whoBarHtml ? ' has-who' : ''}">${scopesHtml}${_whoBarHtml}</div>`;
 const _presetSpecial = presetOnly && (isEmoTab || isConnTab);
 const _sysOwnHtml = '';
 let _sysCatHtml = '';
@@ -17295,7 +17296,7 @@ root.innerHTML = presetOnly
 ? _sysCatHtml
 : `${_sysCatHtml}${searching ? listHtml : chipsHtml + listHtml + _sysOwnHtml}`)
 : searching ? `${deckHtml}${scopesHtml}${listHtml}`
-: `${deckHtml}${_cardsWhoOpen ? `${whoHtml}${srcHtml}` : ''}<div class="${tabsCls}">${tabsHtml}</div>${evHintHtml}${chipsHtml}${listHtml}${addAllHtml}`;
+: `${deckHtml}${_cardsWhoOpen ? `${whoHtml}${srcHtml}` : ''}<div class="${tabsCls}">${tabsHtml}</div>${evHintHtml}${chipsHtml}${listHtml}${toolsRowHtml}`;
 if (!presetOnly) {
 const _te = root.querySelector('.cards-tabs');
 const _ge = root.querySelector('.cards-group-bar');
@@ -17306,6 +17307,16 @@ const _gh = _ge ? _ge.offsetHeight : 0;
 root.style.setProperty('--cards-search-h', _sh + 'px');
 root.style.setProperty('--cards-tabs-h', _th + 'px');
 root.style.setProperty('--cards-sticky-h', (_sh + _th + _gh) + 'px');
+const _pubN = document.getElementById('cardsScopePubN'), _ownN = document.getElementById('cardsScopeOwnN');
+if (_pubN) _pubN.textContent = scopeN.public;
+if (_ownN) _ownN.textContent = scopeN.own;
+document.querySelectorAll('#cardsView .lib-scope-btn').forEach(b => {
+const _on = b.dataset.cs === 'cards-public' ? currentCardsScope === 'public' : currentCardsScope !== 'public';
+b.classList.toggle('on', _on);
+b.setAttribute('aria-pressed', _on ? 'true' : 'false');
+});
+const _scopeMeta = document.getElementById('cardsScopeMeta');
+if (_scopeMeta) _scopeMeta.innerHTML = _whoBarHtml;
 const _p = scopeN.public, _o = scopeN.own;
 document.querySelectorAll('#cardsView .card-seg-btn[data-cs="cards-public"]').forEach(b => b.classList.toggle('dim', _p === 0 && _o > 0));
 document.querySelectorAll('#cardsView .card-seg-btn[data-cs="cards-own"]').forEach(b => b.classList.toggle('dim', _o === 0 && _p > 0));
@@ -17731,6 +17742,7 @@ return can[Math.floor(Math.random() * can.length)];
 }
 const GBH_KEYS = [
 'rnProb', 'strayProb', 'referProb', 'meantProb', 'rsMin', 'rsMax', 'replyMin', 'replyMax',
+'longTextProb',
 'pendText',
 'pyProb', 'pyMin', 'pyMax', 'tsMin', 'tsMax', 'touchProb', 'stickerProb', 'emojiProb', 'emojiBigProb', 'emojiBigMode',
 'kaomojiProb', 'imageProb', 'voiceProb', 'quoteProb', 'rcProb', 'rcRefix',
@@ -17739,7 +17751,7 @@ const GBH_KEYS = [
 'pyPunctSpace', 'pyPunctDou', 'pyPunctPer', 'pyPunctEx', 'pyPunctQ', 'pyPunctEl', 'pyPunctDash', 'pyPunctNl'
 ];
 const GBH_RANGE = {
-rnProb: [0, 100], strayProb: [0, 100], referProb: [0, 100], meantProb: [0, 100],
+rnProb: [0, 100], strayProb: [0, 100], referProb: [0, 100], meantProb: [0, 100], longTextProb: [0, 100],
 rsMin: [1, 3600], rsMax: [1, 3600], replyMin: [1, 10], replyMax: [1, 10],
 pyProb: [0, 100], pyMin: [1, 20], pyMax: [1, 20], tsMin: [1, 10], tsMax: [1, 10],
 touchProb: [0, 100], stickerProb: [0, 100], emojiProb: [0, 100], emojiBigProb: [0, 100], emojiBigMode: [0, 2], kaomojiProb: [0, 100],
@@ -19267,16 +19279,12 @@ if (typeof showView === 'function' && document.body.dataset.view !== 'chathome')
 if (typeof renderChatHome === 'function') renderChatHome();
 p.hidden = false;
 _homeTuneSync();
-const fab = document.getElementById('homeTuneFab');
-if (fab) fab.hidden = true;
 requestAnimationFrame(() => requestAnimationFrame(_homeTuneSync));
 return true;
 }
 function closeHomeTune() {
 const p = document.getElementById('homeTunePanel');
 if (p) p.hidden = true;
-const fab = document.getElementById('homeTuneFab');
-if (fab) fab.hidden = false;
 }
 function _homeTuneSync() {
 const p = document.getElementById('homeTunePanel');
@@ -19325,8 +19333,6 @@ const emptyEl = document.getElementById('chomeEmpty');
 if (emptyEl) emptyEl.hidden = _chomeWidgetOrder().length > 0;
 }
 (function bindHomeTuneOnce() {
-const fab = document.getElementById('homeTuneFab');
-if (fab) fab.addEventListener('click', () => { openHomeTune(); });
 const p = document.getElementById('homeTunePanel');
 if (p) {
 const close = document.getElementById('homeTuneClose');
@@ -21004,6 +21010,24 @@ const mp = data.meantOn !== false ? lo(bh && bh.meantProb) : 0;
 if (rp && _rand(rp)) m.refer = rollRefer();
 if (mp && _rand(mp) && (typeof _meantEligible !== 'function' || _meantEligible(m))) m.meant = rollMeant();
 }
+const CHAT_LONG_TEXT_MIN = 4, CHAT_LONG_TEXT_MAX = 9;
+function _chatLongTextLine(P, bh, originChat, who) {
+const arr = (P && Array.isArray(P.mainCards)) ? P.mainCards.filter(t => typeof t === 'string' && t.trim()) : [];
+if (!arr.length) return '';
+const total = Math.max(1, Math.min(arr.length, _ri(CHAT_LONG_TEXT_MIN, CHAT_LONG_TEXT_MAX)));
+const bag = arr.slice(), segs = [];
+for (let i = 0; i < total && bag.length; i++) segs.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0]);
+const paras = total >= 6 ? 3 : 2;
+const out = [];
+let idx = 0;
+for (let p = 0; p < paras && idx < segs.length; p++) {
+const take = Math.ceil((segs.length - idx) / (paras - p));
+const part = String(pyJoinCards(segs.slice(idx, idx + take), bh) || '').trim();
+if (part) out.push(part);
+idx += take;
+}
+return out.join('\n');
+}
 function _replyPlan(bh, countOverride, onlySender, originChat) {
 const origin = originChat || data.activeChat;
 const isGroup = !!onlySender || _chatIsGroup(origin);
@@ -21039,6 +21063,7 @@ quoteBy: quoteTarget ? 'me' : '',
 quoteImgId: quoteTarget && quoteTarget.sticker ? quoteTarget.id : '',
 quoteId: quoteTarget ? quoteTarget.id : '',
 doRecall: !!bh.recallEnabled && _rand(bh.rcProb),
+doLongText: _rand(Math.max(0, Math.min(100, Number(bh && bh.longTextProb) || 0))),
 pokeName: (typeof chatPartnerNameOf === 'function') ? chatPartnerNameOf(origin)
 : (typeof chatPartnerName === 'function' ? chatPartnerName() : partnerName())
 };
@@ -21051,6 +21076,7 @@ const multi = plan.multi;
 const inVcNow = (typeof vcInCall === 'function') && vcInCall(originChat);
 const vcPools = {};
 const msgs = [];
+let longUsed = false;
 const skip = Math.max(0, Math.min(plan.n, Number(plan.skip) || 0));
 for (let i = skip; i < plan.n; i++) {
 let kind = plan.kinds[i];
@@ -21100,8 +21126,12 @@ const _pkText = (_pkCfg.fmt === 'std')
 msg = { id: nextId(), from: 'system', text: _pkText, pokeRaw: base, pokeFmt: _pkCfg.fmt };
 if (_pkCfg.fmt === 'tpl') msg.pokeTpl = _pkCfg.tpl;
 } else {
-let text;
-if (multi) {
+let text, isLongText = false;
+if (plan.doLongText && !longUsed && mainCards.length) {
+text = _chatLongTextLine(P, bh, originChat, who);
+longUsed = true;
+isLongText = true;
+} else if (multi) {
 const cn = Math.max(2, _ri(Number(bh.pyMin) || 2, Number(bh.pyMax) || 5));
 const parts = [];
 for (let c = 0; c < cn; c++) parts.push(_pickMainCard(P, originChat, who));
@@ -21113,6 +21143,7 @@ const suf = [];
 if (_rand(bh.kaomojiProb) && kaomos.length) suf.push(kaomos[Math.floor(Math.random() * kaomos.length)]);
 if (suf.length) text = text + ' ' + suf.join(' ');
 msg = { id: nextId(), from: 'partner', text, unread: true, cardRaw: 1 };
+if (isLongText) msg.longText = 1;
 if (i === 0 && typeof _emotionForMessage === 'function') {
 const e = _emotionForMessage(_emoCidFor(msg, originChat), text);
 if (e.word) text = e.replace ? e.word : (text + ' ' + e.word);
@@ -22400,6 +22431,7 @@ let d = data.chatDraft || '';
 if (!d.trim()) { d = ''; data.chatDraft = ''; }
 $('#messageInput').value = d;
 _chatInputGrow();
+try { if (typeof _chatBigReset === 'function') _chatBigReset(); } catch (e) {}
 }
 try { _chatInputGrow(); } catch (e) {}
 let _chatDraftTimer = null;
@@ -22488,10 +22520,10 @@ async function _composerSend() {
 _pendingSweep();
 if (typeof _vcSinkTail !== 'undefined' && _vcSinkTail) _vcSinkTail = null;
 const input = $('#messageInput'), text = input.value.trim();
-if (!text && !_attachList.length) return;
+if (!text && !_attachList.length) return false;
 if (!data.activeChat) {
 try { showToast('还没有可以聊的联系人：先去聊天列表建一位，字才发得出去'); } catch (e) {}
-return;
+return false;
 }
 const msg = { id: nextId(), from: 'me', text, time: time(), date: new Date().toLocaleDateString('zh-CN') };
 if (_attachList.length) {
@@ -22538,6 +22570,7 @@ if (window.inputFocused(input)) scrollChatToBottom();
 partnerReply(sentFromChat, text);
 if (typeof _scoreSayBoth === 'function') { try { _scoreSayBoth(sentFromChat, text); } catch (e) {} }
 if (data.bangxie && data.bangxie.on) _bxLazyRun(() => { if (typeof bxAfterMyCard === 'function') { try { bxAfterMyCard(sentFromChat, msg); } catch (e) {} } });
+return true;
 }
 let _bxHintTick = 0, _bxHintAuto = 0, _bxHintOnX = null;
 function _bxHintPaint(text, wait) {
@@ -22606,6 +22639,137 @@ try { job(); } catch (e) {}
 });
 }
 $('#composer .send-btn').addEventListener('click', () => _composerSend());
+var CHAT_BIG_H_KEY = 'ordinal-chat-bigpad-h';
+var CHAT_BIG_H_MIN = 0.34, CHAT_BIG_H_MAX = 0.88, CHAT_BIG_H_DEF = 0.54;
+var _chatBigHRatio = CHAT_BIG_H_DEF, _chatBigHSaved = CHAT_BIG_H_DEF;
+try {
+var _cbh = parseFloat(localStorage.getItem(CHAT_BIG_H_KEY));
+if (isFinite(_cbh) && _cbh >= CHAT_BIG_H_MIN && _cbh <= CHAT_BIG_H_MAX) { _chatBigHRatio = _cbh; _chatBigHSaved = _cbh; }
+} catch (e) {}
+function _chatBigCount() {
+const big = $('#chatBigInput'), wc = $('#chatBigWc'), btn = $('#chatBigSend');
+if (!big) return;
+const raw = String(big.value || '');
+const n = raw ? Array.from(raw.replace(/\s+/g, '')).length : 0;
+if (wc) { wc.hidden = !n; wc.textContent = n ? (n + ' 字') : ''; }
+if (btn) btn.disabled = !raw.trim() && !(Array.isArray(_attachList) && _attachList.length);
+}
+function _chatBigToComposer() {
+const big = $('#chatBigInput'), mi = $('#messageInput');
+if (!big || !mi) return;
+if (mi.value !== big.value) {
+mi.value = big.value;
+try { _chatInputGrow(); } catch (e) {}
+data.chatDraft = String(big.value || '').trim() ? big.value : '';
+clearTimeout(_chatDraftTimer);
+_chatDraftTimer = setTimeout(() => { try { saveSettingsSnap(); } catch (e) {} }, 500);
+}
+_chatBigCount();
+}
+function _chatBigReset() {
+const p = $('#chatBigPad'); if (p) p.hidden = true;
+const big = $('#chatBigInput'), mi = $('#messageInput');
+if (big && mi) big.value = mi.value || '';
+_chatBigCount();
+}
+function _chatBigApplyH() {
+const p = $('#chatBigPad'); if (!p) return;
+p.style.height = (_chatBigHRatio * 100).toFixed(2) + '%';
+}
+function _chatBigSaveH() {
+try { localStorage.setItem(CHAT_BIG_H_KEY, String(Math.round(_chatBigHRatio * 1000) / 1000)); } catch (e) {}
+}
+function _chatBigOpen() {
+const p = $('#chatBigPad'), big = $('#chatBigInput'), mi = $('#messageInput');
+if (!p || !big || !mi) return;
+big.value = mi.value || '';
+_chatBigApplyH();
+p.hidden = false;
+_chatBigCount();
+try { big.focus({ preventScroll: true }); } catch (e) { try { big.focus(); } catch (e2) {} }
+try { big.setSelectionRange(big.value.length, big.value.length); big.scrollTop = big.scrollHeight; } catch (e) {}
+}
+function _chatBigHide(back) {
+const p = $('#chatBigPad'); if (!p || p.hidden) return;
+if (back !== false) _chatBigToComposer();
+p.hidden = true;
+if (back !== false) {
+const mi = $('#messageInput');
+try { mi.focus({ preventScroll: true }); } catch (e) { try { mi.focus(); } catch (e2) {} }
+}
+}
+async function _chatBigSend() {
+_chatBigToComposer();
+let ok = false;
+try { ok = await _composerSend(); } catch (e) { console.error('写长文发送失败:', e); }
+if (ok) {
+const big = $('#chatBigInput'); if (big) big.value = '';
+const p = $('#chatBigPad'); if (p) p.hidden = true;
+} else _chatBigCount();
+return ok;
+}
+function _chatBigNewline() {
+const inp = $('#chatBigInput'); if (!inp) return;
+const v = String(inp.value || '');
+const a = (typeof inp.selectionStart === 'number') ? inp.selectionStart : v.length;
+const b = (typeof inp.selectionEnd === 'number') ? inp.selectionEnd : a;
+inp.value = v.slice(0, a) + '\n' + v.slice(b);
+try { inp.setSelectionRange(a + 1, a + 1); } catch (e) {}
+_chatBigToComposer();
+try { inp.focus(); } catch (e) {}
+}
+(function _bindChatBigPad() {
+const p = $('#chatBigPad'), big = $('#chatBigInput'), grip = $('#chatBigGrip');
+const btn = $('#chatBigPadBtn'), close = $('#chatBigClose'), send = $('#chatBigSend'), nl = $('#chatBigNl');
+if (!p || !big) return;
+if (btn) btn.addEventListener('click', () => { if (p.hidden) _chatBigOpen(); else _chatBigHide(true); });
+if (close) close.addEventListener('click', () => _chatBigHide(true));
+if (send) send.addEventListener('click', () => { _chatBigSend(); });
+if (nl) nl.addEventListener('click', _chatBigNewline);
+big.addEventListener('input', _chatBigToComposer);
+big.addEventListener('keydown', e => {
+if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+if (!(data.behavior && data.behavior.enterSend)) return;
+if (e.shiftKey) return;
+e.preventDefault();
+_chatBigSend();
+});
+if (grip) {
+grip.addEventListener('pointerdown', e => {
+if (e.button && e.button !== 0) return;
+e.preventDefault();
+const host = p.parentNode;
+const hostH = (host && host.clientHeight) || window.innerHeight || 1;
+const startH = p.getBoundingClientRect().height;
+const startY = e.clientY;
+const minH = Math.max(220, hostH * CHAT_BIG_H_MIN), maxH = hostH * CHAT_BIG_H_MAX;
+const move = ev => {
+const h = Math.min(maxH, Math.max(minH, startH + (startY - ev.clientY)));
+p.style.height = Math.round(h) + 'px';
+};
+const up = () => {
+document.removeEventListener('pointermove', move);
+document.removeEventListener('pointerup', up);
+document.removeEventListener('pointercancel', up);
+const h = p.getBoundingClientRect().height;
+_chatBigHRatio = Math.min(CHAT_BIG_H_MAX, Math.max(CHAT_BIG_H_MIN, h / hostH));
+_chatBigApplyH();
+_chatBigSaveH();
+};
+document.addEventListener('pointermove', move);
+document.addEventListener('pointerup', up);
+document.addEventListener('pointercancel', up);
+try { grip.setPointerCapture(e.pointerId); } catch (e2) {}
+});
+grip.addEventListener('dblclick', e => {
+e.preventDefault();
+if (_chatBigHRatio >= CHAT_BIG_H_MAX - 0.001) _chatBigHRatio = _chatBigHSaved;
+else { _chatBigHSaved = _chatBigHRatio; _chatBigHRatio = CHAT_BIG_H_MAX; }
+_chatBigApplyH();
+_chatBigSaveH();
+});
+}
+})();
 let batchItems = [];
 function _batchEnabled() { return !!data.batchSend; }
 function _syncBatchBtn() {
@@ -31158,7 +31322,7 @@ name: '记录', sub: '都留着', rows: [
 { where: '情侣空间 → 恋爱清单', ico: '<path d="M4 5h16v16H4z"/><path d="M8 9.5h8M8 13.5h5"/><path d="M15 17l1.5 1.5 3-3.5"/>', name: '恋爱清单', desc: '二人页的恋爱清单：就地加一行、勾掉一件；勾完成时 TA 会在几秒内来一句（话里带条目），取消勾不再叫。清单条目与完成状态按联系人各存一份', nav: 'couple' },
 { where: '情侣空间 → 恋爱账本', ico: '<path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h3"/>', name: '恋爱账本', desc: '你随口说的话 TA 会按节奏悄悄记一笔，记完在聊天里念一句；每天记几次、中签概率在右上三点 →「节奏」里调（0＝整条关）。账本最新在前、带落款；4~60 字整句记下不截尾；同日同一条幂等，不重复记', nav: 'couple' },
 { where: '情侣空间 → 右上三点 · 装扮/方案', ico: '<path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="2"/><circle cx="20" cy="18" r="1.4"/>', name: '装扮与方案', desc: '二人页的装扮面板（右上三点打开，一屏一档）：门面（空间名／签名／头像框与 hero 版式）∶ 背景（背景图、玻璃或米纸质感、暖光杆）∶ 贴纸 ∶ 字体 ∶ 方案（把现在这一整套长相存下来，留最近 12 套，点一下换回来，可删）∶ 节奏（TA 记得／添件的每日次数与概率）。装扮只改这一位的空间页，不碰全站令牌', nav: 'couple' },
-{ where: '主页卡片 / 首页长按这一位会话', ico: '<path d="M3.2 10.8 12 3.6l8.8 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.8 20v-5.6h4.4V20"/>', name: '情侣小窝', desc: '你们俩住的那间屋，按联系人一份：八间屋（客厅／卧室／书房／厨房／餐厅／浴室／阳台／玄关）各有一整幅自己的插画——家具手工固定摆位，窗里按时段与天气画景。页头一行名字／屋／在家或出门／那边时刻与一句问候，屋下两张暖纸入口卡（窗台的花、桌上字卡）＋「今天屋里这样」日卡＋「换屋」「更多」；「更多」里是贴纸条、递牌、放字卡、敲敲门、屋里的小事、TA 在屋里，以及各自独立的「养花」「TA 的动静」设置。顶栏右上设置钮（滑杆图标）打开「小窝设置」（桌上那张卡 / 留个影 / 恢复出厂）。入口＝主页小窝卡片或回首页长按会话动作单「情侣小窝」', nav: 'home' },
+{ where: '主页卡片 / 首页长按这一位会话', ico: '<path d="M3.2 10.8 12 3.6l8.8 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.8 20v-5.6h4.4V20"/>', name: '情侣小窝', desc: '你们俩住的那间屋，按联系人一份：八间屋各有一整幅自己的插画，只读，不摆家具也不手动互动；能养花、看「TA 在屋里」的随机小事与 TA 的随机回应（小事偶尔带出一张字卡），也能换屋、换一位。入口＝主页小窝卡片或回首页长按会话动作单「情侣小窝」', nav: 'home' },
 { where: '情侣小窝 → 换屋', ico: '<rect x="3" y="5" width="8" height="8" rx="1.5"/><rect x="13" y="5" width="8" height="8" rx="1.5" opacity=".55"/><path d="M3 17h18" opacity=".55"/>', name: '房间与家具', desc: '情侣小窝八间屋（客厅/卧室/书房/厨房/餐厅/浴室/阳台/玄关）各有自己的插画墙、地、窗与一套家具，家具是手工摆好的固定位置（不再靠拖）；换屋走页头那枚「换屋」→ 八间屋两列图标格（当前屋高亮），换屋只换陈设，八间屋的小件互不重样，前后关系按由远到近压', nav: 'home' },
 { where: '情侣小窝 → 顶栏右上 · 小窝设置', ico: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="10" cy="17" r="1.8"/>', name: '小窝设置', desc: '情侣小窝顶栏右上的设置钮打开「小窝设置」：只管桌上那张卡（放一张字卡／从收藏放一句）、留个影（只存屋子／连门口一起）与恢复出厂（整间屋子回出厂）。养花与 TA 的动静已各自独立成面板，不再塞在装修里', nav: 'home' },
 { where: '情侣小窝 → 窗台的花卡 / 更多 → 养花', ico: '<path d="M9 21h6M12 17v4"/><path d="M7 17h10l-1.2-5H8.2z"/><path d="M12 12V8M12 8c-2 0-3-1-3-2.5S10 3 12 4c2-1 3 0 3 1.5S14 8 12 8z"/>', name: '养花', desc: '独立「养花」面板（点主屏窗台的花卡或更多 → 养花）：每间屋各有一盆自己的花，一天浇一次水（下雨天系统替你浇），今天浇过后再点＝碰一碰它随机互动（叶子晃／露水落／花瓣飘，TA 在家约 35% 接一句）；八档品种各有花色与花语（向日葵／风信子／薰衣草要照顾够天数才解锁），松土三天保水、晒太阳两天花色更亮，开花满三天结一粒种子，雪天压白点；起名、品种与成长记录都在这里', nav: 'home' },
@@ -31195,7 +31359,7 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: 'TA 的设置 → 外观', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M4 12h16M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5z"/>', name: '头像形状', desc: '聊天里的头像三档——圆形 ∶ 圆角 ∶ 方形，TA 的与我的各选各的；同一张卡里还有「小头像显示/隐藏通栏」「日期签位置」（消息流里/钉在顶栏）与「行距疏密」', nav: 'mate' },
 { where: '气泡 CSS 页底部', ico: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.2"/><path d="M6.5 15.5c.6-1.2 1.6-1.8 2.8-1.8s2.2.6 2.8 1.8"/><path d="M14 11h4M14 15h2.5"/>', name: '贴图消息气泡', desc: '只发一张图或表情包（没有配文）时要不要也套气泡：开关在气泡 CSS 页底部那枚勾选，出厂勾上；关掉＝纯贴图退回浮空（图自己就是气泡，面与边透明）。与「面糊不糊」那枚是两件事', nav: 'apcss' },
 { where: '首页长按 / 设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '桌面背景', desc: '设置 → 外观 → 背景图片：上传一张壁纸或清除；有图时出现铺到哪几页（聊天 ∶ 字卡库 ∶ 世界感知 ∶ 更多 ∶ 其它页面）、压暗、提亮、模糊。旧预设/缩放/取景/导航薄纱/界面玻璃两根杆已按用户要求删掉', nav: '#desk' },
-{ where: '设置 → 外观 → 美化库', ico: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', name: '美化库', desc: '一屏一档六格：整套方案 ∶ 背景图 ∶ 气泡样式 ∶ 引用框样式 ∶ 贴纸 ∶ 随机换装（390 屏那一排横滑）。四本素材库各存多份，点一下只换那一样；「整套方案」存的是一整套外观（配色 ∶ 形状 ∶ 时间 ∶ 栏边 ∶ 全站排版，还带引用框与贴纸摆法），一行点一下就整套换上；随机换装是按节奏自己抽。库全站一份，背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸换到当前这位 TA（字体样式是全站一份，单独住【全站字体】页）。管理态每本多一枚「清掉没在用的 N 份」；方案那一档页底还有整套美化的导出 ∶ 导入', nav: 'looklib' },
+{ where: '设置 → 外观 → 美化库', ico: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', name: '美化库', desc: '一屏一档六格：整套方案 ∶ 背景图 ∶ 气泡样式 ∶ 引用框样式 ∶ 贴纸 ∶ 随机换装（390 屏那一排横滑）。四本素材库各存多份，点一下只换那一样；「整套方案」存的是一整套外观（配色 ∶ 形状 ∶ 时间 ∶ 栏边 ∶ 全站排版，还带引用框与贴纸摆法），一行点一下就整套换上；随机换装是按节奏自己抽。库全站一份，背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸换到当前这位 TA（字体样式是全站一份，单独住【全站字体】页）。管理态每本多一枚「清掉没在用的 N 份」；方案那一档页底还有整套美化的导出 ∶ 导入', nav: 'looklib', more: { o: 51, tool: true, d: '方案背景 · 气泡贴纸' } },
 { where: '美化库 · 整套方案', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8h6M7 11.5h4"/><path d="M15 8.5h2M15 12h2"/><path d="M14 16l1.5 1.5L18.5 14"/>', name: '我的方案', desc: '美化库第一档「整套方案」：把此刻的全站外观＋这一位的外观一起存成一套，以后点一行整套换回来；也能「边看边存」。方案是快照——换上一套＝整套回位，不往回猜你改过的格子；主题颜色 ∶ 深色模式等也一起随方案走；字体文件与桌面壁纸图不进方案（各套共用）', nav: 'looklib' },
 { where: '美化库 · 最后一档', ico: '<path d="M4 7h16M4 12h10M4 17h7"/><path d="M18 5v5M15.5 7.5h5" opacity=".7"/><circle cx="17" cy="16.5" r="3"/>', name: '随机换装', desc: '美化库最后一档：按节奏自己抽——每隔一阵换一张背景 ∶ 一套气泡 ∶ 一整套方案 ∶ 一批贴纸 ∶ 两栏那一族（顶栏与输入栏，内置六款）。五本池子各点一下勾上，也可以只给某一位 TA 单独定池子；总闸 ∶ 节奏 ∶ 参与的联系人都在这一档。出厂关，开了才动。档里另有一张「每天随机装修」卡＝每天打开时 TA 自己动一次手（总闸 ∶ 几率 ∶ 贴纸浮在字上面），这几格按 TA 各存一份：第一次点就落他单独那一档，与全站脱钩，卡上会露一行「恢复跟全站」。真换上手时有过渡、新背景按明度自动垫一层纱，并在聊天里留一句他换了什么的回执（回执只说真换了的；换完能一键「换回刚才那套」——回到换装前那一套，不是把后来每一下都倒回去）', nav: 'looklib' },
 { where: '美化库 → 贴纸', ico: '<path d="M14.8 3H6.5A2.5 2.5 0 0 0 4 5.5v12A2.5 2.5 0 0 0 6.5 20h8.5l5-5V5.2A2.2 2.2 0 0 0 14.8 3z"/><path d="M14.5 20v-4.2a1 1 0 0 1 1-1H20"/><path d="M8 8.5h5.5M8 12h3" opacity=".6"/>', name: '贴纸装修', desc: '美化库第六档（引用框样式后面）：传一批图，或用自带的 emoji 贴纸——自带六族共 57 枚（夜空 ∶ 花草 ∶ 心意 ∶ 小屋 ∶ 动物 ∶ 雨天），一套摆法里只走同一家或全用你传的图，绝不混排；夜里 22 点到早上 7 点偏「夜空」那一族。点一枚摆法＝当场贴上，一共 11 套；单人框与聊天页两面贴的是同一拨、同一套摆法，只有坐标各算各的（两边的宽不一样，枚数一样）。「保持美观」是写死的地板而不是十根杆：一屏最多 5 枚 ∶ 单人框每枚最多占框宽 26%、聊天页最多占屏宽 22%（最小 10%）∶ 旋转硬顶 ±14° ∶ 透明度 0.62~0.95 ∶ 纵向只走屏高 20%~82%，所以压不到顶栏与输入栏。素材上限 80 枚、长边压到 384；池子里这 80 枚全算数，抽的那一份与随机换装那张网格列的是同一本名单——传多少就用多少，不再只认最近传的那几枚。「让它每天自己贴一批」在「随机换装」那一档的那张卡里（美化库往后一格），按 TA 各有一枚权限；关掉那一下当场把这一位贴的两面撕干净', nav: 'looklib' },
@@ -31207,7 +31371,8 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: '设置 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏：安卓与电脑上即时生效、重启仍记得；iPhone 受系统限制拿不到。同一张卡里还有「添加到主屏幕 / 安装应用」——从桌面图标打开＝没有浏览器工具栏，是手机上最接近全屏的形态。⚠ 换用法（浏览器 ↔ 桌面图标）多数浏览器共用同一份存储，但不保证：动手前先导出备份', nav: '#fullscreen' },
 { where: 'TA 的设置 → 外观最底', ico: '<path d="M4 4v6h6"/><path d="M3.5 13a8.5 8.5 0 1015-6.5L20 9"/>', name: '恢复默认外观', desc: 'TA 的设置 → 外观底部那枚「恢复默认」：把这一位的气泡/文字/时间/背景/两栏与 CSS，连同全站外观（排版 ∶ 毛玻璃 ∶ 头像形状 ∶ 全站字体）一起交回出厂。桌面壁纸图与朋友圈头像形状刻意不动', nav: 'mate' },
 { where: '更多 → 头像昵称', ico: '<path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>', name: '头像昵称', desc: '互相换形象（TA 的 ∶ 你的，头像池与昵称池都在这一页），TA 会留下印象；多久换一次两档＝按聊天热度攒够才换（出厂）∶ 按时间（每换一次重抽 1~8 小时，夜里仍不换）', nav: 'avatarlib' },
-{ where: '更多页页头 · 图标', ico: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" opacity=".55"/>', name: '自定义图标', desc: '给底部导航 ∶「更多」那一列 ∶ 聊天页顶栏的按钮换一张自己的图：按「底部导航／更多页／聊天顶栏」分三档逐枚上传，居中裁成方图、缩到 160px 存进自己的存档（跟着备份走），背景透明的 PNG 最好看、图上别带字。三处渲染共用一个出口＝同一个功能在哪一面都是同一张图；「聊天页顶栏也用」是整份表一枚总开关，还有「全部还原成默认图标」一键撤干净', nav: '#icons' },
+{ where: '更多页页头 · 图标', ico: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" opacity=".55"/>', name: '自定义图标', desc: '给底部导航 ∶「更多」那一列 ∶ 聊天页顶栏的按钮换一张自己的图：按「底部导航／更多页／聊天顶栏」分三档逐枚上传，居中裁成方图、缩到 160px 存进自己的存档（跟着备份走），背景透明的 PNG 最好看、图上别带字。三处渲染共用一个出口＝同一个功能在哪一面都是同一张图；「聊天页顶栏也用」是整份表一枚总开关，还有「全部还原成默认图标」一键撤干净', nav: '#icons', more: { o: 52, tool: true, d: '导航与顶栏换图' } },
+{ where: '更多 → 设置与 AI → 屏幕布局', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M13 9h4M13 13h4"/>', name: '屏幕布局', desc: '电脑 / 平板上怎么铺开：手机窄栏 · 居中 480 ∶ 平板 / 电脑单栏加宽 ∶ 电脑左右双栏，三档从 740px 起生效、手机本身逐像素不变。独立页，入口＝更多 → 外观 → 屏幕布局；首页搜索条右边的「布局」钮与双栏空态那枚也能直接切，共用同一份设置', nav: 'screenlayout', more: { o: 42, tool: true, d: '手机窄栏 · 单栏加宽 · 双栏' } },
 ]
 },
 {
@@ -31220,15 +31385,15 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: '更多 → 设置与 AI → 通知与弹窗 · 浏览器后台通知弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '系统通知', desc: '全站一份，「更多 → 设置与 AI → 通知与弹窗」默认档「浏览器后台通知弹窗」：顶部先给手机浏览器怎么开通知弹窗的指引——权限状态四态、一键「开启通知权限」主钮（走浏览器通知授权并同步开关），国产自带浏览器／iPhone 主屏怎么开的说明；下面是开启系统通知、通知哪些来源（聊天/时讯/信箱/朋友圈四类）、每条消息单独通知（关＝同一会话连发只弹一条）、通知测试', sw: () => !!(data.appearance || {}).bgNotify, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgNotify = v; } },
 { where: '更多 → 设置与 AI → 通知与弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M15.5 4.5 17 6l2.5-3"/>', name: '弹窗来源四类勾选', desc: '桌面前台弹窗与后台系统通知各存一份：聊天 ∶ 时讯 ∶ 信箱 ∶ 朋友圈四类分别勾选，出厂全开；勾掉某类只是这类不再弹，消息本身照常落账（检测页会报「哪一类被勾掉了」）。两处分别在「通知与弹窗」页的「浏览器后台通知弹窗」档与「前台桌面弹窗」档里各有自己那排', nav: '#popsrc' },
 { where: '更多 → 设置与 AI → 通知与弹窗 · 后台保活', ico: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0020.5 15"/>', name: '后台保活', desc: '切后台也活着，消息不会漏掉。那一格里还有两格：「不抢其他 App 的声音」∶ 「iPhone 前台省电」——「不抢」勾着时优先走静音通道不压低你在听的音乐，安卓上静音通道被系统挂起会先忍约 20 秒，还没声音就临时换回出声通道把后台保下来（那段时间可能压低你在听的音乐），回前台自动换回静音通道；后者出厂开着＝你正在用这一页时也不放那一声静音保活声（iPhone 上它原本从进页起一直跑，是「手机发烫」里的那一半；手停 15 秒或切后台自动接上，安卓前台本来就不放＝这一格在安卓上什么都不改）。真遇到 iPhone 后台收不到消息，就把前台省电那一格取消', sw: () => !!(data.appearance || {}).bgKeepAlive, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgKeepAlive = v; } },
-{ where: '更多 → 设置与 AI → 通知与弹窗 · 夜间免打扰', ico: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', name: '夜间免打扰', desc: '夜里 23:00–07:00 那一档，TA 不主动发消息、也不主动打来；三档（每晚问我／到点自动开／不用了）以及「现在开启」在通知与弹窗页里选，只有直达不做第二份开关', nav: '#night' },
-{ where: '通知与弹窗 / 更多 → 主动消息管理', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M4 4l16 16"/>', name: '主动消息管理', desc: '批量关闭哪些联系人和群不再有 TA 主动发消息；单聊群聊是同一道限制，回话与来电不受影响', nav: 'silent' },
-{ where: '更多 → 长按快捷方式', ico: '<path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 11V4.5a1.5 1.5 0 013 0V11"/><path d="M15 11V6.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-1.2a6 6 0 01-4.5-2L3 16.2a1.7 1.7 0 012.6-2.1L9 17"/>', name: '长按快捷方式', desc: '聊天页三处长按各自开什么：发送按钮（输入框空着时）· TA 的头像 · 我的头像。出厂是抽一张 · 占卜 · 心讯，三处都能对调或换成别的功能，也能整处关掉', nav: 'shortcuts' },
+{ where: '更多 → 设置与 AI → 通知与弹窗 · 夜间免打扰', ico: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', name: '夜间免打扰', desc: '夜里 23:00–07:00 那一档，TA 不主动发消息、也不主动打来；三档（每晚问我／到点自动开／不用了）以及「现在开启」在通知与弹窗页里选，只有直达不做第二份开关', nav: '#night', more: { o: 49, tool: true, d: '夜里不主动打扰' } },
+{ where: '通知与弹窗 / 更多 → 主动消息管理', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M4 4l16 16"/>', name: '主动消息管理', desc: '批量关闭哪些联系人和群不再有 TA 主动发消息；单聊群聊是同一道限制，回话与来电不受影响', nav: 'silent', more: { o: 48, tool: true, d: '关掉谁的主动消息' } },
+{ where: '更多 → 长按快捷方式', ico: '<path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 11V4.5a1.5 1.5 0 013 0V11"/><path d="M15 11V6.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-1.2a6 6 0 01-4.5-2L3 16.2a1.7 1.7 0 012.6-2.1L9 17"/>', name: '长按快捷方式', desc: '聊天页三处长按各自开什么：发送按钮（输入框空着时）· TA 的头像 · 我的头像。出厂是抽一张 · 占卜 · 心讯，三处都能对调或换成别的功能，也能整处关掉', nav: 'shortcuts', more: { o: 50, tool: true, d: '三处长按各开什么' } },
 { where: '更多 → 设置与 AI → 通知与弹窗', ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>', name: '单人模式', desc: '挑一位当主页：打开 App 直达那一本聊天，其余联系人不再主动发消息；聊天页不画底部导航栏', nav: '#solo' },
 { where: 'TA 的设置 → 声音', ico: '<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.4 9.3a4 4 0 010 5.4"/><path d="M18 6.7a7.6 7.6 0 010 10.6"/>', name: '提示音', desc: '每位 TA 一套四种声音：TA 发来 ∶ 我发出 ∶ 语音来电铃声 ∶ 视频来电铃声（后两枚也管呼出等待音），在 TA 的设置 → 声音里改。内置九枚里消息音三枚（清脆叮 ∶ 轻快敲 ∶ 柔和音）、铃声六枚（电话铃 ∶ 老电话 ∶ 柔和铃 ∶ 风铃 ∶ 脉冲 ∶ 钟声），每一格都能本地上传自己的；铃声循环的间隔按这一段实际长度让开。桌面设置那张已撤，只剩这一处', nav: '#sound' },
 { where: '更多 → 设置与 AI → 音效 → 触点音效', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/><path d="M12 20.5v-1" opacity=".55"/>', name: '触点音效', desc: '按钮按下那一声：出厂关，进设置一键开，开的那一刻就响一声。五款内置音色全是现场合成、零音频文件——轻点（出厂）∶ 木叩 ∶ 水滴 ∶ 气泡 ∶ 玻璃，点一枚当场试听；也能上传自己的音（512KB 以内，建议三秒内、开头就出声）；换回内置不删你上传的那段，只有「清除」真删。音量一根杆（出厂 70%，拖到 0 彻底无声），「试听这一声」「恢复出厂」「自检」都在卡里——自检会真放一发并量峰值，振幅 0 与「有信号却听不见」分开报。滑动 ∶ 长按 ∶ 打字 ∶ 通话中 ∶ 页面在后台都不响；只在这台设备上，不进数据与备份', nav: '#tapfx' },
 { where: '更多 → 设置与 AI → MiniMax 语音 / TA 的设置 → 声音', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax 语音', desc: '声音里接 MiniMax：音色一人一号（没绑的那位不长小喇叭、也不借别人的声音），能拉模型与系统/克隆音色名单、试听、检测八道门（哪一道不通直说）、语言自动识别；2026-12-12 起账户组与 Key 独立成页（更多 → 设置与 AI → MiniMax 语音），按人的音色仍在 TA 的设置 → 声音。检测那一段一次合成都不花', nav: '#sound' },
-{ where: '更多 → 设置与 AI → 数据', ico: '<rect x="6" y="3" width="12" height="18" rx="3.5"/><path d="M10 17.5h4"/>', name: '安装到桌面', desc: '装到桌面，像 App 一样打开。装到桌面与浏览器可能是两套存储（部分浏览器的「添加到桌面」会另开一份），装前先在 更多 → 设置与 AI → 数据 里「导出全部数据」，到新用法里看不到原来的内容时再「导入全部数据」', nav: '#install' },
-{ where: '更多 → 设置与 AI → 数据 → 诊断', ico: '<path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 8v5M12 16h.01" stroke-width="2.2"/>', name: '诊断信息', desc: '设备与存储的体检报告，能复制导出', nav: '#diag' },
+{ where: '更多 → 设置与 AI → 数据', ico: '<rect x="6" y="3" width="12" height="18" rx="3.5"/><path d="M10 17.5h4"/>', name: '安装到桌面', desc: '装到桌面，像 App 一样打开。装到桌面与浏览器可能是两套存储（部分浏览器的「添加到桌面」会另开一份），装前先在 更多 → 设置与 AI → 数据 里「导出全部数据」，到新用法里看不到原来的内容时再「导入全部数据」', nav: '#install', more: { o: 54, tool: true, d: '添加到手机桌面' } },
+{ where: '更多 → 设置与 AI → 数据 → 诊断', ico: '<path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 8v5M12 16h.01" stroke-width="2.2"/>', name: '诊断信息', desc: '设备与存储的体检报告，能复制导出', nav: '#diag', more: { o: 53, tool: true, d: '设备存储体检报告' } },
 { where: '更多 → 检测功能', ico: '<path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M8.2 12.4l2.6 2.6 5-5.6"/>', name: '检测功能', desc: '已并入使用大全的「检测」档：顶上三句导语先说清这页干什么（挨个试一遍）∶ 怎么按（每行「试一下」真做那件事、做完报现状）∶ 不通了怎么办（行边那枚钮带你去修）。一行一发：还能不能存住 ∶ 东西还在不在 ∶ 他现在说不说话 ∶ 消息能不能弹给你看 ∶ 样式为什么不生效 ∶ 卡不卡 ∶ 听歌这一路 ∶ AI 接口通不通。顶上那枚叫「一键体检（不花钱的 N 发）」，只跑不要代价的那几发，N 是现读的；有代价的那几发（落一条 ∶ 念一句 ∶ 弹一条 ∶ 导一份 ∶ 选文件）必须你自己按，代价写在那枚钮上', nav: 'check', more: { o: 19, d: '已并入使用大全 · 能不能存 · 能不能说 · 能不能弹' }, moreHide: true },
 { where: '更多 → 设置与 AI → 数据 → 屏幕信息', ico: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8.5 8.5h7M8.5 12h4"/>', name: '屏幕信息', desc: '视口 · 键盘 · 安全区一整页读数：报屏幕问题时抄这一页，三枚钮＝复制 ∶ 导出 DOCX ∶ 刷新', nav: 'screen' },
 { where: '更多 → 设置与 AI → 数据 → 数据管理', ico: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>', name: '数据备份', desc: '导出 / 导入，7 天没备份会提醒', nav: '#data' },
@@ -31584,6 +31749,19 @@ return !!(r && r.nav && typeof featOff === 'function' && featOff(r.nav));
 }
 var MORE_MAIN_ORDER = ['cards', 'xinxun', 'shixun', 'divine', 'player', 'calendar', 'memo', 'collect', 'anniversary', 'mailbox',
 'moments', 'sleeproom', 'games', 'stats', 'calllog', 'update'];
+var MORE_TABS = [
+{ key: 'main', label: '功能' },
+{ key: 'chat', label: '聊天' },
+{ key: 'look', label: '外观' },
+{ key: 'ai', label: 'AI' },
+{ key: 'sys', label: '系统' }
+];
+var MORE_TOOL_ORDER = {
+chat: ['greply', 'replyset', 'callset', 'notifypop', 'soundset', '#cjset', '#connectdraw'],
+look: ['fontcss', 'screenlayout'],
+ai: ['mxset', 'aidvset', 'aiset', 'bangxie', 'bxusage'],
+sys: ['feat', 'update', 'silent', '#night', 'shortcuts', 'looklib', '#icons', '#diag', '#install']
+};
 function _moreSplit() {
 const rows = [];
 HUB_GROUPS.forEach(g => g.rows.forEach(r => { if (r.more && r.nav && !r.moreHide && !_hubFeatOff(r)) rows.push(r); }));
@@ -31599,9 +31777,15 @@ var mainSet = {};
 MORE_MAIN_ORDER.forEach(nav => { mainSet[nav] = 1; });
 var tools = rows.filter(r => r.more && r.more.tool && r.nav !== 'settings' && r.nav !== 'player');
 tools.sort((a, b) => (a.more.o || 999) - (b.more.o || 999));
-var extra = rows.filter(r => r.nav !== 'settings' && r.nav !== 'player' && !mainSet[r.nav] && !(r.more && r.more.tool));
-extra.sort((a, b) => (a.more.o || 999) - (b.more.o || 999));
-return { main: main, extra: extra, tools: tools };
+var byToolNav = {};
+tools.forEach(r => { if (!byToolNav[r.nav]) byToolNav[r.nav] = r; });
+function _pickTool(keys) { return keys.map(k => byToolNav[k]).filter(Boolean); }
+var out = { main: main, extra: [], chat: _pickTool(MORE_TOOL_ORDER.chat), look: _pickTool(MORE_TOOL_ORDER.look), ai: _pickTool(MORE_TOOL_ORDER.ai), sys: _pickTool(MORE_TOOL_ORDER.sys) };
+var used = {};
+['chat', 'look', 'ai', 'sys'].forEach(k => out[k].forEach(r => { used[r.nav] = 1; }));
+tools.forEach(r => { if (!used[r.nav]) out.sys.push(r); });
+out.tools = tools;
+return out;
 }
 function _moreManageOn() {
 return !!(document.body && document.body.dataset.moreManage === '1');
@@ -31618,9 +31802,6 @@ const _body = desc
 ? `<span class="more-tx2"><b>${r.name}</b>${m.d ? `<small>${m.d}</small>` : ''}</span>`
 : `<b>${r.name}</b>`;
 return `<button type="button" class="more-line${sm ? ' more-line-sm' : ''}${mg ? ' more-line-mg' : ''}${mg && !regged ? ' more-line-core' : ''}" data-view="${r.nav}"><span class="more-ico${own ? ' own' : ''}">${_hubIcoOwn(r.nav, _hubIco(m.i || r.ico))}</span>${_body}${m.b ? `<span class="unread-badge" id="${m.b}" hidden></span>` : ''}${regged ? '<span class="more-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>' : ''}</button>`;
-}
-function _moreExtraTilesHTML(extra) {
-return extra.map(r => _moreLineHTML(r, true, true)).join('');
 }
 var _MORE_ICO_FB = {
 data: { name: '数据', sel: '#moreDataEntry .more-duo-ico', svg: '' },
@@ -31655,8 +31836,7 @@ var sp = _moreSplit();
 sp.main.forEach(function (r) { push(r.nav, r.name, _hubIco(r.more.i || r.ico)); });
 var hub = _MORE_ICO_FB.hub;
 if (hub) { if (!hub.svg) { var hs = $(hub.sel); if (hs) hub.svg = hs.innerHTML; } push('hub', hub.name, hub.svg); }
-sp.extra.forEach(function (r) { push(r.nav, r.name, _hubIco(r.more.i || r.ico)); });
-(sp.tools || []).forEach(function (r) { push(r.nav, r.name, _hubIco(r.more.i || r.ico)); });
+['chat', 'look', 'ai', 'sys'].forEach(function (k) { (sp[k] || []).forEach(function (r) { push(r.nav, r.name, _hubIco(r.more.i || r.ico)); }); });
 return out;
 }
 function renderMoreManage() {
@@ -31679,19 +31859,41 @@ park.innerHTML = '<div class="more-park-hd">已关闭 ' + offRows.length + ' 项
 + '<span class="more-park-plus" aria-hidden="true">＋</span><span class="more-park-tx">' + _moreEscName(f.name) + '</span></button>').join('');
 }
 var MORE_TAB_KEY = 'ordinal-more-tab';
+function _moreTabCount(sp) {
+return {
+main: sp.main.length,
+chat: sp.chat.length,
+look: sp.look.length + 1,
+ai: sp.ai.length,
+sys: sp.sys.length + 2
+};
+}
 function _moreTabGet(sp) {
 var t = 'main';
 try { t = localStorage.getItem(MORE_TAB_KEY) || 'main'; } catch (e) {}
-if (t !== 'tools') t = 'main';
-if (t === 'tools' && sp && (!sp.tools || !sp.tools.length)) t = 'main';
+if (t === 'tools') t = 'sys';
+var n = _moreTabCount(sp);
+if (!n.hasOwnProperty(t) || !n[t]) t = 'main';
 return t;
 }
+function _moreTabSync(t) {
+var list = $('#moreList');
+if (!list) return;
+var panes = list.querySelectorAll('.more-pane');
+for (var i = 0; i < panes.length; i++) {
+var p = panes[i];
+if (p.getAttribute('data-more-pane') === t) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+}
+}
 function _moreTabSet(t) {
-if (t !== 'tools') t = 'main';
+var sp = _moreSplit();
+var n = _moreTabCount(sp);
+if (t === 'tools') t = 'sys';
+if (!n.hasOwnProperty(t) || !n[t]) t = 'main';
 try { localStorage.setItem(MORE_TAB_KEY, t); } catch (e) {}
 var list = $('#moreList');
-if (list) list.dataset.moreTab = t;
-if (list) list.scrollTop = 0;
+if (list) { list.dataset.moreTab = t; list.scrollTop = 0; }
+_moreTabSync(t);
 var mv = $('#moreView');
 if (mv) mv.scrollTop = 0;
 _moreTabPaint();
@@ -31699,20 +31901,25 @@ _moreTabPaint();
 function _moreTabPaint() {
 var host = $('#moreTabs'), list = $('#moreList');
 if (!host) return;
-var mainHost = $('#moreMainGrid'), toolsHost = $('#moreTools');
-var nMain = mainHost ? mainHost.querySelectorAll('.more-line').length : 0;
-var nTools = toolsHost ? toolsHost.querySelectorAll('.more-line, .more-duo-btn, .more-hub').length : 0;
+var sp = _moreSplit();
+var n = _moreTabCount(sp);
 var tab = (list && list.dataset.moreTab) || 'main';
-if (tab === 'tools' && !nTools) tab = 'main';
+if (tab === 'tools') tab = 'sys';
+if (!n.hasOwnProperty(tab) || !n[tab]) tab = 'main';
 if (list) list.dataset.moreTab = tab;
+_moreTabSync(tab);
 var btns = host.querySelectorAll('.more-tab');
 for (var i = 0; i < btns.length; i++) {
 var b = btns[i], k = b.getAttribute('data-moretab');
-if (k === 'tools' && !nTools) { b.hidden = true; continue; }
+if (!n.hasOwnProperty(k) || !n[k]) { b.hidden = true; continue; }
 b.hidden = false;
-var n = k === 'tools' ? nTools : nMain;
-var label = k === 'tools' ? '设置与 AI' : '功能';
-if (b.textContent !== label + n) b.innerHTML = label + '<b>' + n + '</b>';
+var label = k;
+for (var j = 0; j < MORE_TABS.length; j++) { if (MORE_TABS[j].key === k) { label = MORE_TABS[j].label; break; } }
+var sig = label + n[k];
+if (b.getAttribute('data-tab-sig') !== sig) {
+b.setAttribute('data-tab-sig', sig);
+b.innerHTML = _moreEscName(label) + '<b>' + n[k] + '</b>';
+}
 var on = k === tab;
 if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
 b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -31724,11 +31931,14 @@ if (!list) return;
 const sp = _moreSplit();
 const mg = _moreManageOn();
 list.dataset.moreTab = _moreTabGet(sp);
-const extraTiles = $('#moreExtraTiles');
-if (extraTiles) extraTiles.innerHTML = _moreExtraTilesHTML(sp.extra);
-const toolsGrp = $('#moreToolsTiles'), toolsWrap = $('#moreToolsWrap');
-if (toolsGrp) toolsGrp.innerHTML = sp.tools.map(r => _moreLineHTML(r, false, true)).join('');
-if (toolsWrap) toolsWrap.hidden = !sp.tools.length;
+const chatHost = $('#moreChatTiles');
+if (chatHost) chatHost.innerHTML = sp.chat.map(r => _moreLineHTML(r, false, true)).join('');
+const lookHost = $('#moreLookTiles');
+if (lookHost) lookHost.innerHTML = sp.look.map(r => _moreLineHTML(r, false, true)).join('');
+const aiHost = $('#moreAiTiles');
+if (aiHost) aiHost.innerHTML = sp.ai.map(r => _moreLineHTML(r, false, true)).join('');
+const sysHost = $('#moreSysTiles');
+if (sysHost) sysHost.innerHTML = sp.sys.map(r => _moreLineHTML(r, false, true)).join('');
 const restTiles = $('#moreRestTiles');
 if (restTiles) restTiles.innerHTML = sp.main.map(r => _moreLineHTML(r, false, true)).join('');
 else {
@@ -31749,6 +31959,7 @@ if (!stale) grid.insertAdjacentHTML('beforeend', `<div class="more-empty">${mg ?
 }
 updateHomeIndex();
 renderMoreManage();
+_moreTabSync(list.dataset.moreTab);
 _moreTabPaint();
 }
 function _moreManageToggle(on) {
@@ -31974,15 +32185,18 @@ _tbSyncDock();
 }
 var CARD_SEG_ITEMS = [
 { v: 'syscards', t: '系统预设字卡' },
-{ v: 'cards-public', t: '公用字卡' },
-{ v: 'cards-own', t: '专属字卡' },
-{ v: 'cardtidy', t: '整理' }
+{ v: 'cards-added', t: '自行添加字卡' }
 ];
+function _cardSegOn(cur, cs) {
+if (cs === 'cards-added') return cur === 'cards' || cur === 'cardtidy' || cur === 'presetown';
+if (cs === 'syscards') return cur === 'syscards';
+return cs === cur;
+}
 function cardSegHTML(cur) {
 cur = cur || (document.body && document.body.dataset.view) || 'cards';
-return '<div class="card-seg" role="tablist" aria-label="字卡库切换">'
+return '<div class="card-seg lib-src" role="tablist" aria-label="字卡库来源">'
 + CARD_SEG_ITEMS.map(function (it) {
-var on = it.v === cur;
+var on = _cardSegOn(cur, it.v);
 return '<button type="button" class="card-seg-btn' + (on ? ' on' : '') + '" data-cs="' + it.v + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' + it.t + '</button>';
 }).join('')
 + '</div>';
@@ -31990,25 +32204,32 @@ return '<button type="button" class="card-seg-btn' + (on ? ' on' : '') + '" data
 function _cardSegPaint() {
 var cur = (document.body && document.body.dataset.view) || '';
 var scope = (typeof currentCardsScope !== 'undefined') ? currentCardsScope : 'own';
-$$('.card-seg [data-cs]').forEach(function (b) {
+$$('.card-seg [data-cs], .lib-scope [data-cs]').forEach(function (b) {
 var cs = b.dataset.cs || '';
 var on = cs === 'cards-public' ? (cur === 'cards' && scope === 'public')
 : cs === 'cards-own' ? (cur === 'cards' && scope !== 'public')
-: (cs === cur);
+: _cardSegOn(cur, cs);
 b.classList.toggle('on', on);
-b.setAttribute('aria-selected', on ? 'true' : 'false');
+if (b.closest('.card-seg')) b.setAttribute('aria-selected', on ? 'true' : 'false');
+else b.setAttribute('aria-pressed', on ? 'true' : 'false');
 });
 if (typeof renderCardsPctBar === 'function') { try { renderCardsPctBar(); } catch (e) {} }
 if (typeof _cardsPctEnsureOnPresetown === 'function') { try { _cardsPctEnsureOnPresetown(); } catch (e) {} }
 }
 document.addEventListener('click', function (e) {
-var b = e.target && e.target.closest && e.target.closest('.card-seg [data-cs]');
+var b = e.target && e.target.closest && e.target.closest('[data-cs]');
 if (!b) return;
 var v = b.dataset.cs;
 if (!v) return;
+var cur = (document.body && document.body.dataset.view) || '';
+if (v === 'cards-added') {
+if (cur === 'cards') return;
+if (typeof showView === 'function') showView('cards', true);
+return;
+}
 if (v === 'cards-public' || v === 'cards-own') {
 var want = v === 'cards-public' ? 'public' : 'own';
-var inCards = document.body && document.body.dataset.view === 'cards';
+var inCards = cur === 'cards';
 if (inCards && currentCardsScope === want) return;
 currentCardsScope = want;
 if (typeof saveCardsScope === 'function') saveCardsScope();
@@ -32024,7 +32245,7 @@ if (typeof updateBatchBar === 'function') updateBatchBar();
 if (typeof _cardSegPaint === 'function') _cardSegPaint();
 return;
 }
-if (v === document.body.dataset.view) return;
+if (v === cur) return;
 if (typeof showView === 'function') showView(v, true);
 });
 new MutationObserver(_cardSegPaint).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
@@ -39451,7 +39672,7 @@ if (typeof storageViewShown === 'function') storageViewShown();
 }
 const CHAT_SUB_VIEWS = ['settings', 'mate', 'apcss', 'looklib', 'fontcss', 'mailbox', 'cards', 'anniversary', 'stats', 'letterstats', 'avatarlib', 'collect', 'cjian', 'cardfit', 'player', 'moments', 'taask', 'couple', 'home'];
 function topbarName(name) {
-const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', aiset: 'AI 接口', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '通知与弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额' };
+const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', aiset: 'AI 接口', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '通知与弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额', screenlayout: '屏幕布局' };
 return names[name] || '';
 }
 const _navStack = [];
@@ -39540,11 +39761,12 @@ if (typeof _haTabOf === 'function' && _haTabOf() === 'check' && typeof renderChe
 name = 'hub';
 }
 if ((name === 'divine' || name === 'divinedex') && typeof window.divWarmOn === 'function') window.divWarmOn();
-const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', aiset: 'aisetView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView' };
+const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', aiset: 'aisetView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView', screenlayout: 'screenLayoutView' };
 const actual = map[name];
 if (actual && typeof shellEnsure === 'function') shellEnsure(actual);
 if (typeof chunkGate === 'function' && !chunkGate(name)) return;
 if (!actual) return;
+if (name === 'screenlayout' && typeof echoScreenLayoutPage === 'function') echoScreenLayoutPage();
 if (typeof _bubbleFitSoon === 'function') _bubbleFitSoon();
 if (!document.getElementById(actual)) {
 if (typeof showToast === 'function') showToast('这一页没打开，网络好了再点一次');
@@ -40334,6 +40556,7 @@ bh.tsMax = Math.max(bh.tsMin, num('#tsMax', 1, 10));
 }
 if (has('#meMergeSend')) bh.meMerge = $('#meMergeSend').checked;
 if (has('#enterSend')) bh.enterSend = $('#enterSend').checked;
+if (has('#longTextProb')) bh.longTextProb = num('#longTextProb', 0, 100);
 if (!_mem && has('#batchSend')) {
 data.batchSend = $('#batchSend').checked;
 data.voiceSend = $('#voiceSend').checked;
@@ -40497,6 +40720,18 @@ await flushSave();
 renderProfile();
 return JSON.stringify(data.callSettings || {}) !== _callBefore;
 }
+document.addEventListener('click', e => {
+const b = e.target && e.target.closest ? e.target.closest('#enterSendRow [data-es]') : null;
+if (!b) return;
+const cb = $('#enterSend');
+if (!cb) return;
+const on = b.dataset.es === 'on';
+if (cb.checked === on) return;
+cb.checked = on;
+try { cb.dispatchEvent(new Event('change', { bubbles: true })); } catch (err) {}
+const row = b.parentNode;
+if (row) row.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', c === b));
+});
 function _autoSaveCard(containerSel, saveFn, savedText) {
 const card = $(containerSel);
 if (!card || card.__autoSaveBound) return;
@@ -42859,6 +43094,20 @@ b.classList.toggle('on', on);
 b.setAttribute('aria-pressed', on ? 'true' : 'false');
 });
 }
+function echoScreenLayoutPage() {
+const cur = layoutModeOf();
+const names = { phone: '手机窄栏', single: '单栏加宽', dual: '左右双栏' };
+const now = document.getElementById('screenLayoutNow');
+if (now) now.textContent = '当前：' + (names[cur] || '单栏加宽');
+const box = document.getElementById('screenLayoutCard');
+if (box) box.querySelectorAll('[data-layoutpage]').forEach(function (b) {
+const on = b.dataset.layoutpage === cur;
+b.classList.toggle('active', on);
+b.textContent = on ? '正在使用' : '用这档';
+b.setAttribute('aria-pressed', on ? 'true' : 'false');
+});
+_scrLayoutSheetPaint();
+}
 function openLayoutSheet() {
 const mask = document.getElementById('scrLayoutMask'), sheet = document.getElementById('scrLayoutSheet');
 if (!mask || !sheet) return;
@@ -42876,10 +43125,21 @@ const t = e.target;
 if (!t || !t.closest) return;
 if (t.closest('#scrLayoutMask') || t.closest('#scrLayoutCancel')) { closeLayoutSheet(); return; }
 if (t.closest('#layoutBtn') || t.closest('#wideLayoutBtn')) { openLayoutSheet(); return; }
+const pageOpt = t.closest('#screenLayoutView [data-layoutpage]');
+if (pageOpt) {
+setLayoutMode(pageOpt.dataset.layoutpage);
+echoScreenLayoutPage();
+if (typeof showToast === 'function') {
+showToast(pageOpt.dataset.layoutpage === 'phone'
+? '已切到手机窄栏：窗口再宽也保持 480'
+: pageOpt.dataset.layoutpage === 'single' ? '已切到单栏加宽（平板推荐）' : '已切到左右双栏');
+}
+return;
+}
 const opt = t.closest('#scrLayoutSheet [data-layout]');
 if (!opt) return;
 setLayoutMode(opt.dataset.layout);
-_scrLayoutSheetPaint();
+echoScreenLayoutPage();
 closeLayoutSheet();
 if (typeof showToast === 'function') {
 showToast(opt.dataset.layout === 'phone'
@@ -42932,6 +43192,7 @@ renderFrost();
 renderFrostBubble();
 renderBtnColors();
 renderVibe();
+echoScreenLayoutPage();
 }
 const _delMsgEl = $('#delMsgOn');
 if (_delMsgEl) _delMsgEl.addEventListener('change', async e => {
@@ -45608,6 +45869,7 @@ _set('#sumApPrev', '点开看效果' + (ca.chatBg ? ' · 有背景图' : ''));
 const _grp = (typeof _isGroupChat === 'function') && _isGroupChat();
 const _grpPre = (_grp && !_bT.mem) ? '每人 ' : '';
 _set('#mateSpeedSum', _grpPre + _num(bh.rsMin, 1) + '~' + _num(bh.rsMax, 40) + ' 秒 · ' + _num(bh.replyMin, 1) + '~' + _num(bh.replyMax, 2) + ' 条');
+_set('#mateLongTextSum', _num(bh.longTextProb, 20) + '%');
 _set('#replyEntrySum', (_bT.mem ? '他在本群 · ' : '')
 + '回 ' + _num(bh.rsMin, 1) + '~' + _num(bh.rsMax, 40) + ' 秒 · '
 + _num(bh.replyMin, 1) + '~' + _num(bh.replyMax, 2) + ' 条 · '
@@ -47255,7 +47517,7 @@ _npTabApply();
 })();
 var PLAN_KEYS = [
 'rsMin', 'rsMax', 'replyMin', 'replyMax', 'rnOn', 'rnProb', 'rnByState', 'rnTipOn', 'rnTipProb', 'strayOn', 'strayProb',
-'pyEnabled', 'pyProb', 'pyMin', 'pyMax', 'touchProb', 'stickerProb', 'tsEnabled', 'tsMin', 'tsMax',
+'pyEnabled', 'pyProb', 'pyMin', 'pyMax', 'longTextProb', 'touchProb', 'stickerProb', 'tsEnabled', 'tsMin', 'tsMax',
 'emojiProb', 'emojiBigProb', 'emojiBigMode', 'kaomojiProb', 'imageProb', 'voiceProb', 'quoteProb', 'rcProb', 'rcRefix', 'recallEnabled',
 'referProb', 'meantProb',
 'asEnabled', 'asProb', 'asMin', 'asMax', 'asCountMin', 'asCountMax', 'dndEnabled', 'asByState', 'asGroupProb',
@@ -53617,6 +53879,7 @@ storageRender();
 showToast(data.saveSpaceImg ? '已开启：以后新收的图进档前先压小' : '已关闭：恢复原画质优先');
 return;
 }
+if (act === 'fixrun') { stFixRun(); return; }
 if (act === 'jump') {
 const j = btn.dataset.stJump || '';
 if (j.indexOf('chat:') === 0) { const cid = j.slice(5); if (cid && typeof switchChat === 'function') switchChat(cid); else showView('chat'); return; }
@@ -53739,8 +54002,7 @@ return storageScan();
 });
 }
 let _stThumbFilling = false;
-function storageThumbFill(btn) {
-if (_stThumbFilling) { showToast('正在补小图中…'); return; }
+function _stThumbJobs() {
 const jobs = [];
 try {
 (data.groups || []).forEach(g => {
@@ -53757,7 +54019,12 @@ if (!it || typeof it !== 'object' || !it.img || imgThumbOf(it)) return;
 if (/^data:image\//i.test(it.img)) jobs.push({ obj: it, img: it.img });
 });
 } catch (e) {}
-if (!jobs.length) { showToast('都已经是小图了，没有要补的'); return; }
+return jobs;
+}
+function storageThumbFill(btn, quiet) {
+if (_stThumbFilling) { if (!quiet) showToast('正在补小图中…'); return Promise.resolve(null); }
+const jobs = _stThumbJobs();
+if (!jobs.length) { if (!quiet) showToast('都已经是小图了，没有要补的'); return Promise.resolve(null); }
 _stThumbFilling = true;
 let done = 0, ok = 0;
 const tick = () => stSay('补小图 ' + done + '/' + jobs.length + ' · 已补 ' + ok + ' 张');
@@ -53767,21 +54034,20 @@ if (t && !imgThumbOf(j.obj)) { j.obj.thumb = t; ok++; }
 done++; tick();
 if (done % 8 === 0) return new Promise(r => setTimeout(r, 0));
 })), Promise.resolve()).then(() => {
-if (!ok) { stSay('这些图都补不上（动图或已经很小）'); showToast('没有需要补的小图'); return storageScan(); }
+if (!ok) { stSay('这些图都补不上（动图或已经很小）'); if (!quiet) showToast('没有需要补的小图'); return quiet ? { ok: 0, jobs: jobs.length } : storageScan(); }
 try { flushSave(); } catch (e) {}
 try { if (document.body && document.body.dataset.view === 'cards' && typeof renderGroups === 'function') renderGroups(); } catch (e) {}
 try { if (document.body && document.body.dataset.view === 'looklib' && typeof renderLookLibPage === 'function') renderLookLibPage(); } catch (e) {}
 stSay('补好了：' + ok + ' 张图有了小图（原图未动）');
-showToast('已给 ' + ok + ' 张图补上小图');
-return storageScan();
+if (!quiet) showToast('已给 ' + ok + ' 张图补上小图');
+return quiet ? { ok: ok, jobs: jobs.length } : storageScan();
 }).catch(e => {
 stSay('补小图没做成：' + ((e && e.message) || e));
-showToast('补小图没做成');
-return storageScan();
+if (!quiet) showToast('补小图没做成');
+return quiet ? { ok: ok, jobs: jobs.length, err: String((e && e.message) || e) } : storageScan();
 }).finally(() => { _stThumbFilling = false; });
 }
-async function storageMsgThumbFill(btn) {
-if (_stThumbFilling) { showToast('正在补小图中…'); return; }
+function _stMsgThumbJobs() {
 const chats = [];
 let total = 0;
 try {
@@ -53808,7 +54074,13 @@ slots.push({ owner: m, src: m.sticker, edge: m.imgKind === 'image' ? MSG_THUMB_E
 if (slots.length) { chats.push({ cid: cid, msgs: msgs, slots: slots }); total += slots.length; }
 });
 } catch (e) {}
-if (!total) { showToast('聊天里没有要补的图（都已经是小图了）'); return; }
+return { chats: chats, total: total };
+}
+async function storageMsgThumbFill(btn, quiet) {
+if (_stThumbFilling) { if (!quiet) showToast('正在补小图中…'); return null; }
+const jobs = _stMsgThumbJobs();
+const chats = jobs.chats, total = jobs.total;
+if (!total) { if (!quiet) showToast('聊天里没有要补的图（都已经是小图了）'); return null; }
 _stThumbFilling = true;
 let done = 0, ok = 0, saved = true;
 const tick = () => stSay('补聊天小图 ' + done + '/' + total + ' · 已补 ' + ok + ' 张');
@@ -53847,12 +54119,12 @@ if (ok) {
 stSay(saved
 ? ('补好了：' + ok + ' 张聊天图有了小图（原图未动）')
 : ('补了 ' + ok + ' 张，但存储写不进去了（可能空间满了）：没落盘的那部分下次打开会回全图'));
-showToast(saved ? ('已给 ' + ok + ' 张聊天图补上小图') : ('补了 ' + ok + ' 张，但没能全部存下'));
-return storageScan();
+if (!quiet) showToast(saved ? ('已给 ' + ok + ' 张聊天图补上小图') : ('补了 ' + ok + ' 张，但没能全部存下'));
+return quiet ? { ok: ok, total: total, saved: saved } : storageScan();
 }
 stSay('这些图都补不上（动图或已经很小）');
-showToast('没有需要补的小图');
-return storageScan();
+if (!quiet) showToast('没有需要补的小图');
+return quiet ? { ok: 0, total: total, saved: saved } : storageScan();
 }
 let _stSlimCid = '';
 let _stSlimCut = 3;
@@ -54049,6 +54321,127 @@ const card = hd.closest('.fold');
 if (!card || card.dataset.fold !== 'storage') return;
 if (card.classList.contains('open')) { _stScanBuffered(); }
 });
+let _stFixRunning = false;
+function _fixLine(kind, txt) {
+const mark = kind === 'run' ? '…' : (kind === 'bad' ? '✗' : (kind === 'tip' ? '→' : '✓'));
+return '<div class="fix-line ' + kind + '"><b>' + mark + '</b>' + escapeHTML(txt) + '</div>';
+}
+async function stFixRun() {
+if (_stFixRunning) { showToast('正在体检中，等这一趟走完'); return; }
+const rep = $('#fixReport'), btn = $('#fixRunBtn');
+_stFixRunning = true;
+if (btn) { btn.disabled = true; btn.textContent = '体检中…'; }
+if (rep) { rep.hidden = false; rep.innerHTML = ''; }
+const lines = [];
+const say = (kind, txt) => { lines.push(_fixLine(kind, txt)); if (rep) rep.innerHTML = lines.join(''); };
+let touched = false;
+try {
+say('run', '正在体检…');
+const guard = (typeof dataGuardState === 'function') ? dataGuardState() : null;
+let lsMode = false;
+try { lsMode = typeof isLSMode === 'function' && isLSMode(); } catch (e) {}
+if (lsMode) {
+say('bad', '主库读写不通，现在全靠备用存储在存（这一份是唯一数据）');
+say('tip', '先去上面「数据管理」导出一次备份，再到下面「存储」卡按「重写主库」把主库修回来');
+} else if (guard && guard.writeFail) {
+say('bad', '主库最近一次写入没成功（' + (guard.writeDetail || '原因没写明') + '）');
+say('tip', '多半是设备存储忙或空间紧：先按下面的建议腾空间，再到「存储」卡按「重写主库」');
+} else {
+say('ok', '主库读写正常');
+}
+try {
+if (navigator.storage && navigator.storage.persisted) {
+const p = await navigator.storage.persisted();
+if (p === false && navigator.storage.persist) {
+const got = await navigator.storage.persist().catch(() => null);
+if (got) { touched = true; say('ok', '刚帮你申请到固定存储：空间紧张时系统不会再自动清本站的数据'); }
+else say('tip', '固定存储这一趟没批下来：多用几天、加到桌面图标后再体检一次');
+}
+}
+} catch (e) {}
+const tokN = (typeof imkTokNum === 'function') ? imkTokNum(data) : 0;
+if (tokN > 0 && typeof imkRepairTree === 'function') {
+say('run', '发现 ' + tokN + ' 张缺图占位，正在从本机库取回（图多会等一会，别关页面）…');
+const stripped = await imkRepairTree(data).catch(() => 0);
+const rr = (typeof imkRepairReport === 'function') ? imkRepairReport() : null;
+const fixed = rr ? (rr.fixed || 0) : 0;
+if (fixed > 0) { touched = true; say('ok', '取回缺图 ' + fixed + ' 张，屏上当场补上'); }
+if (stripped > 0) { touched = true; say('ok', '另有 ' + stripped + ' 张原图确实不在本机，已清成空位（屏上本来就是缺图占位，清完不变样；此后开机对账不再陪跑）'); }
+if (!fixed && !stripped) say('tip', '这 ' + tokN + ' 张缺图这一趟没读动主库：把本站完全关掉再打开，回来再体检一次');
+} else if (tokN <= 0) {
+say('ok', '图片完整（没有缺图占位，也没有死指针）');
+}
+const legacyLs = [];
+try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(ST_LEGACY_PREFIX) === 0) legacyLs.push(k); } } catch (e) {}
+let legacyIdb = [];
+try { if (window.idbGetAllKeys) legacyIdb = ((await window.idbGetAllKeys()) || []).map(String).filter(k => k.indexOf(ST_LEGACY_PREFIX) === 0); } catch (e) {}
+if (legacyLs.length + legacyIdb.length) {
+legacyLs.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+try { await Promise.all(legacyIdb.map(k => window.idbDelete(k))); } catch (e) {}
+touched = true;
+say('ok', '清掉旧版本残留 ' + (legacyLs.length + legacyIdb.length) + ' 条');
+} else {
+say('ok', '没有旧版本残留');
+}
+if (typeof _stThumbJobs === 'function') {
+const jn = _stThumbJobs().length;
+if (jn) {
+say('run', '有 ' + jn + ' 张字卡墙/背景图没小图，正在补（翻墙格不再整张解码，会更顺）…');
+try {
+const r1 = await Promise.resolve(storageThumbFill(null, true)).catch(() => null);
+if (r1 && r1.ok > 0) { touched = true; say('ok', '补好 ' + r1.ok + ' 张小图（原图未动，只是多存了一份小图）'); }
+else if (r1 && r1.err) say('tip', '小图没补成（' + r1.err + '）：不碍事，下次体检再试');
+else say('ok', '这批图补不上小图（动图或已经很小）');
+} catch (e) {}
+} else {
+say('ok', '字卡墙与背景都已有小图');
+}
+}
+if (typeof _stMsgThumbJobs === 'function') {
+const j2 = _stMsgThumbJobs();
+if (j2.total) {
+say('run', '聊天里有 ' + j2.total + ' 张图没小图，正在补（翻老聊天不再一张张解大图，会更顺）…');
+try {
+const r2 = await Promise.resolve(storageMsgThumbFill(null, true)).catch(() => null);
+if (r2 && r2.ok > 0) {
+touched = true;
+say('ok', r2.saved ? ('补好 ' + r2.ok + ' 张聊天小图（原图未动）') : ('补了 ' + r2.ok + ' 张，但存储写不进去了：先按下面的建议腾空间，剩下的下次再补'));
+}
+else say('ok', '这批聊天图补不上小图（动图或已经很小）');
+} catch (e) {}
+} else {
+say('ok', '聊天图片都已有小图');
+}
+}
+if (touched) { try { await flushSave(); } catch (e) {} }
+try { await storageScan(); } catch (e) {}
+const r = _stLast;
+if (r) {
+if (r.est) {
+const dbBytes = (r.mainDb && !r.mainDb.err) ? (r.mainDb.all + r.mainDb.msgs + (r.mainDb.assets || 0)) : null;
+const mainShown = dbBytes != null ? dbBytes : r.mainBytes;
+const knownB = mainShown + r.lsOwn + r.keepalive;
+const gain = r.est.usage > knownB ? (r.est.usage - knownB) : 0;
+if (gain > 104857600) say('tip', '浏览器攒下的旧空间约 ' + stFmt(gain) + '：到「存储」卡按「重写主库」可以立刻全还（数据一条不动；动手前先导出一次备份）');
+}
+if (typeof saveSpaceImgOn === 'function' && !saveSpaceImgOn() && r.imgN > 20) {
+say('tip', '存量图片 ' + r.imgN + ' 张共 ' + stFmt(r.imgTotal) + '：想再省地方，「存储」卡里「存量图片压缩」能当场压一轮；「收图省空间」打开后新收的图自动压小');
+}
+try {
+if (typeof lsMsgTailState === 'function') {
+const mt = lsMsgTailState();
+if (mt && mt.bad) say('tip', '最近几条消息的备用备份写不进本机（' + mt.bad + '）：主库里的聊天记录是好的，把「存储」卡里「本机小数据」腾小一点就稳了');
+}
+} catch (e) {}
+}
+say(touched ? 'done' : 'ok', touched ? '体检完成：打 ✓ 的都已修好，打 → 的建议按需去办' : '体检完成：没有要修的，一切正常');
+} catch (e) {
+say('bad', '体检中断：' + String((e && e.message) || e) + '（刷新页面后再试一次）');
+} finally {
+_stFixRunning = false;
+if (btn) { btn.disabled = false; btn.textContent = '重新体检'; }
+}
+}
 (function () {
 var SR_KEY = 'ordinal-sleeproom';
 function _bedSay() {
@@ -54193,8 +54586,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.7.5';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.7.5' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v35.8.3';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.8.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
