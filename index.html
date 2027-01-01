@@ -147,9 +147,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.8.3.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.8.3.js" fetchpriority="high"></script>
-  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px')&&CSS.supports('selector(:has(*))'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.8.3.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v35.8.9.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.8.9.js" fetchpriority="high"></script>
+  <script>(function(){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(*))')&&CSS.supports('inset:0px')&&CSS.supports('selector(:has(*))'));}catch(e){ok=false;}if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href='dist/legacy.v35.8.9.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -439,7 +439,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.8.3.css','dist/app.v35.8.3.js'];
+      var BOOT_FILES = ['dist/app.v35.8.9.css','dist/app.v35.8.9.js'];
 
 
 
@@ -3976,6 +3976,18 @@
              
             <label>TA 回话前顶栏那行字<input type="text" id="pendText" maxlength="60" placeholder="留空＝他正在想怎么回你"></label>
             <p class="data-note" style="font-size:11px;color:var(--muted);margin:2px 0 8px">等待 TA 回话时，聊天页顶栏显示的那句小字。留空＝「他正在想怎么回你」；句子里写「TA」或「他」，会跟着这一位的称呼（他／她／TA）自动换字。</p>
+            <div class="setting-subhead">多条等待文案</div>
+            <div class="pend-add-row">
+              <input type="text" id="pendAddInput" maxlength="60" placeholder="写一条保存进池子，可存多条" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+              <button type="button" class="soft-btn" id="pendAddBtn">保存</button>
+            </div>
+            <div class="pend-pool" id="pendPoolList"></div>
+            <div class="contact-chip-row" id="pendModeRow" role="group" aria-label="多条等待文案怎么选">
+              <button type="button" class="contact-chip" data-pendmode="rand">每次随机</button>
+              <button type="button" class="contact-chip" data-pendmode="seq">按顺序轮换</button>
+              <button type="button" class="contact-chip" data-pendmode="ta">让 TA 自己挑</button>
+            </div>
+            <p class="data-note" style="font-size:11px;color:var(--muted);margin:2px 0 8px">池子里有几条时，每次等 TA 回话就从池里按上面选的方式挑一条；池子空着就仍用上面那一格（也留空＝出厂那句）。同样会跟着这一位的称呼自动换字。</p>
             <div class="setting-subhead">一次回话几条</div>
              
             <label id="replyMinLab" class="mate-stp-row" for="replyMin">最少回复条数<button type="button" class="stp-min" data-stp="replyMin" data-d="-1" aria-label="少一条">−</button><input type="text" id="replyMin" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="replyMin" data-d="1" aria-label="多一条">+</button></label>
@@ -6053,6 +6065,10 @@
           <div class="cards-modal-head"><strong>编辑语音卡</strong><button class="cards-menu-close" id="cardsVoiceClose" aria-label="关闭">×</button></div>
            
           <div class="cards-modal-hint" id="cardsVoiceGrp"></div>
+          <div class="cards-voice-audiorow">
+            <button type="button" class="cards-pv-play" id="cardsVoicePlay">▶ 试听</button>
+            <span class="cards-voice-audionote">听一下这段录音（改字不改声音）</span>
+          </div>
           <div class="cards-modal-hint">名字 · 字卡库墙上那一行</div>
           <input class="cards-modal-input" id="cardsVoiceName" autocomplete="off" placeholder="这条语音叫什么" aria-label="语音卡的名字">
           <div class="cards-modal-hint">文字内容 · 发出去时印在那条语音下面的整句（留空＝印名字）</div>
@@ -6061,6 +6077,9 @@
           <div class="cards-modal-row"><button type="button" class="soft-btn" id="cardsVoiceCancel">取消</button><button type="button" class="primary-btn" id="cardsVoiceOk">保存</button></div>
         </div>
       </div>
+
+ 
+<button type="button" class="cards-backtop" id="cardsBackTop" hidden aria-label="回到顶部">↑ 回顶</button>
      
     <section class="view" id="avatarlibView">
       <div class="av-page">
