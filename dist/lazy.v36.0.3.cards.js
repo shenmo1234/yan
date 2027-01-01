@@ -798,6 +798,20 @@ if (_lpFired) { _lpFired = false; return; }
 const root = e.currentTarget;
 const presetOnly = root.id === 'sysCardList';
 const paint = () => renderGroups('#' + root.id, presetOnly ? '#sysCardsSub' : '#cardsSub', presetOnly);
+if (e.target.closest('[data-cards-off-toggle]')) {
+const _turningOn = !cardsOffOnly;
+cardsOffOnly = _turningOn;
+if (_turningOn && presetOnly && (currentSysCardsTab === PRESET_EMO_TAB || currentSysCardsTab === PRESET_CONN_TAB)) {
+const _normal = (typeof presetPageTabs === 'function' ? presetPageTabs(data.groups) : []).find(c => c !== PRESET_EMO_TAB && c !== PRESET_CONN_TAB);
+if (_normal) currentSysCardsTab = _normal;
+}
+paint();
+return;
+}
+if (e.target.closest('[data-cards-off-manage]')) {
+_openCardsOffManage();
+return;
+}
 if (e.target.closest('[data-cards-batch-toggle]')) {
 if (cardsBatchMode) exitCardsBatch(); else enterCardsBatch('');
 return;
@@ -1063,7 +1077,8 @@ const og = data.groups[ogi];
 if (!og) return;
 og.off = !og.off;
 await save();
-if (!_groupOffPaint(root, go, ogi, !!og.off)) paint();
+if (cardsOffOnly) paint();
+else if (!_groupOffPaint(root, go, ogi, !!og.off)) paint();
 showToast(og.off ? `已停用分组「${og.name || '未命名'}」：TA 用不到这组字卡（组内单卡开关原样保留）`
 : `已启用分组「${og.name || '未命名'}」：恢复使用`);
 return;
@@ -1090,7 +1105,8 @@ if (card == null) return;
 const nowOff = !cardIsOff(cg, card);
 cardSetOff(cg, card, nowOff);
 await save();
-if (!_cardOffPaint(co, nowOff)) paint();
+if (cardsOffOnly) paint();
+else if (!_cardOffPaint(co, nowOff)) paint();
 const lab = cardText(card) || (cardImage(card) ? '这张图' : (voiceCardParts(card) || {}).name || '这张卡');
 showToast((nowOff ? '已停用：' : '已恢复：') + (lab.length > 18 ? lab.slice(0, 18) + '…' : lab));
 return;
@@ -1418,6 +1434,7 @@ if ((g.category || '主字卡') !== currentCardsTab) continue;
 if (!cardsBatchMode && (selectedGroupGi >= 0 ? gi !== selectedGroupGi : (selectedGroupName && g.name !== selectedGroupName))) continue;
 }
 for (let ci = 0; ci < g.cards.length; ci++) {
+if (typeof cardsOffOnly !== 'undefined' && cardsOffOnly && !g.off && !cardIsOff(g, g.cards[ci])) continue;
 if (q && !cardSearchHit(g.cards[ci], q)) continue;
 keys.push(`${gi}:${ci}`);
 }
@@ -3374,6 +3391,167 @@ const gi2 = Number(act.dataset.gi);
 const kind = act.dataset.gmenuAct;
 _cardsGroupMenuClose();
 _cardsGroupMenuTrigger(gi2, kind);
+});
+}
+var _cardsOffMgrEl = null;
+function _cardsOffMgrClose() {
+if (_cardsOffMgrEl) { _cardsOffMgrEl.remove(); _cardsOffMgrEl = null; }
+}
+function _cardsOffPaintView() {
+if (document.body && document.body.dataset && document.body.dataset.view === 'syscards' && typeof renderSysCards === 'function') renderSysCards();
+else renderGroups();
+}
+function _cardsOffJumpGroup(gi) {
+const g = data.groups[gi];
+if (!g) return;
+const cur = (document.body && document.body.dataset && document.body.dataset.view) || '';
+cardsOffOnly = true;
+currentEvRoom = '';
+if (g.preset) {
+currentSysCardsTab = (typeof presetFeatureOf === 'function') ? presetFeatureOf(g) : currentSysCardsTab;
+sysCardSearch = '';
+const si = document.getElementById('sysCardSearchInput');
+if (si) si.value = '';
+cardsSelectGroup(gi, g.name || '');
+if (cur === 'syscards') renderSysCards();
+else if (typeof showView === 'function') showView('syscards');
+} else {
+currentCardsScope = cardScope(g);
+saveCardsScope();
+currentCardsTab = g.category || '主字卡';
+saveCardsTab(currentCardsTab);
+if (currentCardsWho && currentCardsWho !== 'all' && currentCardsWho !== '_none' && (g.contactId || '_none') !== currentCardsWho) saveCardsWho('all');
+cardsSelectGroup(gi, g.name || '');
+_clearCardsSearch();
+if (cur === 'cards') renderGroups();
+else if (typeof showView === 'function') showView('cards');
+}
+}
+function _openCardsOffManage() {
+_cardsOffMgrClose();
+_cardsGroupMenuClose();
+const mask = document.createElement('div');
+mask.className = 'fs-sheet-mask';
+mask.id = 'cardsOffMgrMask';
+mask.style.zIndex = '30';
+mask.innerHTML = '<div class="fs-sheet cards-offmgr-sheet" role="dialog" aria-label="停用管理">'
++ '<div class="fs-sheet-bar"><div class="fs-sheet-t"><span class="fs-sheet-ti">停用管理</span></div>'
++ '<button type="button" class="fs-sheet-close" aria-label="关闭">×</button></div>'
++ '<div class="fs-sheet-body">'
++ '<div class="fs-sheet-note">系统预设、公用、专属三本里停用的分组和单卡都在这里。点「恢复整组」立刻可用，点「设置」改这一组的权限（换绑、改成公用、停用、删除）；单张停用的字卡一行一键恢复。</div>'
++ '<input type="search" class="cards-modal-input cards-offmgr-q" id="cardsOffMgrQ" placeholder="搜组名或字卡内容" autocomplete="off" aria-label="搜停用项目">'
++ '<div class="cards-offmgr-hd">停用的分组<i id="cardsOffGrpN">0</i></div>'
++ '<div id="cardsOffGrpList"></div>'
++ '<div class="cards-offmgr-hd">单张停用的字卡<i id="cardsOffCardN">0</i></div>'
++ '<div id="cardsOffCardList"></div>'
++ '</div></div>';
+document.body.appendChild(mask);
+_cardsOffMgrEl = mask;
+const qEl = mask.querySelector('#cardsOffMgrQ');
+let query = '';
+const srcOf = g => g.preset ? '系统预设' : (cardScope(g) === 'public' ? '公用' : '专属');
+const catOf = g => {
+if (!g.preset) return g.category || '主字卡';
+try { return typeof presetFeatureLabel === 'function' ? presetFeatureLabel(presetFeatureOf(g)) : (g.category || ''); }
+catch (e) { return g.category || ''; }
+};
+const gMeta = g => {
+const offN = _cardsOffGroupCount(g) + _cardsOffOwnCount(g);
+const bits = [srcOf(g), catOf(g), (g.cards || []).length + ' 张'];
+if (g.off) bits.push('整组已停用');
+else bits.push(offN + ' 张单卡停用');
+return bits.join(' · ');
+};
+function collect() {
+const gs = [], cs = [];
+(data.groups || []).forEach((g, gi) => {
+if (!g || g.system) return;
+const offN = _cardsOffGroupCount(g) + _cardsOffOwnCount(g);
+if (g.off || offN > 0) gs.push({ gi, g });
+(g.cards || []).forEach((c, ci) => {
+if (!cardIsOff(g, c)) return;
+cs.push({ gi, ci, g, kind: 'card', label: _cardsOffCardLabel(g, c, ci) });
+});
+if (g.preset && typeof presetOwnAllowed === 'function' && typeof presetOwnCards === 'function' && presetOwnAllowed(g.name)) {
+(presetOwnCards(g.name) || []).forEach((c, i) => {
+if (!c || c.off !== true) return;
+const t = String(c.t || '').trim();
+const lab = (typeof c.label === 'string' && c.label.trim()) ? c.label.trim() + '：' : '';
+cs.push({ gi, ownIdx: i, g, kind: 'own', label: lab + t });
+});
+}
+});
+return { gs, cs };
+}
+function draw() {
+const qq = String(query || '').trim().toLowerCase();
+const data0 = collect();
+const gs = data0.gs.filter(x => !qq || String(x.g.name || '').toLowerCase().includes(qq));
+const cs = data0.cs.filter(x => !qq || String(x.label || '').toLowerCase().includes(qq) || String(x.g.name || '').toLowerCase().includes(qq));
+const gN = mask.querySelector('#cardsOffGrpN'), cN = mask.querySelector('#cardsOffCardN');
+if (gN) gN.textContent = String(gs.length);
+if (cN) cN.textContent = String(cs.length);
+const gBox = mask.querySelector('#cardsOffGrpList'), cBox = mask.querySelector('#cardsOffCardList');
+if (gBox) gBox.innerHTML = gs.length ? gs.map(({ gi, g }) => {
+const acts = [];
+if (g.off) acts.push('<button type="button" class="soft-btn cards-off-act" data-cards-off-act="restoreg" data-gi="' + gi + '">恢复整组</button>');
+else acts.push('<button type="button" class="soft-btn cards-off-act" data-cards-off-act="offcards" data-gi="' + gi + '">看停用卡</button>');
+if (!g.preset) acts.push('<button type="button" class="soft-btn cards-off-act" data-cards-off-act="set" data-gi="' + gi + '">设置</button>');
+return '<div class="cards-off-row" data-cards-off-grow="' + gi + '">'
++ '<span class="cards-off-main"><b>' + escapeHTML(g.name || '未命名') + '</b><small>' + escapeHTML(gMeta(g)) + '</small></span>'
++ '<span class="cards-off-acts">' + acts.join('') + '</span></div>';
+}).join('') : '<p class="cards-off-empty">' + (qq ? '没有名字带「' + escapeHTML(String(query || '').trim()) + '」的停用分组。' : '三本里没有停用或含停用字卡的分组。') + '</p>';
+if (cBox) cBox.innerHTML = cs.length ? cs.map(x => {
+const g = x.g;
+const bits = ['@' + (g.name || '未命名'), srcOf(g)];
+if (x.kind === 'own') bits.push('自填');
+else bits.push(catOf(g));
+if (g.off) bits.push('整组停用中');
+const attr = x.kind === 'own' ? (' data-own-idx="' + x.ownIdx + '"') : (' data-ci="' + x.ci + '"');
+return '<div class="cards-off-row" data-cards-off-crow="' + x.gi + ':' + (x.kind === 'own' ? 'o' + x.ownIdx : x.ci) + '">'
++ '<span class="cards-off-main"><b>' + escapeHTML(x.label || '（空）') + '</b><small>' + escapeHTML(bits.join(' · ')) + '</small></span>'
++ '<span class="cards-off-acts"><button type="button" class="soft-btn cards-off-act" data-cards-off-act="' + (x.kind === 'own' ? 'restoreown' : 'restorec') + '" data-gi="' + x.gi + '"' + attr + '>恢复</button></span></div>';
+}).join('') : '<p class="cards-off-empty">' + (qq ? '没有带「' + escapeHTML(String(query || '').trim()) + '」的停用字卡。' : '三本里没有单张停用的字卡。') + '</p>';
+}
+draw();
+if (qEl) qEl.addEventListener('input', () => { query = qEl.value; draw(); });
+mask.addEventListener('click', async e => {
+if (e.target === mask || e.target.closest('.fs-sheet-close')) { _cardsOffMgrClose(); return; }
+const btn = e.target.closest('[data-cards-off-act]');
+if (!btn) return;
+e.preventDefault();
+const act = btn.dataset.cardsOffAct;
+const gi = Number(btn.dataset.gi);
+const g = data.groups[gi];
+if (!g) return;
+if (act === 'restoreg') {
+if (!g.off) return;
+g.off = false;
+await save();
+showToast('已恢复分组「' + (g.name || '未命名') + '」');
+draw(); _cardsOffPaintView(); return;
+}
+if (act === 'set') { _cardsOffMgrClose(); _cardsGroupMenuOpen(gi); return; }
+if (act === 'offcards') { _cardsOffMgrClose(); _cardsOffJumpGroup(gi); return; }
+if (act === 'restorec') {
+const ci = Number(btn.dataset.ci);
+const c = (g.cards || [])[ci];
+if (c == null) return;
+cardSetOff(g, c, false);
+await save();
+showToast(g.off ? '已恢复这一张；这一组还停用着，恢复整组后 TA 才取得到' : '已恢复这一张');
+draw(); _cardsOffPaintView(); return;
+}
+if (act === 'restoreown') {
+const idx = Number(btn.dataset.ownIdx);
+const po = (typeof presetOwnEnsure === 'function') ? presetOwnEnsure(g.name) : null;
+const c = po && po.cards ? po.cards[idx] : null;
+if (!c || c.off !== true) return;
+c.off = false;
+await save();
+showToast('已恢复这一句');
+draw(); _cardsOffPaintView(); return;
+}
 });
 }
 (function _wireCardsBackTop() {

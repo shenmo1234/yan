@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.0.1.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.0.1.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.0.1.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.0.1.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.0.1.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.0.1.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.0.1.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.0.1.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.0.1.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.0.1.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.0.1.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.0.1.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.0.1.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.0.1.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.0.1.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.0.1.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.0.1.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.0.1.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.0.1.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.0.1.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.0.1.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.0.1.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.0.1.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.0.1.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.0.1.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.0.1.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.0.1.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.0.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.0.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.0.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.0.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.0.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.0.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.0.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.0.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.0.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.0.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.0.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.0.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.0.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.0.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.0.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.0.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.0.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.0.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.0.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.0.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.0.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.0.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.0.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.0.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.0.3.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.0.3.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.0.3.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -7577,7 +7577,7 @@ return _sfxBus;
 function _sfxGainNow() {
 if (!_sfxBus) return;
 const c = gameSfxCfg();
-try { _sfxBus.gain.value = c.on ? (c.vol / 100) * 0.5 : 0; } catch {}
+try { _sfxBus.gain.value = c.on ? (c.vol / 100) * 0.8 : 0; } catch {}
 }
 const SFX_SPECS = {
 blend: [{ f: 660, d: 0.11, t: 'sine', p: 0.9 }, { f: 990, d: 0.07, t: 'triangle', p: 0.3, at: 0.012 }],
@@ -16946,6 +16946,7 @@ let _cardsWhoOpen = false;
 const CARDS_SORT_KEY = 'ordinal-cards-sort';
 let cardsSort = (() => { try { const v = localStorage.getItem(CARDS_SORT_KEY); return (v === 'bind' || v === 'n') ? v : 'default'; } catch (e) { return 'default'; } })();
 function saveCardsSort() { try { localStorage.setItem(CARDS_SORT_KEY, cardsSort); } catch (e) {} }
+let cardsOffOnly = false;
 function _cardsWhoBuckets(groups) {
 const by = new Map(), out = [];
 for (const x of groups) {
@@ -17057,10 +17058,11 @@ return `<div class="card-item sys-own-item${off ? ' off' : ''}">`
 + `<button type="button" class="card-delete" data-sys-own-del="${escapeHTML(g.name || '')}" data-sys-own-idx="${i}" title="删掉这句">${_ICON_TRASH}</button>`
 + `</div></div>`;
 }
-function _sysOwnRowsOfGroup(gi, g) {
+function _sysOwnRowsOfGroup(gi, g, offOnly) {
 if (!g || typeof presetOwnAllowed !== 'function' || typeof presetOwnCards !== 'function' || !presetOwnAllowed(g.name)) return [];
 const out = [];
 (presetOwnCards(g.name) || []).forEach((c, i) => {
+if (offOnly && (!c || c.off !== true)) return;
 const h = _sysOwnRowHTML(gi, g, c, i);
 if (h) out.push(h);
 });
@@ -17345,6 +17347,59 @@ out.push({ gi, g, self: c, cidx: i, src: '系统预设' });
 }
 return out;
 }
+function _cardsOffGroupCount(g) {
+if (!g || !Array.isArray(g.cards)) return 0;
+let n = 0;
+g.cards.forEach(c => { if (cardIsOff(g, c)) n++; });
+return n;
+}
+function _cardsOffOwnCount(g) {
+if (!g || !g.preset || typeof presetOwnAllowed !== 'function' || typeof presetOwnCards !== 'function') return 0;
+if (!presetOwnAllowed(g.name)) return 0;
+let n = 0;
+(presetOwnCards(g.name) || []).forEach(c => { if (c && c.off === true) n++; });
+return n;
+}
+function _cardsOffGroupHas(g) {
+return !!(g && (g.off || _cardsOffGroupCount(g) > 0 || _cardsOffOwnCount(g) > 0));
+}
+function _cardsOffVisibleCount(g, presetOnly) {
+if (!g) return 0;
+if (g.off) {
+let n = (g.cards || []).length;
+if (presetOnly && typeof presetOwnAllowed === 'function' && typeof presetOwnCards === 'function' && presetOwnAllowed(g.name)) {
+n += (presetOwnCards(g.name) || []).length;
+}
+return n;
+}
+return _cardsOffGroupCount(g) + (presetOnly ? _cardsOffOwnCount(g) : 0);
+}
+function _cardsOffCardLabel(g, c, i) {
+if (c && typeof c === 'object') {
+const t = cardText(c);
+if (t) return t;
+if (cardImage(c)) return ((g && g.category) || '图片') + ' ' + (i + 1);
+const nm = c.name || c.label;
+if (nm) return String(nm);
+return ((g && g.category) || '字卡') + ' ' + (i + 1);
+}
+const t = cardText(c);
+if (t) return t;
+const v = voiceCardParts(c);
+if (v) return v.name || ('语音 ' + (i + 1));
+if (cardImage(c)) return ((g && g.category) || '图片') + ' ' + (i + 1);
+return String(c == null ? '' : c);
+}
+function _cardsOffGlobalCounts() {
+const out = { groups: 0, cards: 0 };
+(data.groups || []).forEach(g => {
+if (!g || g.system) return;
+const n = _cardsOffGroupCount(g) + _cardsOffOwnCount(g);
+if (g.off || n > 0) out.groups++;
+out.cards += n;
+});
+return out;
+}
 function renderGroups(rootSel, subSel, presetOnly) {
 const root = $(rootSel || '#groupList');
 if (!root) return;
@@ -17357,6 +17412,7 @@ const _rgKey = [rootSel || '#groupList', subSel || '', !!presetOnly, presetOnly 
 (typeof currentCardsScope !== 'undefined' ? currentCardsScope : ''), (presetOnly ? sysCardSearch : groupSearch) || '',
 (typeof currentCardsWho !== 'undefined' ? currentCardsWho : ''), (typeof _cardsWhoOpen !== 'undefined' && _cardsWhoOpen ? 1 : 0),
 (typeof cardsSort !== 'undefined' ? cardsSort : ''),
+(typeof cardsOffOnly !== 'undefined' && cardsOffOnly ? 1 : 0),
 (typeof currentEvRoom !== 'undefined' ? currentEvRoom : ''), (_cardsMoreOpen ? 1 : 0),
 selectedGroupGi, (typeof selectedGroupName !== 'undefined' ? selectedGroupName : ''),
 cardsBatchMode ? 1 : 0, (typeof cardsBatchSel !== 'undefined' && cardsBatchSel ? cardsBatchSel.size : 0),
@@ -17368,7 +17424,8 @@ const _rgScrollHost = root.closest ? root.closest('.view') : null;
 const _rgScrollCtxNow = [rootSel || '#groupList', subSel || '#cardsSub', !!presetOnly, presetOnly ? currentSysCardsTab : currentCardsTab,
 (typeof currentCardsScope !== 'undefined' ? currentCardsScope : ''), (presetOnly ? sysCardSearch : groupSearch) || '',
 (typeof currentCardsWho !== 'undefined' ? currentCardsWho : ''), (typeof _cardsWhoOpen !== 'undefined' && _cardsWhoOpen ? 1 : 0),
-(typeof cardsSort !== 'undefined' ? cardsSort : ''), (typeof currentEvRoom !== 'undefined' ? currentEvRoom : ''), selectedGroupGi,
+(typeof cardsSort !== 'undefined' ? cardsSort : ''), (typeof cardsOffOnly !== 'undefined' && cardsOffOnly ? 1 : 0),
+(typeof currentEvRoom !== 'undefined' ? currentEvRoom : ''), selectedGroupGi,
 (typeof selectedGroupName !== 'undefined' ? selectedGroupName : '')].join('|');
 const _rgWasAt = _rgScrollHost ? Math.max(0, _rgScrollHost.scrollTop) : 0;
 const _rgKeepTop = (_rgRestoreTop > 0) ? _rgRestoreTop : ((_rgScrollCtxNow === _rgScrollCtx) ? _rgWasAt : 0);
@@ -17420,8 +17477,13 @@ const _whoAlive = whoBuckets.some(b => b.id === currentCardsWho);
 who = _whoAlive ? currentCardsWho : 'all';
 if (!_whoAlive && currentCardsWho !== 'all') saveCardsWho('all');
 }
-const viewGroups = who === 'all' ? catGroups : catGroups.filter(x => (x.g.contactId || '_none') === who);
-if (!presetOnly && !searching && !_cardsScopeAutoFixed) {
+const _viewGroupsAll = who === 'all' ? catGroups : catGroups.filter(x => (x.g.contactId || '_none') === who);
+const _offViewGroupsN = _viewGroupsAll.filter(x => _cardsOffGroupHas(x.g)).length;
+let _offViewCardsN = 0;
+_viewGroupsAll.forEach(x => { _offViewCardsN += _cardsOffGroupCount(x.g) + _cardsOffOwnCount(x.g); });
+let _offBarG = _offViewGroupsN, _offBarC = _offViewCardsN;
+const viewGroups = cardsOffOnly ? _viewGroupsAll.filter(x => _cardsOffGroupHas(x.g)) : _viewGroupsAll;
+if (!presetOnly && !searching && !cardsOffOnly && !_cardsScopeAutoFixed) {
 _cardsScopeAutoFixed = true;
 const _scopeKeep = !!window.__cardsScopeKeep;
 if (_scopeKeep) window.__cardsScopeKeep = false;
@@ -17436,10 +17498,11 @@ saveCardsScope();
 return renderGroups(rootSel, subSel, presetOnly);
 }
 }
-let sel = selectedGroupGi >= 0 ? (viewGroups.find(x => x.gi === selectedGroupGi) || null) : null;
-if (!sel && selectedGroupName) sel = viewGroups.find(x => x.g.name === selectedGroupName) || null;
+let sel = selectedGroupGi >= 0 ? (_viewGroupsAll.find(x => x.gi === selectedGroupGi) || null) : null;
+if (!sel && selectedGroupName) sel = _viewGroupsAll.find(x => x.g.name === selectedGroupName) || null;
 if (sel) { selectedGroupGi = sel.gi; selectedGroupName = sel.g.name || ''; }
 else { selectedGroupGi = -1; selectedGroupName = ''; if (!presetOnly) saveCardsGroupName(''); }
+if (sel && cardsOffOnly && !_cardsOffGroupHas(sel.g)) sel = null;
 if (!presetOnly && !searching && cardsSort !== 'default' && viewGroups.length > 1) {
 if (cardsSort === 'bind') {
 const _ord = (data.contacts || []).map(c => c.id);
@@ -17505,7 +17568,9 @@ return `<button class="cards-tab${_catCount[c] ? '' : ' is-empty'}" data-cards-t
 };
 let tabsHtml = cats.map(_tabBtnOf).join('');
 const tabsCls = 'cards-tabs' + ((presetOnly || cats.length > 4) ? ' many' : '');
-const catTotal = viewGroups.reduce((s, x) => s + x.g.cards.length, 0);
+const catTotal = cardsOffOnly
+? viewGroups.reduce((s, x) => s + _cardsOffVisibleCount(x.g, presetOnly), 0)
+: viewGroups.reduce((s, x) => s + x.g.cards.length, 0);
 cardsPickTotal = catTotal;
 cardsPickGroups = viewGroups.map(({ gi, g }) => {
 const c = (!presetOnly && currentCardsScope === 'own' && g.contactId)
@@ -17539,7 +17604,7 @@ const manyGroups = viewGroups.length > 6;
 const groupAllHtml = manyGroups
 ? `<button type="button" class="cards-group-all" data-cards-group-all aria-label="打开分组列表（可搜索）" title="分组很多时在这里搜">分组<span class="n">${viewGroups.length}</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>`
 : '';
-const _chipOf = x => `<button class="cards-group-tab${x.g.off ? ' g-off' : ''}" data-group-chip="${escapeHTML(x.g.name)}" data-group-gi="${x.gi}"${sel && sel.gi === x.gi ? ' data-active="true"' : ''}>${escapeHTML(x.g.name)}${x.g.off ? '<i class="toff">停用</i>' : ''}<span class="n">${x.g.cards.length}</span></button>`;
+const _chipOf = x => `<button class="cards-group-tab${x.g.off ? ' g-off' : ''}" data-group-chip="${escapeHTML(x.g.name)}" data-group-gi="${x.gi}"${sel && sel.gi === x.gi ? ' data-active="true"' : ''}>${escapeHTML(x.g.name)}${x.g.off ? '<i class="toff">停用</i>' : ''}<span class="n">${cardsOffOnly ? _cardsOffVisibleCount(x.g, presetOnly) : x.g.cards.length}</span></button>`;
 const _chipsShown = manyGroups ? (sel ? _chipOf(sel) : '') : viewGroups.map(_chipOf).join('');
 const _oneShownGroup = viewGroups.length === 1 && (viewGroups[0].g.cards || []).length > 0;
 const chipsHtml = (isEmoTab || searching || viewGroups.length === 0 || (!sel && _oneShownGroup)) ? '' : `<div class="cards-group-bar${manyGroups ? ' many' : ''}">${groupAllHtml}<div class="cards-group-tabs"><button class="cards-group-tab" data-group-chip=""${sel ? '' : ' data-active="true"'}>全部<span class="n">${catTotal}</span></button>${_chipsShown}</div></div>`;
@@ -17596,8 +17661,15 @@ return out.length ? `<div class="cards-empty-acts">${out.join('')}</div>` : '';
 let listHtml = '', pending = null, badgeText = '';
 const _searchPreset = searching && presetOnly;
 if (searching) {
-const hits = _unifiedCardSearchHits(q);
-const ghits = _unifiedGroupSearchHits(q);
+let hits = _unifiedCardSearchHits(q);
+let ghits = _unifiedGroupSearchHits(q);
+const _offSearchIs = h => h && (h.self ? (h.self.off === true || !!(h.g && h.g.off)) : (!!(h.g && h.g.off) || cardIsOff(h.g, h.g.cards[h.ci])));
+_offBarG = ghits.filter(h => _cardsOffGroupHas(h.g)).length;
+_offBarC = hits.filter(_offSearchIs).length;
+if (cardsOffOnly) {
+ghits = ghits.filter(h => _cardsOffGroupHas(h.g));
+hits = hits.filter(_offSearchIs);
+}
 const nHit = hits.length, nG = ghits.length;
 const _sm = document.getElementById('cardsSearchMeta');
 if (_sm) { _sm.hidden = true; const _sn = document.getElementById('cardsSearchMetaN'); if (_sn) _sn.textContent = `全库命中 ${nHit} 张字卡` + (nG ? ` · ${nG} 个分组` : ''); }
@@ -17607,7 +17679,7 @@ const _grpHtml = nG
 : '';
 listHtml = (nHit || nG)
 ? `<div class="all-cards">${_grpHtml}${nHit ? `<div class="all-cards-tip">全库搜索 · 系统预设 / 公用 / 专属，卡角是来源与分组</div><div class="${gridCls}"></div><div class="cards-pager"></div>` : ''}</div>`
-: `<div class="empty-cards" style="margin:18px 0 4px">三本字卡里都没有匹配的句子</div>`;
+: `<div class="empty-cards" style="margin:18px 0 4px">${cardsOffOnly ? '三本字卡里都没有匹配的停用项' : '三本字卡里都没有匹配的句子'}</div>`;
 if (nHit) {
 const kOf = n => {
 const h = hits[n], g = h.g;
@@ -17624,6 +17696,7 @@ const idx = [];
 for (let ci = 0; ci < sel.g.cards.length; ci++) {
 if (q && (typeof sel.g.cards[ci] !== 'string' || !sel.g.cards[ci].toLowerCase().includes(q))) continue;
 if (!_evRoomMatch(sel.g.cards[ci])) continue;
+if (cardsOffOnly && !sel.g.off && !cardIsOff(sel.g, sel.g.cards[ci])) continue;
 idx.push(ci);
 }
 const addBtn = presetOnly
@@ -17650,8 +17723,8 @@ const nameHtml = presetOnly
 : `<span class="group-bar-name editable" data-group-rename="${sel.gi}" title="点名字改名，或到「管理分组」改名 / 删除 / 停用">${escapeHTML(sel.g.name)}<svg class="grp-edit-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>`;
 const actsHtml = `<div class="group-bar-acts">${addBtn}${offBtn}${delBtn}</div>`;
 listHtml = `<div class="group-bar"><div class="group-bar-info">${nameHtml}${goffTag}${bindBtn}${scopeBtn}<span class="group-bar-count">${sel.g.cards.length} 张</span></div>${actsHtml}</div>`
-+ (idx.length ? `<div class="${gridCls}"></div><div class="cards-pager"></div>` : `<div class="empty-cards"><div class="empty-cards-tx">${q ? '没有匹配的字卡' : '暂无字卡，点右上「＋ 添加」'}</div>${_emptyActs(!presetOnly)}</div>`);
-const _selOwnRows = presetOnly ? _sysOwnRowsOfGroup(sel.gi, sel.g) : [];
++ (idx.length ? `<div class="${gridCls}"></div><div class="cards-pager"></div>` : `<div class="empty-cards"><div class="empty-cards-tx">${cardsOffOnly ? '这一组没有停用的字卡' : (q ? '没有匹配的字卡' : '暂无字卡，点右上「＋ 添加」')}</div>${cardsOffOnly ? '<div class="cards-empty-acts"><button type="button" class="cards-empty-btn" data-cards-off-toggle="1">看全部</button></div>' : _emptyActs(!presetOnly)}</div>`);
+const _selOwnRows = presetOnly ? _sysOwnRowsOfGroup(sel.gi, sel.g, cardsOffOnly && !sel.g.off) : [];
 const _selAll = idx.length + _selOwnRows.length;
 if (_selAll) pending = { count: _selAll, at: n => {
 if (n < idx.length) { const ci = idx[n]; return _cardItemHTML(sel.gi, ci, sel.g.cards[ci], `${sel.gi}:${ci}`, batch, '', '', null, presetOnly); }
@@ -17663,11 +17736,16 @@ const runs = [];
 const tails = {};
 let acc = 0;
 for (const { gi, g } of viewGroups) {
-const tail = presetOnly ? _sysOwnRowsOfGroup(gi, g) : [];
+const tail = presetOnly ? _sysOwnRowsOfGroup(gi, g, cardsOffOnly && !g.off) : [];
 if (tail.length) tails[gi] = tail;
-if (isEvTab && currentEvRoom) {
+const _needFilter = (isEvTab && currentEvRoom) || (cardsOffOnly && !g.off);
+if (_needFilter) {
 const idx = [];
-(g.cards || []).forEach((c, ci) => { if (_evRoomMatch(c)) idx.push(ci); });
+(g.cards || []).forEach((c, ci) => {
+if (cardsOffOnly && !g.off && !cardIsOff(g, c)) return;
+if (isEvTab && currentEvRoom && !_evRoomMatch(c)) return;
+idx.push(ci);
+});
 if (!idx.length && !tail.length) continue;
 runs.push({ gi, g, from: 0, to: idx.length, idx });
 acc += idx.length;
@@ -17711,7 +17789,8 @@ pubHint = `<button type="button" class="empty-cards-link cards-empty-btn pri" da
 }
 }
 const _evCat0 = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
-const _emptyMsg = q ? '没有匹配的字卡'
+const _emptyMsg = cardsOffOnly ? '这一类没有停用的分组或字卡'
+: q ? '没有匹配的字卡'
 : presetOnly ? '这一类没有预置字卡'
 : (who !== 'all' && who !== '_none') ? '这位联系人名下还没有这一类字卡'
 : isImgCat ? ('还没有' + tab)
@@ -17719,9 +17798,9 @@ const _emptyMsg = q ? '没有匹配的字卡'
 : tab === _evCat0 ? '还没有小窝事件'
 : tab === '帮写字卡' ? '还没有帮写字卡'
 : '这一档还没有字卡';
-const _emptyActsHtml = pubHint
-? `<div class="cards-empty-acts">${pubHint}</div>`
-: _emptyActs(!presetOnly);
+const _emptyActsHtml = cardsOffOnly
+? '<div class="cards-empty-acts"><button type="button" class="cards-empty-btn" data-cards-off-toggle="1">看全部</button></div>'
+: (pubHint ? `<div class="cards-empty-acts">${pubHint}</div>` : _emptyActs(!presetOnly));
 listHtml = '<div class="empty-cards" style="margin:18px 0 4px"><div class="empty-cards-tx">' + _emptyMsg + '</div>' + _emptyActsHtml + '</div>';
 }
 }
@@ -17762,12 +17841,20 @@ _sysCatHtml = `<div class="sys-cat-bar">`
 + _secHtml('特殊机制', _spCats) + _secHtml('功能分类', _fnCats)
 + `</div>`;
 }
+const _offAll = _cardsOffGlobalCounts();
+const _showOffBar = (_offAll.groups || _offAll.cards || cardsOffOnly);
+const _offBarHtml = _showOffBar
+? `<div class="cards-offbar" id="${presetOnly ? 'sysCardsOffBar' : 'cardsOffBar'}">`
++ `<button type="button" class="cards-off-chip${cardsOffOnly ? ' on' : ''}" data-cards-off-toggle="1" aria-pressed="${cardsOffOnly ? 'true' : 'false'}">只看停用<i>组 ${_offBarG} · 单卡 ${_offBarC}</i></button>`
++ `<button type="button" class="cards-off-chip cards-off-mgr" data-cards-off-manage="1">停用管理<i>${_offAll.groups} 组 · ${_offAll.cards} 张 ›</i></button>`
++ `</div>`
+: '';
 root.innerHTML = presetOnly
 ? (_presetSpecial && !searching
-? _sysCatHtml
-: `${_sysCatHtml}${searching ? listHtml : chipsHtml + listHtml + _sysOwnHtml}`)
-: searching ? `${deckHtml}${scopesHtml}${listHtml}`
-: `${deckHtml}${_cardsWhoOpen ? `${whoHtml}${srcHtml}` : ''}<div class="${tabsCls}">${tabsHtml}</div>${evHintHtml}${chipsHtml}${listHtml}${toolsRowHtml}`;
+? `${_offBarHtml}${_sysCatHtml}`
+: `${_offBarHtml}${_sysCatHtml}${searching ? listHtml : chipsHtml + listHtml + _sysOwnHtml}`)
+: searching ? `${_offBarHtml}${deckHtml}${scopesHtml}${listHtml}`
+: `${_offBarHtml}${deckHtml}${_cardsWhoOpen ? `${whoHtml}${srcHtml}` : ''}<div class="${tabsCls}">${tabsHtml}</div>${evHintHtml}${chipsHtml}${listHtml}${toolsRowHtml}`;
 if (!presetOnly) {
 const _te = root.querySelector('.cards-tabs');
 const _ge = root.querySelector('.cards-group-bar');
@@ -55318,8 +55405,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v36.0.1';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.0.1' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v36.0.3';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.0.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

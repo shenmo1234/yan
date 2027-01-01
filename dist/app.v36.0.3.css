@@ -6328,6 +6328,16 @@ body[data-view=games] .games-tab:hover{color:var(--ink)}
 .gs-log u{text-decoration:none;flex:none;opacity:.6;font-variant-numeric:tabular-nums}
 .gs-foot{margin-top:auto;padding-top:18px}
 .gs-foot .game-btn{width:100%}
+.merge-scheme-wrap{position:relative;flex:none;display:inline-flex;align-items:center;gap:2px}
+.merge-scheme-mini{flex:none;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--ctl-ring);background:var(--ctl-glass,var(--surface));color:var(--muted);font-size:var(--fs-xs);line-height:1;display:grid;place-items:center;font-family:inherit}
+.merge-scheme-mini[disabled]{opacity:.28;pointer-events:none}
+.merge-scheme-mini:active{opacity:.7}
+.merge-scheme-input{flex:none;width:90px;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--ctl-on-ring);background:var(--surface);color:var(--ink);font-size:var(--fs-xs);font-family:inherit;outline:none}
+.skin-pick{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.skin-pick:active{opacity:.72}
+.skin-clear{position:absolute;top:1px;right:4px;z-index:2;width:22px;height:22px;padding:0;display:grid;place-items:center;border:0;border-radius:8px;background:var(--surface);color:var(--muted);font-size:var(--fs-md);line-height:1;font-family:inherit}
+.skin-clear:active{opacity:.65}
+.merge-scheme-mini:focus-visible,.merge-scheme-input:focus-visible,.skin-pick:focus-visible,.skin-clear:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #ageGate{--red:var(--danger-ink);position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:10000;background:var(--shell-bg);display:none;flex-direction:column}
 #ageGate.on{display:flex;animation:agIn .32s ease}
 html.gate-early #ageGate{display:flex}
@@ -18826,6 +18836,44 @@ box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
 html:not([data-dark=on]) body[data-ap-desk=on][data-ap-deskpages~="cards"][data-view=cards] .cards-tabs .cards-tab[data-active] .n{
 color:inherit;opacity:.68;
 }
+.cards-offbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0 0}
+.cards-off-chip{
+display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;
+border:1px solid var(--hair);border-radius:999px;background:var(--surface);
+color:var(--muted);font-family:inherit;font-size:var(--fs-xs);font-weight:500;
+letter-spacing:.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.cards-off-chip i{font-style:normal;font-family:var(--mono);font-size:var(--fs-2xs);opacity:.72}
+.cards-off-chip:active{background:var(--press)}
+.cards-off-chip.on{
+border-color:rgba(var(--ink-rgb),.30);background:rgba(var(--ink-rgb),.07);
+color:var(--ink);font-weight:600;
+}
+.cards-off-chip.cards-off-mgr{color:var(--ink)}
+.cards-offmgr-q{width:100%;margin:2px 0 6px}
+.cards-offmgr-hd{
+display:flex;align-items:center;gap:6px;margin:14px 0 4px;
+font-family:var(--mono);font-size:var(--fs-2xs);letter-spacing:.06em;color:var(--muted);
+}
+.cards-offmgr-hd i{font-style:normal;font-size:var(--fs-2xs);color:var(--muted)}
+.cards-offmgr-hd::after{content:"";flex:1;height:1px;background:var(--hair)}
+.cards-off-row{
+display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+padding:9px 0;border-bottom:1px solid var(--hair);
+}
+.cards-off-row:last-child{border-bottom:0}
+.cards-off-main{flex:1 1 130px;min-width:0}
+.cards-off-main b{
+display:block;font-size:var(--fs-sm);font-weight:600;color:var(--ink);
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cards-off-main small{
+display:block;margin-top:2px;font-size:var(--fs-2xs);line-height:1.5;color:var(--muted);
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cards-off-acts{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cards-off-act{min-height:30px;padding:0 10px;font-size:var(--fs-2xs)}
+.cards-off-empty{margin:4px 0 0;font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
 body[data-ap-accent="on"] .tab-item.active{
 color:var(--accent)!important;
 background:transparent !important;background:color-mix(in srgb,var(--accent) 10%,transparent)!important}

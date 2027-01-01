@@ -1311,39 +1311,117 @@ showToast('已删「' + gone.name + '」');
 }
 var _skinBatchBusy = false;
 async function _gSkinsBatch(files, slots, put) {
-if (_skinBatchBusy) return { ok: 0, tooBig: 0 };
+const all = files ? Array.from(files) : [];
+const limit = Array.isArray(slots) ? slots.length : 0;
+if (_skinBatchBusy) return { ok: 0, tooBig: 0, failed: 0, extra: Math.max(0, all.length - limit), limit };
 _skinBatchBusy = true;
-const r = { ok: 0, tooBig: 0 };
+const maxSize = (typeof IMG_INPUT_MAX === 'number' ? IMG_INPUT_MAX : MAX_FILE_SIZE);
+const r = { ok: 0, tooBig: 0, failed: 0, extra: Math.max(0, all.length - limit), limit };
 try {
-for (let i = 0; i < files.length && i < slots.length; i++) {
-if (files[i].size > (typeof IMG_INPUT_MAX === 'number' ? IMG_INPUT_MAX : MAX_FILE_SIZE)) { r.tooBig++; continue; }
-const durl = await fileData(files[i], 320, 0.85);
-if (!durl) continue;
+for (let i = 0; i < all.length && i < limit; i++) {
+if (all[i].size > maxSize) { r.tooBig++; r.failed++; continue; }
+const durl = await fileData(all[i], 320, 0.85);
+if (!durl) { r.failed++; continue; }
 put(slots[i], durl);
 r.ok++;
 }
 } finally { _skinBatchBusy = false; }
 return r;
 }
+function _gBatchSummary(r, verb) {
+const bits = [];
+if (r.ok) bits.push((verb || '换好 ') + r.ok + ' 张');
+if (r.failed) bits.push((r.tooBig ? r.tooBig + ' 张过大、' : '') + '共 ' + r.failed + ' 张没用上');
+if (r.extra) bits.push('多的 ' + r.extra + ' 张忽略（最多 ' + r.limit + ' 张）');
+return bits.length ? bits.join('；') : '没有可用的图片';
+}
+var _gSkinRenaming = '', _gSkinRenamingKind = '';
+function _gSkinSchemeList(kind) {
+return kind === 'merge' ? _gSkinSchemes() : (kind === 'g2048' ? _g2048SkinSchemes() : _gLinkSkinSchemes());
+}
+function _gSkinSchemeOnId(kind) {
+return data.games[kind === 'merge' ? 'mergeSkinScheme' : (kind === 'g2048' ? 'g2048SkinScheme' : 'linkSkinScheme')] || '';
+}
+function _gSkinRenderPanel(kind) {
+if (kind === 'merge') { _gMergeSkinsRender(); _gMergeRail(); }
+else if (kind === 'g2048') { g2048RenderSkins(); }
+else if (kind === 'link') { _gLinkSkinsRender(); }
+}
+function _gSkinSchemeRename(kind, id, name) {
+const nm = String(name == null ? '' : name).trim().slice(0, 24);
+if (!nm) return false;
+const sc = _gSkinSchemeList(kind).find(s => s && s.id === id);
+if (!sc) return false;
+if (sc.name !== nm) { sc.name = nm; save(); }
+_gSkinRenderPanel(kind);
+return true;
+}
+function _gSkinSchemeMove(kind, id, dir) {
+const list = _gSkinSchemeList(kind);
+const i = list.findIndex(s => s && s.id === id);
+if (i < 0) return false;
+const j = dir === 'up' ? i - 1 : (dir === 'down' ? i + 1 : i);
+if (j < 0 || j >= list.length || j === i) return false;
+const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+save();
+_gSkinRenderPanel(kind);
+return true;
+}
+function _gSkinChipsHtml(kind, defaultLabel, useAttr, delAttr, saveId, batchId) {
+const list = _gSkinSchemeList(kind);
+const on = _gSkinSchemeOnId(kind);
+let h = '<div class="merge-skin-row">';
+h += `<button type="button" class="merge-scheme${on === '' ? ' on' : ''}" ${useAttr}="" aria-pressed="${on === '' ? 'true' : 'false'}">${escapeHTML(defaultLabel)}</button>`;
+list.forEach((s, idx) => {
+const isOn = s.id === on;
+h += '<span class="merge-scheme-wrap">';
+if (_gSkinRenamingKind === kind && _gSkinRenaming === s.id) {
+h += `<input class="merge-scheme-input" type="text" maxlength="24" data-sscheme-input="${escapeHTML(kind)}:${escapeHTML(s.id)}" value="${escapeHTML(s.name)}" aria-label="方案名称">`;
+} else {
+h += `<button type="button" class="merge-scheme${isOn ? ' on' : ''}" ${useAttr}="${escapeHTML(s.id)}" aria-pressed="${isOn ? 'true' : 'false'}">${escapeHTML(s.name)}</button>`;
+}
+h += `<button type="button" class="merge-scheme-mini" data-sscheme-kind="${escapeHTML(kind)}" data-sscheme-rename="${escapeHTML(s.id)}" aria-label="重命名${escapeHTML(s.name)}" title="重命名">✎</button>`;
+h += `<button type="button" class="merge-scheme-mini" ${delAttr}="${escapeHTML(s.id)}" aria-label="删除${escapeHTML(s.name)}" title="删除">×</button>`;
+if (isOn) {
+h += `<button type="button" class="merge-scheme-mini" data-sscheme-kind="${escapeHTML(kind)}" data-sscheme-id="${escapeHTML(s.id)}" data-sscheme-move="up" aria-label="上移方案" title="上移"${idx <= 0 ? ' disabled' : ''}>↑</button>`;
+h += `<button type="button" class="merge-scheme-mini" data-sscheme-kind="${escapeHTML(kind)}" data-sscheme-id="${escapeHTML(s.id)}" data-sscheme-move="down" aria-label="下移方案" title="下移"${idx >= list.length - 1 ? ' disabled' : ''}>↓</button>`;
+}
+h += '</span>';
+});
+h += `<button type="button" class="merge-scheme add" id="${saveId}">＋存为方案</button>`;
+h += `<button type="button" class="merge-scheme add" id="${batchId}">一次传一套</button>`;
+h += '</div>';
+return h;
+}
+function _gSkinCommitRename(inp) {
+if (!inp) return;
+const parts = String(inp.getAttribute('data-sscheme-input') || '').split(':');
+const kind = parts[0] || '', id = parts.slice(1).join(':');
+if (!kind || !id || _gSkinRenamingKind !== kind || _gSkinRenaming !== id) return;
+const name = String(inp.value || '').trim().slice(0, 24);
+_gSkinRenaming = ''; _gSkinRenamingKind = '';
+if (!name) { _gSkinRenderPanel(kind); return; }
+const sc = _gSkinSchemeList(kind).find(s => s && s.id === id);
+const oldName = sc ? sc.name : '';
+if (!_gSkinSchemeRename(kind, id, name)) { _gSkinRenderPanel(kind); return; }
+if (oldName !== name) showToast('已命名为「' + name + '」');
+}
 function g2048RenderSkins() {
 const box = $('#g2048Skins');
 if (!box) return;
 const skins = data.games.g2048Skins || {};
 const on = data.games.g2048SkinScheme || '';
-box.innerHTML = `<div class="merge-skin-row">`
-+ `<button type="button" class="merge-scheme${on === '' ? ' on' : ''}" data-gscheme="">配色字面</button>`
-+ _g2048SkinSchemes().map(s => `<button type="button" class="merge-scheme${s.id === on ? ' on' : ''}" data-gscheme="${s.id}">${escapeHTML(s.name)}<u data-gsdel="${s.id}" title="删这套">×</u></button>`).join('')
-+ `<button type="button" class="merge-scheme add" id="g2048SchemeSave">＋存为方案</button>`
-+ `<button type="button" class="merge-scheme add" id="g2048SkinBatchBtn">一次传一套</button>`
-+ `</div>`
+box.innerHTML = _gSkinChipsHtml('g2048', '配色字面', 'data-gscheme', 'data-gsdel', 'g2048SchemeSave', 'g2048SkinBatchBtn')
 + `<div class="g2048-skins-t">给数字传一张图，合成到它就变成它 · 上面整套装成方案，玩着随时切<br>「一次传一套」按你选的先后从 2 铺到 2048，已有的格子直接换掉（一次最多 11 张，不够就只铺前几格）</div>`
 + `<div class="g2048-skin-grid">` + G_MERGE_VAL.map(v => {
 const im = skins[v];
-return `<button type="button" class="g2048-skin${im ? ' has' : ''}" data-gskin="${v}" aria-label="${im ? '更换' : '上传'}${v}的图片">`
+return `<div class="g2048-skin${im ? ' has' : ''}">`
++ `<button type="button" class="skin-pick" data-gskin="${v}" aria-label="${im ? '更换' : '上传'}${v}的图片">`
 + (im ? `<img src="${im}" alt="" draggable="false"><span>${v}</span>`
 : `<i style="background:${_g2048Color(v)};color:${v <= 4 ? '#1a1c22' : '#fff'}">${v}</i>`)
-+ (im ? `<u data-gskinx="${v}" aria-label="移除${v}的图片">×</u>` : '')
-+ `</button>`;
++ `</button>`
++ (im ? `<button type="button" class="skin-clear" data-gskinx="${v}" aria-label="移除${v}的图片" title="恢复默认">×</button>` : '')
++ `</div>`;
 }).join('') + `</div>`
 + `<button type="button" class="game-btn g2048-skin-reset" id="g2048SkinReset">这套全部恢复配色字面</button>`;
 }
@@ -1352,12 +1430,81 @@ var _merge = { balls: [], fx: [], cur: 2, next: 3, score: 0, over: false, danger
 var _mergeImgs = {};
 var _mergeSkinTier = -1, _mergeSkinOpen = false;
 function _gEaseBack(k) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); }
+function _gMergeImgDrop(t) {
+const rec = _mergeImgs[t];
+if (rec && rec.frames) rec.frames.forEach(b => { try { b && b.close && b.close(); } catch (e) {} });
+delete _mergeImgs[t];
+}
+function _gMergeImgClear() { Object.keys(_mergeImgs).forEach(k => _gMergeImgDrop(k)); }
+function _gMergeGifBytes(url) {
+if (!/^data:image\/gif/i.test(url)) return null;
+const comma = url.indexOf(',');
+if (comma < 0) return null;
+try {
+const head = url.slice(5, comma), body = url.slice(comma + 1);
+if (/;base64/i.test(head)) {
+const bin = atob(body), out = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+return out.buffer;
+}
+return new TextEncoder().encode(decodeURIComponent(body)).buffer;
+} catch (e) { return null; }
+}
+function _gMergeLoadGif(t, rec) {
+if (rec.gifTried) return;
+rec.gifTried = true;
+if (typeof ImageDecoder !== 'function') return;
+const buf = _gMergeGifBytes(rec.url);
+if (!buf) return;
+(async () => {
+try {
+const dec = new ImageDecoder({ data: buf, type: 'image/gif' });
+try { await dec.tracks.ready; } catch (e) {}
+const track = dec.tracks && dec.tracks.selectedTrack;
+if (!track || track.animated === false || !(track.frameCount > 1)) { try { dec.close && dec.close(); } catch (e) {} return; }
+const n = Math.min(Math.max(1, track.frameCount || 1), 150);
+const frames = [], delays = [];
+for (let i = 0; i < n; i++) {
+const out = await dec.decode({ frameIndex: i });
+const vf = out && out.image;
+if (!vf) break;
+const dur = Number(vf.duration);
+const delay = Math.max(20, Math.round((isFinite(dur) && dur > 0 ? dur : 100000) / 1000));
+let bmp = null;
+try { bmp = await createImageBitmap(vf); } catch (e) { bmp = null; }
+try { vf.close && vf.close(); } catch (e) {}
+if (!bmp) break;
+frames.push(bmp); delays.push(delay);
+}
+try { dec.close && dec.close(); } catch (e) {}
+if (!frames.length || _mergeImgs[t] !== rec) { frames.forEach(b => { try { b && b.close && b.close(); } catch (e) {} }); return; }
+rec.frames = frames; rec.delays = delays;
+rec.total = delays.reduce((a, b) => a + b, 0) || 100;
+rec.t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+if (document.body.dataset.view === 'games' && data.games && data.games.tab === 'merge') gMergeDraw();
+} catch (e) {}
+})();
+}
 function _mergeImg(t) {
 const url = data.games && data.games.mergeSkins && data.games.mergeSkins[t];
 if (!url) return null;
-let im = _mergeImgs[t];
-if (!im || im.src !== url) { im = new Image(); im.src = url; _mergeImgs[t] = im; }
-return im.complete && im.naturalWidth ? im : null;
+let rec = _mergeImgs[t];
+if (!rec || rec.url !== url) {
+_gMergeImgDrop(t);
+rec = _mergeImgs[t] = { url, img: null, ready: false, frames: [], delays: [], total: 0, t0: 0, gifTried: false };
+const im = new Image();
+im.onload = () => { rec.ready = true; if (document.body.dataset.view === 'games' && data.games && data.games.tab === 'merge') gMergeDraw(); };
+im.src = url;
+rec.img = im;
+if (/^data:image\/gif/i.test(url)) _gMergeLoadGif(t, rec);
+}
+if (rec.frames.length) {
+const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+let tm = (now - rec.t0) % rec.total, i = 0;
+while (i < rec.frames.length - 1 && tm >= rec.delays[i]) { tm -= rec.delays[i]; i++; }
+return rec.frames[i];
+}
+return rec.ready && rec.img && rec.img.naturalWidth ? rec.img : null;
 }
 function gMergeSize() {
 const cv = $('#mergeCv');
@@ -1624,10 +1771,12 @@ if (sq) { ctx.rotate(sqA); ctx.scale(1 - sq, 1 + sq * 0.8); ctx.rotate(-sqA); }
 ctx.rotate(rot || 0);
 ctx.scale(s, s);
 const img = _mergeImg(tier);
-if (img) {
+const iw = img ? (img.naturalWidth || img.width || 0) : 0;
+const ih = img ? (img.naturalHeight || img.height || 0) : 0;
+if (img && iw && ih) {
 ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.clip();
-const k = Math.max(r * 2 / img.naturalWidth, r * 2 / img.naturalHeight);
-ctx.drawImage(img, -img.naturalWidth * k / 2, -img.naturalHeight * k / 2, img.naturalWidth * k, img.naturalHeight * k);
+const k = Math.max(r * 2 / iw, r * 2 / ih);
+ctx.drawImage(img, -iw * k / 2, -ih * k / 2, iw * k, ih * k);
 ctx.beginPath(); ctx.arc(0, 0, r, 0, 7);
 const hl = ctx.createRadialGradient(-r * 0.35, -r * 0.45, r * 0.1, 0, 0, r);
 hl.addColorStop(0, 'rgba(255,255,255,.42)');
@@ -1737,17 +1886,15 @@ const box = $('#mergeSkins');
 if (!box) return;
 const skins = (data.games && data.games.mergeSkins) || {};
 const on = data.games.mergeSkinScheme || '';
-box.innerHTML = `<div class="merge-skin-row">`
-+ `<button type="button" class="merge-scheme${on === '' ? ' on' : ''}" data-mscheme="">默认水果</button>`
-+ _gSkinSchemes().map(s => `<button type="button" class="merge-scheme${s.id === on ? ' on' : ''}" data-mscheme="${s.id}">${escapeHTML(s.name)}<u data-msdel="${s.id}" title="删这套">×</u></button>`).join('')
-+ `<button type="button" class="merge-scheme add" id="mergeSchemeSave">＋存为方案</button>`
-+ `<button type="button" class="merge-scheme add" id="mergeSkinBatchBtn">一次传一套</button>`
-+ `</div>`
+box.innerHTML = _gSkinChipsHtml('merge', '默认水果', 'data-mscheme', 'data-msdel', 'mergeSchemeSave', 'mergeSkinBatchBtn')
 + `<div class="merge-skins-t">点哪颗换哪颗，当场就玩（图只存本机）· 上面整套装成方案，玩着随时切<br>「一次传一套」按你选的先后从樱桃铺到西瓜，已有的那颗直接换掉（一次最多 11 张，不够就只铺前几颗）</div>`
 + `<div class="merge-skin-grid">`
-+ G_FRUITS.map((f, i) => `<button type="button" class="merge-skin${skins[i] ? ' has' : ''}" data-mskin="${i}">`
-+ (skins[i] ? `<img src="${skins[i]}" alt=""><u data-mclear="${i}" title="恢复默认">×</u>` : `<i style="background:radial-gradient(circle at 34% 30%,${f.c[0]},${f.c[1]})"></i>`)
-+ `<span>${f.n}</span></button>`).join('')
++ G_FRUITS.map((f, i) => `<div class="merge-skin${skins[i] ? ' has' : ''}" data-mskin="${i}">`
++ `<button type="button" class="skin-pick" aria-label="${skins[i] ? '更换' : '上传'}${f.n}的图片">`
++ (skins[i] ? `<img src="${skins[i]}" alt="" draggable="false">` : `<i style="background:radial-gradient(circle at 34% 30%,${f.c[0]},${f.c[1]})"></i>`)
++ `<span>${f.n}</span></button>`
++ (skins[i] ? `<button type="button" class="skin-clear" data-mclear="${i}" aria-label="移除${f.n}的图片" title="恢复默认">×</button>` : '')
++ `</div>`).join('')
 + `</div>`
 + `<button type="button" class="game-btn merge-skin-reset" id="mergeSkinReset">这套全部恢复默认水果</button>`;
 }
@@ -1756,7 +1903,7 @@ if (!data.games.mergeSkins || !data.games.mergeSkins[t]) return;
 delete data.games.mergeSkins[t];
 const sc = _gSkinSchemeOn();
 if (sc) delete sc.skins[t];
-delete _mergeImgs[t];
+_gMergeImgDrop(t);
 save();
 _gMergeSkinsRender(); _gMergeRail();
 showToast(G_FRUITS[t].n + ' 恢复默认');
@@ -1768,7 +1915,7 @@ const fresh = {};
 if (sc) Object.keys(sc.skins).forEach(k => { fresh[k] = sc.skins[k]; });
 data.games.mergeSkins = fresh;
 data.games.mergeSkinScheme = sc ? sc.id : '';
-Object.keys(_mergeImgs).forEach(k => delete _mergeImgs[k]);
+_gMergeImgClear();
 save();
 _gMergeSkinsRender(); _gMergeRail();
 showToast(sc ? '已切到「' + sc.name + '」' : '已切回默认水果');
@@ -2358,19 +2505,16 @@ const box = $('#linkSkins');
 if (!box) return;
 const skins = _gLinkSkins();
 const on = data.games.linkSkinScheme || '';
-box.innerHTML = `<div class="merge-skin-row">`
-+ `<button type="button" class="merge-scheme${on === '' ? ' on' : ''}" data-lsch="">设计图腾</button>`
-+ _gLinkSkinSchemes().map(s => `<button type="button" class="merge-scheme${s.id === on ? ' on' : ''}" data-lsch="${s.id}">${escapeHTML(s.name)}<u data-lschdel="${s.id}" title="删这套">×</u></button>`).join('')
-+ `<button type="button" class="merge-scheme add" id="linkSchemeSave">＋存为方案</button>`
-+ `<button type="button" class="merge-scheme add" id="linkSkinBatchBtn">一次传一套</button>`
-+ `</div>`
+box.innerHTML = _gSkinChipsHtml('link', '设计图腾', 'data-lsch', 'data-lschdel', 'linkSchemeSave', 'linkSkinBatchBtn')
 + `<div class="g2048-skins-t">点哪格换哪格，当场就玩（图只存本机）· 没传图的格子会自动拿表情包库的图补位<br>「一次传一套」按你选的先后从第 1 格铺到第 12 格，已有的格子直接换掉（一次最多 12 张，超大图跳过）</div>`
 + `<div class="link-skin-grid">` + [...Array(12).keys()].map(i => {
 const im = skins[i];
-return `<button type="button" class="link-skin${im ? ' has' : ''}" data-lskin="${i}" aria-label="更换第${i + 1}格的图">`
+return `<div class="link-skin${im ? ' has' : ''}">`
++ `<button type="button" class="skin-pick" data-lskin="${i}" aria-label="更换第${i + 1}格的图">`
 + (im ? `<img src="${im}" alt="" draggable="false">` : _linkFaceHTML(i))
-+ (im ? `<u data-lskinx="${i}" aria-label="移除第${i + 1}格的图">×</u>` : '')
-+ `</button>`;
++ `</button>`
++ (im ? `<button type="button" class="skin-clear" data-lskinx="${i}" aria-label="移除第${i + 1}格的图" title="恢复默认">×</button>` : '')
++ `</div>`;
 }).join('') + `</div>`
 + `<button type="button" class="game-btn link-skin-reset" id="linkSkinReset">这套全部恢复默认图腾</button>`;
 }
@@ -2863,6 +3007,19 @@ if (game === 'link') gLinkRefreshStat();
 }
 (function () {
 document.addEventListener('click', e => {
+const sInp = e.target.closest('[data-sscheme-input]');
+if (sInp) return;
+const sRen = e.target.closest('[data-sscheme-rename]');
+if (sRen) {
+_gSkinRenamingKind = sRen.dataset.sschemeKind || '';
+_gSkinRenaming = sRen.dataset.sschemeRename || '';
+_gSkinRenderPanel(_gSkinRenamingKind);
+const inp = document.querySelector('[data-sscheme-input]');
+if (inp) { inp.focus(); if (inp.select) inp.select(); }
+return;
+}
+const sMv = e.target.closest('[data-sscheme-move]');
+if (sMv) { _gSkinSchemeMove(sMv.dataset.sschemeKind || '', sMv.dataset.sschemeId || '', sMv.dataset.sschemeMove || ''); return; }
 const tab = e.target.closest('#gamesTabs .games-tab');
 if (tab) { _gamesSetTab(tab.dataset.game); return; }
 const grm = e.target.closest('#gamesReady [data-grmode]');
@@ -2927,7 +3084,7 @@ if (msr) {
 data.games.mergeSkins = {};
 const sc = _gSkinSchemeOn();
 if (sc) sc.skins = {};
-Object.keys(_mergeImgs).forEach(k => delete _mergeImgs[k]);
+_gMergeImgClear();
 save(); _gMergeSkinsRender(); _gMergeRail(); showToast('已恢复默认水果');
 return;
 }
@@ -3000,7 +3157,7 @@ const files = Array.from(lbt.files || []);
 lbt.value = '';
 if (!files.length) return;
 const r = await _gSkinsBatch(files, [...Array(12).keys()], (i, durl) => _gLinkSkinSlotPut(i, durl));
-showToast('换好 ' + r.ok + ' 张' + (r.tooBig ? ' · ' + r.tooBig + ' 张过大没收' : ''));
+showToast(_gBatchSummary(r));
 });
 const pg = $('#popGrid');
 if (pg) {
@@ -3092,7 +3249,7 @@ if (!data.games.mergeSkins) data.games.mergeSkins = {};
 data.games.mergeSkins[_mergeSkinTier] = durl;
 const sc = _gSkinSchemeOn();
 if (sc) sc.skins[_mergeSkinTier] = durl;
-delete _mergeImgs[_mergeSkinTier];
+_gMergeImgDrop(_mergeSkinTier);
 save();
 _gMergeSkinsRender(); _gMergeRail();
 showToast(G_FRUITS[_mergeSkinTier].n + ' 换好了，掉下来就是它');
@@ -3107,12 +3264,10 @@ const sc = _gSkinSchemeOn();
 const r = await _gSkinsBatch(files, G_FRUITS.map((f, i) => i), (t, durl) => {
 data.games.mergeSkins[t] = durl;
 if (sc) sc.skins[t] = durl;
-delete _mergeImgs[t];
+_gMergeImgDrop(t);
 });
-if (!r.ok) { if (r.tooBig) showToast(r.tooBig + ' 张过大，一张都没铺上'); return; }
-save();
-_gMergeSkinsRender(); _gMergeRail();
-if (r.tooBig) showToast(r.tooBig + ' 张过大，没铺上');
+if (r.ok) { save(); _gMergeSkinsRender(); _gMergeRail(); }
+showToast(_gBatchSummary(r));
 });
 const skf = $('#g2048SkinFile');
 if (skf) skf.addEventListener('change', async () => {
@@ -3141,10 +3296,8 @@ const r = await _gSkinsBatch(files, G_MERGE_VAL, (v, durl) => {
 data.games.g2048Skins[v] = durl;
 if (sc) sc.skins[v] = durl;
 });
-if (!r.ok) { if (r.tooBig) showToast(r.tooBig + ' 张过大，一张都没铺上'); return; }
-save();
-g2048RenderSkins(); g2048Render();
-if (r.tooBig) showToast(r.tooBig + ' 张过大，没铺上');
+if (r.ok) { save(); g2048RenderSkins(); g2048Render(); }
+showToast(_gBatchSummary(r));
 });
 const gu = $('#g2048Undo');
 if (gu) gu.addEventListener('click', () => g2048Undo());
@@ -3172,6 +3325,22 @@ g2048Move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 
 }, { passive: true });
 }
 document.addEventListener('keydown', e => {
+const inp = e.target && e.target.closest ? e.target.closest('[data-sscheme-input]') : null;
+if (!inp) return;
+if (e.key === 'Enter') { e.preventDefault(); _gSkinCommitRename(inp); }
+else if (e.key === 'Escape') {
+e.preventDefault();
+const kind = String(inp.getAttribute('data-sscheme-input') || '').split(':')[0] || '';
+_gSkinRenaming = ''; _gSkinRenamingKind = '';
+if (kind) _gSkinRenderPanel(kind);
+}
+});
+document.addEventListener('focusout', e => {
+const inp = e.target && e.target.closest ? e.target.closest('[data-sscheme-input]') : null;
+if (inp) _gSkinCommitRename(inp);
+});
+document.addEventListener('keydown', e => {
+if (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
 if (document.body.dataset.view !== 'games' || !data.games) return;
 if (e.key === 'Escape') { if (_gFull) _gSetFull(false); return; }
 if (data.games.tab === 'g2048') {
