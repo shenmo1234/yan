@@ -19270,6 +19270,7 @@ if (typeof msgJournalDropChat === 'function') { try { msgJournalDropChat(id); } 
 if (data.activeChat === id && typeof jumpToLatest === 'function') jumpToLatest();
 save();
 renderChatsList();
+try { if (typeof window.__iosPaintKick === 'function') window.__iosPaintKick(); } catch (eK) {}
 showToast('已清空 ' + n + ' 条聊天记录');
 }
 function _deleteChat(id) {
@@ -55584,6 +55585,16 @@ if (!_t || (_t.type !== 'checkbox' && _t.type !== 'radio')) return;
 _iosPaintKick();
 } catch (e) {}
 }, true);
+if (typeof MutationObserver === 'function') {
+var _maskSel = '.bk-mask,.up-mask,.upd-mask,.app-modal-mask,.search-mask,.fs-sheet-mask,.sheet-mask,.chat-form-mask,.cards-modal-mask,.ann-mask,.ask-mask,.poke-mask,#pokeMask,.moment-modal-mask,.xn-qpane,.dl-dqpane';
+var _maskMo = new MutationObserver(function (mos) {
+for (var i = 0; i < mos.length; i++) {
+var _mt = mos[i].target;
+try { if (_mt && _mt.matches && _mt.matches(_maskSel)) { _iosPaintKick(); break; } } catch (e) {}
+}
+});
+try { _maskMo.observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true }); } catch (e) {}
+}
 }
 const _appShell = document.querySelector('.app-shell');
 const _vv = window.visualViewport;

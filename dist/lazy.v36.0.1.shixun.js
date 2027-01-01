@@ -1946,6 +1946,7 @@ save();
 _sxPaintSet();
 _sxPaintList(true);
 sxBadge();
+try { if (typeof window.__iosPaintKick === 'function') window.__iosPaintKick(); } catch (eK) {}
 if (typeof showToast === 'function') showToast('这一本已清空');
 }, {
 noInput: true, danger: true, okText: '确认清空',
