@@ -138,7 +138,7 @@ if (_call && _call.log && _call.log.open) { try { _callLiveWrite(); } catch (e) 
 });
 } catch (e) {}
 function _callResumeOn() { return !(typeof data !== 'undefined' && data) ? true : (data.callResumeOnReload !== false); }
-var CALL_RESUME_HOSTS = ['#callResumeOnReload', '#mateCallResumeOnReload'];
+var CALL_RESUME_HOSTS = ['#callResumeOnReload'];
 function callResumeEcho() {
 const on = _callResumeOn();
 CALL_RESUME_HOSTS.forEach(sel => { const el = $(sel); if (el) el.checked = on; });
@@ -2312,7 +2312,6 @@ if (Array.isArray(cur)) { if (cur.indexOf(_bindCallResumeHosts) < 0) cur.push(_b
 else if (typeof cur === 'function') { if (cur !== _bindCallResumeHosts) m[sid] = [cur, _bindCallResumeHosts]; }
 else m[sid] = [_bindCallResumeHosts];
 };
-_regCR('settingsView');
 _regCR('callSetView');
 } catch (e) {}
 $('#vcMicBtn') && $('#vcMicBtn').addEventListener('click', () => {

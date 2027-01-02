@@ -1310,21 +1310,35 @@ if (c === 'sharecard') { _loShareCard(cid); return; }
 if (c === 'albumadd') {
 if (typeof mochiFilePick !== 'function') return;
 mochiFilePick({
-id: 'loalbum', accept: 'image/*',
-onFiles: files => {
-const f = files && files[0];
-if (!f) return;
+id: 'loalbum', accept: 'image/*', multiple: true,
+onFiles: async files => {
+const arr = Array.prototype.slice.call(files || []).filter(Boolean);
+if (!arr.length) return;
+let added = 0, fail = 0;
+for (let i = 0; i < arr.length; i++) {
+const f = arr[i];
+try {
+const raw = await new Promise((resolve, reject) => {
 const rd = new FileReader();
-rd.onload = () => {
-const put = src => {
-if (typeof coupleAlbumAdd === 'function') coupleAlbumAdd(cid, String(src));
-save(); _loRepaint(cid);
-showToast('照片存进相册了。');
-};
-if (typeof compressImageDataURL === 'function') compressImageDataURL(String(rd.result), 1600, 0.85).then(put).catch(() => showToast('这张图读不出来。'));
-else put(String(rd.result));
-};
+rd.onload = () => resolve(String(rd.result || ''));
+rd.onerror = () => reject(new Error('read'));
 rd.readAsDataURL(f);
+});
+const src = (typeof compressImageDataURL === 'function') ? await compressImageDataURL(raw, 1600, 0.85) : raw;
+if (!src) { fail++; continue; }
+const before = (typeof coupleAlbumOf === 'function') ? coupleAlbumOf(cid).length : 0;
+if (typeof coupleAlbumAdd === 'function') coupleAlbumAdd(cid, String(src));
+const after = (typeof coupleAlbumOf === 'function') ? coupleAlbumOf(cid).length : before;
+if (after > before) added++;
+} catch (e) { fail++; }
+}
+if (added) { save(); _loRepaint(cid); }
+if (arr.length > 1) {
+showToast(added
+? '已存进相册 ' + added + ' 张' + (fail ? ' · ' + fail + ' 张没读出来' : '')
+: (fail ? '这 ' + fail + ' 张图读不出来。' : '这些照片已经在相册里了。'));
+} else if (added) showToast('照片存进相册了。');
+else showToast(fail ? '这张图读不出来。' : '这张照片已经在相册里了。');
 }
 });
 return;

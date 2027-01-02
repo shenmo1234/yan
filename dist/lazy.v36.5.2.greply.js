@@ -87,7 +87,7 @@ _GR_SX_KEYS.forEach(x => { _GR_SPEC_RANGE['sx.by.' + x[0]] = [x[2], x[3]]; });
 var _GR_MM_RANGES = { dailyMaxMoments:[0,99], minPublishIntervalMin:[1,1440], maxPublishIntervalMin:[1,1440], publishCooldownMin:[0,1440], minCardsInMoment:[1,99], maxCardsInMoment:[1,99], maxCardsInComment:[1,20], taStickerMinSec:[1,3600], taStickerMaxSec:[1,3600], stickerReplyMinSec:[1,3600], stickerReplyMaxSec:[1,3600], likeMinSec:[1,3600], likeMaxSec:[1,3600], commentMinSec:[1,3600], commentMaxSec:[1,3600], replyMinSec:[1,3600], replyMaxSec:[1,3600] };
 Object.keys(_GR_MM_RANGES).forEach(k => { _GR_SPEC_RANGE['mom.' + k] = _GR_MM_RANGES[k]; });
 Object.keys(_GR_MOM_LABEL).forEach(k => { if (!_GR_SPEC_RANGE['mom.' + k]) _GR_SPEC_RANGE['mom.' + k] = [0, 100]; });
-['cj.talkBlinkProb','cj.hideProb','cj.hideWake','cj.luck','xn.replyMin','xn.replyMax'].forEach(k => { if (!_GR_SPEC_RANGE[k]) _GR_SPEC_RANGE[k] = [0, 100]; });
+['cj.talkBlinkProb','cj.moodAskProb','cj.hideProb','cj.hideWake','cj.luck','xn.replyMin','xn.replyMax'].forEach(k => { if (!_GR_SPEC_RANGE[k]) _GR_SPEC_RANGE[k] = [0, 100]; });
 _GR_SPEC_RANGE['cj.luck'] = [0, 3];
 _GR_SPEC_RANGE['xn.replyMin'] = [1, 5];
 _GR_SPEC_RANGE['xn.replyMax'] = [1, 5];
@@ -361,7 +361,7 @@ en.timeOn = !!v;
 _grSaveDot(); _grRefreshAll(); return;
 }
 const r = _grObj('cjian');
-const bools = ['enabled', 'moodOn', 'sgOn', 'readOn', 'btOn', 'ngOn', 'undOn', 'timeOn', 'chipOn', 'talkBlinkOn', 'hideOn', 'hideTimeOn'];
+const bools = ['enabled', 'moodOn', 'sgOn', 'readOn', 'btOn', 'ngOn', 'undOn', 'timeOn', 'chipOn', 'talkBlinkOn', 'moodAskOn', 'hideOn', 'hideTimeOn', 'hideStateOn', 'timeHideOn'];
 if (bools.indexOf(fld) >= 0) r[fld] = !!v;
 else if (fld === 'luck') r.luck = Math.max(0, Math.min(3, Math.round(v)));
 else r[fld] = Math.max(0, Math.min(100, Math.round(v)));
@@ -995,7 +995,9 @@ const cjBools = [
 ['cj.enabled', '靠近提示'], ['cj.moodOn', '情绪感知（含「你」那一行）'], ['cj.sgOn', '情绪卡里的语气行'],
 ['cj.readOn', 'TA 读你的台词'], ['cj.btOn', '心动感知'], ['cj.ngOn', '干扰感知'], ['cj.undOn', '接住感知'],
 ['cj.timeOn', 'TA 那边的时间'], ['cj.chipOn', '聊天顶栏那行小字'], ['cj.talkBlinkOn', 'TA 开口时状态可能变'],
-['cj.hideOn', 'TA 可以主动收起状态'], ['cj.hideTimeOn', '暂隐时一并收起点时刻']
+['cj.moodAskOn', 'TA 会让你换自己的心情'],
+['cj.hideOn', 'TA 会偶尔收起'], ['cj.hideStateOn', '收起范围 · 状态'],
+['cj.timeHideOn', '收起范围 · 时间'], ['cj.hideTimeOn', '暂隐时一并收起点时刻（旧档兼容）']
 ];
 const cardCard = _grCard('感知卡', _GR_SK === 'all' ? '世界感知偶尔来一张' : '只改选中的这位 TA',
 _grSP('cj.cardProb', '每次机会的发卡概率（%）', _grGetVal('cj.cardProb'))
@@ -1010,6 +1012,7 @@ return cardCard
 + _grCard('世界感知开关', '时间 · 情绪 · 状态 · 暂隐（全站一份）',
 cjBools.map(x => _grChkRow(x[0], x[1], _grGetChk(x[0]))).join('')
 + _grSP('cj.talkBlinkProb', 'TA 开口时换状态的概率（%）', _grGetVal('cj.talkBlinkProb'))
++ _grSP('cj.moodAskProb', 'TA 请你换心情的概率（%）', _grGetVal('cj.moodAskProb'))
 + _grSP('cj.hideProb', '主动收起状态的概率（%）', _grGetVal('cj.hideProb'))
 + _grSP('cj.hideWake', '暂停中叫醒概率（%）', _grGetVal('cj.hideWake'))
 + _grChipsRow('cj.luck', [['0', '固定'], ['1', '温和'], ['2', '自然'], ['3', '任性']], String(_grGetVal('cj.luck')), '概率的活法'));

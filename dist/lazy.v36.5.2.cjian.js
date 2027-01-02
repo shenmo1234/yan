@@ -131,6 +131,142 @@ return b && CJ_MOODS[b] ? la + ' · ' + CJ_MOODS[b].label : la;
 function _cjMood2(primary, second) {
 return primary !== 'calm' && second && second !== 'calm' && CJ_MOODS[second] && second !== primary ? second : '';
 }
+var CJ_MOOD_ASK_PROB_DEF = 25;
+var CJ_MOOD_ASK_COOL_MIN = 30;
+var _cjMoodEditCid = '';
+var _cjMoodEditMain = '';
+var _cjMoodEditSub = '';
+var _cjMoodEditMode = '';
+function _cjMoodAskProbOf(r) {
+const n = Number((r || _cjRoot()).moodAskProb);
+return (typeof n === 'number' && isFinite(n)) ? Math.max(0, Math.min(100, Math.round(n))) : CJ_MOOD_ASK_PROB_DEF;
+}
+function cjSetMoodAsk(on) {
+const r = _cjRoot();
+const next = !!on;
+if ((r.moodAskOn !== false) === next) return next;
+r.moodAskOn = next;
+save();
+return next;
+}
+function cjSetMoodAskProb(v) {
+const r = _cjRoot();
+const n = Math.round(Number(v));
+const p = (typeof n === 'number' && isFinite(n)) ? Math.max(0, Math.min(100, n)) : CJ_MOOD_ASK_PROB_DEF;
+if (Number(r.moodAskProb) === p) return p;
+r.moodAskProb = p;
+save();
+return p;
+}
+function cjMoodAsk(cid) {
+const r = _cjRoot();
+if (r.enabled === false || r.moodOn === false || r.moodAskOn === false) return false;
+if (!cid || _cjIsGroup(cid) || !_cjContact(cid)) return false;
+if (!document.body || document.body.dataset.view !== 'chat' || String(data.activeChat) !== String(cid)) return false;
+if (document.hidden) return false;
+const mask = $('#cjMoodMask');
+if (mask && !mask.hidden) return false;
+if (typeof _deskPopLayerBusy === 'function') { try { if (_deskPopLayerBusy()) return false; } catch (e) {} }
+const nominal = _cjMoodAskProbOf(r);
+if (nominal <= 0) return false;
+const en = _cjEntry(cid);
+const now = Date.now();
+if (typeof en.moodAskAt === 'number' && en.moodAskAt > 0 && now - en.moodAskAt < CJ_MOOD_ASK_COOL_MIN * 60000) return false;
+en.moodAskAt = now;
+const p = _cjChance(cid, en, '', nominal, now, r);
+if (Math.random() * 100 >= p) { save(); return false; }
+save();
+if (typeof cjPopClose === 'function') { try { cjPopClose(); } catch (e) {} }
+_cjMoodSheetOpen('ask', cid);
+return true;
+}
+function _cjMoodSheetOpen(mode, cid) {
+const mask = $('#cjMoodMask');
+if (!mask || !cid || _cjIsGroup(cid) || !_cjContact(cid)) return;
+_cjMoodEditCid = cid;
+_cjMoodEditMode = mode === 'ask' ? 'ask' : 'pick';
+if (_cjMoodEditMode === 'pick') {
+const en = _cjEntry(cid);
+_cjMoodEditMain = CJ_MOODS[en.moRead] ? en.moRead : 'calm';
+_cjMoodEditSub = _cjMood2(_cjMoodEditMain, en.moRead2);
+}
+mask.hidden = false;
+_cjMoodSheetPaint();
+const cl = $('#cjMoodSheetClose');
+if (cl && typeof cl.focus === 'function') { try { cl.focus({ preventScroll: true }); } catch (e) { try { cl.focus(); } catch (e2) {} } }
+}
+function _cjMoodSheetClose() {
+const mask = $('#cjMoodMask');
+if (mask) mask.hidden = true;
+_cjMoodEditMode = '';
+}
+function _cjMoodPickToggle(k, role) {
+if (!CJ_MOODS[k]) return;
+if (role === 'sub') {
+if (k === 'calm' || k === _cjMoodEditMain) return;
+_cjMoodEditSub = _cjMoodEditSub === k ? '' : k;
+return;
+}
+_cjMoodEditMain = k;
+if (k === 'calm' || _cjMoodEditSub === k) _cjMoodEditSub = '';
+}
+function _cjMoodSheetPaint() {
+const body = $('#cjMoodSheetBody'), title = $('#cjMoodSheetTitle');
+if (!body || !title) return;
+const cid = _cjMoodEditCid;
+if (!cid) return;
+if (_cjMoodEditMode === 'ask') {
+title.textContent = '「' + _cjName(cid) + '」想让你换个心情';
+body.innerHTML = `<p class="cj-mood-ask-k">${_cjEsc(_cjName(cid))}想问问你现在怎么样</p>
+      <p class="cj-mood-ask-q">“换一个嘛，我想知道你现在怎么样。”</p>
+      <div class="cj-mood-acts">
+        <button type="button" class="cj-btn cj-btn-sec" data-cj-mood-no>先不用</button>
+        <button type="button" class="cj-btn" data-cj-mood-yes>好啊，我来换</button>
+      </div>`;
+return;
+}
+title.textContent = '更换我的心情';
+const main = CJ_MOODS[_cjMoodEditMain] ? _cjMoodEditMain : '';
+const sub = _cjMood2(main, _cjMoodEditSub);
+const pair = main ? `<div class="cj-moods cj-moods-read"><span class="on">${_cjEsc(CJ_MOODS[main].label)}</span>${sub ? `<span class="sub">${_cjEsc(CJ_MOODS[sub].label)}</span>` : ''}</div>` : '<div class="cj-mood-none">还没选</div>';
+const desc = main ? `<div class="cj-mood-desc">${_cjEsc(CJ_MOODS[main].desc)}${sub ? ' · ' + _cjEsc(CJ_MOODS[sub].label) : ''}</div>` : '';
+const mainOpts = CJ_MOOD_ORDER.map(k => `<button type="button" class="cj-mood-opt${k === main ? ' on' : ''}" data-cj-mood-k="${k}" data-cj-mood-role="main" aria-pressed="${k === main ? 'true' : 'false'}">${_cjEsc(CJ_MOODS[k].label)}</button>`).join('');
+const subOpts = (main && main !== 'calm')
+? CJ_MOOD_ORDER.filter(k => k !== 'calm' && k !== main).map(k => `<button type="button" class="cj-mood-opt${k === sub ? ' sub' : ''}" data-cj-mood-k="${k}" data-cj-mood-role="sub" aria-pressed="${k === sub ? 'true' : 'false'}">${_cjEsc(CJ_MOODS[k].label)}</button>`).join('')
+: '';
+const subSec = main === 'calm'
+? '<p class="cj-mood-hint">「平静」单独出现，不需要再选次心情。</p>'
+: (subOpts ? `<div class="cj-mood-pick-hd">还有一点（可选）</div><div class="cj-mood-opts">${subOpts}</div>` : '');
+body.innerHTML = `<div class="cj-mood-now"><span class="cj-mood-now-k">现在选的是</span>${pair}</div>${desc}
+    <div class="cj-mood-pick-hd">主心情</div>
+    <div class="cj-mood-opts">${mainOpts}</div>
+    ${subSec}
+    <p class="cj-mood-hint">点上面的「主心情」换你此刻主要的那一档；需要的话再在「还有一点」里点一枚当次心情（可不选，再点一次取消）。这是你告诉 TA 的心情，不是 TA 猜的。</p>
+    <div class="cj-mood-acts">
+      <button type="button" class="cj-btn cj-btn-sec" data-cj-mood-cancel>取消</button>
+      <button type="button" class="cj-btn" id="cjMoodSave"${main ? '' : ' disabled'}>保存</button>
+    </div>`;
+}
+function _cjMoodSave() {
+const cid = _cjMoodEditCid;
+const main = CJ_MOODS[_cjMoodEditMain] ? _cjMoodEditMain : '';
+if (!cid || !main || !_cjContact(cid) || _cjIsGroup(cid)) return;
+const en = _cjEntry(cid);
+const now = Date.now();
+const oldP = CJ_MOODS[en.moRead] ? en.moRead : 'calm', oldS = _cjMood2(oldP, en.moRead2);
+const nextS = _cjMood2(main, _cjMoodEditSub);
+en.moRead = main; en.moRead2 = nextS;
+en.sinceMoRead = now; en.cdMoRead = _cjRi(45, 110) * 60000;
+if (main !== oldP || nextS !== oldS) {
+_cjHist(cid, { k: 'u', t: _cjMoodPairLabel(main, nextS) + ' · 你自己改的', ts: now });
+}
+save();
+_cjMoodSheetClose();
+if (typeof updateCjChip === 'function') { try { updateCjChip(); } catch (e) {} }
+if (_cjPopCid === cid) _cjPopPaint(cid);
+if (document.body && document.body.dataset.view === 'cjian') _cjRenderBody();
+showToast('已经把「你」现在的心情记成：' + _cjMoodPairLabel(main, nextS));
+}
 var CJ_SG = {
 on:   { label: '软着', desc: '语气软着，等你接一句' },
 some: { label: '有一点', desc: '绕了一下，没直说' },
@@ -179,17 +315,25 @@ unk:    { label: '读不出',     desc: 'TA 够不着你的那一段时间' }
 };
 var CJ_READ_W = { bright: 11, steady: 24, tired: 14, raw: 12, needy: 13, quiet: 12, unk: 14 };
 var CJ_CONN_LEVELS = [
-{ k: 'hot',     label: '热线',   desc: '你一句我一句，接得住' },
-{ k: 'smooth',  label: '通畅',   desc: '你发一句，TA 接得住' },
-{ k: 'normal',  label: '平常',   desc: '有来有回，只是这一句还没接' },
+{ k: 'oneWay',  label: '单向',   desc: '这一阵只有一边在说' },
 { k: 'slow',    label: '慢半拍', desc: 'TA 会回，只是这轮隔得比平时久' },
-{ k: 'oneWay',  label: '单向',   desc: '这一阵只有一边在说' }
+{ k: 'normal',  label: '平常',   desc: '有来有回，只是这一句还没接' },
+{ k: 'smooth',  label: '通畅',   desc: '你发一句，TA 接得住' },
+{ k: 'hot',     label: '热线',   desc: '你一句我一句，接得住' }
 ];
+var CJ_CONN_MIN_MIN = 30, CJ_CONN_MAX_MIN = 90;
+var CJ_CONN_FIRST_MIN = 15, CJ_CONN_FIRST_MAX = 40;
 var CJ_SHICHEN_START = [23, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
 var CJ_HIDE_PROB_DEF = 10, CJ_HIDE_WAKE_DEF = 55;
 var CJ_HIDE_FIRST_MIN = 40, CJ_HIDE_FIRST_MAX = 90;
 var CJ_HIDE_GAP_MIN = 120, CJ_HIDE_GAP_MAX = 360;
 var CJ_HIDE_COOL_MIN = 60;
+var CJ_HIDE_MISS_MAX = 3;
+var CJ_HIDE_STARVE_MS = 6 * 3600000;
+var CJ_TIME_HIDE_SPANS = [
+{ k: 'away', label: '暂时不想说', lo: 10, hi: 30,  w: 65 },
+{ k: 'busy', label: '那边正忙',   lo: 40, hi: 120, w: 35 }
+];
 var CJ_HIDE_SPANS = [
 { k: 'quiet', label: '想安静一会儿', note: '不想被看见。',              lo: 15,  hi: 35,  w: 55 },
 { k: 'tired', label: '有点累',       note: '暂时不想解释自己在做什么。', lo: 40,  hi: 120, w: 33 },
@@ -312,8 +456,11 @@ bt: _cjPickWeighted(CJ_BT_W), btRead: _cjPickWeighted(CJ_BT_W), sinceBt: now, cd
 un: _cjPickWeighted(CJ_UND_W), unYou: _cjPickWeighted(CJ_UND_W), sinceUn: now, cdUn: _cjRi(CJ_UND_MIN_MIN, CJ_UND_MAX_MIN) * 60000,
 ng: _cjPickWeighted(CJ_NG_W), sinceNg: now, cdNg: _cjRi(CJ_NG_MIN_MIN, CJ_NG_MAX_MIN) * 60000,
 sayNext: 0, spoken: [],
-hideAt: 0, hideUntil: 0, hideWhy: '', hideTry: 0, hideNext: 0, hideEnd: 0,
+hideAt: 0, hideUntil: 0, hideWhy: '', hideTry: 0, hideNext: 0, hideEnd: 0, hideMiss: 0,
+thideAt: 0, thideUntil: 0, thideWhy: '', thideNext: 0, thideEnd: 0, thideMiss: 0,
+connLv: '', sinceConn: now, cdConn: _cjRi(CJ_CONN_FIRST_MIN, CJ_CONN_FIRST_MAX) * 60000,
 energy: _cjRi(45, 82), sinceEn: now, cdEn: _cjRi(CJ_EN_MIN_MIN, CJ_EN_MAX_MIN) * 60000,
+moodAskAt: 0,
 weather: null };
 }
 const en = root.by[cid];
@@ -330,6 +477,16 @@ if (!en.status) { const s0 = _cjPickStatus(en); if (s0) { en.status = s0; en.sin
 if (typeof en.energy !== 'number' || !isFinite(en.energy)) { en.energy = _cjRi(45, 82); save(); }
 if (typeof en.cdEn !== 'number' || en.cdEn < CJ_EN_MIN_MIN * 60000 || en.cdEn > CJ_EN_MAX_MIN * 60000) en.cdEn = _cjRi(CJ_EN_MIN_MIN, CJ_EN_MAX_MIN) * 60000;
 if (typeof en.sinceEn !== 'number' || !isFinite(en.sinceEn)) en.sinceEn = now;
+if (typeof en.hideMiss !== 'number' || !isFinite(en.hideMiss)) en.hideMiss = 0;
+if (typeof en.thideAt !== 'number' || !isFinite(en.thideAt)) en.thideAt = 0;
+if (typeof en.thideUntil !== 'number' || !isFinite(en.thideUntil)) en.thideUntil = 0;
+if (typeof en.thideWhy !== 'string') en.thideWhy = '';
+if (typeof en.thideNext !== 'number' || !isFinite(en.thideNext)) en.thideNext = 0;
+if (typeof en.thideEnd !== 'number' || !isFinite(en.thideEnd)) en.thideEnd = 0;
+if (typeof en.thideMiss !== 'number' || !isFinite(en.thideMiss)) en.thideMiss = 0;
+if (typeof en.connLv !== 'string') { en.connLv = ''; en.sinceConn = now; en.cdConn = _cjRi(CJ_CONN_FIRST_MIN, CJ_CONN_FIRST_MAX) * 60000; }
+if (typeof en.sinceConn !== 'number' || !isFinite(en.sinceConn)) en.sinceConn = now;
+if (typeof en.cdConn !== 'number' || en.cdConn < CJ_CONN_MIN_MIN * 60000 || en.cdConn > CJ_CONN_MAX_MIN * 60000) en.cdConn = _cjRi(CJ_CONN_MIN_MIN, CJ_CONN_MAX_MIN) * 60000;
 return en;
 }
 function _cjActOf(cid) {
@@ -733,7 +890,7 @@ add('dir', _cjPoolSay('方位的话', (CJ_DIR[CJ_DIR[en.dir] ? en.dir : 'none'] 
 const _actK = CJ_ACTIVITY[en.a] ? en.a : 'free';
 add('act', _cjDoSay(_cjDoKeyOf(en), _actK, false) || _cjPoolSay('此刻在做的话', CJ_ACTIVITY[_actK].label));
 }
-if (cjTimeOnOf(cid)) add('hour', _cjPoolSay('时辰的话', CJ_TIMEPART[_cjTimePartOf(en)].label));
+if (cjTimeOnOf(cid) && !_cjTimeHiddenOf(en)) add('hour', _cjPoolSay('时辰的话', CJ_TIMEPART[_cjTimePartOf(en)].label));
 add('feel', _cjGroupText('体感'), { histK: 'f' });
 const wk = _cjEnsureWeather(en);
 if (wk === 'rain' || wk === 'snow' || wk === 'wind') add('sky', _cjRemarkPick(wk));
@@ -1088,6 +1245,53 @@ if (!en) return false;
 const at = Number(en.hideAt), until = Number(en.hideUntil);
 return at > 0 && isFinite(at) && until > Date.now();
 }
+function _cjTimeHideOnOf(r) { return (r || _cjRoot()).timeHideOn !== false; }
+function _cjHideStateOnOf(r) { return (r || _cjRoot()).hideStateOn !== false; }
+function _cjTimeHiding(en) {
+if (!en) return false;
+const at = Number(en.thideAt), until = Number(en.thideUntil);
+return at > 0 && isFinite(at) && until > Date.now();
+}
+function _cjTimeHideSpanOf(en) {
+return CJ_TIME_HIDE_SPANS.find(s => en && en.thideWhy === s.k) || CJ_TIME_HIDE_SPANS[0];
+}
+function _cjTimeHideLeftText(en) {
+const m = Math.max(0, Math.ceil((Number(en.thideUntil) - Date.now()) / 60000));
+if (m <= 1) return '不到 1 分钟';
+if (m < 60) return m + ' 分钟';
+const hh = Math.floor(m / 60), mm = m % 60;
+return hh + ' 小时' + (mm ? ' ' + mm + ' 分' : '');
+}
+function _cjTimeHiddenOf(en) {
+return _cjTimeHiding(en) || (cjHideTimeOnOf() && _cjHiding(en));
+}
+function _cjTimeHideEnd(cid, en, now) {
+if (!en.thideAt) return false;
+delete en.thideAt; delete en.thideUntil; delete en.thideWhy;
+en.thideEnd = now;
+en.hideTry = 0;
+_cjHist(cid, { k: 'v', t: '时间恢复显示', ts: now });
+return true;
+}
+function _cjTimeHideTick(cid, en, now) {
+if (!en.thideAt) return false;
+const r = _cjRoot();
+if (r.hideOn === false || r.timeHideOn === false || now >= en.thideUntil) return _cjTimeHideEnd(cid, en, now);
+return false;
+}
+function _cjHideLeftAny(en) {
+const cand = [];
+if (_cjHiding(en)) cand.push(Number(en.hideUntil));
+if (_cjTimeHiding(en)) cand.push(Number(en.thideUntil));
+if (!cand.length) return '';
+const until = Math.max.apply(null, cand.filter(t => isFinite(t)));
+if (!isFinite(until)) return '';
+const m = Math.max(0, Math.ceil((until - Date.now()) / 60000));
+if (m <= 1) return '不到 1 分钟';
+if (m < 60) return m + ' 分钟';
+const hh = Math.floor(m / 60), mm = m % 60;
+return hh + ' 小时' + (mm ? ' ' + mm + ' 分' : '');
+}
 function _cjHideSpanOf(en) {
 return CJ_HIDE_SPANS.find(s => s.k === en.hideWhy) || CJ_HIDE_SPANS[0];
 }
@@ -1105,17 +1309,44 @@ const mul = (wh >= 23 || wh < 7) ? 1.8 : (wh >= 7 && wh < 18 ? 0.8 : 1);
 const r = _cjRoot();
 return _cjChance(cid, en, '', _cjHideProbOf(r) * mul, Date.now(), r);
 }
-function _cjHideEnter(cid, en, now) {
+function _cjHideChanceNoLive(cid, en, now) {
+const wh = _cjWorldHour(en);
+const mul = (wh >= 23 || wh < 7) ? 1.8 : (wh >= 7 && wh < 18 ? 0.8 : 1);
+const r = _cjRoot();
+return _cjChance(cid, en, '', _cjHideProbOf(r) * mul * 0.6, now || Date.now(), r);
+}
+function _cjHideEnterScope(cid, en, now, scopeState, scopeTime) {
+if (scopeState) {
 const total = CJ_HIDE_SPANS.reduce((s, x) => s + x.w, 0);
 let rr = Math.random() * total, span = CJ_HIDE_SPANS[0];
 for (const s of CJ_HIDE_SPANS) { rr -= s.w; if (rr < 0) { span = s; break; } }
 const durMin = _cjRi(span.lo, span.hi);
-en.hideAt = now;
-en.hideUntil = now + durMin * 60000;
-en.hideWhy = span.k;
-en.hideTry = 0;
+en.hideAt = now; en.hideUntil = now + durMin * 60000; en.hideWhy = span.k;
+en.hideTry = 0; en.hideMiss = 0;
+if (scopeTime) {
+en.thideAt = now; en.thideUntil = now + durMin * 60000; en.thideWhy = span.k; en.thideMiss = 0;
+_cjHist(cid, { k: 'h', t: '全部暂隐 · ' + span.label + '（约 ' + durMin + ' 分钟）', ts: now });
+} else {
 _cjHist(cid, { k: 'h', t: '状态暂隐 · ' + span.label + '（约 ' + durMin + ' 分钟）', ts: now });
+}
 return true;
+}
+if (scopeTime) {
+const total = CJ_TIME_HIDE_SPANS.reduce((s, x) => s + x.w, 0);
+let rr = Math.random() * total, span = CJ_TIME_HIDE_SPANS[0];
+for (const s of CJ_TIME_HIDE_SPANS) { rr -= s.w; if (rr < 0) { span = s; break; } }
+const durMin = _cjRi(span.lo, span.hi);
+en.thideAt = now; en.thideUntil = now + durMin * 60000; en.thideWhy = span.k; en.thideMiss = 0;
+_cjHist(cid, { k: 'h', t: '时间暂隐 · ' + span.label + '（约 ' + durMin + ' 分钟）', ts: now });
+return true;
+}
+return false;
+}
+function _cjHideEnter(cid, en, now) {
+return _cjHideEnterScope(cid, en, now, true, false);
+}
+function _cjTimeHideEnter(cid, en, now) {
+return _cjHideEnterScope(cid, en, now, false, true);
 }
 function _cjHideEnd(cid, en, now, byUser) {
 if (!en.hideAt) return false;
@@ -1133,19 +1364,37 @@ return n >= 2 ? 100 : Math.min(100, base + n * 20);
 }
 function _cjHideTick(cid, en, now) {
 const r = _cjRoot();
+let changed = false;
+const masterOff = r.hideOn === false;
+const scState = _cjHideStateOnOf(r), scTime = _cjTimeHideOnOf(r);
 if (en.hideAt) {
-if (r.hideOn === false || now >= en.hideUntil) return _cjHideEnd(cid, en, now, false);
-return false;
+if (masterOff || !scState || now >= en.hideUntil) { if (_cjHideEnd(cid, en, now, false)) changed = true; }
 }
-if (r.hideOn === false) return false;
-if (en.hideEnd && now - en.hideEnd < CJ_HIDE_COOL_MIN * 60000) return false;
+if (en.thideAt) {
+if (masterOff || !scTime || now >= en.thideUntil) { if (_cjTimeHideEnd(cid, en, now)) changed = true; }
+}
+if (masterOff) return changed;
+if (!scState && !scTime) return changed;
+if (en.hideAt || en.thideAt) return changed;
+const lastEnd = Math.max(Number(en.hideEnd) || 0, Number(en.thideEnd) || 0);
+if (lastEnd && now - lastEnd < CJ_HIDE_COOL_MIN * 60000) return changed;
 const next = (typeof en.hideNext === 'number' && isFinite(en.hideNext)) ? en.hideNext : 0;
 if (!next) { en.hideNext = now + _cjRi(CJ_HIDE_FIRST_MIN, CJ_HIDE_FIRST_MAX) * 60000; return true; }
-if (now < next) return false;
-const chance = _cjHideChanceOf(cid, en);
-if (!(chance > 0)) return false;
+if (now < next) return changed;
+const overdue = now - next >= CJ_HIDE_STARVE_MS;
+let chance = _cjHideChanceOf(cid, en);
+if (!(chance > 0)) {
+if (!overdue) return changed;
+chance = _cjHideChanceNoLive(cid, en, now);
+if (!(chance > 0)) return changed;
+}
 en.hideNext = now + _cjRi(CJ_HIDE_GAP_MIN, CJ_HIDE_GAP_MAX) * 60000;
-if (Math.random() * 100 < chance) return _cjHideEnter(cid, en, now);
+const miss = (typeof en.hideMiss === 'number' && en.hideMiss > 0) ? Math.floor(en.hideMiss) : 0;
+if (miss >= CJ_HIDE_MISS_MAX || Math.random() * 100 < chance) {
+en.hideMiss = 0;
+return _cjHideEnterScope(cid, en, now, scState, scTime) || changed;
+}
+en.hideMiss = Math.min(CJ_HIDE_MISS_MAX, miss + 1);
 return true;
 }
 function cjianTick() {
@@ -1154,6 +1403,7 @@ const root = _cjRoot();
 const now = Date.now();
 const gapTicks = _cjWantGap(now);
 let dirty = false;
+let hideViewDirty = false, connViewDirty = false;
 for (const cid of Object.keys(root.by)) {
 if (!_cjContact(cid)) { delete root.by[cid]; dirty = true; continue; }
 const en = root.by[cid];
@@ -1164,7 +1414,18 @@ if (!en.world || typeof en.world.last !== 'number' || en.world.last > now || (no
 en.world = _cjRollWorld(en, now); dirty = true;
 }
 if (_cjBurstTick(en, now, root)) dirty = true;
+const wasHiding = _cjHiding(en), wasTHiding = _cjTimeHiding(en);
 if (_cjHideTick(cid, en, now)) dirty = true;
+if (_cjTimeHideTick(cid, en, now)) dirty = true;
+if (wasHiding !== _cjHiding(en) || wasTHiding !== _cjTimeHiding(en)) hideViewDirty = true;
+if (now - (typeof en.sinceConn === 'number' ? en.sinceConn : 0) >= (typeof en.cdConn === 'number' && en.cdConn > 0 ? en.cdConn : 0)) {
+const oldCL = en.connLv || '';
+en.connLv = _cjRollConnLevel(cid, en, now);
+en.sinceConn = now;
+en.cdConn = _cjRi(CJ_CONN_MIN_MIN, CJ_CONN_MAX_MIN) * 60000;
+if (en.connLv !== oldCL) connViewDirty = true;
+dirty = true;
+}
 const apprBase = 0.4 * Math.min(3, 1 + Math.max(0, now - en.sinceP - 120 * 60000) / (4 * 3600000));
 if (!_cjHiding(en) && root.enabled && now - en.sinceP >= 120 * 60000 && now - _cjLastApproach >= 20 * 60000
 && Math.random() * 100 < _cjChance(cid, en, '', apprBase, now, root)) {
@@ -1260,6 +1521,8 @@ if (dirty) save();
 cjMemoryTick();
 if (document.body.dataset.view === 'chat') updateCjChip();
 _cjNowPatch();
+if (hideViewDirty && document.body.dataset.view === 'cjian') _cjRenderBody();
+if (connViewDirty && document.body.dataset.view === 'cjian') _cjConnPatch();
 }
 function cjianPerceive(scope) {
 const mode = scope === 'dir' ? 'dir' : 'now';
@@ -1272,22 +1535,28 @@ const en = _cjEntry(cid);
 const now = Date.now();
 const lines = [];
 const wasHidden = _cjHiding(en);
-if (wasHidden) {
+const wasTimeHidden = _cjTimeHiding(en);
+const hidAny = wasHidden || wasTimeHidden;
+if (hidAny) {
 const p = cjHideWakeChanceOf(en);
 const woke = p >= 100 || Math.random() * 100 < p;
 if (!woke) {
 const n = (typeof en.hideTry === 'number' && isFinite(en.hideTry)) ? Math.max(0, Math.round(en.hideTry)) : 0;
 en.hideTry = Math.min(3, n + 1);
 save();
+const what = wasHidden && wasTimeHidden ? '状态和时间还收着' : (wasHidden ? '状态还收着' : '时间还收着');
 return ['你安静地感受了一下，TA 那边没有回应。',
-'状态还收着，大约 ' + _cjHideLeftText(en) + ' 后自己回来。' + (n + 1 < 3 ? '再试一次会更容易些。' : '')];
+what + '，大约 ' + _cjHideLeftAny(en) + ' 后自己回来。' + (n + 1 < 3 ? '再试一次会更容易些。' : '')];
 }
-_cjHideEnd(cid, en, now, true);
-lines.push('你叫了一声，「' + _cjName(cid) + '」好像重新愿意让你看见了。');
+if (wasHidden) _cjHideEnd(cid, en, now, true);
+if (wasTimeHidden) _cjTimeHideEnd(cid, en, now);
+lines.push(wasHidden && wasTimeHidden ? '你叫了一声，「' + _cjName(cid) + '」好像重新愿意让你看见、也让时间露出来了。'
+: (wasHidden ? '你叫了一声，「' + _cjName(cid) + '」好像重新愿意让你看见了。'
+: '你叫了一声，TA 那边的时间重新愿意让你看见了。'));
 }
 if (mode === 'dir') {
 const oldD = en.dir;
-if (!wasHidden && (_cjDirForce || now - en.sinceD > 15 * 60000)) {
+if (!hidAny && (_cjDirForce || now - en.sinceD > 15 * 60000)) {
 en.dir = _cjRollDir(CJ_PRESENCE[en.p] ? en.p : 'nearby');
 en.sinceD = now;
 if (en.dir !== 'none') {
@@ -1309,8 +1578,15 @@ lines.push('这一会儿读不到方向。', '离得远或感觉不到的时候�
 save();
 return lines;
 }
-if (wasHidden) {
+if (hidAny) {
+if (wasTimeHidden || (cjHideTimeOnOf() && wasHidden)) {
+_cjWorldHour(en);
+const ww = en.world || {};
+lines.push(wasHidden ? 'TA 现在是' + _cjActLabelOf(en) + ' · ' + CJ_PRESENCE[en.p].label + ' · TA 那边 ' + _cjPad(ww.hh || 0) + ':' + _cjPad(ww.mm || 0) + '。'
+: 'TA 那边现在是 ' + _cjPad(ww.hh || 0) + ':' + _cjPad(ww.mm || 0) + '。');
+} else {
 lines.push('TA 现在是' + _cjActLabelOf(en) + ' · ' + CJ_PRESENCE[en.p].label + '。');
+}
 save();
 return lines;
 }
@@ -1473,13 +1749,90 @@ if (level === 'normal') descAlt = '刚发出去，TA 还没到该回的时候';
 else level = (rounds >= 5 && taN * 5 >= meN * 3) ? 'hot' : 'smooth';
 const idx = CJ_CONN_LEVELS.findIndex(x => x.k === level);
 const def = CJ_CONN_LEVELS[idx];
-out.level = level; out.rank = idx + 1; out.label = def.label; out.desc = descAlt || def.desc;
+const dirNote = level === 'oneWay'
+? (meN === 0 && taN > 0 ? '这一阵只有 TA 在说' : (taN === 0 && meN > 0 ? '这一阵只有你在说' : '这一阵只有一边在说'))
+: '';
+out.dirNote = dirNote;
+out.level = level; out.rank = idx + 1; out.label = def.label; out.desc = descAlt || dirNote || def.desc;
 out.rows.push(['你连着发了几条，TA 都没回', pending + ' 句'], [name + ' 发来你没读', unreadTa + ' 句'],
 ['双向', `你 ${meN} 句 · ${name} ${taN} 句`]);
 out.note = (rounds ? '你发出去到 ' + name + ' 回话，中位 ' + _cjDur(medS) + '（' + rounds + ' 轮）' : '还没有一轮完整的来回')
 + ' · 这条线自己的节奏 ' + paceMin + '–' + paceMax + ' 秒'
 + (nrN ? ' · 已读不回 ' + nrN + ' 次' : '');
+out.stats = { meN: meN, taN: taN, pending: pending, rounds: rounds, nrN: nrN, waited: waited, waitedTa: waitedTa, paceMax: paceMax, unreadTa: unreadTa };
 return out;
+}
+function cjConnView(cid) {
+const out = cjConnOf(cid);
+if (!out || !out.level) return out;
+out.baseLevel = out.level; out.baseLabel = out.label; out.baseDesc = out.desc;
+out.baseDirNote = out.dirNote || '';
+const en = data.cjian && data.cjian.by && data.cjian.by[cid];
+const lv = en && en.connLv;
+let idx = CJ_CONN_LEVELS.findIndex(x => x.k === lv);
+if (idx < 0) { out.random = false; return out; }
+const bIdx = Math.max(0, CJ_CONN_LEVELS.findIndex(x => x.k === out.baseLevel));
+if (idx > bIdx + 1) idx = bIdx + 1;
+if (idx < bIdx - 1) idx = bIdx - 1;
+const def = CJ_CONN_LEVELS[idx];
+out.level = def.k; out.label = def.label;
+out.desc = def.k === 'oneWay' && out.dirNote ? out.dirNote : def.desc;
+out.rank = idx + 1; out.random = true;
+out.realDiff = def.k !== out.baseLevel;
+return out;
+}
+function _cjRollConnLevel(cid, en, now) {
+const base = cjConnOf(cid);
+if (!base || !base.level) return '';
+const bIdx = Math.max(0, CJ_CONN_LEVELS.findIndex(x => x.k === base.level));
+const st = base.stats || {};
+const busy = (st.meN || 0) + (st.taN || 0) >= 6;
+const pend = (st.pending || 0) > 0;
+const manyRounds = (st.rounds || 0) >= 5;
+const nr = (st.nrN || 0) > 0;
+const weakK = (pend ? 1 : 0) + (nr ? 1 : 0);
+const strongK = (busy ? 1 : 0) + (manyRounds && !pend ? 1 : 0);
+const w = {};
+CJ_CONN_LEVELS.forEach((lv, i) => {
+const d = i - bIdx;
+let v = 0;
+if (d === 0) v = 64;
+else if (Math.abs(d) === 1) {
+v = 15;
+const bias = d > 0 ? (strongK - weakK) : (weakK - strongK);
+v *= Math.max(0.5, Math.min(1.5, 1 + bias * 0.18));
+} else if (Math.abs(d) === 2) v = 2.5;
+w[lv.k] = Math.max(0, v);
+});
+return _cjPickWeighted(w) || '';
+}
+function _cjConnInnerHTML(cid) {
+const conn = cjConnView(cid);
+const en = _cjEntry(cid);
+let body;
+if (conn.level) {
+const idx = Math.max(0, CJ_CONN_LEVELS.findIndex(x => x.k === conn.level));
+const pills = CJ_CONN_LEVELS.map((x, i) => `<span class="cj-conn-pill${i === idx ? ' on' : ''}"${i === idx ? ' aria-current="true"' : ''}>${_cjEsc(x.label)}</span>`).join('');
+const realTxt = '真实通信：' + (conn.baseLabel || conn.label)
++ (conn.baseLevel === 'oneWay' && conn.baseDirNote ? ' · ' + conn.baseDirNote : '')
++ ' · 随机只做 ±1 漂移';
+body = `<div class="cj-conn-rail" role="img" aria-label="连接感知五档（左弱右强）：${_cjEsc(conn.label)}">${pills}</div>
+      <div class="cj-conn-desc">${_cjEsc(conn.desc)}</div>
+      <div class="cj-conn-hint">${_cjEsc(realTxt)}</div>`;
+} else {
+body = `<div class="cj-conn-none">${_cjEsc(conn.reason)}</div>`;
+}
+return `<div class="cj-card-title">连接感知 <span class="cj-card-tag">${_cjEsc(conn.tag)}</span></div>
+    ${body}
+    <div class="cj-facts">${conn.rows.map(r => `<span>${_cjEsc(r[0])}</span><b>${_cjEsc(r[1])}</b>`).join('')}</div>
+    ${conn.note ? `<div class="cj-note">${_cjEsc(conn.note)}</div>` : ''}
+    ${_cjNgLine(en)}`;
+}
+function _cjConnPatch() {
+if (!document.body || document.body.dataset.view !== 'cjian') return;
+if (!_cjSel || _cjIsGroup(_cjSel) || !_cjContact(_cjSel)) return;
+const card = document.querySelector('#cjBody [data-cj-card="conn"]');
+if (card) card.innerHTML = _cjConnInnerHTML(_cjSel);
 }
 function _cjNgLine(en) {
 if (_cjRoot().ngOn === false) return '';
@@ -1513,16 +1866,17 @@ const mood = _cjRoot().moodOn === false ? '' : _cjMoodPairLabel(en.mo, '');
 const famOn = en.a === 'busy' || en.a === 'rushed';
 const actLbl = famOn ? _cjActLabelOf(en) : CJ_ACTIVITY[en.a].label;
 let conn = null;
-if (typeof cjConnOf === 'function') { const _c = cjConnOf(cid); if (_c.level === 'oneWay' || _c.level === 'slow') conn = _c; }
+if (typeof cjConnView === 'function') { const _c = cjConnView(cid); if (_c.level === 'oneWay' || _c.level === 'slow') conn = _c; }
 if (conn) b.dataset.conn = conn.level; else b.removeAttribute('data-conn');
 const connTag = conn ? (conn.level === 'oneWay' ? '单向' : '慢半拍') : '';
 const timeOn = cjTimeOnOf(cid);
-const timeHide = cjHideTimeOnOf() && _cjHiding(en);
+const timeHidden = _cjTimeHiddenOf(en);
+const timeSeg = !timeOn ? '' : (timeHidden ? ' · 时间暂隐' : ' · TA那边 ' + _cjPad(en.world.hh) + ':' + _cjPad(en.world.mm));
 if (_cjHiding(en)) {
 b.removeAttribute('data-conn');
-_cjChipTake(b, false, '暂隐' + (timeOn && !timeHide ? ' · TA那边 ' + _cjPad(en.world.hh) + ':' + _cjPad(en.world.mm) : ''));
+_cjChipTake(b, false, '暂隐' + (timeOn && !timeHidden ? ' · TA那边 ' + _cjPad(en.world.hh) + ':' + _cjPad(en.world.mm) : ''));
 } else {
-_cjChipTake(b, false, actLbl + (mood && !conn && !famOn ? ' · ' + mood : '') + (connTag ? ' · ' + connTag : '') + (timeOn ? ' · TA那边 ' + _cjPad(en.world.hh) + ':' + _cjPad(en.world.mm) : ''));
+_cjChipTake(b, false, actLbl + (mood && !conn && !famOn ? ' · ' + mood : '') + (connTag ? ' · ' + connTag : '') + timeSeg);
 }
 if (_cjPopCid === cid) _cjPopPaint(cid);
 }
@@ -1713,14 +2067,33 @@ if ((r.hideOn !== false) === next) return next;
 r.hideOn = next;
 if (!next) {
 const now = Date.now();
-for (const cid of Object.keys(r.by)) {
+for (const cid of Object.keys(r.by || {})) {
+const en = r.by[cid];
+if (en && _cjHiding(en)) _cjHideEnd(cid, en, now, false);
+if (en && _cjTimeHiding(en)) _cjTimeHideEnd(cid, en, now);
+}
+}
+save();
+if (typeof updateCjChip === 'function') { try { updateCjChip(); } catch (e) {} }
+_cjNowPatch();
+if (document.body && document.body.dataset.view === 'cjian') _cjRenderBody();
+return next;
+}
+function cjSetHideStateOn(on) {
+const r = _cjRoot();
+const next = !!on;
+if ((r.hideStateOn !== false) === next) return next;
+r.hideStateOn = next;
+if (!next) {
+const now = Date.now();
+for (const cid of Object.keys(r.by || {})) {
 const en = r.by[cid];
 if (en && _cjHiding(en)) _cjHideEnd(cid, en, now, false);
 }
 }
 save();
 if (typeof updateCjChip === 'function') { try { updateCjChip(); } catch (e) {} }
-_cjNowPatch();
+if (_cjPopCid) _cjPopPaint(_cjPopCid);
 if (document.body && document.body.dataset.view === 'cjian') _cjRenderBody();
 return next;
 }
@@ -1739,6 +2112,33 @@ const n = Math.round(Number(v));
 const p = (typeof n === 'number' && isFinite(n)) ? Math.max(0, Math.min(100, n)) : CJ_HIDE_WAKE_DEF;
 if (Number(r.hideWake) === p) return p;
 r.hideWake = p;
+save();
+return p;
+}
+function cjSetTimeHideOn(on) {
+const r = _cjRoot();
+const next = !!on;
+if ((r.timeHideOn !== false) === next) return next;
+r.timeHideOn = next;
+if (!next) {
+const now = Date.now();
+for (const cid of Object.keys(r.by || {})) {
+const en = r.by[cid];
+if (en && _cjTimeHiding(en)) _cjTimeHideEnd(cid, en, now);
+}
+}
+save();
+if (typeof updateCjChip === 'function') { try { updateCjChip(); } catch (e) {} }
+if (_cjPopCid) _cjPopPaint(_cjPopCid);
+if (document.body && document.body.dataset.view === 'cjian') _cjRenderBody();
+return next;
+}
+function cjSetTimeHideProb(v) {
+const r = _cjRoot();
+const n = Math.round(Number(v));
+const p = (typeof n === 'number' && isFinite(n)) ? Math.max(0, Math.min(100, n)) : CJ_HIDE_PROB_DEF;
+if (Number(r.hideProb) === p) return p;
+r.hideProb = p;
 save();
 return p;
 }
@@ -1801,6 +2201,7 @@ const timeSec = `
       </div>
       <p class="sx-rng">关掉＝这一位的世界感知时间卡只留一张「已关闭」说明，聊天顶栏那段时间、速览小框里的时间与时辰、TA 按时辰说出的那句话一起停；天气和其余读数照旧。按联系人各记各的——换一位不受影响。</p>
     </div>`;
+const scopeState = r.hideStateOn !== false, scopeTime = r.timeHideOn !== false;
 const hideTime = cjHideTimeOnOf();
 const talkOn = r.talkBlinkOn !== false, talkProb = _cjTalkBlinkProbOf(r);
 const talkProbRow = talkOn ? `
@@ -1817,38 +2218,55 @@ const talkSec = `
       </div>
       ${talkOn ? '' : '<p class="sx-rng">现在关着：TA 主动发消息或回复你时，不会顺手换「此刻在做」那一档。</p>'}
     </div>${talkProbRow}`;
+const moodAskOn = r.moodAskOn !== false, moodAskProb = _cjMoodAskProbOf(r);
+const moodAskProbRow = moodAskOn ? `
+      <div class="sx-sec">
+        <div class="sx-lb"><span>TA 请你换心情的概率</span><i>${moodAskProb}%</i></div>
+        <div class="cj-set-prob"><input type="number" id="cjMoodAskProb" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${moodAskProb}"><span class="cj-tb-u">%</span></div>
+        <p class="sx-rng">0 ~ 100，出厂 25%。TA 每次开口（主动发消息或回复你）时，若你正停在这一会话，按这个概率请你重新说说「你」现在的心情；问过一次后 30 分钟内不会再问。你选好之后，TA 读到的你（情绪感知卡里「你」那一行）就换成你选的，那条自动读你的钟也会重新计时。</p>
+      </div>` : '';
+const moodAskSec = `
+    <div class="sx-sec">
+      <div class="cj-set-row">
+        <span class="cj-set-k"><b>TA 会让你换自己的心情</b><i>出厂开启</i></span>
+        <button type="button" class="cj-tg hub-tg${moodAskOn ? '' : ' off'}" data-cj-moodask="1" aria-pressed="${moodAskOn ? 'true' : 'false'}" aria-label="${moodAskOn ? '关闭 TA 让我换心情' : '打开 TA 让我换心情'}"></button>
+      </div>
+      <p class="sx-rng">开着：TA 开口时有概率请你改「你」现在的心情（情绪感知卡下半组）。关着：TA 不会再问，但世界感知页和聊天速览小框里的「改一改」仍可以自己改。</p>
+    </div>${moodAskProbRow}`;
 const hideRows = on ? `
+    <div class="sx-sec">
+      <div class="sx-lb"><span>收起范围（可多选）</span><i>${scopeState && scopeTime ? '状态 + 时间' : (scopeState ? '只收状态' : (scopeTime ? '只收时间' : '都没选＝不收起'))}</i></div>
+      <div class="cj-chips cj-card-prob">
+        <button type="button" class="cj-chip-set${scopeState ? ' on' : ''}" data-cj-hidescope="state" aria-pressed="${scopeState ? 'true' : 'false'}">状态</button>
+        <button type="button" class="cj-chip-set${scopeTime ? ' on' : ''}" data-cj-hidescope="time" aria-pressed="${scopeTime ? 'true' : 'false'}">时间</button>
+      </div>
+      <p class="sx-rng">状态＝此刻／方位／情绪等 TA 自己那一侧收起；时间＝TA 那边的时刻、时辰、日期暂时写「暂隐」（天气照旧）；两者都选＝一起收起、一起恢复。不管怎么选都共用同一条机会钟与一个触发概率，连空三格下一格必收起；暂停中点「感知此刻／感知方位」可掷唤醒，状态和时间一起叫回来。</p>
+    </div>
     <div class="sx-sec">
       <div class="sx-lb"><span>每次机会触发概率</span><i>${prob}%</i></div>
       <div class="cj-set-prob"><input type="number" id="cjHideProb" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${prob}"><span class="cj-tb-u">%</span></div>
-      <p class="sx-rng">0 ~ 100。0＝TA 不再主动收起状态；出厂 10%。每位联系人各自一条机会钟，大约每 2–6 小时看一次；夜里更容易收起，白天更容易露出来，正聊着不会突然消失。收起后 15 分钟到 6 小时不等，到点自己回来。</p>
+      <p class="sx-rng">0 ~ 100。0＝TA 不再主动收起；出厂 10%。每位联系人各自一条机会钟，大约每 2–6 小时看一次；夜里更容易收起，白天更容易露出来，正聊着不会突然消失（被拦超过 6 小时会改低倍率兜底）。收起后 15 分钟到 6 小时不等，到点自己回来。</p>
     </div>
     <div class="sx-sec">
       <div class="sx-lb"><span>暂停中点感知的唤醒概率</span><i>${wake}%</i></div>
       <div class="cj-set-prob"><input type="number" id="cjHideWake" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${wake}"><span class="cj-tb-u">%</span></div>
-      <p class="sx-rng">0 ~ 100。0＝只能等 TA 自己回来；出厂 55%。第一次没叫应，第二次会更容易些，第三次一定回来。感知方位也算主动叫他。</p>
+      <p class="sx-rng">0 ~ 100。0＝只能等 TA 自己回来；出厂 55%。第一次没叫应，第二次会更容易些，第三次一定回来。感知方位也算主动叫他；时间暂隐同样可以用感知叫回来。</p>
     </div>
     <div class="sx-sec">
       <div class="sx-lb"><span>感知一下也会顺手刷新状态</span><i>名义手感</i></div>
-      <p class="sx-rng">点「感知此刻」时：距离超过 15 分钟有 70% 的机会重掷；「在做」有 35% 的机会换档；签名有 45% 的机会换一句。三轴各自掷，没中就说没读出变化。暂停期间这一发要先唤醒，叫应之后只报当下的状态。这三个数与命中率、触碰那一发都是名义值，实际掷的那一发跟着下面「概率的活法」浮动。</p>
-    </div>
-    <div class="sx-sec">
-      <div class="cj-set-row">
-        <span class="cj-set-k"><b>暂隐时一并收起点时刻</b><i>出厂关闭</i></span>
-        <button type="button" class="cj-tg hub-tg${hideTime ? '' : ' off'}" data-cj-hidetime="1" aria-pressed="${hideTime ? 'true' : 'false'}" aria-label="${hideTime ? '暂隐时不收起时刻' : '暂隐时一并收起点时刻'}"></button>
-      </div>
-      <p class="sx-rng">关着＝TA 收起状态那阵，「TA 那边几点」照旧显示（时刻是客观读数，不属于 TA 愿不愿意露的那一侧）；开着＝暂停期间时刻、时辰、日期一并写「暂隐」，天气照旧。只管显示，不影响暂停本身。</p>
+      <p class="sx-rng">点「感知此刻」时：距离超过 15 分钟有 70% 的机会重掷；「在做」有 35% 的机会换档；签名有 45% 的机会换一句。三轴各自掷，没中就说没读出变化。暂停期间这一发要先唤醒，叫应之后只报当下的状态与时间。这三个数与命中率、触碰那一发都是名义值，实际掷的那一发跟着下面「概率的活法」浮动。</p>
     </div>` : `
     <div class="sx-sec">
-      <p class="sx-rng">现在已经关掉：TA 不会再主动收起状态，当前若有暂停也已经结束。重新打开就照出厂节奏继续。</p>
+      <p class="sx-rng">现在已经关掉：TA 不会再主动收起状态或时间，当前若有暂停也已经结束。重新打开就照出厂节奏继续。</p>
     </div>`;
-return `<p class="sx-pane-lead">这一页管五件事：<b>这一位 TA 那边的时间要不要显示</b>、<b>TA 开口时会不会顺手换一档状态</b>、<b>TA 会不会主动把状态收起来</b>（以及收起时要不要连时刻一起藏）、<b>感知卡发不发、多勤地发</b>（档位按人各记各的），还有<b>各处概率是钉死的还是会活起来</b>。都只改「怎么读／怎么显示」，不新增功能入口；关掉就回到最安静的样子。</p>
+return `<p class="sx-pane-lead">这一页管六件事：<b>这一位 TA 那边的时间要不要显示</b>、<b>TA 开口时会不会顺手换一档状态</b>、<b>TA 会不会请你改自己的心情</b>、<b>TA 会不会偶尔收起状态／时间</b>（收起范围可多选）、<b>感知卡发不发、多勤地发</b>（档位按人各记各的），还有<b>各处概率是钉死的还是会活起来</b>。都只改「怎么读／怎么显示」，不新增功能入口；关掉就回到最安静的样子。</p>
     ${timeSec}
     ${talkSec}
+    ${moodAskSec}
     <div class="sx-sec">
       <div class="cj-set-row">
-        <span class="cj-set-k"><b>TA 可以主动收起状态</b><i>出厂开启</i></span>
-        <button type="button" class="cj-tg hub-tg${on ? '' : ' off'}" data-cj-hideon="1" aria-pressed="${on ? 'true' : 'false'}" aria-label="${on ? '关闭状态暂隐' : '打开状态暂隐'}"></button>
+        <span class="cj-set-k"><b>TA 会偶尔收起</b><i>出厂开启 · 状态与时间共用一条机会钟</i></span>
+        <button type="button" class="cj-tg hub-tg${on ? '' : ' off'}" data-cj-hideon="1" aria-pressed="${on ? 'true' : 'false'}" aria-label="${on ? '关闭主动暂隐' : '打开主动暂隐'}"></button>
       </div>
       <p class="sx-rng">收起后屏上不显示假读数、也不留暂停前的旧读数；TA 的作息与「已读不回／多久来找你」的概率照旧，只是不给你看。</p>
     </div>
@@ -1888,7 +2306,9 @@ function _cjCloseSet() { const m = $('#cjSetMask'); if (m) m.hidden = true; }
 function _cjResetSet() {
 const r = _cjRoot();
 r.talkBlinkOn = true; r.talkBlinkProb = 5;
+r.moodAskOn = true; r.moodAskProb = CJ_MOOD_ASK_PROB_DEF;
 r.hideOn = true; r.hideProb = CJ_HIDE_PROB_DEF; r.hideWake = CJ_HIDE_WAKE_DEF;
+r.timeHideOn = true; r.hideStateOn = true;
 r.timeOn = true; r.hideTimeOn = false; r.luck = CJ_LUCK_DEF;
 for (const k of Object.keys(r.by || {})) {
 const e2 = r.by[k];
@@ -1901,7 +2321,7 @@ _cjPaintSet();
 if (typeof updateCjChip === 'function') { try { updateCjChip(); } catch (e) {} }
 _cjNowPatch();
 if (document.body && document.body.dataset.view === 'cjian') _cjRenderBody();
-showToast('已恢复出厂：TA 那边的时间全开 ∶ 开口换状态开启 · 5% ∶ 状态暂隐开启 · 10% · 唤醒 55% · 不藏时刻 ∶ 感知卡回出厂档 ∶ 概率「自然」');
+showToast('已恢复出厂：TA 那边的时间全开 ∶ 主动收起开启 · 状态＋时间 · 10% · 唤醒 55% ∶ 开口换状态开启 · 5% ∶ TA 让你换心情开启 · 25% ∶ 感知卡回出厂档 ∶ 概率「自然」');
 }
 function _cjRenderBody() {
 const root = $('#cjBody');
@@ -1912,7 +2332,7 @@ if (!c) { root.innerHTML = '<div class="cj-empty">还没有联系人</div>'; ret
 const en = _cjEntry(cid);
 const r = _cjRoot();
 const timeOn = cjTimeOnOf(cid);
-const timeHide = cjHideTimeOnOf() && _cjHiding(en);
+const timeHide = _cjTimeHiddenOf(en);
 _cjWorldHour(en);
 const w = en.world || {};
 const histTotal = (en.hist || []).length;
@@ -1930,7 +2350,6 @@ out += `<div class="cj-today-row"><span class="cj-today-sh">${CJ_SHICHEN[idx]}�
 }
 return out;
 })();
-const conn = cjConnOf(cid);
 const cjE = cjEnergyOf(cid);
 const moodDesc = (CJ_MOODS[en.mo] || CJ_MOODS.calm).desc;
 const moodTag = _cjHiding(en) ? '状态暂隐' : moodDesc;
@@ -1950,8 +2369,8 @@ root.innerHTML = `<div class="cj-tabs" id="cjTabs">${CJ_TABS.map(t => `<button t
       <div class="cj-card-title">TA那边的时间 <span class="cj-card-tag">${timeHide ? '暂隐' : _cjEsc(_cjOffsetLabel(en))}</span></div>
       ${skyBand}
       ${timeHide ? `<div class="cj-time-row"><span class="cj-time-hhmm cj-time-ghost">暂隐</span></div>
-      <div class="cj-time-date">TA 把自己那边收起来了 · 天气照旧</div>
-      <div class="cj-time-note">收起期间不显示时刻、时辰与日期，到点自己回来。这段暂停本身不跟着关。</div>`
+      <div class="cj-time-date">${_cjTimeHiding(en) && !_cjHiding(en) ? 'TA 那边的时间暂时收起来了 · 天气照旧' : 'TA 把自己那边收起来了 · 天气照旧'}</div>
+      <div class="cj-time-note">${_cjHideLeftAny(en) ? '大约 ' + _cjEsc(_cjHideLeftAny(en)) + ' 后重新显示 · ' : ''}收起期间不显示时刻、时辰与日期，也可以点「感知此刻」试着叫回来。</div>`
       : `<div class="cj-time-row"><span class="cj-time-hhmm">${_cjPad(w.hh || 0)}:${_cjPad(w.mm || 0)}</span><span class="cj-time-half">${_cjEsc(w.half || '')}</span><span class="cj-time-part">${_cjEsc(CJ_TIMEPART[_cjTimePartOf(en)].label)}</span></div>
       <div class="cj-time-date">${_cjEsc(_cjWorldDateLabel(en))}</div>
       <div class="cj-time-note">${_cjEsc(_cjTimeNote(en))}</div>`}
@@ -1985,18 +2404,8 @@ root.innerHTML = `<div class="cj-tabs" id="cjTabs">${CJ_TABS.map(t => `<button t
       <div class="cj-dir-act"><button type="button" class="cj-btn" id="cjDirSenseBtn">感知方位</button></div>
       <div class="cj-perceive-result cj-dir-res" id="cjDirSenseResult" hidden></div>
     </div>
-    <div class="cj-card" data-cj-card="conn">
-      <div class="cj-card-title">连接感知 <span class="cj-card-tag">${_cjEsc(conn.tag)}</span></div>
-      ${conn.level ? `
-        <div class="cj-conn-top"><span class="cj-conn-level">${_cjEsc(conn.label)}</span><span class="cj-conn-desc">${_cjEsc(conn.desc)}</span></div>
-        <div class="cj-conn-scale">${CJ_CONN_LEVELS.map((x, i) => `<i${i < conn.rank ? ' class="on"' : ''}></i>`).join('')}</div>
-        <div class="cj-conn-lab">${CJ_CONN_LEVELS.map(x => `<span>${x.label}</span>`).join('')}</div>`
-        : `<div class="cj-conn-none">${_cjEsc(conn.reason)}</div>`}
-      <div class="cj-facts">${conn.rows.map(r => `<span>${_cjEsc(r[0])}</span><b>${_cjEsc(r[1])}</b>`).join('')}</div>
-      ${conn.note ? `<div class="cj-note">${_cjEsc(conn.note)}</div>` : ''}
-      ${_cjNgLine(en)}
-    </div>
-    ${r.moodOn === false ? '' : `
+    <div class="cj-card" data-cj-card="conn">${_cjConnInnerHTML(cid)}</div>
+      ${r.moodOn === false ? '' : `
     <div class="cj-card" data-cj-card="mood">
       <div class="cj-card-title">情绪感知 <span class="cj-card-tag">${_cjEsc(moodTag)}</span></div>
       ${_cjMoodPair(en)}
@@ -2131,6 +2540,22 @@ if (ev && cap) cap.textContent = ev.t + ' · ' + _cjClock(ev.ts);
 return;
 }
 });
+const moodMask = $('#cjMoodMask');
+if (moodMask) {
+moodMask.addEventListener('click', e => {
+if (e.target === moodMask || e.target.closest('#cjMoodSheetClose, [data-cj-mood-no], [data-cj-mood-cancel]')) { _cjMoodSheetClose(); return; }
+if (e.target.closest('[data-cj-mood-yes]')) { if (_cjMoodEditCid) _cjMoodSheetOpen('pick', _cjMoodEditCid); return; }
+const opt = e.target.closest('[data-cj-mood-k]');
+if (opt) { _cjMoodPickToggle(opt.dataset.cjMoodK, opt.dataset.cjMoodRole); _cjMoodSheetPaint(); return; }
+if (e.target.closest('#cjMoodSave')) { _cjMoodSave(); return; }
+});
+document.addEventListener('keydown', e => {
+if (e.key !== 'Escape') return;
+if (moodMask.hidden) return;
+e.stopPropagation();
+_cjMoodSheetClose();
+}, true);
+}
 const setClose = $('#cjSetClose');
 if (setClose) setClose.addEventListener('click', _cjCloseSet);
 const setMask = $('#cjSetMask');
@@ -2166,7 +2591,16 @@ _cjPaintSet();
 showToast(v ? '暂隐期间也会把时刻收起来（天气照旧）' : '暂隐期间照旧显示 TA 那边几点');
 return;
 }
+const scBtn = e.target.closest('[data-cj-hidescope]');
+if (scBtn) {
+const sc = scBtn.dataset.cjHidescope;
+if (sc === 'state') cjSetHideStateOn(_cjRoot().hideStateOn === false);
+else if (sc === 'time') cjSetTimeHideOn(_cjRoot().timeHideOn === false);
+_cjPaintSet();
+return;
+}
 if (e.target.closest('[data-cj-talkblink]')) { cjSetTalkBlink(_cjRoot().talkBlinkOn === false); _cjPaintSet(); return; }
+if (e.target.closest('[data-cj-moodask]')) { cjSetMoodAsk(_cjRoot().moodAskOn === false); _cjPaintSet(); return; }
 if (e.target.closest('[data-cj-hideon]')) { cjSetHideOn(_cjRoot().hideOn === false); _cjPaintSet(); return; }
 if (e.target.closest('[data-cj-open-own]')) {
 _cjCloseSet();
@@ -2182,6 +2616,11 @@ const p = cjSetTalkBlinkProb(e.target.value);
 e.target.value = p;
 _cjPaintSet();
 showToast(p ? 'TA 每次开口有 ' + p + '% 的机会顺手换一档状态' : '填 0 ＝这一掷关掉（开关也关着时同样不掷）');
+} else if (e.target.id === 'cjMoodAskProb') {
+const p = cjSetMoodAskProb(e.target.value);
+e.target.value = p;
+_cjPaintSet();
+showToast(p ? 'TA 每次开口有 ' + p + '% 的机会请你换心情（30 分钟内最多问一次）' : '填 0 ＝TA 不会再主动问');
 } else if (e.target.id === 'cjHideProb') {
 const p = cjSetHideProb(e.target.value);
 e.target.value = p;
@@ -2208,13 +2647,16 @@ return '<div class="cj-pop-row' + (cls ? ' ' + cls : '') + '"><span class="cj-po
 function _cjSnapshot(cid) {
 const en = _cjEntry(cid);
 _cjWorldHour(en);
-const conn = typeof cjConnOf === 'function' ? cjConnOf(cid) : null;
+const conn = typeof cjConnView === 'function' ? cjConnView(cid) : null;
 const connTxt = conn && conn.level ? conn.label + ' · ' + conn.desc : (conn ? conn.reason : '');
 const w = en.world || {};
 const root = _cjRoot();
-const timeShut = !cjTimeOnOf(cid) || (cjHideTimeOnOf() && _cjHiding(en));
-const taTimeRow = { k: 'TA 那边', v: timeShut ? CJ_WEATHER[_cjEnsureWeather(en)]
-: _cjPad(w.hh || 0) + ':' + _cjPad(w.mm || 0) + ' · ' + CJ_TIMEPART[_cjTimePartOf(en)].label + ' · ' + CJ_WEATHER[_cjEnsureWeather(en)] + ' · ' + _cjOffsetLabel(en) };
+const timeShut = !cjTimeOnOf(cid) || _cjTimeHiddenOf(en);
+const wxName = CJ_WEATHER[_cjEnsureWeather(en)];
+const timeLeft = _cjHideLeftAny(en);
+const taTimeRow = { k: 'TA 那边', v: timeShut
+? (cjTimeOnOf(cid) && _cjTimeHiddenOf(en) ? '时间暂隐' + (timeLeft ? ' · 约 ' + timeLeft + ' 后回来' : '') + ' · ' + wxName : wxName)
+: _cjPad(w.hh || 0) + ':' + _cjPad(w.mm || 0) + ' · ' + CJ_TIMEPART[_cjTimePartOf(en)].label + ' · ' + wxName + ' · ' + _cjOffsetLabel(en) };
 let ta;
 if (_cjHiding(en)) {
 const sp = _cjHideSpanOf(en);
@@ -2245,6 +2687,7 @@ return { at: Date.now(), who: _cjName(cid), ta: ta, you: you, say: say, sayAt: s
 }
 function _cjPopRows(cid) {
 const s = _cjSnapshot(cid);
+const canEdit = _cjRoot().moodOn !== false && s.you.length;
 let html = s.ta.map((r, i) => _cjPopRow(r.k, r.v, i === 0 ? 'lead' : '')).join('');
 if (s.you.length || s.say) {
 let you = s.you.map(r => _cjPopRow(r.k, r.v)).join('');
@@ -2252,8 +2695,9 @@ if (s.say) {
 you += '<div class="cj-pop-say"><div class="cj-pop-say-t">' + _cjEsc(s.say) + '</div>'
 + '<div class="cj-pop-say-at">TA 读你时说的 · ' + _cjEsc(_cjClock(s.sayAt)) + '</div></div>';
 }
-html += '<div class="cj-pop-sep"></div><div class="cj-pop-hd">你<span class="cj-pop-hd-n">TA 读到的你</span></div>'
-+ '<div class="cj-pop-you">' + you + '</div>';
+html += '<div class="cj-pop-sep"></div><div class="cj-pop-hd">你<span class="cj-pop-hd-n">TA 读到的你</span>'
++ (canEdit ? '<button type="button" class="cj-pop-edit" data-cj-mood-edit="' + _cjEsc(cid) + '">改我的心情</button>' : '')
++ '</div><div class="cj-pop-you">' + you + '</div>';
 }
 return html;
 }
@@ -2377,6 +2821,13 @@ const more = $('#cjPopMore');
 if (more) more.addEventListener('click', () => { const cid = _cjPopCid; cjPopClose(); if (cid) openCjian(cid); });
 const pb = $('#cjPopBody');
 if (pb) pb.addEventListener('scroll', () => _cjPopHint(), { passive: true });
+if (pb) pb.addEventListener('click', e => {
+const b = e.target.closest('[data-cj-mood-edit]');
+if (!b) return;
+const cid = b.dataset.cjMoodEdit || _cjPopCid;
+cjPopClose();
+if (cid) _cjMoodSheetOpen('pick', cid);
+});
 window.addEventListener('resize', () => { if (!pop.hidden) _cjPopHint(); }, { passive: true });
 })();
 bindCjianView();

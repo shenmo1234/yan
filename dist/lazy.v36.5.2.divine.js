@@ -330,6 +330,7 @@ var DIVINE_DECKS = [
 { id: 'lenormand', name: '雷诺曼', sub: '四十张 · 不分正逆' },
 { id: 'tarot', name: '塔罗', sub: '七十八张 · 分正逆' },
 ];
+var DIVINE_DRAW_DECKS = DIVINE_DECKS.concat([{ id: 'both', name: '两副都有', sub: '雷诺曼＋塔罗' }]);
 var DIVINE_MIXED_DECK = { id: 'mixed', name: '混合', sub: '雷诺曼＋塔罗 · 一手两副' };
 var DIVINE_SPREADS = [
 { id: 'one', name: '一张', n: 1, use: '就这一张说的' },
@@ -436,6 +437,8 @@ var _dvTaken = new Set();
 var _dvPicked = [];
 var _dvRounds = [];
 var _dvRoundInfo = '';
+var _dvPlan = [''];
+var _dvPlanIdx = 0;
 var _dvAsk = '';
 var _dvRiffleTimers = [];
 var _dvRiffleToken = 0;
@@ -657,6 +660,20 @@ return out;
 function _dvFreeOn() {
 return !_dvByTa && !divineSpread(_dvSpread).n;
 }
+function _dvRenderSupp() {
+const list = document.getElementById('dvSuppList');
+if (!list) return;
+if (!Array.isArray(_dvPlan) || !_dvPlan.length) _dvPlan = [''];
+list.innerHTML = _dvPlan.map((v, i) => {
+const ph = i === 0 ? '例如：回复 / 心情 / 秘密' : '第 ' + (i + 1) + ' 轮：这一轮占卜什么（可选）';
+return `<div class="dv-supp-row">` +
+`<input type="text" class="dv-supp"${i === 0 ? ' id="dvSupp"' : ''} data-dv-supp-row="${i}" maxlength="60" value="${escapeHTML(v)}" placeholder="${escapeHTML(ph)}" autocomplete="off">` +
+`<button type="button" class="dv-supp-x" data-dv-supp-del="${i}" aria-label="删掉第 ${i + 1} 轮"${_dvPlan.length <= 1 ? ' disabled' : ''}>×</button>` +
+`</div>`;
+}).join('');
+const add = document.getElementById('dvAddRound');
+if (add) add.disabled = _dvPlan.length >= 20;
+}
 function dvStart() {
 const inp = document.getElementById('dvQ');
 const sp = divineSpread(_dvSpread);
@@ -664,13 +681,17 @@ _dvAsk = (inp ? String(inp.value || '') : '').trim().slice(0, 120);
 if (inp) inp.value = '';
 _dvRounds = [];
 _dvRoundInfo = '';
+_dvPlanIdx = 0;
 if (_dvDrawer !== 'ta' && !sp.n) {
-const sup = document.getElementById('dvSupp');
-if (sup) { _dvRoundInfo = String(sup.value || '').trim().slice(0, 60); sup.value = ''; }
+const rows = document.querySelectorAll('#dvSuppList [data-dv-supp-row]');
+if (rows.length) _dvPlan = Array.prototype.map.call(rows, el => String(el.value || ''));
+if (!Array.isArray(_dvPlan) || !_dvPlan.length) _dvPlan = [''];
+_dvPlan = _dvPlan.map(s => String(s == null ? '' : s).trim().slice(0, 60));
+_dvRoundInfo = _dvPlan[0] || '';
 }
 if (_dvDrawer === 'ta') { dvTaStart(); return; }
 _dvByTa = false; _dvSpId = '';
-_dvPile = _dvShuffle(DIVINE_PILES[_dvDeck === 'tarot' ? 'tarot' : 'lenormand']).map(divineKeyOf);
+_dvPile = _dvPileKeys(_dvDeck);
 _dvTaken = new Set();
 _dvPicked = [];
 _dvPileIn = false;
@@ -1064,15 +1085,22 @@ const used = new Set(_dvPicked.map(p => p.k));
 _dvPile = _dvPile.filter(k => !used.has(k));
 _dvTaken = new Set();
 _dvPicked = [];
-_dvRoundInfo = '';
+if (!Array.isArray(_dvPlan) || !_dvPlan.length) _dvPlan = [''];
+_dvPlanIdx = Math.max(0, _dvPlanIdx) + 1;
+if (_dvPlanIdx >= _dvPlan.length) _dvPlan.push('');
+_dvRoundInfo = String(_dvPlan[_dvPlanIdx] || '').slice(0, 60);
 _dvPileIn = true;
 const drawn = document.getElementById('dvDrawn');
 if (drawn) drawn.innerHTML = '';
 renderDivine();
 const hint = document.getElementById('dvPickHint');
-if (hint) hint.textContent = (_dvAsk ? '所问：' + _dvAsk + ' · ' : '') + '第 ' + (_dvRounds.length + 1) + ' 轮 · 写一句这一轮占卜什么，再在下面抽牌';
+const tot = _dvPlan.length;
+if (hint) hint.textContent = (_dvAsk ? '所问：' + _dvAsk + ' · ' : '') + '第 ' + (_dvRounds.length + 1) +
+(tot > 1 ? ' ∕ 共 ' + tot + ' 轮' : ' 轮') + (_dvRoundInfo ? ' · ' + _dvRoundInfo : ' · 写一句这一轮占卜什么，再在下面抽牌');
 const rin = document.getElementById('dvRoundInfo');
-if (rin) { try { rin.focus(); } catch (e) {} }
+if (rin) {
+try { if (!_dvRoundInfo) rin.focus(); else rin.blur(); } catch (e) {}
+}
 }
 function dvFinish() {
 if (_dvStage !== 'pick' || !_dvTotalPicked()) return;
@@ -1090,6 +1118,8 @@ _dvTaken = new Set();
 _dvPicked = [];
 _dvRounds = [];
 _dvRoundInfo = '';
+_dvPlan = [''];
+_dvPlanIdx = 0;
 _dvAsk = '';
 _dvByTa = false;
 _dvSpId = '';
@@ -1124,6 +1154,8 @@ _dvAsk = '';
 _dvPicked = [];
 _dvRounds = [];
 _dvRoundInfo = '';
+_dvPlan = [''];
+_dvPlanIdx = 0;
 _dvByTa = false;
 _dvSpId = '';
 _dvPileIn = false;
@@ -1168,6 +1200,8 @@ _dvTaken = new Set();
 _dvPicked = [];
 _dvRounds = [];
 _dvRoundInfo = '';
+_dvPlan = [''];
+_dvPlanIdx = 0;
 _dvAsk = '';
 _dvByTa = false;
 _dvSpId = '';
@@ -1286,8 +1320,9 @@ const totalN = _dvTotalPicked();
 if (hint) {
 const q = _dvAsk ? '所问：' + _dvAsk + ' · ' : '';
 const rn = _dvRounds.length;
+const cur = rn + 1, tot = Math.max(Array.isArray(_dvPlan) && _dvPlan.length ? _dvPlan.length : 0, cur);
 const curTx = free
-? (' 张' + (rn ? '（第 ' + (rn + 1) + ' 轮 · 共 ' + totalN + ' 张）' : '') + (dead ? '（到 ' + DV_FREE_MAX + ' 张了）' : ' · 想收就点下面，或再抽一轮'))
+? (' 张' + ((rn || tot > 1) ? '（第 ' + cur + (tot > 1 ? ' ∕ 共 ' + tot + ' 轮' : ' 轮') + ' · 共 ' + totalN + ' 张）' : '') + (dead ? '（到 ' + DV_FREE_MAX + ' 张了）' : ' · 想收就点下面，或再抽一轮'))
 : ' ∕ ' + cap + ' 张';
 hint.textContent = q + '桌上 ' + n + ' 张 · 本轮已抽 ' + _dvPicked.length + curTx +
 (dead ? '' : ' · 按「洗牌」再洗一遍');
@@ -1300,6 +1335,11 @@ const nr = document.getElementById('dvNextRound');
 if (nr) {
 nr.hidden = !free || _dvByTa;
 nr.disabled = !_dvPicked.length || (_dvPile.length - _dvPicked.length) <= 0;
+const ni = _dvPlanIdx + 1;
+if (ni < (Array.isArray(_dvPlan) ? _dvPlan.length : 0)) {
+const nx = String(_dvPlan[ni] || '').trim();
+nr.textContent = '下一轮' + (nx ? ' · ' + nx : '（第 ' + (ni + 1) + ' 轮）');
+} else nr.textContent = '再抽一轮';
 }
 _dvSyncRoundBar();
 }
@@ -1309,8 +1349,10 @@ if (!bar) return;
 const show = _dvStage === 'pick' && _dvFreeOn();
 bar.hidden = !show;
 if (!show) return;
+const cur = _dvRounds.length + 1;
+const tot = Math.max(Array.isArray(_dvPlan) && _dvPlan.length ? _dvPlan.length : 0, cur);
 const no = document.getElementById('dvRoundNo');
-if (no) no.textContent = '第 ' + (_dvRounds.length + 1) + ' 轮';
+if (no) no.textContent = '第 ' + cur + ' 轮' + (tot > 1 ? ' / 共 ' + tot + ' 轮' : '');
 const inp = document.getElementById('dvRoundInfo');
 if (inp && document.activeElement !== inp) inp.value = _dvRoundInfo;
 }
@@ -1327,8 +1369,9 @@ const stat = document.getElementById('dvStat');
 const log = dvLog();
 if (stat) stat.textContent = '';
 const decks = document.getElementById('dvDecks');
-if (decks) decks.innerHTML = DIVINE_DECKS.map(d =>
+if (decks) decks.innerHTML = DIVINE_DRAW_DECKS.map(d =>
 `<button type="button" class="dv-deck${d.id === _dvDeck ? ' on' : ''}" data-dv-deck="${d.id}">${escapeHTML(d.name)}<small>${escapeHTML(d.sub)}</small></button>`).join('');
+_dvRenderSupp();
 const chips = document.getElementById('dvSpreads');
 if (chips) chips.innerHTML = divineSpreadsOf(_dvDeck).map(s =>
 `<button type="button" class="dv-chip${s.id === _dvSpread ? ' on' : ''}" data-dv-sp="${s.id}">${escapeHTML(s.name)}</button>`).join('');
@@ -1428,6 +1471,29 @@ const chip = e.target.closest('[data-dv-sp]');
 if (chip) { _dvSpread = chip.dataset.dvSp; renderDivine(); return; }
 const drw = e.target.closest('[data-dv-drawer]');
 if (drw) { _dvDrawer = drw.dataset.dvDrawer === 'ta' ? 'ta' : 'me'; renderDivine(); return; }
+if (e.target.closest('#dvAddRound')) {
+const rows = document.querySelectorAll('#dvSuppList [data-dv-supp-row]');
+_dvPlan = rows.length ? Array.prototype.map.call(rows, el => String(el.value || '')) : (Array.isArray(_dvPlan) ? _dvPlan.slice() : ['']);
+if (_dvPlan.length < 20) {
+_dvPlan.push('');
+_dvRenderSupp();
+const nrows = document.querySelectorAll('#dvSuppList [data-dv-supp-row]');
+const last = nrows[nrows.length - 1];
+if (last) { try { last.focus(); } catch (err) {} }
+}
+return;
+}
+const sdel = e.target.closest('[data-dv-supp-del]');
+if (sdel) {
+const rows = document.querySelectorAll('#dvSuppList [data-dv-supp-row]');
+_dvPlan = rows.length ? Array.prototype.map.call(rows, el => String(el.value || '')) : (Array.isArray(_dvPlan) ? _dvPlan.slice() : ['']);
+const i = Number(sdel.dataset.dvSuppDel);
+if (_dvPlan.length > 1 && i >= 0 && i < _dvPlan.length) {
+_dvPlan.splice(i, 1);
+_dvRenderSupp();
+}
+return;
+}
 if (e.target.closest('#dvStartBtn')) { dvStart(); return; }
 if (e.target.closest('#dvSendToBtn')) { dvSendSheet(null); return; }
 if (e.target.closest('#dvDexBtn')) { if (typeof showView === 'function') showView('divinedex'); return; }
@@ -1449,7 +1515,17 @@ return;
 }
 });
 _dvViewEl.addEventListener('input', e => {
-if (e.target && e.target.id === 'dvRoundInfo') _dvRoundInfo = String(e.target.value || '').slice(0, 60);
+const t = e.target;
+if (!t) return;
+if (t.hasAttribute && t.hasAttribute('data-dv-supp-row')) {
+const i = Number(t.getAttribute('data-dv-supp-row'));
+if (Array.isArray(_dvPlan) && i >= 0 && i < _dvPlan.length) _dvPlan[i] = String(t.value || '').slice(0, 60);
+return;
+}
+if (t.id === 'dvRoundInfo') {
+_dvRoundInfo = String(t.value || '').slice(0, 60);
+if (Array.isArray(_dvPlan) && _dvPlanIdx >= 0 && _dvPlanIdx < _dvPlan.length) _dvPlan[_dvPlanIdx] = _dvRoundInfo;
+}
 });
 (function () {
 const deck = document.getElementById('dvDeck');

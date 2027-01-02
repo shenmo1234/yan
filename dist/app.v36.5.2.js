@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.1.9.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.1.9.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.1.9.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.1.9.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.1.9.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.1.9.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.1.9.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.1.9.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.1.9.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.1.9.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.1.9.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.1.9.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.1.9.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.1.9.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.1.9.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.1.9.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.1.9.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.1.9.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.1.9.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.1.9.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.1.9.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.1.9.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.1.9.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.1.9.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.1.9.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.1.9.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.1.9.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.5.2.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.5.2.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.5.2.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.5.2.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.5.2.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.5.2.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.5.2.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.5.2.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.5.2.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.5.2.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.5.2.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.5.2.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.5.2.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.5.2.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.5.2.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.5.2.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.5.2.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.5.2.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.5.2.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.5.2.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.5.2.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.5.2.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.5.2.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.5.2.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.5.2.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.5.2.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.5.2.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -862,7 +862,8 @@ else window.addEventListener('load', start, { once: true });
 })();
 const HOME_EVENT_CATEGORY = '小窝事件';
 const WAIT_TEXT_CATEGORY = '等待文案';
-const CARD_CATEGORIES = ['主字卡', '帮写字卡', '颜文字', 'emoji', '表情包', '图片', '拍一拍', '语音', HOME_EVENT_CATEGORY, WAIT_TEXT_CATEGORY, 'TA心里话'];
+const SHOT_CAPTION_CATEGORY = '截图配文';
+const CARD_CATEGORIES = ['主字卡', '帮写字卡', '颜文字', 'emoji', '表情包', '图片', '拍一拍', '语音', HOME_EVENT_CATEGORY, WAIT_TEXT_CATEGORY, SHOT_CAPTION_CATEGORY, 'TA心里话'];
 const PRESET_ONLY_CATEGORIES = ['TA心里话'];
 const OWN_ONLY_CATEGORIES = ['帮写字卡'];
 const PRESET_FEATURES = ['收藏夹', '信箱', '头像昵称', '世界感知', '里程碑', '听歌', '日历', '纪念日', '游戏', '通话', '占卜', '问问TA', '朋友圈', '拍一拍', '家园', '我们的空间', '助眠', '回话'];
@@ -894,6 +895,7 @@ const PRESET_FEATURE_OF = {
 '问 TA 的话': '占卜', '问卜的示例': '占卜',
 '没回答的时候': '问问TA', '回答的时候': '问问TA',
 '评论的话': '朋友圈',
+'截图配文': '朋友圈',
 '拍一拍的话': '拍一拍',
 '屋里的样子': '家园', '屋里 TA 的话': '家园', '回家的问候': '家园',
 '屋里的事': '家园',
@@ -2028,6 +2030,7 @@ commentProbability: 70, commentMinSec: 1, commentMaxSec: 60,
 replyProbability: 60, replyMinSec: 1, replyMaxSec: 60,
 returnLikeProbability: 35, taCollectProb: 10,
 shotEnabled: true, shotChatProb: 10, shotDailyMax: 3, shotCooldownMin: 30,
+shotCapSysOn: true, shotCapOwnOn: false, shotCapChatOn: true, shotCapMin: 1, shotCapMax: 3,
 momentPopup: true
 },
 momentsBy: {},
@@ -2561,6 +2564,12 @@ groups: [
 { name: '评论的话', category: 'TA心里话', scope: 'public', cards: [
 '嗯嗯', '好呀', '我知道啦', '我也这么觉得', '被你发现了', '记下了', '哈哈', '那你呢'
 ] },
+{ name: '截图配文', category: 'TA心里话', scope: 'public', cards: [
+'今天的聊天想留一下', '和你的每一句都想存起来', '截图存一下，怕以后忘了',
+'这些话翻到还是会笑', '留个纪念', '把这段对话保存下来',
+'翻着翻着就停在这里了', '这些句子想多留一会儿', '记下来，以后再翻',
+'明明是平常的话，还是想截一下', '存一张，今天聊得很好', '这段想放在这里'
+] },
 { name: '拍一拍的话', category: 'TA心里话', scope: 'public', cards: [
 '拍了拍你的头', '拍了拍你的脸蛋', '拍了拍你的肩膀', '拍了拍你的背', '捏了捏你的手手', '戳了戳你的腰',
 '摸了摸你的头发', '揉了揉你的耳朵', '弹了弹你的脑门', '蹭了蹭你的脸颊', '拽了拽你的衣角', '勾了勾你的手指'
@@ -2973,7 +2982,7 @@ topicWill: { on: true, prob: 8, scope: 'all', ids: [], group: 'reply' },
 replySat: { on: true, prob: 8, group: 'reply' },
 understand: { on: true, prob: 8, group: 'reply' },
 wishBack: { on: true, prob: 20, kReply: 34, kFound: 33, kMore: 33 },
-cjian: { enabled: true, moodOn: true, sgOn: true, readOn: true, btOn: true, ngOn: true, undOn: true, timeOn: true, chipOn: true, talkBlinkOn: true, talkBlinkProb: 5, hideOn: true, hideProb: 10, hideWake: 55, hideTimeOn: false, luck: 2, by: {} },
+cjian: { enabled: true, moodOn: true, sgOn: true, readOn: true, btOn: true, ngOn: true, undOn: true, timeOn: true, chipOn: true, talkBlinkOn: true, talkBlinkProb: 5, moodAskOn: true, moodAskProb: 25, hideOn: true, hideProb: 10, hideWake: 55, hideTimeOn: false, hideStateOn: true, timeHideOn: true, luck: 2, by: {} },
 groupBh: {},
 groupSounds: {},
 groupVoice: {},
@@ -3090,6 +3099,7 @@ groups.forEach(g => {
 if (!g || g.preset) return;
 const name = g.name || '', cat = g.category || '主字卡';
 if (byKey.has(name + '|' + cat)) { g.preset = true; return; }
+if (name === SHOT_CAPTION_CATEGORY) return;
 const only = byName.get(name);
 if (only && only !== cat && cat !== HOME_EVENT_CATEGORY) { g.category = only; g.preset = true; }
 });
@@ -5120,6 +5130,9 @@ d: '自己做的 · 表情分组', side: '聊天表情面板少一档' },
 d: '双人空间 · 恋爱清单', side: '更多页那一行消失' },
 { key: 'home', name: '情侣小窝', chunk: 'home', views: ['home'],
 d: '共同小屋 · 房间装扮', side: '更多页那一行消失' },
+{ key: 'cjian', name: '世界感知', chunk: '', views: ['cjian'],
+d: 'TA 的时刻 · 此刻状态 · 情绪与主动开口',
+side: '世界感知页、底栏感知入口、聊天顶栏状态与 TA 的世界感知主动消息一起停（数据一分不动）' },
 { key: 'taask', name: 'TA 想问你', chunk: 'taask', views: ['taask'],
 d: '出厂问题 · 公用专属', side: '聊天里 TA 发来的问答卡也不再出现' },
 { key: 'presetown', name: '其他功能字卡库', chunk: 'presetown', views: ['presetown'],
@@ -5152,7 +5165,7 @@ var FEAT_GROUPS = [
 { k: 'tool', n: '工具与引导', stamp: '字卡库与辅助工具' }
 ];
 var FEAT_GROUP_OF = {
-games: 'play', divine: 'play', deal: 'play', xinxun: 'play', shixun: 'play', player: 'play', sleeproom: 'play', taask: 'play',
+games: 'play', divine: 'play', deal: 'play', xinxun: 'play', shixun: 'play', player: 'play', sleeproom: 'play', taask: 'play', cjian: 'play',
 moments: 'record', collect: 'record', mailbox: 'record', calendar: 'record', memo: 'record', anniversary: 'record',
 stats: 'record', letterstats: 'record', calllog: 'record', askhist: 'record',
 couple: 'space', home: 'space',
@@ -5255,6 +5268,7 @@ try { if (featOff('sleeproom') && typeof window.__srGateStop === 'function') win
 try { if (featOff('mailbox') && typeof closeMbSettings === 'function') closeMbSettings(); } catch (e) {}
 try { if (featOff('mailbox') && typeof closeLetterView === 'function') closeLetterView(); } catch (e) {}
 try { if (featOff('games') && typeof _gLiveTick === 'function') _gLiveTick(); } catch (e) {}
+try { if (featOff('cjian') && typeof cjPopClose === 'function') cjPopClose(); } catch (e) {}
 }
 function _featRowHTML(f, off, cls) {
 var page = cls === 'fmg-row';
@@ -9577,12 +9591,18 @@ if (typeof raw.cjian.chipOn !== 'boolean') raw.cjian.chipOn = true;
 if (typeof raw.cjian.talkBlinkOn !== 'boolean') raw.cjian.talkBlinkOn = true;
 const _tbP = Number(raw.cjian.talkBlinkProb);
 raw.cjian.talkBlinkProb = (isFinite(_tbP) && _tbP >= 0 && _tbP <= 100) ? Math.round(_tbP) : 5;
+if (typeof raw.cjian.moodAskOn !== 'boolean') raw.cjian.moodAskOn = true;
+const _maP = Number(raw.cjian.moodAskProb);
+raw.cjian.moodAskProb = (isFinite(_maP) && _maP >= 0 && _maP <= 100) ? Math.round(_maP) : 25;
 if (typeof raw.cjian.hideOn !== 'boolean') raw.cjian.hideOn = true;
 const _hP = Number(raw.cjian.hideProb);
 raw.cjian.hideProb = (isFinite(_hP) && _hP >= 0 && _hP <= 100) ? Math.round(_hP) : 10;
 const _hW = Number(raw.cjian.hideWake);
 raw.cjian.hideWake = (isFinite(_hW) && _hW >= 0 && _hW <= 100) ? Math.round(_hW) : 55;
 if (typeof raw.cjian.hideTimeOn !== 'boolean') raw.cjian.hideTimeOn = false;
+if (typeof raw.cjian.timeHideOn !== 'boolean') raw.cjian.timeHideOn = true;
+if (typeof raw.cjian.hideStateOn !== 'boolean') raw.cjian.hideStateOn = true;
+delete raw.cjian.timeHideProb;
 const _lk = Number(raw.cjian.luck);
 raw.cjian.luck = (isFinite(_lk) && _lk >= 0 && _lk <= 3) ? Math.round(_lk) : 2;
 delete raw.cjian.srcBadge;
@@ -9604,6 +9624,7 @@ const _bk = Number(en.burstK);
 if (!(isFinite(_bk) && _bk > 0)) delete en.burstK;
 else en.burstK = Math.max(0.25, Math.min(2.6, _bk));
 en.lastCardAt = _num(en.lastCardAt);
+en.moodAskAt = _num(en.moodAskAt);
 if (typeof en.timeOn !== 'boolean') delete en.timeOn;
 if (!en.world || typeof en.world !== 'object') en.world = { hh: 0, mm: 0, last: 0, next: 0 };
 en.world.hh = Math.floor(_num(en.world.hh)) % 24; en.world.mm = Math.floor(_num(en.world.mm)) % 60;
@@ -9637,10 +9658,22 @@ delete en.moodMine; delete en.sinceMine; delete en.cdMine; delete en.rdMe;
 en.hideAt = _num(en.hideAt); en.hideUntil = _num(en.hideUntil);
 en.hideNext = _num(en.hideNext); en.hideEnd = _num(en.hideEnd);
 en.hideTry = Math.max(0, Math.min(3, Math.round(_num(en.hideTry))));
+en.hideMiss = Math.max(0, Math.min(4, Math.round(_num(en.hideMiss))));
 if (typeof en.hideWhy !== 'string' || ['quiet', 'tired', 'away'].indexOf(en.hideWhy) < 0) en.hideWhy = '';
 if (!en.hideAt || en.hideUntil <= en.hideAt || en.hideUntil <= Date.now()) {
 delete en.hideAt; delete en.hideUntil; delete en.hideTry; delete en.hideWhy;
 }
+en.thideAt = _num(en.thideAt); en.thideUntil = _num(en.thideUntil);
+en.thideNext = _num(en.thideNext); en.thideEnd = _num(en.thideEnd);
+en.thideMiss = Math.max(0, Math.min(4, Math.round(_num(en.thideMiss))));
+if (typeof en.thideWhy !== 'string' || ['away', 'busy'].indexOf(en.thideWhy) < 0) en.thideWhy = '';
+if (!en.thideAt || en.thideUntil <= en.thideAt || en.thideUntil <= Date.now()) {
+delete en.thideAt; delete en.thideUntil; delete en.thideWhy;
+}
+const _CN = ['hot', 'smooth', 'normal', 'slow', 'oneWay'];
+if (typeof en.connLv !== 'string' || _CN.indexOf(en.connLv) < 0) en.connLv = '';
+en.sinceConn = _num(en.sinceConn) > 0 ? en.sinceConn : Date.now();
+en.cdConn = Math.min(60, Math.max(20, Math.round(_num(en.cdConn) / 60000) || 30)) * 60000;
 en.hist = Array.isArray(en.hist) ? en.hist.filter(e => e && typeof e.t === 'string' && e.t.trim() && typeof e.ts === 'number' && isFinite(e.ts) && ['s', 'n', 'p', 'r', 'd', 'f', 'b', 'm', 'u', 'i'].concat(['a', 'o', 't', 'h', 'v']).indexOf(e.k) >= 0).slice(-80) : [];
 if (en.lastApproach) en.lastApproach = _num(en.lastApproach);
 }
@@ -10726,6 +10759,7 @@ if (typeof dm[k] === 'boolean') { if (typeof ms[k] !== 'boolean') ms[k] = dm[k];
 const v = Number(ms[k]);
 ms[k] = (typeof ms[k] === 'number' && isFinite(v)) ? v : dm[k];
 }
+['shotCapSysProb', 'shotCapOwnProb', 'shotCapChatProb'].forEach(k => { if (Object.prototype.hasOwnProperty.call(ms, k)) delete ms[k]; });
 }
 if (!raw.momentsBy || typeof raw.momentsBy !== 'object') raw.momentsBy = {};
 const _mmPeopleIds = {};
@@ -14024,7 +14058,17 @@ _nightAsk();
 const SILENT_MAX_IDS = 500;
 const SILENT_DEFAULT = { ids: [] };
 const SILENT_PROBS = [{ v: 0, t: '从不' }, { v: 10, t: '偶尔' }, { v: 30, t: '有时' }, { v: 50, t: '对半' }, { v: 100, t: '总是' }];
+const SILENT_FREQ_PRESETS = [
+{ id: 'rare', t: '很少', prob: 20, min: 30, max: 60, cmin: 1, cmax: 1 },
+{ id: 'sometimes', t: '偶尔', prob: 30, min: 10, max: 30, cmin: 1, cmax: 2 },
+{ id: 'normal', t: '正常', prob: 30, min: 1, max: 5, cmin: 1, cmax: 2 },
+{ id: 'often', t: '频繁', prob: 60, min: 1, max: 2, cmin: 1, cmax: 2 }
+];
 let _silentFilter = 'all';
+let _silentFreqCid = '';
+let _silentBatchMode = false;
+let _silentSel = new Set();
+let _silentFreqBatch = [];
 function silentCfg() {
 if (typeof data === 'undefined' || !data || typeof data !== 'object') return null;
 if (!data.silent || typeof data.silent !== 'object' || Array.isArray(data.silent)) {
@@ -14087,6 +14131,136 @@ let n = 0;
 (ids || []).forEach(id => { if (setChatProb(id, v)) n++; });
 return n;
 }
+function _silentFreqNum(v, lo, hi, fb) {
+const n = Math.round(Number(v));
+return isFinite(n) ? Math.max(lo, Math.min(hi, n)) : fb;
+}
+function _silentFreqBook(cid) {
+const bh = (typeof data !== 'undefined' && data && data.chatSettings) ? data.chatSettings[cid] : null;
+return (bh && typeof bh === 'object' && !Array.isArray(bh)) ? bh : null;
+}
+function chatFreqOf(cid) {
+const d = defaults.behavior || {};
+const bh = _silentFreqBook(cid);
+const min = _silentFreqNum(bh && bh.asMin, 1, 720, _silentFreqNum(d.asMin, 1, 720, 1));
+const max = Math.max(min, _silentFreqNum(bh && bh.asMax, 1, 720, _silentFreqNum(d.asMax, 1, 720, 5)));
+const cmin = _silentFreqNum(bh && bh.asCountMin, 1, 10, _silentFreqNum(d.asCountMin, 1, 10, 1));
+const cmax = Math.max(cmin, _silentFreqNum(bh && bh.asCountMax, 1, 10, _silentFreqNum(d.asCountMax, 1, 10, 2)));
+return {
+prob: _silentFreqNum(bh && bh.asProb, 0, 100, _silentFreqNum(d.asProb, 0, 100, 30)),
+min: min, max: max, cmin: cmin, cmax: cmax,
+group: chatProbOf(cid),
+on: bh ? bh.asEnabled !== false : (d.asEnabled !== false)
+};
+}
+function setChatFreq(cid, patch) {
+if (typeof data === 'undefined' || !data || typeof data !== 'object' || !cid) return false;
+const c = (data.contacts || []).find(x => x && x.id === cid && x.kind !== 'group');
+if (!c || !patch || typeof patch !== 'object') return false;
+if (!data.chatSettings || typeof data.chatSettings !== 'object' || Array.isArray(data.chatSettings)) data.chatSettings = {};
+const cur = _silentFreqBook(cid);
+const bh = cur ? JSON.parse(JSON.stringify(cur)) : JSON.parse(JSON.stringify(defaults.behavior || {}));
+const now = chatFreqOf(cid);
+const fields = [
+['asProb', 'prob', 0, 100], ['asMin', 'min', 1, 720], ['asMax', 'max', 1, 720],
+['asCountMin', 'cmin', 1, 10], ['asCountMax', 'cmax', 1, 10], ['asGroupProb', 'group', 0, 100]
+];
+let changed = false;
+if ('asEnabled' in patch) {
+if (typeof patch.asEnabled !== 'boolean') return false;
+if (now.on !== patch.asEnabled) { bh.asEnabled = patch.asEnabled; changed = true; }
+}
+let hasNum = false;
+for (const [k, nk, lo, hi] of fields) {
+if (!(k in patch)) continue;
+hasNum = true;
+const n = Math.round(Number(patch[k]));
+if (!isFinite(n) || n < lo || n > hi) return false;
+if (now[nk] !== n) { bh[k] = n; changed = true; }
+}
+if (!changed) return false;
+if (hasNum && _silentFreqNum(bh.asMin, 1, 720, 1) > _silentFreqNum(bh.asMax, 1, 720, 5)) return false;
+if (hasNum && _silentFreqNum(bh.asCountMin, 1, 10, 1) > _silentFreqNum(bh.asCountMax, 1, 10, 2)) return false;
+if (cur) {
+Object.keys(bh).forEach(k => { cur[k] = bh[k]; });
+if (cid === data.activeChat) data.behavior = cur;
+} else {
+data.chatSettings[cid] = bh;
+if (cid === data.activeChat) data.behavior = bh;
+}
+return true;
+}
+function silentFreqBatch(ids, preset) {
+if (!preset) return 0;
+let n = 0;
+(ids || []).forEach(id => {
+if (setChatFreq(id, {
+asProb: preset.prob, asMin: preset.min, asMax: preset.max,
+asCountMin: preset.cmin, asCountMax: preset.cmax
+})) n++;
+});
+return n;
+}
+function chatFreqMatches(cid, p) {
+const f = chatFreqOf(cid);
+return f.prob === p.prob && f.min === p.min && f.max === p.max && f.cmin === p.cmin && f.cmax === p.cmax;
+}
+function _silentContactOf(cid) {
+if (typeof data === 'undefined' || !data) return null;
+return (data.contacts || []).find(x => x && x.id === cid) || null;
+}
+function _silentLockedOf(c) {
+if (!c || c.kind === 'group') return false;
+const bh = _silentFreqBook(c.id);
+return bh ? bh.asEnabled === false : ((defaults.behavior || {}).asEnabled === false);
+}
+function _silentSoloBlockedOf(cid) {
+const c = _silentContactOf(cid);
+return !!(c && c.kind !== 'group' && typeof soloBlocksProactive === 'function' && soloBlocksProactive(cid));
+}
+function silentEffectiveOn(c) {
+if (!c || !c.id) return false;
+if (chatSilentOn(c.id)) return false;
+if (c.kind === 'group') return true;
+if (_silentLockedOf(c)) return false;
+if (_silentSoloBlockedOf(c.id)) return false;
+return true;
+}
+function setChatProactiveOn(cid) {
+const c = _silentContactOf(cid);
+if (!c || _silentSoloBlockedOf(cid)) return false;
+let changed = false;
+if (setChatSilent(cid, false)) changed = true;
+if (c.kind !== 'group' && _silentLockedOf(c) && setChatFreq(cid, { asEnabled: true })) changed = true;
+return changed;
+}
+function _silentEnableIds(ids) {
+let changed = 0, solo = 0;
+const changedIds = [];
+(ids || []).forEach(id => {
+const c = _silentContactOf(id);
+if (!c) return;
+if (c.kind !== 'group' && _silentSoloBlockedOf(id)) { solo++; return; }
+if (setChatProactiveOn(id)) { changed++; changedIds.push(id); }
+});
+return { changed: changed, solo: solo, ids: changedIds };
+}
+function _silentFreqText(cid) {
+const f = chatFreqOf(cid);
+const span = f.min === f.max ? ('每 ' + f.min + ' 分钟') : ('每 ' + f.min + '~' + f.max + ' 分钟');
+const cnt = f.cmin === f.cmax ? (f.cmin + ' 条') : (f.cmin + '~' + f.cmax + ' 条');
+return span + ' · 概率 ' + f.prob + '% · 每次 ' + cnt;
+}
+function _silentFreqRowHTML() {
+const ids = (data.contacts || []).filter(c => c && c.id && c.kind !== 'group').map(c => c.id);
+if (!ids.length) return '';
+return '<div class="silent-freqs"><span class="silent-freq-ti">单聊频率</span><div class="fchips">'
++ SILENT_FREQ_PRESETS.map(p => {
+const on = ids.every(id => chatFreqMatches(id, p));
+return `<button type="button" class="fchip silent-freq${on ? ' on' : ''}" data-freq="${p.id}"${on ? ' disabled' : ''} aria-label="把所有单聊联系人的单聊频率设为${p.t}">${p.t}</button>`;
+}).join('')
++ '</div></div>';
+}
 function silentPrune(id) {
 const s = silentCfg();
 if (!s || !Array.isArray(s.ids) || !s.ids.length) return 0;
@@ -14123,21 +14297,29 @@ if (el) el.textContent = silentStatusText();
 function _silentRowHTML(c) {
 const isGrp = c.kind === 'group';
 const muted = chatSilentOn(c.id);
-const bh = (!isGrp && data.chatSettings && data.chatSettings[c.id]) || defaults.behavior;
-const locked = !isGrp && bh.asEnabled === false;
-const soloBlocked = !isGrp && (typeof soloBlocksProactive === 'function') && soloBlocksProactive(c.id);
+const locked = _silentLockedOf(c);
+const soloBlocked = _silentSoloBlockedOf(c.id);
+const on = !muted && !locked && !soloBlocked;
+const sel = _silentBatchMode && _silentSel.has(c.id);
 const av = isGrp
 ? `<span class="avatar silent-row-av">${groupAvatarHTML(c)}</span>`
 : `<span class="avatar silent-row-av">${avatarHTML(chatAvatarOf(c))}</span>`;
 const prob = (!isGrp && !locked && !muted && !soloBlocked) ? ' · 说给群 ' + chatProbOf(c.id) + '%' : '';
 const sub = taLabel((soloBlocked ? '单人模式开着：他不会主动发消息'
-: locked ? '主动发送已在 TA 的设置里关掉'
+: locked ? '主动发送已在 TA 的设置里关掉 · 点右侧可打开'
 : muted ? (isGrp ? '群里不会有主动消息' : '不会主动发来新消息')
 : (isGrp ? '群里会有主动消息' : 'TA 会主动发消息')) + prob, c.id);
-return `<div class="silent-row${muted ? ' off' : ''}${(locked || soloBlocked) ? ' locked' : ''}" data-cid="${escapeHTML(c.id)}">`
-+ av
-+ `<div class="silent-row-main"><b>${escapeHTML(fixedNameOf(c))}</b><small>${sub}</small></div>`
-+ `<button type="button" class="hub-tg silent-tg${muted ? ' off' : ''}"${(locked || soloBlocked) ? ' disabled' : ''} aria-pressed="${muted ? 'false' : 'true'}" aria-label="${escapeHTML(fixedNameOf(c))} 主动消息"></button>`
+const freqBtn = (isGrp || _silentBatchMode) ? ''
+: `<button type="button" class="silent-freqbtn" data-cid="${escapeHTML(c.id)}" aria-label="设置 ${escapeHTML(fixedNameOf(c))} 的单聊频率"><span class="silent-freq-k">单聊频率</span><span class="silent-freq-v">${escapeHTML(_silentFreqText(c.id))}</span><i aria-hidden="true">›</i></button>`;
+const chk = _silentBatchMode
+? `<input type="checkbox" class="silent-selchk"${sel ? ' checked' : ''} tabindex="-1" aria-hidden="true">`
+: '';
+const sw = _silentBatchMode ? ''
+: `<button type="button" class="hub-tg silent-tg${on ? '' : ' off'}"${soloBlocked ? ' disabled' : ''} aria-pressed="${on ? 'true' : 'false'}" aria-label="${escapeHTML(fixedNameOf(c))} 主动消息"></button>`;
+return `<div class="silent-row${on ? '' : ' off'}${(locked || soloBlocked) ? ' locked' : ''}${sel ? ' sel' : ''}" data-cid="${escapeHTML(c.id)}">`
++ chk + av
++ `<div class="silent-row-main"><b>${escapeHTML(fixedNameOf(c))}</b><small>${sub}</small>${freqBtn}</div>`
++ sw
 + `</div>`;
 }
 function _silentProbRowHTML() {
@@ -14152,18 +14334,48 @@ return `<button type="button" class="fchip silent-prob${on ? ' on' : ''}" data-v
 }
 function _silentSecHTML(title, list, kind) {
 if (!list.length) return '';
-const allOff = list.every(c => chatSilentOn(c.id));
-const allOn = list.every(c => !chatSilentOn(c.id));
+const allOff = list.every(c => !silentEffectiveOn(c));
+const allOn = list.every(c => silentEffectiveOn(c));
 return `<div class="silent-sec"><div class="silent-sec-hd"><span class="silent-sec-ti">${title}<em>${list.length}</em></span>`
 + `<span class="silent-sec-btns"><button type="button" class="silent-batch" data-kind="${kind}" data-on="1"${allOff ? ' disabled' : ''}>全部关闭</button>`
 + `<button type="button" class="silent-batch" data-kind="${kind}" data-on="0"${allOn ? ' disabled' : ''}>全部开启</button></span></div>`
++ (kind === 'single' ? _silentFreqRowHTML() : '')
 + (kind === 'single' ? _silentProbRowHTML() : '')
 + `<div class="silent-rows">${list.map(_silentRowHTML).join('')}</div></div>`;
+}
+function _silentSelPrune() {
+const live = new Set((data.contacts || []).map(c => c && c.id).filter(Boolean));
+Array.from(_silentSel).forEach(id => { if (!live.has(id)) _silentSel.delete(id); });
+}
+function _silentSelHasSingle() {
+return Array.from(_silentSel).some(id => {
+const c = _silentContactOf(id);
+return !!(c && c.kind !== 'group');
+});
+}
+function _silentBatchSyncUI() {
+const bar = $('#silentBatchBar');
+if (bar) bar.hidden = !_silentBatchMode;
+const bt = $('#silentBatchToggle');
+if (bt) {
+bt.classList.toggle('active', _silentBatchMode);
+bt.setAttribute('aria-pressed', _silentBatchMode ? 'true' : 'false');
+}
+const cnt = $('#silentBatchCount');
+if (cnt) cnt.textContent = '已选 ' + _silentSel.size + ' 项';
+const onBtn = bar ? bar.querySelector('[data-bact="on"]') : null;
+const offBtn = bar ? bar.querySelector('[data-bact="off"]') : null;
+const freqBtn = bar ? bar.querySelector('[data-bact="freq"]') : null;
+if (onBtn) onBtn.disabled = !_silentSel.size;
+if (offBtn) offBtn.disabled = !_silentSel.size;
+if (freqBtn) freqBtn.disabled = !_silentSelHasSingle();
 }
 function renderSilentPage() {
 const body = $('#silentBody');
 if (!body) return;
 if (silentPrune()) save();
+_silentSelPrune();
+body.classList.toggle('batch-mode', _silentBatchMode);
 const all = (data.contacts || []).filter(c => c && c.id);
 const show = c => (_silentFilter === 'off') ? chatSilentOn(c.id) : true;
 const singles = all.filter(c => c.kind !== 'group' && show(c));
@@ -14175,6 +14387,7 @@ stat.innerHTML = silentStatusText().replace(/\d+/g, m => '<i class="n-badge">' +
 const secs = _silentSecHTML('单聊联系人', singles, 'single') + _silentSecHTML('群聊', groups, 'group');
 if (secs) body.innerHTML = secs;
 else body.innerHTML = `<div class="silent-empty">${all.length ? '当前没有关掉任何联系人或群的主动消息' : '还没有联系人或群'}</div>`;
+_silentBatchSyncUI();
 }
 function _silentToastAfter(c, muted) {
 const isGrp = c.kind === 'group';
@@ -14190,18 +14403,177 @@ renderSilentEntry();
 if (typeof renderChatsList === 'function') renderChatsList();
 return true;
 }
+const SILENT_FREQ_INPUTS = [
+['#silentFreqProb', 'prob'], ['#silentFreqMin', 'min'], ['#silentFreqMax', 'max'],
+['#silentFreqCountMin', 'cmin'], ['#silentFreqCountMax', 'cmax'], ['#silentFreqGroup', 'group']
+];
+function _silentFreqMarkPreset(f) {
+const box = $('#silentFreqPresets');
+if (!box) return;
+box.innerHTML = SILENT_FREQ_PRESETS.map(p => {
+const on = f.prob === p.prob && f.min === p.min && f.max === p.max && f.cmin === p.cmin && f.cmax === p.cmax;
+return `<button type="button" class="fchip${on ? ' on' : ''}" data-freq="${p.id}">${p.t}</button>`;
+}).join('');
+}
+function _silentFreqFill(f, force) {
+SILENT_FREQ_INPUTS.forEach(pair => {
+const el = $(pair[0]); if (!el) return;
+if (!force && typeof window.setNumSafe === 'function') window.setNumSafe(el, f[pair[1]]);
+else el.value = String(f[pair[1]]);
+});
+_silentFreqMarkPreset(f);
+}
+function _silentFreqOpen(ids, singleCid) {
+const mask = $('#silentFreqMask');
+const list = (ids || []).filter(id => {
+const c = _silentContactOf(id);
+return !!(c && c.kind !== 'group');
+});
+if (!mask || !list.length) return;
+_silentFreqCid = singleCid || '';
+_silentFreqBatch = singleCid ? [] : list.slice();
+const first = _silentContactOf(list[0]);
+const f = chatFreqOf(list[0]);
+const ti = $('#silentFreqTi');
+if (ti) ti.textContent = singleCid ? (fixedNameOf(first) + ' · 单聊频率') : ('已选 ' + list.length + ' 位 · 单聊频率');
+_silentFreqFill(f, true);
+const note = $('#silentFreqNote');
+if (note) {
+const bits = [];
+if (!singleCid) bits.push('已选 ' + list.length + ' 位：保存后下面六格会一起写到这几位（预填的是第一位「' + fixedNameOf(first) + '」的当前值，按需要改）。');
+else if (!f.on) bits.push('这一位在 TA 的设置里关掉了「开启主动发送」：这里存的频率要等那边打开后才生效。');
+bits.push('间隔决定每隔多少分钟到一次点，概率决定到点后这一发说不说；每次条数是这一发最多连发几条，说给群是其中转到群里的比例（100%＝只在群里说）。这几格与 TA 的设置 → 主动找你 是同一份账。');
+note.textContent = bits.join('');
+}
+mask.hidden = false;
+}
+function openSilentFreq(cid) { _silentFreqOpen([cid], cid); }
+function openSilentFreqBatch(ids) { _silentFreqOpen(ids, ''); }
+function closeSilentFreq() {
+const mask = $('#silentFreqMask');
+if (mask) mask.hidden = true;
+_silentFreqCid = '';
+_silentFreqBatch = [];
+}
+function _silentFreqRead(sel, lo, hi, label) {
+const el = $(sel);
+const raw = el ? (typeof numInputText === 'function' ? numInputText(el.value) : String(el.value || '').trim()) : '';
+if (raw === '') return { err: label + '不能为空' };
+const n = Math.round(Number(raw));
+if (!isFinite(n) || n < lo || n > hi) return { err: label + '只认 ' + lo + '–' + hi + ' 的数字' };
+return { v: n };
+}
+function saveSilentFreq() {
+const isBatch = _silentFreqBatch.length > 0;
+const ids = isBatch ? _silentFreqBatch.slice() : (_silentFreqCid ? [_silentFreqCid] : []);
+const c = isBatch ? null : _silentContactOf(_silentFreqCid);
+if (!ids.length || (!isBatch && !c)) { closeSilentFreq(); return; }
+const a = _silentFreqRead('#silentFreqProb', 0, 100, '主动概率');
+if (a.err) { showToast(a.err); return; }
+const b = _silentFreqRead('#silentFreqMin', 1, 720, '最短间隔');
+if (b.err) { showToast(b.err); return; }
+const d = _silentFreqRead('#silentFreqMax', 1, 720, '最长间隔');
+if (d.err) { showToast(d.err); return; }
+const e = _silentFreqRead('#silentFreqCountMin', 1, 10, '每次最少条数');
+if (e.err) { showToast(e.err); return; }
+const g = _silentFreqRead('#silentFreqCountMax', 1, 10, '每次最多条数');
+if (g.err) { showToast(g.err); return; }
+const h = _silentFreqRead('#silentFreqGroup', 0, 100, '说给群');
+if (h.err) { showToast(h.err); return; }
+if (b.v > d.v) { showToast('最短间隔不能大于最长间隔'); return; }
+if (e.v > g.v) { showToast('每次最少条数不能大于最多条数'); return; }
+const patch = { asProb: a.v, asMin: b.v, asMax: d.v, asCountMin: e.v, asCountMax: g.v, asGroupProb: h.v };
+let n = 0;
+const changedIds = [];
+ids.forEach(id => { if (setChatFreq(id, patch)) { n++; changedIds.push(id); } });
+if (!n) { showToast('没有改动'); return; }
+_silentCommit(true);
+if (typeof rescheduleActiveSend === 'function') changedIds.forEach(id => rescheduleActiveSend(id));
+closeSilentFreq();
+showToast(isBatch ? ('已保存 ' + n + ' 位联系人的单聊频率') : ('已保存「' + fixedNameOf(c) + '」的单聊频率'));
+}
+function _silentBatchAct(kind) {
+const ids = Array.from(_silentSel);
+if (!ids.length) { showToast('先选中至少一位联系人或群'); return; }
+if (kind === 'freq') {
+const singles = ids.filter(id => {
+const c = _silentContactOf(id);
+return !!(c && c.kind !== 'group');
+});
+if (!singles.length) { showToast('先选中至少一位单聊联系人'); return; }
+openSilentFreqBatch(singles);
+return;
+}
+if (kind === 'on') {
+const r = _silentEnableIds(ids);
+_silentCommit(r.changed > 0);
+if (r.changed && typeof rescheduleActiveSend === 'function') {
+r.ids.forEach(id => {
+const c = _silentContactOf(id);
+if (c && c.kind !== 'group') rescheduleActiveSend(id);
+});
+}
+if (!r.changed) { showToast(r.solo ? ('选中的联系人都被单人模式拦着（' + r.solo + ' 位）') : '选中的都已经开着主动消息'); return; }
+showToast('已开启 ' + r.changed + ' 位的主动消息' + (r.solo ? '（另有 ' + r.solo + ' 位仍被单人模式拦着）' : ''));
+return;
+}
+if (kind === 'off') {
+let n = 0;
+ids.forEach(id => { if (setChatSilent(id, true)) n++; });
+if (!n) { showToast('选中的都已经关闭主动消息'); return; }
+_silentCommit(true);
+showToast('已关闭 ' + n + ' 位的主动消息');
+}
+}
 const _silentBody = $('#silentBody');
 if (_silentBody) {
 _silentBody.addEventListener('click', e => {
+if (_silentBatchMode) {
+const row = e.target.closest('.silent-row');
+if (!row || !row.dataset.cid) return;
+const cid = row.dataset.cid;
+if (_silentSel.has(cid)) _silentSel.delete(cid); else _silentSel.add(cid);
+renderSilentPage();
+return;
+}
 const tg = e.target.closest('.silent-tg');
 if (tg) {
 if (tg.disabled) return;
 const row = tg.closest('.silent-row');
 const cid = row && row.dataset.cid;
-const c = (data.contacts || []).find(x => x && x.id === cid);
+const c = _silentContactOf(cid);
 if (!c) return;
 const muted = chatSilentOn(cid);
-if (_silentCommit(setChatSilent(cid, !muted))) _silentToastAfter(c, !muted);
+const locked = _silentLockedOf(c);
+if (muted || locked) {
+let changed = false;
+if (muted && setChatSilent(cid, !muted)) changed = true;
+if (locked && setChatFreq(cid, { asEnabled: true })) changed = true;
+if (!changed) { showToast('这一位已经开着主动消息'); return; }
+_silentCommit(true);
+if (c.kind !== 'group' && typeof rescheduleActiveSend === 'function') rescheduleActiveSend(cid);
+_silentToastAfter(c, false);
+} else if (_silentCommit(setChatSilent(cid, true))) {
+_silentToastAfter(c, true);
+}
+return;
+}
+const fb = e.target.closest('.silent-freqbtn');
+if (fb) {
+if (fb.dataset.cid) openSilentFreq(fb.dataset.cid);
+return;
+}
+const fr = e.target.closest('.silent-freq');
+if (fr) {
+if (fr.disabled) return;
+const preset = SILENT_FREQ_PRESETS.find(x => x.id === fr.dataset.freq);
+if (!preset) return;
+const ids = (data.contacts || []).filter(c => c && c.id && c.kind !== 'group').map(c => c.id);
+const n = silentFreqBatch(ids, preset);
+if (!n) { showToast('这几位已经是这个档位了'); return; }
+_silentCommit(true);
+if (typeof rescheduleActiveSend === 'function') ids.forEach(id => rescheduleActiveSend(id));
+showToast('已把 ' + n + ' 位联系人的单聊频率设为「' + preset.t + '」');
 return;
 }
 const pb = e.target.closest('.silent-prob');
@@ -14222,21 +14594,77 @@ const muted = bb.dataset.on === '1';
 const ids = (data.contacts || [])
 .filter(c => c && c.id && (kind === 'group' ? c.kind === 'group' : c.kind !== 'group'))
 .map(c => c.id);
-const n = silentBatch(ids, muted);
-_silentCommit(n > 0);
 const label = kind === 'group' ? '个群' : '位联系人';
-if (!n) showToast(muted ? '这些' + label + '都已经关着了' : '这些' + label + '都已经开着了');
-else showToast((muted ? '已关闭 ' : '已开启 ') + n + ' ' + label + '的主动消息');
+if (muted) {
+const n = silentBatch(ids, true);
+_silentCommit(n > 0);
+if (!n) showToast('这些' + label + '都已经关着了');
+else showToast('已关闭 ' + n + ' ' + label + '的主动消息');
+} else {
+const r = _silentEnableIds(ids);
+_silentCommit(r.changed > 0);
+if (r.changed && typeof rescheduleActiveSend === 'function') {
+r.ids.forEach(id => {
+const c = _silentContactOf(id);
+if (c && c.kind !== 'group') rescheduleActiveSend(id);
+});
+}
+if (!r.changed) showToast(r.solo ? ('这些' + label + '里有 ' + r.solo + ' ' + label + '被单人模式拦着') : ('这些' + label + '都已经开着了'));
+else showToast('已开启 ' + r.changed + ' ' + label + '的主动消息' + (r.solo ? '（另有 ' + r.solo + ' ' + label + '被单人模式拦着）' : ''));
+}
+});
+}
+const _silentBatchBarEl = $('#silentBatchBar');
+if (_silentBatchBarEl) {
+_silentBatchBarEl.addEventListener('click', e => {
+if (e.target.closest('#silentBatchAll')) {
+(data.contacts || []).forEach(c => {
+if (!c || !c.id) return;
+if (_silentFilter === 'off' && !chatSilentOn(c.id)) return;
+_silentSel.add(c.id);
+});
+renderSilentPage();
+return;
+}
+if (e.target.closest('#silentBatchNone')) {
+_silentSel.clear();
+renderSilentPage();
+return;
+}
+const act = e.target.closest('[data-bact]');
+if (!act || act.disabled) return;
+_silentBatchAct(act.dataset.bact);
+});
+}
+const _silentFreqMaskEl = $('#silentFreqMask');
+if (_silentFreqMaskEl) {
+_silentFreqMaskEl.addEventListener('click', e => {
+if (e.target === _silentFreqMaskEl || e.target.closest('#silentFreqClose')) { closeSilentFreq(); return; }
+const pp = e.target.closest('#silentFreqPresets .fchip');
+if (pp) {
+const p = SILENT_FREQ_PRESETS.find(x => x.id === pp.dataset.freq);
+if (!p) return;
+_silentFreqFill({ prob: p.prob, min: p.min, max: p.max, cmin: p.cmin, cmax: p.cmax }, true);
+return;
+}
+if (e.target.closest('#silentFreqSave')) saveSilentFreq();
 });
 }
 const _silentFilterEl = $('#silentFilter');
 if (_silentFilterEl) _silentFilterEl.addEventListener('click', e => {
-const chip = e.target.closest('.silent-fchip');
+const bt = e.target.closest('#silentBatchToggle');
+if (bt) {
+_silentBatchMode = !_silentBatchMode;
+_silentSel.clear();
+renderSilentPage();
+return;
+}
+const chip = e.target.closest('.silent-fchip[data-f]');
 if (!chip) return;
 const f = chip.dataset.f === 'off' ? 'off' : 'all';
 if (f === _silentFilter) return;
 _silentFilter = f;
-_silentFilterEl.querySelectorAll('.silent-fchip').forEach(x => x.classList.toggle('active', x === chip));
+_silentFilterEl.querySelectorAll('.silent-fchip[data-f]').forEach(x => x.classList.toggle('active', x === chip));
 renderSilentPage();
 });
 const _silentEntryBtn = $('#silentEntry');
@@ -17011,7 +17439,6 @@ renderSoundSettings();
 if (typeof renderMateCall === 'function') renderMateCall();
 if (typeof renderMateDnd === 'function') renderMateDnd();
 if (typeof renderMateCollect === 'function') renderMateCollect();
-if (typeof renderMateCjCard === 'function') renderMateCjCard();
 renderGameSfx();
 if (typeof renderTapSfx === 'function') renderTapSfx();
 }
@@ -20610,7 +21037,7 @@ const mid = r.msgId || nextId();
 if (!stream.some(m => String(m.id) === String(mid))) {
 stream.push({ id: mid, from: 'system', text: r.mode === 'rn' ? r.say : '这句话没能写出来', time: time(), date: r.day || new Date().toLocaleDateString('zh-CN') });
 }
-if (r.mode === 'rn' && typeof _cjEvent === 'function') _cjEvent(r.cid, 'nr');
+if (r.mode === 'rn' && typeof _cjEvent === 'function' && !(typeof featOff === 'function' && featOff('cjian'))) _cjEvent(r.cid, 'nr');
 save();
 if (stream === data.messages) renderMessages();
 else if (typeof refreshChatsAfterMsg === 'function') { try { refreshChatsAfterMsg(); } catch (e) {} }
@@ -20928,7 +21355,8 @@ if (typeof _asJobSave === 'function') _asJobSave(opts.job);
 if (i === 0 && msg.from === 'partner' && msg.sender && typeof _scoreOnMember === 'function') {
 try { _scoreOnMember(originChat, msg.sender); } catch (e0) {}
 }
-if (i === 0 && typeof cjTalkBlink === 'function') { try { cjTalkBlink(originChat); } catch (e0) {} }
+if (i === 0 && typeof cjTalkBlink === 'function' && !(typeof featOff === 'function' && featOff('cjian'))) { try { cjTalkBlink(originChat); } catch (e0) {} }
+if (i === 0 && msg.from === 'partner' && typeof cjMoodAsk === 'function' && !(typeof featOff === 'function' && featOff('cjian'))) { try { cjMoodAsk(originChat); } catch (e0) {} }
 if (opts.pushed && msg.from !== 'system') opts.pushed.push(msg);
 } catch (e) {
 console.error('消息落地失败:', e);
@@ -21048,7 +21476,7 @@ avlibFeed(originChat, msg.letter ? AV_HEAT_LETTER : (msg.src ? AV_HEAT_MSG + 2 :
 if (typeof aprandFeed === 'function' && msg.from === 'partner' && !quiet && !dq) {
 aprandFeed(originChat, msg.letter ? 8 : (msg.src ? 5 : AP_RAND_HEAT_MSG), msg.letter ? 'letter' : 'msg');
 }
-if (typeof _cjEvent === 'function' && msg.from === 'partner' && !quiet && !dq) _cjEvent(originChat, 'taReplied');
+if (typeof _cjEvent === 'function' && !(typeof featOff === 'function' && featOff('cjian')) && msg.from === 'partner' && !quiet && !dq) _cjEvent(originChat, 'taReplied');
 if (msg.from === 'me' && typeof taCollectOutMsg === 'function') taCollectOutMsg(msg, originChat);
 save();
 if (isActive && !opts.deferRender) { _animateNextRender = msg.from !== 'system'; renderMessages(); }
@@ -21817,7 +22245,7 @@ const mid = pend && pend.recover && pend.recover.msgId;
 if (!mid || !stream.some(m => String(m.id) === String(mid))) {
 stream.push({ id: mid || nextId(), from: 'system', text: rnSay, time: time(), date: pend && pend.recover && pend.recover.day || today });
 }
-if (typeof _cjEvent === 'function') _cjEvent(activeChat, 'nr');
+if (typeof _cjEvent === 'function' && !(typeof featOff === 'function' && featOff('cjian'))) _cjEvent(activeChat, 'nr');
 save();
 if (stream === data.messages) renderMessages();
 else if (typeof refreshChatsAfterMsg === 'function') { try { refreshChatsAfterMsg(); } catch (e) {} }
@@ -22241,10 +22669,14 @@ if (pick && pick.at <= t) continue;
 pick = { id: c.id, at: t };
 }
 if (dirty) save();
-if (!pick) return;
+if (!pick) {
+try { _taAskSweep(); _favEchoSweep(); } catch (eSw) {}
+return;
+}
 const stuck = _asJobsRead().find(j => j.cid === pick.id);
 if (stuck) {
 if (!_asLiveJobs[stuck.id]) _activeRestore(false);
+try { _taAskSweep(); _favEchoSweep(); } catch (eSw2) {}
 return;
 }
 const job = _asJobNew(pick.id, pick.at, false, false);
@@ -22252,6 +22684,7 @@ _asJobSave(job);
 _asSetNext(pick.id);
 save();
 _activeSendOne(pick.id, job);
+try { _taAskSweep(); _favEchoSweep(); } catch (eSw3) {}
 }
 function startActiveSendScheduler() {
 if (_asOn) return;
@@ -22458,6 +22891,7 @@ function _favEchoMsgOf(cid) { const l = _favEchoMsgsOf(cid, 1); return l[0] || n
 function _maybeFavEchoMsg(cid) { const l = _maybeFavEchoMsgs(cid); return l[0] || null; }
 function _maybeFavEchoMsgs(cid) {
 if (typeof featOff === 'function' && featOff('collect')) return [];
+if (typeof _colSetOn === 'function' && !_colSetOn('taSendOn')) return [];
 const _favProb = (typeof collectProbOf === 'function')
 ? collectProbOf(cid, 'taSendProb')
 : (function () {
@@ -22467,6 +22901,110 @@ return Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : (Number(d.taSend
 })();
 if (!(_favProb > 0) || Math.random() * 100 >= _favProb) return [];
 return _favEchoMsgsOf(cid, _favEchoCount());
+}
+var _taAskSweepNext = {}, _favEchoSweepNext = {}, _favEchoLastAt = {};
+function _sweepProactiveBlocked(cid, bh) {
+if (!cid) return true;
+if (typeof chatSilentOn === 'function' && chatSilentOn(cid)) return true;
+if (typeof soloBlocksProactive === 'function' && soloBlocksProactive(cid)) return true;
+if (typeof nightOn === 'function' && nightOn()) return true;
+if (bh && bh.asEnabled === false) return true;
+return false;
+}
+function _taAskSweep() {
+if (typeof data === 'undefined' || !data) return;
+if (data.taAskOn === false) return;
+const prob = (typeof taAskProbOf === 'function') ? taAskProbOf() : 10;
+if (!(prob > 0)) return;
+if (typeof featOff === 'function' && (featOff('cjian') || featOff('taask'))) return;
+const now = Date.now();
+const contacts = (data.contacts || []).filter(c => c && c.id && c.kind !== 'group');
+contacts.forEach(c => {
+const cid = c.id;
+if (_sweepProactiveBlocked(cid, null)) { delete _taAskSweepNext[cid]; return; }
+if (typeof _taAskPick !== 'function' || typeof _cjDeliver !== 'function' || typeof _cjAskWaiting !== 'function') {
+const n0 = _taAskSweepNext[cid];
+if (!n0 || now >= n0) {
+_taAskSweepNext[cid] = now + 60000;
+try {
+if (typeof ensureChunk === 'function') { ensureChunk('taask'); ensureChunk('cjian'); }
+} catch (e0) {}
+}
+return;
+}
+let next = _taAskSweepNext[cid];
+if (!next) { _taAskSweepNext[cid] = now + (1 + Math.random() * 4) * 60000; return; }
+if (now < next) return;
+_taAskSweepNext[cid] = now + (30 + Math.random() * 60) * 60000;
+if (_cjAskWaiting(cid)) {
+let fresh = false;
+try {
+const ch = data.chats && data.chats[cid];
+const ms = (ch && Array.isArray(ch.msgs)) ? ch.msgs : [];
+for (let i = ms.length - 1; i >= 0; i--) {
+const m = ms[i];
+if (!m || !m.taAsk || m.taAsk.status !== 'waiting') continue;
+let ts = Number(m.taAskAt) || 0;
+if (!ts) {
+try {
+ts = (typeof _cjTsParse === 'function') ? _cjTsParse(m.date, m.time)
+: (Date.parse(String(m.date || '') + ' ' + String(m.time || '')) || 0);
+} catch (e1) { ts = 0; }
+}
+if (ts && now - ts < 6 * 3600000) fresh = true;
+break;
+}
+} catch (e2) {}
+if (fresh) return;
+}
+if (Math.random() * 100 >= prob) return;
+let en = null;
+try { en = (typeof _cjEntry === 'function') ? _cjEntry(cid) : null; } catch (e3) {}
+const spoken = (en && Array.isArray(en.spoken)) ? en.spoken : null;
+let tc = null;
+try { tc = _taAskPick(cid, spoken); } catch (e4) {}
+if (!tc || !tc.q) return;
+const msg = { id: nextId(), from: 'partner', text: tc.q, unread: true,
+taAsk: { opts: tc.opts, status: 'waiting' }, taAskAt: now };
+try { _cjDeliver(msg, cid, 'ask'); } catch (e5) {}
+if (en) {
+if (!Array.isArray(en.spoken)) en.spoken = [];
+if (en.spoken.indexOf(tc.q) < 0) en.spoken.push(tc.q);
+if (en.spoken.length > 10) en.spoken.splice(0, en.spoken.length - 10);
+}
+});
+}
+function _favEchoSweep() {
+if (typeof data === 'undefined' || !data) return;
+if (typeof featOff === 'function' && featOff('collect')) return;
+const now = Date.now();
+const contacts = (data.contacts || []).filter(c => c && c.id && c.kind !== 'group');
+contacts.forEach(c => {
+const cid = c.id;
+const bh = _asBhOf(cid);
+if (_sweepProactiveBlocked(cid, bh)) { delete _favEchoSweepNext[cid]; return; }
+let next = _favEchoSweepNext[cid];
+if (!next) { _favEchoSweepNext[cid] = now + (1 + Math.random() * 4) * 60000; return; }
+if (now < next) return;
+_favEchoSweepNext[cid] = now + (30 + Math.random() * 60) * 60000;
+if (_favEchoLastAt[cid] && now - _favEchoLastAt[cid] < 20 * 60000) return;
+if (typeof vcCardNarrow === 'function' && vcCardNarrow(cid)) return;
+const favMsgs = _maybeFavEchoMsgs(cid);
+if (!favMsgs || !favMsgs.length) return;
+let favMsg = favMsgs[0];
+if (favMsgs.length > 1) {
+const items = favMsgs.map(x => (x && x.fav) || null).filter(Boolean);
+if (items.length > 1) favMsg = { id: nextId(), from: 'partner', unread: true, fav: {
+ts: (items[0] && items[0].ts) || 0, text: '', imgs: [], voice: null, reason: '',
+by: 'ta', kind: 'msg', items: items } };
+}
+if (bh && bh.asBadge) {
+favMsg.asBadge = true;
+favMsg.asBadgeMark = (typeof asBadgePick === 'function') ? asBadgePick() : '';
+}
+_favEchoLastAt[cid] = now;
+_deliverPlanned([favMsg], cid, {});
+});
 }
 function _activeSendOne(cid, job) {
 let handedOff = false;
@@ -22490,6 +23028,7 @@ const images = _vcOk('image') ? P.images : [];
 const voices = _vcOk('voice') ? P.voices : [];
 const emojis = P.emojis || [];
 const favMsgs = (!isGrp && !((typeof vcCardNarrow === 'function') && vcCardNarrow(cid))) ? _maybeFavEchoMsgs(cid) : [];
+if (favMsgs.length) _favEchoLastAt[cid] = Date.now();
 if (!mainCards.length && !stickers.length && !images.length && !voices.length && !emojis.length && !favMsgs.length) return;
 const _cLo = Math.max(1, Math.round(Number(bh.asCountMin) || defaults.behavior.asCountMin));
 const _cHi = Math.max(_cLo, Math.round(Number(bh.asCountMax) || defaults.behavior.asCountMax));
@@ -23448,7 +23987,7 @@ const _sendStream = (_sendCh && Array.isArray(_sendCh.msgs)) ? _sendCh.msgs : da
 if (_sendStream !== data.messages) data.messages = _sendStream;
 _sendStream.push(msg);
 if (msg.from === 'me' && typeof taCollectOutMsg === 'function') taCollectOutMsg(msg, sentFromChat);
-if (typeof _cjEvent === 'function') _cjEvent(sentFromChat, 'meSent');
+if (typeof _cjEvent === 'function' && !(typeof featOff === 'function' && featOff('cjian'))) _cjEvent(sentFromChat, 'meSent');
 _mmShotAfterSend(sentFromChat, msg, _sendStream);
 if (text) { if (!coupleMaybeLog(sentFromChat, text)) coupleMaybePropose(sentFromChat); }
 notifyMyMessage();
@@ -23919,7 +24458,7 @@ const _vidStream = (_vidCh && Array.isArray(_vidCh.msgs)) ? _vidCh.msgs : data.m
 if (_vidStream !== data.messages) data.messages = _vidStream;
 _vidStream.push(msg);
 if (typeof notifyMyMessage === 'function') notifyMyMessage();
-if (typeof _cjEvent === 'function') _cjEvent(sentFromChat, 'meSent');
+if (typeof _cjEvent === 'function' && !(typeof featOff === 'function' && featOff('cjian'))) _cjEvent(sentFromChat, 'meSent');
 replyTo = null; _replyCid = '';
 $('#replyTarget').hidden = true;
 saveThen('', '这段视频没能存进本机（多半存储满了）：关掉页面就会丢');
@@ -27023,22 +27562,16 @@ return t.length <= 10 ? t : (t.slice(0, 4) + '…' + t.slice(-4));
 }
 function _mmSyncPaint() {
 const tail = _mmKeyTail((typeof mmSettings === 'function') ? mmSettings().key : '');
-const mate = document.getElementById('mateMxSync');
-if (mate) mate.textContent = tail
-? ('这里填的是全局那一份 Key（不是这位 TA 单独一份）· 当前已保存 ' + tail + '，「更多 → 设置 → AI」里那格是同一份，改哪边都一样。')
-: ('这里填的是全局那一份 Key（不是这位 TA 单独一份）·「更多 → 设置 → AI」里那格是同一份，两边填哪格都行。');
 const set = document.getElementById('mxSync');
 if (set) set.textContent = tail
-? ('当前已保存 ' + tail + ' ·「聊天 → TA 的设置 → 声音」里那格是同一份，改哪边都一样。')
-: ('还没填 ·「聊天 → TA 的设置 → 声音」里那格是同一份，两边填哪格都行。');
+? ('当前已保存 ' + tail + ' · 全站唯一一份，换页面不用再填。')
+: ('还没填 · 全站唯一一份，填好自动保存。');
 }
 function mmBindEcho() {
 if (typeof data === 'undefined' || !data) return;
 const v = mmSettings();
 const on = $('#mxOn'); if (on) on.checked = !!v.on;
-const mateOn = $('#mateMxOn'); if (mateOn) mateOn.checked = !!v.on;
 const key = $('#mxKey'); if (key) key.value = v.key;
-const mateKey = $('#mateMxKey'); if (mateKey) mateKey.value = v.key;
 const group = $('#mxGroup'); if (group) group.value = v.group;
 const host = $('#mxHost'); if (host) host.value = v.host;
 const model = $('#mxModel'); if (model) model.value = v.model;
@@ -27048,7 +27581,7 @@ try { mmPaintModelChips(); } catch (e) {}
 _mmSyncPaint();
 }
 (function _mmBindSettings() {
-const ids = ['#mxOn', '#mateMxOn', '#mxKey', '#mateMxKey', '#mxGroup', '#mxHost', '#mxModel', '#mxSpeed', '#mxEmotionOn'];
+const ids = ['#mxOn', '#mxKey', '#mxGroup', '#mxHost', '#mxModel', '#mxSpeed', '#mxEmotionOn'];
 const _val = id => { const el = $(id); return el ? el.value : ''; };
 const _chk = id => { const el = $(id); return !!el && el.checked; };
 const _setVal = (id, value) => { const el = $(id); if (el) el.value = value; };
@@ -27060,21 +27593,8 @@ const prevGroup = (data.minimax && typeof data.minimax.group === 'string') ? dat
 const prevHost = (data.minimax && typeof data.minimax.host === 'string') ? data.minimax.host.trim() : '';
 const prevModel = (data.minimax && typeof data.minimax.model === 'string') ? data.minimax.model.trim() : '';
 const v = mmSettings();
-const mateFocused = window.inputFocused && $('#mateMxKey') && window.inputFocused($('#mateMxKey'));
-if (src === 'mateMxKey') v.key = _val('#mateMxKey');
-else if (src === 'mxKey') v.key = _val('#mxKey');
-else if (mateFocused) v.key = _val('#mateMxKey');
-else if ($('#mxKey')) v.key = _val('#mxKey');
-else v.key = _val('#mateMxKey');
-v.key = String(v.key || '').trim();
-_setVal('#mxKey', v.key);
-_setVal('#mateMxKey', v.key);
-if (src === 'mateMxOn') v.on = _chk('#mateMxOn');
-else if (src === 'mxOn') v.on = _chk('#mxOn');
-else if ($('#mxOn')) v.on = _chk('#mxOn');
-else v.on = _chk('#mateMxOn');
-_setChk('#mxOn', v.on);
-_setChk('#mateMxOn', v.on);
+v.key = String(_val('#mxKey') || '').trim();
+v.on = _chk('#mxOn');
 const group = $('#mxGroup'); if (group) { v.group = group.value.trim(); group.value = v.group; }
 const host = $('#mxHost'); if (host) v.host = host.value.trim();
 const model = $('#mxModel'); if (model) v.model = model.value.trim();
@@ -27082,10 +27602,9 @@ const speed = $('#mxSpeed'); if (speed) { const n = Number(speed.value); v.speed
 const eo = $('#mxEmotionOn'); if (eo) v.emotionOn = !!eo.checked;
 if (prevKey !== v.key || prevGroup !== String(v.group || '').trim() || prevHost !== String(v.host || '').trim() || prevModel !== v.model.trim()) _mmRoute = null;
 if (prevModel !== v.model.trim()) _mmCache.clear();
-if (src !== 'mxOn' && src !== 'mateMxOn' && !prevKey && v.key.trim() && !v.on) {
+if (src !== 'mxOn' && !prevKey && v.key.trim() && !v.on) {
 v.on = true;
 _setChk('#mxOn', true);
-_setChk('#mateMxOn', true);
 }
 save();
 if (typeof flushSave === 'function') { try { flushSave(); } catch (e) {} }
@@ -27095,10 +27614,10 @@ if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
 }
 _mmSyncPaint();
 if (!(opts && opts.toast === false) && typeof showToast === 'function') {
-const tx = (src === 'mxOn' || src === 'mateMxOn')
+const tx = (src === 'mxOn')
 ? (v.on ? 'MiniMax 语音已开启 · 已保存' : 'MiniMax 语音已关闭 · 已保存')
-: (src === 'mxKey' || src === 'mateMxKey')
-? 'MiniMax API Key 已保存 · 两处已同步'
+: (src === 'mxKey')
+? 'MiniMax API Key 已保存'
 : 'MiniMax 设置已保存';
 showToast(tx);
 }
@@ -27107,12 +27626,10 @@ if (typeof document === 'undefined') return;
 let _mmKeyTimer = 0;
 document.addEventListener('input', e => {
 if (!e || !e.target || !e.target.id) return;
-if (e.target.id === 'mateMxKey') { _setVal('#mxKey', e.target.value); _mmSyncPaint(); }
-else if (e.target.id === 'mxKey') { _setVal('#mateMxKey', e.target.value); _mmSyncPaint(); }
-if (e.target.id === 'mxKey' || e.target.id === 'mateMxKey') {
-const src = e.target.id;
+if (e.target.id === 'mxKey') {
+_mmSyncPaint();
 clearTimeout(_mmKeyTimer);
-_mmKeyTimer = setTimeout(() => pull(src, { toast: false, lite: true }), 600);
+_mmKeyTimer = setTimeout(() => pull(e.target.id, { toast: false, lite: true }), 600);
 }
 });
 document.addEventListener('change', e => {
@@ -27122,13 +27639,12 @@ document.addEventListener('click', e => {
 const x = e.target && e.target.closest ? e.target.closest('[data-key-x]') : null;
 if (!x) return;
 const id = x.getAttribute('data-key-x');
-if (id !== 'mxKey' && id !== 'mateMxKey') return;
+if (id !== 'mxKey') return;
 e.preventDefault();
 e.stopPropagation();
 const el = $('#' + id); if (el) el.value = '';
-const other = $(id === 'mxKey' ? '#mateMxKey' : '#mxKey'); if (other) other.value = '';
 pull(id, { toast: false });
-if (typeof showToast === 'function') showToast('API Key 已清空 · 两处一起清');
+if (typeof showToast === 'function') showToast('API Key 已清空');
 });
 const goVoice = $('#mxGoVoice');
 if (goVoice) goVoice.addEventListener('click', () => {
@@ -27206,7 +27722,7 @@ e.preventDefault();
 if (_mmHoldFired) { _mmHoldFired = false; return; }
 mmTogglePlay(btn, btn.dataset.speak);
 });
-const MM_MODEL_HOSTS = ['mxModelChips', 'mateModelChips'];
+const MM_MODEL_HOSTS = ['mxModelChips'];
 function mmPaintModelChips(noteText) {
 if (typeof document === 'undefined') return;
 const boxes = MM_MODEL_HOSTS.map(id => document.getElementById(id)).filter(Boolean);
@@ -27306,7 +27822,6 @@ return _mmPlaySrc(url, null, null, false).then(r => r === 'ok');
 }
 const MM_CHECK_HOSTS = [
 { btn: 'mxCheck', note: 'mxCheckNote', out: 'mxCheckOut' },
-{ btn: 'mateMxCheck', note: 'mateMxCheckNote', out: 'mateMxCheckOut' },
 ];
 let _mmChkLast = { lines: [], canLive: false };
 let _mmChkSig = '';
@@ -30505,7 +31020,7 @@ if (typeof maybeTriggerIncomingCall === 'function') maybeTriggerIncomingCall();
 if (typeof avlibTick === 'function') avlibTick();
 if (typeof aprandTick === 'function') aprandTick();
 if (typeof annWishTick === 'function') annWishTick();
-if (typeof cjianTick === 'function') cjianTick();
+if (typeof cjianTick === 'function' && !(typeof featOff === 'function' && featOff('cjian'))) cjianTick();
 if (typeof nightTick === 'function') nightTick();
 }
 function _mbTickVisible() {
@@ -32189,7 +32704,7 @@ name: '陪伴', sub: 'TA 会主动的', rows: [
 name: '聊天', sub: '你们之间', rows: [
 { where: '聊天页顶栏 · 听筒', ico: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.1 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/>', name: '通话', desc: '入口默认在聊天页顶部（名字右边那枚听筒）——那一排由你自己排（聊天页左上「会话」面板 → 页头那枚宫格钮）；把通话从那排收起来之后就从这个面板里进。来电的语音与视频一眼分得清：视频来电面有画面铺底＋摄像头类型签＋出厂风铃，语音来电是听筒签＋电话铃；语音来电还能点第三枚「视频接听」当场转视频。接通结果、时长和这一通说过的字卡／语音／文字都留在【通话记录】。接通·拒绝·时长与铃声在设置里调', nav: '#chat' },
 { where: '接通后那一排', ico: '<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>', name: '视频通话', desc: '接通后点那一排里的「视频通话」＝整面换成视频：上方 TA 的脸与实时表情，中间是这一通的消息流（主字卡·颜文字·emoji 与文字，和聊天页一样；TA 主动递来的那一族卡——占卜牌面 ∶ 一起听邀请 ∶ 摘一句——通话里不递这一类，要收牌去聊天页），下方能打字、发语音；TA 的话默认自动用 MiniMax 念，可在那一面自己的 ⚙ 里关。开免提后说完一句自动切一段，TA 在念时让开；我的语音还能自动转成文字压在语音条下（浏览器听写，可关，听错长按那行改）；气泡默认跟聊天页一样（含你写的气泡 CSS，可在 ⚙ 里关）；错过的表情在「错过的表情 N ▾」里回看。收成小框后 TA 还会偶尔自己说一句，字幕贴在小框下沿；停录即发，整通都记进【通话记录】', nav: '#call' },
-{ where: 'TA 的设置 → 通话 → 美化', ico: '<path d="M12 3a9 9 0 100 18 2 2 0 002-2v-1a2 2 0 012-2h1a4 4 0 004-4 9 9 0 00-9-9z"/><circle cx="7.5" cy="10" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="16.5" cy="10" r="1.2"/>', name: '通话美化', desc: '视频通话那一面的五件事各存一份：背景图 ∶ 气泡颜色 ∶ 气泡文字 ∶ 气泡与版式（形状／圆角／留白／透明度／小头像／时间／行距）∶ 气泡 CSS，每一项都能选「跟随聊天」；一项都不设＝视频面与出厂逐字节相同。（第六件「占卜卡片 CSS」已撤，不再单列）', nav: '#calllook' },
+{ where: 'TA 的设置 → 通话 → 美化', ico: '<path d="M12 3a9 9 0 100 18 2 2 0 002-2v-1a2 2 0 012-2h1a4 4 0 004-4 9 9 0 00-9-9z"/><circle cx="7.5" cy="10" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="16.5" cy="10" r="1.2"/>', name: '通话美化', desc: '视频通话那一面的五件事各存一份：背景图 ∶ 气泡颜色 ∶ 气泡文字 ∶ 气泡与版式（形状／圆角／留白／透明度／小头像／时间／行距）∶ 气泡 CSS，每一项都能选「跟随聊天」；一项都不设＝视频面与出厂逐字节相同。（第六件「占卜卡片 CSS」已撤，不再单列）', nav: '#calllook', more: { o: 55, tool: true, d: '视频通话背景 · 气泡 · CSS' } },
 { where: '点 TA 的头像', ico: '<path d="M18 11V6a2 2 0 00-4 0v5"/><path d="M14 10V4a2 2 0 00-4 0v6"/><path d="M10 10.5V6a2 2 0 00-4 0v8"/><path d="M18 8a2 2 0 114 0v6a8 8 0 01-8 8h-2a8 8 0 01-8-8v-3a2 2 0 014 0"/>', name: '拍一拍', desc: '点一下 TA 的头像，轻轻拍一拍；群聊里能选拍谁（默认拍整个群，也能点名某位成员）。动作文案可自定义（面板里那格「拍一拍文字」），也能在字卡库里按人绑定自己的那一份', nav: '#poke' },
 { where: '输入栏那枚笑脸', ico: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/>', name: '表情包 · 颜文字', desc: '抽屉三 tab（公用 ∶ 这一位 TA 的 ∶ 我的）＋分类（表情包 ∶ 颜文字 ∶ emoji）＋分组 chips；「我的」那一 tab 有添加、链接导入、批量管理、管理分组与批量删除。格子一次只画一屏，滚到底再补后面那些；切换分类后各分类各记各的上次分组与横滑位置，再切回来还停在原处', nav: '#stickers' },
 { where: '群聊输入 @ 或点名钮', ico: '<circle cx="12" cy="12" r="9"/><path d="M16 12a4 4 0 11-1.2-2.8"/><circle cx="12" cy="12" r="1.4"/>', name: '群里点名', desc: '群聊里输入 @ 或点输入栏那枚点名钮，弹出成员名单点名；被点名的那位这一轮会优先接话。单聊没有这一行', nav: '#chat' },
@@ -32349,10 +32864,15 @@ name: '记录', sub: '都留着', rows: [
 },
 {
 name: '外观', sub: '长得怎么样', rows: [
-{ where: '设置 → 外观 → 最上面', ico: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>', name: '深色模式', desc: '整站调暗：画布、卡片、气泡、输入框、弹层一起转深，字与图标翻白，影换成黑色，壁纸跟着压暗一档；顶栏底栏与聊天气泡的分层照旧。设置 → 外观最上面那张卡一枚开关，拨一下当场生效、重启仍记得；关掉逐字节回到浅色。它只动颜色——不换版式、不换字族、不动圆角，与主题颜色（主色/画布色）可以叠加，与桌面背景的「压暗/提亮」两根杆也互不冲突（那两根管壁纸本身）', nav: '#desk' },
-{ where: '设置 → 外观 → 主题颜色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '主题颜色', desc: '设置 → 外观 → 主题颜色：主色管原来用墨色做强调的那一批——选中页签、未读角标、日历/统计里的大数字、勾、选中 chip 的字与边；跟随墨色之外有靛蓝/赭石/松绿/玫瑰/天青/琥珀/紫藤七色，也能自己取一枚（选浅色会自动压深到白字对得上 4.5:1）。同一张卡还有画布色，管整页底色；卡顶一帧小聊天页缩影和一行读数边走边看。', nav: '#vibe' },
-{ where: '设置 → 外观 → 卡片玻璃', ico: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h5M7 12h8" opacity=".55"/><path d="M16.5 15.5l1.2 1.2 2.3-2.6" opacity=".55"/>', name: '卡片玻璃', desc: '设置 → 外观 → 卡片玻璃：纯全站毛玻璃卡——开关打开＝卡片半透明白玻璃（背后图案透出并被糊开），关掉＝实心白卡；三根杆：磨砂强度、磨砂浓度、卡片浓度（列表磨砂关时用卡片浓度，省电不实时糊）。它不依赖壁纸，动的是全站卡片；恢复默认外观会连它一起交回出厂', nav: '#desk' },
+{ where: '设置 → 外观 → 最上面', ico: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>', name: '深色模式', desc: '整站调暗：画布、卡片、气泡、输入框、弹层一起转深，字与图标翻白，影换成黑色，壁纸跟着压暗一档；顶栏底栏与聊天气泡的分层照旧。设置 → 外观最上面那张卡一枚开关，拨一下当场生效、重启仍记得；关掉逐字节回到浅色。它只动颜色——不换版式、不换字族、不动圆角，与主题颜色（主色/画布色）可以叠加，与桌面背景的「压暗/提亮」两根杆也互不冲突（那两根管壁纸本身）', nav: '#lookdark', more: { o: 55.1, tool: true, d: '整站调暗 · 随时切回浅色' } },
+{ where: '设置 → 外观 → 主题颜色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '主题颜色', desc: '设置 → 外观 → 主题颜色：主色管原来用墨色做强调的那一批——选中页签、未读角标、日历/统计里的大数字、勾、选中 chip 的字与边；跟随墨色之外有靛蓝/赭石/松绿/玫瑰/天青/琥珀/紫藤七色，也能自己取一枚（选浅色会自动压深到白字对得上 4.5:1）。同一张卡还有画布色，管整页底色；卡顶一帧小聊天页缩影和一行读数边走边看。', nav: '#lookvibe', more: { o: 55.2, tool: true, d: '主色 · 画布色' } },
+{ where: '设置 → 外观 → 卡片玻璃', ico: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h5M7 12h8" opacity=".55"/><path d="M16.5 15.5l1.2 1.2 2.3-2.6" opacity=".55"/>', name: '卡片玻璃', desc: '设置 → 外观 → 卡片玻璃：纯全站毛玻璃卡——开关打开＝卡片半透明白玻璃（背后图案透出并被糊开），关掉＝实心白卡；三根杆：磨砂强度、磨砂浓度、卡片浓度（列表磨砂关时用卡片浓度，省电不实时糊）。它不依赖壁纸，动的是全站卡片；恢复默认外观会连它一起交回出厂', nav: '#lookfrost', more: { o: 55.4, tool: true, d: '毛玻璃 · 磨砂强度' } },
 { where: '设置 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '设置 → 外观那一整格：夜间模式 ∶ 主题颜色（主色 ∶ 画布色）∶ 背景图片（上传/清除，有图时铺到哪几页、压暗/提亮/模糊）∶ 卡片玻璃 ∶ 界面布局 ∶ 图标 ∶ 去独立页改（单人框 ∶ 引用框 ∶ 美化库）∶ 全站字体 ∶ 全屏模式 ∶ 更多页说明。这一格改的是全站，按人的外观在 TA 的设置 → 外观', nav: '#desk' },
+{ where: '更多 → 外观 → 界面布局', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M9.5 9v11"/>', name: '界面布局', desc: '底部导航最多 8 枚（「更多」恒在末位）∶ 聊天页顶栏最多 10 枚快捷位；另有聊天页两栏与宽屏比例。点进去只开界面布局这一块。', nav: '#looklayout', more: { o: 55.5, tool: true, d: '底部导航 · 聊天页顶栏' } },
+{ where: '更多 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏；同一页也能「添加到主屏幕 / 安装应用」。点进去只开全屏模式这一块。', nav: '#lookfull', more: { o: 55.6, tool: true, d: '铺满整屏 · 切后台自动退出' } },
+{ where: '更多 → 外观 → 更多页显示功能说明', ico: '<path d="M4 6h16M4 12h10M4 18h13"/><path d="M17 14l2 2 4-4" opacity=".55"/>', name: '更多页说明', desc: '「更多」两档的每一行下面补一行小字说明，看不懂的名字不用猜；关掉后只留名字，列表更紧凑。点进去只开这一枚开关。', nav: '#lookmoredesc', more: { o: 55.7, tool: true, d: '更多页每行补一句说明' } },
+{ where: '更多 → 外观 → 聊天外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '聊天外观', desc: '这一位 TA 的聊天气泡、消息时间、聊天背景、两栏与方案——独立成一页，只留聊天外观这几类，不再和 TA 的形象／回复／声音混在一起；顶部五枚分类切着看。', nav: '#chatlook', more: { o: 55.8, tool: true, d: '气泡 · 时间 · 背景 · 两栏 · 方案' } },
+{ where: '更多 → 外观 → 主页小组件', ico: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', name: '主页小组件', desc: '底栏第二枚「主页」摆哪些卡、按什么顺序摆：独立一页只有这一张配置卡，加减、上移下移都在这里；也能一键去主页边看边调。', nav: '#homelook', more: { o: 58, tool: true, d: '主页卡片增删排序 · 边看边调' } },
 { where: 'TA 的设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '会话外观 · 气泡背景', desc: 'TA 的设置 → 外观 那一档：气泡底色 ∶ 圆角 ∶ 描边阴影 ∶ 聊天背景图，连聊天页顶部栏与输入栏那一整条也归它（材质四款＝液态玻璃 ∶ 清透 ∶ 磨砂 ∶ 素色∶图标色与图标外框∶顶部栏可透出背景或整条收起）；那一档最前那枚黑底条＝「边看边调」，把控件搬进真实聊天页上头拖着看', nav: 'mate' },
 { where: 'TA 的设置 → 外观最前黑底条', ico: '<rect x="3" y="3" width="18" height="10" rx="2"/><rect x="3" y="15" width="18" height="6" rx="2" opacity=".55"/><path d="M7 6h6M7 18h9"/>', name: '边看边调', desc: '外观页最前那枚黑底条：把控件搬进真实聊天页下半屏，上半屏看消息、下半屏改，改哪看哪；按住标题行能整体上移让位。控件本体仍是外观页那几张卡，托盘只是搬来搬去，不是第二套实现（离页即收）', nav: 'mate' },
 { where: 'TA 的设置 → 外观 → 气泡尺寸', ico: '<rect x="3" y="4" width="10" height="6" rx="3"/><rect x="6" y="12" width="14" height="7" rx="3.5" opacity=".55"/>', name: '气泡尺寸', desc: '气泡尺寸那一张（所有会话共用）：字号/内距那几档跟形状走，可单独调大调小；与「气泡版式」那张只给这一位的形状/圆角/行距各管一层。改完当场生效，切会话也照这一套', nav: 'mate' },
@@ -32364,21 +32884,21 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: 'TA 的设置 → 外观 → 时间', ico: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/><path d="M4 4l3 3M20 4l-3 3" opacity=".55"/>', name: '消息时间样式', desc: '每条消息那行时间的样式、显示频率（每条/隔几条/不显示）与间隔，按这一位各存一份。日期签的位置（消息流里/钉在顶栏）在同页「头像形状」那张卡里', nav: 'mate' },
 { where: 'TA 的设置 → 外观', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M4 12h16M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5z"/>', name: '头像形状', desc: '聊天里的头像三档——圆形 ∶ 圆角 ∶ 方形，TA 的与我的各选各的；同一张卡里还有「小头像显示/隐藏通栏」「日期签位置」（消息流里/钉在顶栏）与「行距疏密」', nav: 'mate' },
 { where: '气泡 CSS 页底部', ico: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.2"/><path d="M6.5 15.5c.6-1.2 1.6-1.8 2.8-1.8s2.2.6 2.8 1.8"/><path d="M14 11h4M14 15h2.5"/>', name: '贴图消息气泡', desc: '只发一张图或表情包（没有配文）时要不要也套气泡：开关在气泡 CSS 页底部那枚勾选，出厂勾上；关掉＝纯贴图退回浮空（图自己就是气泡，面与边透明）。与「面糊不糊」那枚是两件事', nav: 'apcss' },
-{ where: '首页长按 / 设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '桌面背景', desc: '设置 → 外观 → 背景图片：上传一张壁纸或清除；有图时出现铺到哪几页（聊天 ∶ 字卡库 ∶ 世界感知 ∶ 更多 ∶ 其它页面）、压暗、提亮、模糊。旧预设/缩放/取景/导航薄纱/界面玻璃两根杆已按用户要求删掉', nav: '#desk' },
-{ where: '设置 → 外观 → 美化库', ico: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', name: '美化库', desc: '一屏一档六格：整套方案 ∶ 背景图 ∶ 气泡样式 ∶ 引用框样式 ∶ 贴纸 ∶ 随机换装（390 屏那一排横滑）。四本素材库各存多份，点一下只换那一样；「整套方案」存的是一整套外观（配色 ∶ 形状 ∶ 时间 ∶ 栏边 ∶ 全站排版，还带引用框与贴纸摆法），一行点一下就整套换上；随机换装是按节奏自己抽。库全站一份，背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸换到当前这位 TA（字体样式是全站一份，单独住【全站字体】页）。管理态每本多一枚「清掉没在用的 N 份」；方案那一档页底还有整套美化的导出 ∶ 导入', nav: 'looklib', more: { o: 51, tool: true, d: '方案背景 · 气泡贴纸' } },
+{ where: '首页长按 / 设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '桌面背景', desc: '设置 → 外观 → 背景图片：上传一张壁纸或清除；有图时出现铺到哪几页（聊天 ∶ 字卡库 ∶ 世界感知 ∶ 更多 ∶ 其它页面）、压暗、提亮、模糊。旧预设/缩放/取景/导航薄纱/界面玻璃两根杆已按用户要求删掉', nav: '#lookbg', more: { o: 55.3, tool: true, d: '壁纸 · 铺到 · 压暗' } },
+{ where: '更多 → 外观 → 美化库', ico: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', name: '美化库', desc: '一屏一档六格：整套方案 ∶ 背景图 ∶ 气泡样式 ∶ 引用框样式 ∶ 贴纸 ∶ 随机换装（390 屏那一排横滑）。四本素材库各存多份，点一下只换那一样；「整套方案」存的是一整套外观（配色 ∶ 形状 ∶ 时间 ∶ 栏边 ∶ 全站排版，还带引用框与贴纸摆法），一行点一下就整套换上；随机换装是按节奏自己抽。库全站一份，背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸换到当前这位 TA（字体样式是全站一份，单独住【全站字体】页）。管理态每本多一枚「清掉没在用的 N 份」；方案那一档页底还有整套美化的导出 ∶ 导入', nav: 'looklib', more: { o: 51, tool: true, d: '方案背景 · 气泡贴纸' } },
 { where: '美化库 · 整套方案', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8h6M7 11.5h4"/><path d="M15 8.5h2M15 12h2"/><path d="M14 16l1.5 1.5L18.5 14"/>', name: '我的方案', desc: '美化库第一档「整套方案」：把此刻的全站外观＋这一位的外观一起存成一套，以后点一行整套换回来；也能「边看边存」。方案是快照——换上一套＝整套回位，不往回猜你改过的格子；主题颜色 ∶ 深色模式等也一起随方案走；字体文件与桌面壁纸图不进方案（各套共用）', nav: 'looklib' },
 { where: '美化库 · 最后一档', ico: '<path d="M4 7h16M4 12h10M4 17h7"/><path d="M18 5v5M15.5 7.5h5" opacity=".7"/><circle cx="17" cy="16.5" r="3"/>', name: '随机换装', desc: '美化库最后一档：按节奏自己抽——每隔一阵换一张背景 ∶ 一套气泡 ∶ 一整套方案 ∶ 一批贴纸 ∶ 两栏那一族（顶栏与输入栏，内置六款）。五本池子各点一下勾上，也可以只给某一位 TA 单独定池子；总闸 ∶ 节奏 ∶ 参与的联系人都在这一档。出厂关，开了才动。档里另有一张「每天随机装修」卡＝每天打开时 TA 自己动一次手（总闸 ∶ 几率 ∶ 贴纸浮在字上面），这几格按 TA 各存一份：第一次点就落他单独那一档，与全站脱钩，卡上会露一行「恢复跟全站」。真换上手时有过渡、新背景按明度自动垫一层纱，并在聊天里留一句他换了什么的回执（回执只说真换了的；换完能一键「换回刚才那套」——回到换装前那一套，不是把后来每一下都倒回去）', nav: 'looklib' },
 { where: '美化库 → 贴纸', ico: '<path d="M14.8 3H6.5A2.5 2.5 0 0 0 4 5.5v12A2.5 2.5 0 0 0 6.5 20h8.5l5-5V5.2A2.2 2.2 0 0 0 14.8 3z"/><path d="M14.5 20v-4.2a1 1 0 0 1 1-1H20"/><path d="M8 8.5h5.5M8 12h3" opacity=".6"/>', name: '贴纸装修', desc: '美化库第六档（引用框样式后面）：传一批图，或用自带的 emoji 贴纸——自带六族共 57 枚（夜空 ∶ 花草 ∶ 心意 ∶ 小屋 ∶ 动物 ∶ 雨天），一套摆法里只走同一家或全用你传的图，绝不混排；夜里 22 点到早上 7 点偏「夜空」那一族。点一枚摆法＝当场贴上，一共 11 套；单人框与聊天页两面贴的是同一拨、同一套摆法，只有坐标各算各的（两边的宽不一样，枚数一样）。「保持美观」是写死的地板而不是十根杆：一屏最多 5 枚 ∶ 单人框每枚最多占框宽 26%、聊天页最多占屏宽 22%（最小 10%）∶ 旋转硬顶 ±14° ∶ 透明度 0.62~0.95 ∶ 纵向只走屏高 20%~82%，所以压不到顶栏与输入栏。素材上限 80 枚、长边压到 384；池子里这 80 枚全算数，抽的那一份与随机换装那张网格列的是同一本名单——传多少就用多少，不再只认最近传的那几枚。「让它每天自己贴一批」在「随机换装」那一档的那张卡里（美化库往后一格），按 TA 各有一枚权限；关掉那一下当场把这一位贴的两面撕干净', nav: 'looklib' },
-{ where: '设置 → 外观 → 引用框', ico: '<path d="M4 5h16M4 12h10M4 19h13"/><rect x="3" y="3" width="18" height="18" rx="3"/>', name: '引用框美化', desc: '消息里那块「引用：…」归你调：摆在哪儿（嵌进气泡里∕与气泡连成一块∕浮在上方）∶ 底色边框竖条圆角内距阴影 ∶ 字号字色行高 ∶ 宽度行数缩略图；「跟着这位 TA 的气泡 CSS 走」拆三枚分开关（形状 ∶ 底色 ∶ 字色）——自己上传过气泡 css 的，那一块最治突兀。顶上是一帧真消息结构的活预览，聊天里点那块引用会跳回原消息；写完一键「存进美化库」。也会写 CSS 的，单独有一段写给它的', nav: 'quoteframe' },
-{ where: '设置 → 外观 → 单人框', ico: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8.5h8M8 12h5"/><path d="M14.5 15.5h3.5" opacity=".55"/>', name: '单人框美化', desc: '单人模式首页那块框的门面，按这一位各存一份、不动别人：背景与纸纹 ∶ 暖光 ∶ 底板色（含四枚暖色快选）∶ 圆角描边 ∶ 框宽 70~100 ∶ 高度两档（随内容 ∶ 固定满格）∶ 框头副题与进去那枚钮的文案 ∶ 框内字号行距 ∶ 框里两只气泡各自配色 ∶ 三套预设。顶上是一帧按真比例缩放的活预览，控件还能搬进聊天页那台「边看边调」', nav: 'soloframe' },
-{ where: '设置 → 外观 → 气泡 CSS', ico: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 6.5l-3 11"/>', name: '气泡 CSS', desc: '给这一位 TA 自己写一段 CSS：预览用的是真类名（两枚普通气泡 ＋ 问问TA ∶ 占卜牌 ∶ 一起听 ∶ 歌词 ∶ 纸牌 ∶ 收藏 ∶ 世界感知 ∶ 日历那几张卡），改哪一行屏上立刻是哪一行。卡片跟不跟气泡一起被改是八枚独立开关（两张互动卡 ∶ 占卜牌 ∶ 一起听 ∶ 摘一句 ∶ 纸牌 ∶ 收藏回响 ∶ 世界感知 ∶ 日历），另有「减弱动态效果时也保留这段动效」一枚；存下来的整套方案在【美化库】那一页管', nav: 'apcss' },
-{ where: '更多 → 设置与 AI → 全站字体', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：全站字号 80~140% ∶ 上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览 ＋ 字体样式库（可存多份 .css 一键切换，2026-12-16 整本从美化库搬来这页，数据仍住 data.apAssets.font）；想让某个 TA 只改气泡里的字去【气泡 CSS】。入口＝更多 → 设置与 AI → 全站字体', nav: 'fontcss', more: { o: 41, tool: true, d: '字号 · 字体文件 · 预览' } },
+{ where: '更多 → 外观 → 引用框美化', ico: '<path d="M4 5h16M4 12h10M4 19h13"/><rect x="3" y="3" width="18" height="18" rx="3"/>', name: '引用框美化', desc: '消息里那块「引用：…」归你调：摆在哪儿（嵌进气泡里∕与气泡连成一块∕浮在上方）∶ 底色边框竖条圆角内距阴影 ∶ 字号字色行高 ∶ 宽度行数缩略图；「跟着这位 TA 的气泡 CSS 走」拆三枚分开关（形状 ∶ 底色 ∶ 字色）——自己上传过气泡 css 的，那一块最治突兀。顶上是一帧真消息结构的活预览，聊天里点那块引用会跳回原消息；写完一键「存进美化库」。也会写 CSS 的，单独有一段写给它的', nav: 'quoteframe', more: { o: 57, tool: true, d: '引用块位置 · 底色 · 字色' } },
+{ where: '更多 → 外观 → 单人框美化', ico: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8.5h8M8 12h5"/><path d="M14.5 15.5h3.5" opacity=".55"/>', name: '单人框美化', desc: '单人模式首页那块框的门面，按这一位各存一份、不动别人：背景与纸纹 ∶ 暖光 ∶ 底板色（含四枚暖色快选）∶ 圆角描边 ∶ 框宽 70~100 ∶ 高度两档（随内容 ∶ 固定满格）∶ 框头副题与进去那枚钮的文案 ∶ 框内字号行距 ∶ 框里两只气泡各自配色 ∶ 三套预设。顶上是一帧按真比例缩放的活预览，控件还能搬进聊天页那台「边看边调」', nav: 'soloframe', more: { o: 56, tool: true, d: '单人模式首页那块框的门面' } },
+{ where: '更多 → 外观 → 气泡 CSS', ico: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 6.5l-3 11"/>', name: '气泡 CSS', desc: '给这一位 TA 自己写一段 CSS：预览用的是真类名（两枚普通气泡 ＋ 问问TA ∶ 占卜牌 ∶ 一起听 ∶ 歌词 ∶ 纸牌 ∶ 收藏 ∶ 世界感知 ∶ 日历那几张卡），改哪一行屏上立刻是哪一行。卡片跟不跟气泡一起被改是八枚独立开关（两张互动卡 ∶ 占卜牌 ∶ 一起听 ∶ 摘一句 ∶ 纸牌 ∶ 收藏回响 ∶ 世界感知 ∶ 日历），另有「减弱动态效果时也保留这段动效」一枚；存下来的整套方案在【美化库】那一页管', nav: 'apcss', more: { o: 55.5, tool: true, d: '给这一位 TA 写自定义 CSS' } },
+{ where: '更多 → 外观 → 全站字体', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：全站字号 80~140% ∶ 上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览 ＋ 字体样式库（可存多份 .css 一键切换，2026-12-16 整本从美化库搬来这页，数据仍住 data.apAssets.font）；想让某个 TA 只改气泡里的字去【气泡 CSS】。入口＝更多 → 外观 → 全站字体', nav: 'fontcss', more: { o: 41, tool: true, d: '字号 · 字体文件 · 预览' } },
 { where: '更多 → 设置与 AI → 全站字体', ico: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', name: '字号', desc: '全站文字 80~140% 拖杆调节，拖到哪当场变多大（住在全站字体页「字号」那一格）', nav: 'fontcss' },
 { where: '设置 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏：安卓与电脑上即时生效、重启仍记得；iPhone 受系统限制拿不到。同一张卡里还有「添加到主屏幕 / 安装应用」——从桌面图标打开＝没有浏览器工具栏，是手机上最接近全屏的形态。切换后台会自动退出全屏、状态栏也会回来（浏览器限制）；换用法（浏览器 ↔ 桌面图标）多数浏览器共用同一份存储，但不保证：动手前先导出备份', nav: '#fullscreen', more: { o: 46, tool: true, d: '铺满整屏 · 切后台会自动退出' } },
 { where: 'TA 的设置 → 外观最底', ico: '<path d="M4 4v6h6"/><path d="M3.5 13a8.5 8.5 0 1015-6.5L20 9"/>', name: '恢复默认外观', desc: 'TA 的设置 → 外观底部那枚「恢复默认」：把这一位的气泡/文字/时间/背景/两栏与 CSS，连同全站外观（排版 ∶ 毛玻璃 ∶ 头像形状 ∶ 全站字体）一起交回出厂。桌面壁纸图与朋友圈头像形状刻意不动', nav: 'mate' },
 { where: '更多 → 头像昵称', ico: '<path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>', name: '头像昵称', desc: '互相换形象（TA 的 ∶ 你的，头像池与昵称池都在这一页），TA 会留下印象；多久换一次两档＝按聊天热度攒够才换（出厂）∶ 按时间（每换一次重抽 1~8 小时，夜里仍不换）', nav: 'avatarlib' },
-{ where: '更多页页头 · 图标', ico: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" opacity=".55"/>', name: '自定义图标', desc: '给底部导航 ∶「更多」那一列 ∶ 聊天页顶栏的按钮换一张自己的图：按「底部导航／更多页／聊天顶栏」分三档逐枚上传，居中裁成方图、缩到 160px 存进自己的存档（跟着备份走），背景透明的 PNG 最好看、图上别带字。三处渲染共用一个出口＝同一个功能在哪一面都是同一张图；「聊天页顶栏也用」是整份表一枚总开关，还有「全部还原成默认图标」一键撤干净', nav: '#icons', more: { o: 52, tool: true, d: '导航与顶栏换图' } },
-{ where: '更多 → 系统 → 屏幕适配', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M13 9h4M13 13h4"/>', name: '屏幕布局', desc: '电脑 / 平板上怎么铺开：手机端 · 居中 480 ∶ 平板 · 单栏加宽 ∶ PC · 左右双栏，三档从 740px 起生效、手机本身逐像素不变。入口＝更多 → 系统 →「屏幕适配」三档直选；首页搜索条右边的「布局」钮与双栏空态那枚也能直接切，共用同一份设置', nav: 'screenlayout', more: { o: 42, tool: true, d: '手机端 · 平板 · PC' }, moreHide: true },
+{ where: '更多 → 外观 → 自定义图标', ico: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" opacity=".55"/>', name: '自定义图标', desc: '给底部导航 ∶「更多」那一列 ∶ 聊天页顶栏的按钮换一张自己的图：按「底部导航／更多页／聊天顶栏」分三档逐枚上传，居中裁成方图、缩到 160px 存进自己的存档（跟着备份走），背景透明的 PNG 最好看、图上别带字。三处渲染共用一个出口＝同一个功能在哪一面都是同一张图；「聊天页顶栏也用」是整份表一枚总开关，还有「全部还原成默认图标」一键撤干净', nav: '#icons', more: { o: 52, tool: true, d: '导航与顶栏换图' } },
+{ where: '更多 → 系统 → 屏幕适配', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M13 9h4M13 13h4"/>', name: '屏幕布局', desc: '电脑 / 平板上怎么铺开：手机端 · 居中 480 ∶ 平板 · 单栏加宽 ∶ PC · 左右双栏，三档从 740px 起生效、手机本身逐像素不变。入口＝更多 → 系统 →「屏幕适配」三档直选；双栏空态那枚「调整屏幕布局 ›」也能直接切，共用同一份设置', nav: 'screenlayout', more: { o: 42, tool: true, d: '手机端 · 平板 · PC' }, moreHide: true },
 ]
 },
 {
@@ -32387,15 +32907,15 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: '首页右上 ＋', ico: '<path d="M4 4h16v16H4z"/><circle cx="12" cy="10" r="2.5"/><path d="M7 18a5 5 0 0110 0"/>', name: '联系人与群聊', desc: '加几个 TA，建一个群聊一起聊', nav: 'chats' },
 { where: '群聊设置 → 群成员', ico: '<path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M19 8v6M16 11h6"/>', name: '群成员管理', desc: '群聊设置 →「群成员」卡：拉人进群、给同名的那位就地改名拉进来、踢人；每人在这个群里的回复参数、字卡与音色覆盖各有一套（单聊设置不会被群覆盖，群里的账也不回写单聊）。群没有通话', nav: 'mate' },
 { where: '长按首页那一行', ico: '<path d="M9 3h6l-1 6 4 4v2H6v-2l4-4z"/><path d="M12 15v6"/>', name: '置顶 · 归档 · 删除', desc: '常聊的置顶，不聊的收进归档', nav: 'chats' },
-{ where: '更多 → 设置与 AI → 通知与弹窗 · 前台桌面弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '桌面前台横幅', desc: '全站一份，「更多 → 设置与 AI → 通知与弹窗」页的「前台桌面弹窗」档：前台来消息/来信时顶部弹一条横幅——显示横幅开关、弹窗哪些来源（聊天/时讯/信箱/朋友圈四类）、弹窗行数（1 行／2 行并行）、显示 × 关闭钮（不显示也能右滑关闭）；点横幅直达那一本', sw: () => (data.appearance || {}).deskPopup !== false, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.deskPopup = v; } },
-{ where: '更多 → 设置与 AI → 通知与弹窗 · 浏览器后台通知弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '系统通知', desc: '全站一份，「更多 → 设置与 AI → 通知与弹窗」默认档「浏览器后台通知弹窗」：顶部先给手机浏览器怎么开通知弹窗的指引——权限状态四态、一键「开启通知权限」主钮（走浏览器通知授权并同步开关），国产自带浏览器／iPhone 主屏怎么开的说明；下面是开启系统通知、通知哪些来源（聊天/时讯/信箱/朋友圈四类）、每条消息单独通知（关＝同一会话连发只弹一条）、通知测试', sw: () => !!(data.appearance || {}).bgNotify, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgNotify = v; } },
-{ where: '更多 → 设置与 AI → 通知与弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M15.5 4.5 17 6l2.5-3"/>', name: '弹窗来源四类勾选', desc: '桌面前台弹窗与后台系统通知各存一份：聊天 ∶ 时讯 ∶ 信箱 ∶ 朋友圈四类分别勾选，出厂全开；勾掉某类只是这类不再弹，消息本身照常落账（检测页会报「哪一类被勾掉了」）。两处分别在「通知与弹窗」页的「浏览器后台通知弹窗」档与「前台桌面弹窗」档里各有自己那排', nav: '#popsrc' },
-{ where: '更多 → 设置与 AI → 通知与弹窗 · 后台保活', ico: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0020.5 15"/>', name: '后台保活', desc: '切后台也活着，消息不会漏掉。那一格里还有两格：「不抢其他 App 的声音」∶ 「iPhone 前台省电」——「不抢」勾着时优先走静音通道不压低你在听的音乐，安卓上静音通道被系统挂起会先忍约 20 秒，还没声音就临时换回出声通道把后台保下来（那段时间可能压低你在听的音乐），回前台自动换回静音通道；后者出厂开着＝你正在用这一页时也不放那一声静音保活声（iPhone 上它原本从进页起一直跑，是「手机发烫」里的那一半；手停 15 秒或切后台自动接上，安卓前台本来就不放＝这一格在安卓上什么都不改）。真遇到 iPhone 后台收不到消息，就把前台省电那一格取消', sw: () => !!(data.appearance || {}).bgKeepAlive, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgKeepAlive = v; } },
-{ where: '更多 → 设置与 AI → 通知与弹窗 · 夜间免打扰', ico: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', name: '夜间免打扰', desc: '夜里 23:00–07:00 那一档，TA 不主动发消息、也不主动打来；三档（每晚问我／到点自动开／不用了）以及「现在开启」在通知与弹窗页里选，只有直达不做第二份开关', nav: '#night', more: { o: 49, tool: true, d: '夜里不主动打扰' } },
-{ where: '更多 → 系统 · 设置 → 外观 → 界面', ico: '<path d="M4.5 16a8 8 0 1115 0"/><path d="M12 12l3.5-3.5"/><circle cx="12" cy="12" r="1.2"/>', name: '流畅模式', desc: '旧 iPhone / 卡顿时保持开启：关掉全站毛玻璃与背景虚化、壁纸与卡片模糊、大部分动画过渡、纸张噪点和长列表大投影，底栏翻页不做整页横滑动画，闲时预热更克制；手动开启的气泡磨砂保留，功能与数据不受影响。开关在本页「设置 → 外观 → 界面」的「流畅模式」那一格，这里只直达不做第二份开关', nav: '#flow', more: { o: 47, tool: true, d: '旧 iPhone · 关毛玻璃与动效' } },
-{ where: '通知与弹窗 / 更多 → 主动消息管理', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M4 4l16 16"/>', name: '主动消息管理', desc: '批量关闭哪些联系人和群不再有 TA 主动发消息；单聊群聊是同一道限制，回话与来电不受影响', nav: 'silent', more: { o: 48, tool: true, d: '关掉谁的主动消息' } },
+{ where: '更多 → 系统 → 后台保活与通知弹窗 · 前台弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '桌面前台横幅', desc: '全站一份，「更多 → 系统 → 后台保活与通知弹窗」页的「前台弹窗」档：前台来消息/来信时顶部弹一条横幅——显示横幅开关、弹窗哪些来源（聊天/时讯/信箱/朋友圈四类）、弹窗行数（1 行／2 行并行）、显示 × 关闭钮（不显示也能右滑关闭）；点横幅直达那一本', sw: () => (data.appearance || {}).deskPopup !== false, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.deskPopup = v; } },
+{ where: '更多 → 系统 → 后台保活与通知弹窗 · 系统通知', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '系统通知', desc: '全站一份，「更多 → 系统 → 后台保活与通知弹窗」默认档「浏览器后台通知弹窗」：顶部先给手机浏览器怎么开通知弹窗的指引——权限状态四态、一键「开启通知权限」主钮（走浏览器通知授权并同步开关），国产自带浏览器／iPhone 主屏怎么开的说明；下面是开启系统通知、通知哪些来源（聊天/时讯/信箱/朋友圈四类）、每条消息单独通知（关＝同一会话连发只弹一条）、通知测试', sw: () => !!(data.appearance || {}).bgNotify, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgNotify = v; } },
+{ where: '更多 → 系统 → 后台保活与通知弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M15.5 4.5 17 6l2.5-3"/>', name: '弹窗来源四类勾选', desc: '桌面前台弹窗与后台系统通知各存一份：聊天 ∶ 时讯 ∶ 信箱 ∶ 朋友圈四类分别勾选，出厂全开；勾掉某类只是这类不再弹，消息本身照常落账（检测页会报「哪一类被勾掉了」）。两处分别在「后台保活与通知弹窗」页的「系统通知」档与「前台弹窗」档里各有自己那排', nav: '#popsrc' },
+{ where: '更多 → 系统 → 后台保活与通知弹窗 · 后台保活', ico: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0020.5 15"/>', name: '后台保活', desc: '切后台也活着，消息不会漏掉。那一格里还有两格：「不抢其他 App 的声音」∶ 「iPhone 前台省电」——「不抢」勾着时优先走静音通道不压低你在听的音乐，安卓上静音通道被系统挂起会先忍约 20 秒，还没声音就临时换回出声通道把后台保下来（那段时间可能压低你在听的音乐），回前台自动换回静音通道；后者出厂开着＝你正在用这一页时也不放那一声静音保活声（iPhone 上它原本从进页起一直跑，是「手机发烫」里的那一半；手停 15 秒或切后台自动接上，安卓前台本来就不放＝这一格在安卓上什么都不改）。真遇到 iPhone 后台收不到消息，就把前台省电那一格取消', sw: () => !!(data.appearance || {}).bgKeepAlive, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgKeepAlive = v; } },
+{ where: '更多 → 系统 → 后台保活与通知弹窗 · 夜间免打扰', ico: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', name: '夜间免打扰', desc: '夜里 23:00–07:00 那一档，TA 不主动发消息、也不主动打来；三档（每晚问我／到点自动开／不用了）以及「现在开启」在后台保活与通知弹窗页里选，只有直达不做第二份开关', nav: '#night', more: { o: 49, tool: true, d: '夜里不主动打扰' } },
+{ where: '更多 → 系统 → 流畅模式', ico: '<path d="M4.5 16a8 8 0 1115 0"/><path d="M12 12l3.5-3.5"/><circle cx="12" cy="12" r="1.2"/>', name: '流畅模式', desc: '旧 iPhone / 卡顿时保持开启：关掉全站毛玻璃与背景虚化、壁纸与卡片模糊、大部分动画过渡、纸张噪点和长列表大投影，底栏翻页不做整页横滑动画，闲时预热更克制；手动开启的气泡磨砂保留，功能与数据不受影响。2027-01-02 起是独立页：更多 → 系统 → 流畅模式，自动／始终开启／关闭三档与机型建议都在那一页', nav: '#flow', more: { o: 47, tool: true, d: '旧 iPhone · 关毛玻璃与动效' } },
+{ where: '后台保活与通知弹窗 / 更多 → 主动消息管理', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M4 4l16 16"/>', name: '主动消息管理', desc: '批量关闭哪些联系人和群不再有 TA 主动发消息；单聊群聊是同一道限制，回话与来电不受影响', nav: 'silent', more: { o: 48, tool: true, d: '关掉谁的主动消息' } },
 { where: '更多 → 长按快捷方式', ico: '<path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 11V4.5a1.5 1.5 0 013 0V11"/><path d="M15 11V6.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-1.2a6 6 0 01-4.5-2L3 16.2a1.7 1.7 0 012.6-2.1L9 17"/>', name: '长按快捷方式', desc: '聊天页三处长按各自开什么：发送按钮（输入框空着时）· TA 的头像 · 我的头像。出厂是抽一张 · 占卜 · 心讯，三处都能对调或换成别的功能，也能整处关掉', nav: 'shortcuts', more: { o: 50, tool: true, d: '三处长按各开什么' } },
-{ where: '更多 → 设置与 AI → 通知与弹窗', ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>', name: '单人模式', desc: '挑一位当主页：打开 App 直达那一本聊天，其余联系人不再主动发消息；聊天页不画底部导航栏', nav: '#solo' },
+{ where: '更多 → 系统 → 后台保活与通知弹窗', ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>', name: '单人模式', desc: '挑一位当主页：打开 App 直达那一本聊天，其余联系人不再主动发消息；聊天页不画底部导航栏', nav: '#solo' },
 { where: 'TA 的设置 → 声音', ico: '<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.4 9.3a4 4 0 010 5.4"/><path d="M18 6.7a7.6 7.6 0 010 10.6"/>', name: '提示音', desc: '每位 TA 一套四种声音：TA 发来 ∶ 我发出 ∶ 语音来电铃声 ∶ 视频来电铃声（后两枚也管呼出等待音），在 TA 的设置 → 声音里改。内置九枚里消息音三枚（清脆叮 ∶ 轻快敲 ∶ 柔和音）、铃声六枚（电话铃 ∶ 老电话 ∶ 柔和铃 ∶ 风铃 ∶ 脉冲 ∶ 钟声），每一格都能本地上传自己的；铃声循环的间隔按这一段实际长度让开。桌面设置那张已撤，只剩这一处', nav: '#sound' },
 { where: '更多 → 设置与 AI → 音效 → 触点音效', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/><path d="M12 20.5v-1" opacity=".55"/>', name: '触点音效', desc: '按钮按下那一声：出厂关，进设置一键开，开的那一刻就响一声。五款内置音色全是现场合成、零音频文件——轻点（出厂）∶ 木叩 ∶ 水滴 ∶ 气泡 ∶ 玻璃，点一枚当场试听；也能上传自己的音（512KB 以内，建议三秒内、开头就出声）；换回内置不删你上传的那段，只有「清除」真删。音量一根杆（出厂 70%，拖到 0 彻底无声），「试听这一声」「恢复出厂」「自检」都在卡里——自检会真放一发并量峰值，振幅 0 与「有信号却听不见」分开报。滑动 ∶ 长按 ∶ 打字 ∶ 通话中 ∶ 页面在后台都不响；只在这台设备上，不进数据与备份', nav: '#tapfx' },
 { where: '更多 → 设置与 AI → MiniMax 语音 / TA 的设置 → 声音', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax 语音', desc: '声音里接 MiniMax：音色一人一号（没绑的那位不长小喇叭、也不借别人的声音），能拉模型与系统/克隆音色名单、试听、检测八道门（哪一道不通直说）、语言自动识别；2026-12-12 起账户组与 Key 独立成页（更多 → 设置与 AI → MiniMax 语音），按人的音色仍在 TA 的设置 → 声音。检测那一段一次合成都不花', nav: '#sound' },
@@ -32422,7 +32942,7 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/>', name: '回复设置', desc: 'TA 多久回 ∶ 一次几条 ∶ 已读不回 ∶ 话没挤过来 ∶ 打分与表达——按人一份。2026-12-12 起独立成页：顶部选一位 TA，默认当前聊天对象；聊天设置里的「回话」只留一行入口', nav: 'replyset', more: { o: 30, tool: true, d: '按人一份 · 选人修改' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/><path d="M15 8h3M15 12h3" opacity=".55"/>', name: '全站回复设置', desc: '把回复节奏、打分与理解、表达方式、卡片玩法、主动消息、信箱与收藏、我方输入的全部分类与功能收在一页；改一格同步写到全部 TA（以及对应的全站默认），之后仍可在「回复设置」里单独微调某一位', nav: 'greply', more: { o: 29.5, tool: true, d: '全部分类 · 一次改全部 TA' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话设置', desc: '接通·拒绝·时长与铃声的全站默认，以及这一位 TA 的语音/视频通话参数——2026-12-12 起独立成页：顶部选人，按人那份跟着换；聊天设置里的「通话」只留一行入口', nav: 'callset', more: { o: 31, tool: true, d: '全站默认 · 按人一份' } },
-{ where: '更多 → 设置与 AI', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '通知与弹窗', desc: '三档 tag：浏览器后台通知弹窗（默认，含手机浏览器怎么开通知权限的指引与一键授权）∶ 前台桌面弹窗（来源·行数·关闭钮）∶ 后台保活。全站一份，2026-12-12 起独立成页', nav: 'notifypop', more: { o: 32, tool: true, d: '后台通知 · 前台横幅' } },
+{ where: '更多 → 系统', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '后台保活与通知弹窗', desc: '四档 tag：系统通知（默认，含手机浏览器怎么开通知权限的指引与一键授权）∶ 前台弹窗（来源·行数·关闭钮）∶ 后台保活 ∶ 免打扰（夜间免打扰/主动消息管理/时讯总闸/单人模式）。全站一份，2026-12-12 起独立成页', nav: 'notifypop', more: { o: 32, tool: true, d: '后台保活 · 通知弹窗' } },
 { where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/>', name: '音效', desc: '游戏音效 ∶ 触点音效——只记在这台设备上，不分联系人、不随备份走。2026-12-12 起独立成页', nav: 'soundset', more: { o: 33, tool: true, d: '游戏触点 · 音效开关' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax 语音', desc: 'MiniMax 语音的全站账户：开不开 ∶ Key ∶ 模型与地址 ∶ 检测 ∶ 去给当前这位 TA 绑音色。2026-12-12 起独立成页；某位 TA 的音色仍在「聊天设置 → 声音」', nav: 'mxset', more: { o: 34, tool: true, d: '账户模型 · 连通检测' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M12 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18 15.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>', name: 'AI 解读占卜', desc: '读牌总闸 ∶ 全站读法 ∶ 这一位的读法/人设 ∶ 去接口与测试。原来在占卜页页底「AI 解读 · 设定」，2026-12-12 起独立成页（占卜页只留一行入口）', nav: 'aidvset', more: { o: 35, tool: true, d: '读牌总闸 · 读法人设' } },
@@ -32623,21 +33143,17 @@ _hubRoute(nav);
 function _hubRoute(nav) {
 if (nav === '#icons') { if (typeof openIconPanel === 'function') openIconPanel(); return; }
 if (nav === '#call') { showView('chat'); enterChatAtLatest(); showToast('点聊天页顶栏那枚听筒接通，再点那一排里的「视频通话」'); return; }
-if (nav === '#calllook') {
-showView('chat');
-if (typeof openMatePage === 'function') openMatePage();
-setTimeout(() => {
-if (typeof _mateTabSet === 'function') _mateTabSet('call');
-const row = document.getElementById('mateCallTabs');
-const b = row && row.querySelector('[data-calltab="look"]');
-if (b) b.click();
-const pane = document.querySelector('#mateCallCard .call-pane[data-call-pane="look"]');
-if (pane && pane.scrollIntoView) pane.scrollIntoView({ block: 'start' });
-}, 80);
-return;
-}
-if (nav === '#layout') { if (typeof openLayoutPanel === 'function') openLayoutPanel(); return; }
-if (nav === '#fullscreen') { _hubGoFold('desk', 'fullscreen'); return; }
+if (nav === '#calllook') { showView('calllook'); return; }
+if (nav === '#layout' || nav === '#looklayout') { if (typeof openLayoutPanel === 'function') openLayoutPanel(); return; }
+if (nav === '#fullscreen' || nav === '#lookfull') { showView('lookfull'); return; }
+if (nav === '#lookdark') { showView('lookdark'); return; }
+if (nav === '#lookvibe') { showView('lookvibe'); return; }
+if (nav === '#lookbg') { showView('lookbg'); return; }
+if (nav === '#lookfrost') { showView('lookfrost'); return; }
+if (nav === '#lookmoredesc') { showView('lookmoredesc'); return; }
+if (nav === '#lookhomew') { showView('lookhomew'); return; }
+if (nav === '#chatlook') { showView('chatlook'); return; }
+if (nav === '#homelook') { showView('lookhomew'); return; }
 if (nav === '#vibe') {
 showView('look');
 setTimeout(() => {
@@ -32710,15 +33226,7 @@ if (row && row.scrollIntoView) row.scrollIntoView({ block: 'center' });
 return;
 }
 if (nav === '#night') { _hubGoFold('notify', 'night'); return; }
-if (nav === '#flow') {
-showView('look');
-if (typeof _lookTabSet === 'function') { try { _lookTabSet('interface', true); } catch (e) {} }
-setTimeout(function () {
-const c = document.getElementById('flowModeCard');
-if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' });
-}, 80);
-return;
-}
+if (nav === '#flow') { showView('flow'); return; }
 if (nav === '#solo') { _hubGoFold('notify', 'solo'); return; }
 if (nav === '#uifont') { showView('fontcss'); return; }
 if (nav === '#diag') { _hubGoDataFold('diag'); return; }
@@ -32727,6 +33235,18 @@ const open = () => { if (typeof _cjOpenSet === 'function') _cjOpenSet(); };
 showView('cjian');
 if (typeof _cjOpenSet === 'function') { setTimeout(open, 80); return; }
 if (typeof ensureChunk === 'function') ensureChunk('cjian').then(ok => { if (ok) setTimeout(open, 80); });
+return;
+}
+if (nav === '#momentset') {
+const open = () => {
+if (typeof openMomentsSettings === 'function') openMomentsSettings();
+const tab = document.querySelector('#mmSetTabs [data-mm-set="react"]');
+if (tab) tab.click();
+};
+const waitOpen = () => { setTimeout(open, 80); };
+showView('moments');
+if (typeof openMomentsSettings === 'function') { waitOpen(); return; }
+if (typeof ensureChunk === 'function') ensureChunk('moments').then(ok => { if (ok) waitOpen(); });
 return;
 }
 if (nav === '#connectdraw') {
@@ -32786,13 +33306,20 @@ var MORE_TABS = [
 { key: 'sys', label: '系统' }
 ];
 var MORE_TOOL_ORDER = {
-chat: ['greply', 'replyset', 'callset', 'notifypop', 'soundset', '#cjset', '#connectdraw'],
-look: ['fontcss', 'looklib', '#icons'],
+chat: ['greply', 'replyset', 'callset', 'soundset', '#cjset', '#connectdraw'],
+look: ['#lookdark', '#lookvibe', '#lookbg', '#lookfrost', '#looklayout', '#lookfull', '#lookmoredesc',
+'fontcss', 'looklib', '#icons',
+'#chatlook', '#calllook', 'apcss', 'soloframe', 'quoteframe', '#homelook'],
 ai: ['aiset', 'mxset', 'aidvset', '#srwh', 'bangxie', 'bxusage'],
-sys: ['feat', 'update', 'silent', '#night', '#flow', '#fullscreen', 'shortcuts', '#diag', '#install']
+sys: ['feat', 'update', 'silent', '#night', 'notifypop', '#flow', '#fullscreen', 'shortcuts', '#diag', '#install']
 };
-var MORE_SYS_PREF = { silent: 1, '#night': 1, '#flow': 1, '#fullscreen': 1, shortcuts: 1 };
+var MORE_SYS_PREF = { silent: 1, '#night': 1, notifypop: 1, '#flow': 1, '#fullscreen': 1, shortcuts: 1 };
 var MORE_SYS_TOOL = { '#diag': 1, '#install': 1 };
+var MORE_LOOK_SECTIONS = [
+['全站外观', ['#lookdark', '#lookvibe', '#lookbg', '#lookfrost', '#looklayout', '#lookfull', '#lookmoredesc', 'fontcss', 'looklib', '#icons']],
+['聊天与通话', ['#chatlook', '#calllook', 'apcss', 'soloframe', 'quoteframe']],
+['主页', ['#homelook']]
+];
 function _moreSplit() {
 const rows = [];
 HUB_GROUPS.forEach(g => g.rows.forEach(r => { if (r.more && r.nav && !r.moreHide && !_hubFeatOff(r)) rows.push(r); }));
@@ -32839,7 +33366,6 @@ return `<button type="button" class="more-line${sm ? ' more-line-sm' : ''}${mg ?
 }
 var _MORE_ICO_FB = {
 data: { name: '数据', sel: '#moreDataEntry .more-duo-ico', svg: '' },
-look: { name: '外观', sel: '#moreLookEntry .more-duo-ico', svg: '' },
 hub: { name: '使用大全', sel: '#hubEntry .more-ico', svg: '' }
 };
 function _moreStaticIco() {
@@ -32860,7 +33386,7 @@ if (!key || seen[key]) return;
 seen[key] = 1;
 out.push({ key: key, name: name, svg: svg, sub: '更多页' });
 }
-['data', 'look'].forEach(function (key) {
+['data'].forEach(function (key) {
 var it = _MORE_ICO_FB[key];
 if (!it) return;
 if (!it.svg) { var slot = $(it.sel); if (slot) it.svg = slot.innerHTML; }
@@ -32897,7 +33423,7 @@ function _moreTabCount(sp) {
 return {
 main: sp.main.length,
 chat: sp.chat.length,
-look: sp.look.length + 1,
+look: sp.look.length,
 ai: sp.ai.length,
 sys: sp.sys.length + 2
 };
@@ -32968,7 +33494,16 @@ list.dataset.moreTab = _moreTabGet(sp);
 const chatHost = $('#moreChatTiles');
 if (chatHost) chatHost.innerHTML = sp.chat.map(r => _moreLineHTML(r, false, true)).join('');
 const lookHost = $('#moreLookTiles');
-if (lookHost) lookHost.innerHTML = sp.look.map(r => _moreLineHTML(r, false, true)).join('');
+if (lookHost) {
+const _lByNav = {};
+sp.look.forEach(r => { _lByNav[r.nav] = r; });
+const _lUsed = {};
+lookHost.innerHTML = MORE_LOOK_SECTIONS.map(sec => {
+const rs = sec[1].map(k => { if (_lByNav[k]) { _lUsed[k] = 1; return _lByNav[k]; } return null; }).filter(Boolean);
+if (!rs.length) return '';
+return '<div class="more-sys-hd">' + _moreEscName(sec[0]) + '</div>' + rs.map(r => _moreLineHTML(r, false, true)).join('');
+}).join('') + sp.look.filter(r => !_lUsed[r.nav]).map(r => _moreLineHTML(r, false, true)).join('');
+}
 const aiHost = $('#moreAiTiles');
 if (aiHost) aiHost.innerHTML = sp.ai.map(r => _moreLineHTML(r, false, true)).join('');
 const sysPrefHost = $('#moreSysPrefTiles');
@@ -33139,7 +33674,10 @@ return _tbBuiltin;
 }
 function _tbCandidates() {
 const out = [], seen = {}, more = [];
-_tbBuiltins().forEach(c => { seen[c.view] = 1; out.push({ view: c.view, name: c.name, svg: c.svg }); });
+_tbBuiltins().forEach(c => {
+if (typeof featOff === 'function' && featOff(c.view)) return;
+seen[c.view] = 1; out.push({ view: c.view, name: c.name, svg: c.svg });
+});
 HUB_GROUPS.forEach(g => g.rows.forEach(r => {
 if (!r.more || !r.nav || r.nav.charAt(0) === '#' || seen[r.nav] || _hubFeatOff(r)) return;
 seen[r.nav] = 1;
@@ -39009,19 +39547,40 @@ out.textContent = t;
 } catch (e) { out.textContent = _tapDiagText(); }
 }
 var _tapLastAt = 0, _tapPlays = 0, _tapLast = '';
+function _tapEmit(c, act) {
+_tapLast = (act === 'custom') ? 'custom' : c.preset;
+if (act === 'custom' && _tapPlayCustom()) return true;
+_tapPlayTone(c.preset);
+return true;
+}
 function tapSfxPlay() {
 var c = tapSfxCfg();
 if (!c.on || c.vol <= 0) return false;
 if (typeof document !== 'undefined' && document.hidden) return false;
 var now = Date.now();
 if (now - _tapLastAt < TAP_GAP_MS) return false;
+var ctx = (typeof _soundCtx === 'function') ? _soundCtx() : null;
+if (ctx && ctx.state && ctx.state !== 'running') {
+_tapLastAt = now;
+var fired = false;
+var go = function () {
+if (fired) return;
+if (!ctx || ctx.state !== 'running') return;
+if (Date.now() - now > 600) return;
+fired = true;
+_tapPlays++;
+_tapEmit(c, tapSfxActive());
+};
+try {
+var pr = ctx.resume();
+if (pr && pr.then) pr.then(function () { if (ctx.state === 'running') go(); else setTimeout(go, 90); });
+} catch (e) {}
+setTimeout(go, 150);
+return true;
+}
 _tapLastAt = now;
 _tapPlays++;
-var act = tapSfxActive();
-_tapLast = (act === 'custom') ? 'custom' : c.preset;
-if (act === 'custom' && _tapPlayCustom()) return true;
-_tapPlayTone(c.preset);
-return true;
+return _tapEmit(c, tapSfxActive());
 }
 function _tapTargetOf(el) {
 if (!el || typeof el.closest !== 'function') return null;
@@ -39041,6 +39600,7 @@ var _tapHasPointer = (typeof window.PointerEvent === 'function');
 if (_tapHasPointer) {
 document.addEventListener('pointerdown', function (e) {
 _tapStat.pd++;
+try { if (typeof _soundCtx === 'function') _soundCtx(); } catch (e0) {}
 if (e.pointerType === 'mouse' && e.button !== 0) { _tapDownReset(); return; }
 var t = _tapTargetOf(e.target);
 _tapDown.id = e.pointerId;
@@ -40749,7 +41309,7 @@ if (typeof storageViewShown === 'function') storageViewShown();
 }
 const CHAT_SUB_VIEWS = ['settings', 'mate', 'apcss', 'looklib', 'fontcss', 'mailbox', 'cards', 'anniversary', 'stats', 'letterstats', 'avatarlib', 'collect', 'cjian', 'cardfit', 'player', 'moments', 'taask', 'couple', 'home'];
 function topbarName(name) {
-const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', aiset: 'AI 接口', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '通知与弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额', screenlayout: '屏幕布局' };
+const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', aiset: 'AI 接口', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '后台保活与通知弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额', screenlayout: '屏幕布局', flow: '流畅模式' };
 return names[name] || '';
 }
 const _navStack = [];
@@ -40893,7 +41453,7 @@ if (typeof _haTabOf === 'function' && _haTabOf() === 'check' && typeof renderChe
 name = 'hub';
 }
 if ((name === 'divine' || name === 'divinedex') && typeof window.divWarmOn === 'function') window.divWarmOn();
-const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', aiset: 'aisetView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView', screenlayout: 'screenLayoutView' };
+const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', aiset: 'aisetView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView', screenlayout: 'screenLayoutView', flow: 'flowView' };
 const actual = map[name];
 if (actual && typeof shellEnsure === 'function') shellEnsure(actual);
 if (typeof chunkGate === 'function' && !chunkGate(name)) return;
@@ -41077,6 +41637,7 @@ if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
 if (typeof _npTabApply === 'function') { try { _npTabApply(); } catch (eT) {} }
 });
 if (name === 'soundset' || name === 'mxset') requestAnimationFrame(renderProfile);
+if (name === 'flow') requestAnimationFrame(function () { try { echoApSets(); _flowAdvicePaint(); } catch (e0) {} });
 if (name === 'aidvset') {
 if (typeof aidvBindOnce === 'function') aidvBindOnce();
 if (typeof renderAidvPane === 'function') requestAnimationFrame(renderAidvPane);
@@ -41146,8 +41707,6 @@ const tt = $('#topbarTitleText');
 const cht = $('#chatHeadNameText');
 const finalName = topbarName(name);
 if (tt) tt.textContent = finalName;
-const docName = name === 'chat' ? '聊天' : (name === 'mate' ? 'TA 的设置' : finalName);
-try { document.title = docName ? (docName + ' · 言字卡') : '言字卡'; } catch (e0) {}
 if (cht) {
 const _nm = (name === 'chat') ? chatPartnerName() : '';
 if (cht.textContent !== _nm) {
@@ -41331,6 +41890,15 @@ else showView(view);
 });
 }
 const _cjSetEntryEl = document.getElementById('cjSetEntry');
+if (_cjSetEntryEl) {
+try {
+if (!_cjSetEntryEl.getAttribute('data-feat')) _cjSetEntryEl.setAttribute('data-feat', 'cjian');
+const _cjOff = typeof featOff === 'function' && featOff('cjian');
+_cjSetEntryEl.hidden = _cjOff;
+if (_cjOff) _cjSetEntryEl.setAttribute('data-feat-off', '1');
+else _cjSetEntryEl.removeAttribute('data-feat-off');
+} catch (eCjFeat) {}
+}
 if (_cjSetEntryEl && _cjSetEntryEl.dataset.bound !== '1') {
 _cjSetEntryEl.dataset.bound = '1';
 _cjSetEntryEl.addEventListener('click', () => {
@@ -41492,13 +42060,21 @@ function _cdProbClamp(v) {
 const n = (v === undefined || v === null || v === '') ? NaN : Number(v);
 return isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 50;
 }
+function _cdMaxClamp(v) {
+const n = (v === undefined || v === null || v === '') ? NaN : Number(v);
+return isFinite(n) ? Math.max(0, Math.min(99, Math.round(n))) : 0;
+}
+function _cdMaxOutText(v) {
+return v > 0 ? ('最多 ' + v + ' 次') : '不限';
+}
 function _cdCfg() {
 if (typeof data === 'undefined' || !data) return null;
 if (!data.connectDraw || typeof data.connectDraw !== 'object' || Array.isArray(data.connectDraw)) {
-data.connectDraw = { on: true, word: true, dv: true, prob: 50 };
+data.connectDraw = { on: true, word: true, dv: true, prob: 50, maxPerDay: 0 };
 }
 ['on', 'word', 'dv'].forEach(k => { if (typeof data.connectDraw[k] !== 'boolean') data.connectDraw[k] = true; });
 data.connectDraw.prob = _cdProbClamp(data.connectDraw.prob);
+data.connectDraw.maxPerDay = _cdMaxClamp(data.connectDraw.maxPerDay);
 return data.connectDraw;
 }
 function renderConnectDrawSet() {
@@ -41509,6 +42085,8 @@ const w = $('#cdWord'); if (w) w.checked = c.word !== false;
 const d = $('#cdDv'); if (d) d.checked = c.dv !== false;
 const p = $('#cdProb'); if (p) p.value = String(c.prob);
 const po = $('#cdProbOut'); if (po) po.textContent = c.prob + '%';
+const mx = $('#cdMaxDay'); if (mx) mx.value = String(c.maxPerDay);
+const mo = $('#cdMaxOut'); if (mo) mo.textContent = _cdMaxOutText(c.maxPerDay);
 }
 function openConnectDrawSet() {
 renderConnectDrawSet();
@@ -41532,22 +42110,30 @@ if (m && e.target === m) closeConnectDrawSet();
 })();
 document.addEventListener('input', e => {
 const t = e.target;
-if (!t || t.id !== 'cdProb') return;
+if (!t || (t.id !== 'cdProb' && t.id !== 'cdMaxDay')) return;
 const c = _cdCfg();
 if (!c) return;
+if (t.id === 'cdProb') {
 c.prob = _cdProbClamp(t.value);
 const po = $('#cdProbOut'); if (po) po.textContent = c.prob + '%';
+} else {
+const raw = String(t.value || '').trim();
+if (raw === '') return;
+c.maxPerDay = _cdMaxClamp(raw);
+const mo = $('#cdMaxOut'); if (mo) mo.textContent = _cdMaxOutText(c.maxPerDay);
+}
 try { if (typeof save === 'function') save(); } catch (eCd) {}
 });
 document.addEventListener('change', e => {
 const t = e.target;
 if (!t || !t.id) return;
-if (t.id !== 'cdOn' && t.id !== 'cdWord' && t.id !== 'cdDv' && t.id !== 'cdProb') return;
+if (t.id !== 'cdOn' && t.id !== 'cdWord' && t.id !== 'cdDv' && t.id !== 'cdProb' && t.id !== 'cdMaxDay') return;
 const c = _cdCfg();
 if (!c) return;
 if (t.id === 'cdOn') c.on = !!t.checked;
 else if (t.id === 'cdWord') c.word = !!t.checked;
 else if (t.id === 'cdDv') c.dv = !!t.checked;
+else if (t.id === 'cdMaxDay') c.maxPerDay = _cdMaxClamp(t.value);
 else c.prob = _cdProbClamp(t.value);
 try { if (typeof save === 'function') save(); } catch (eCd) {}
 renderConnectDrawSet();
@@ -44269,11 +44855,11 @@ if (!el) return;
 const r = _apFlowResolve();
 let txt;
 if (r.mode === 'auto') {
-if (r.on) txt = (r.max ? '检测到这台设备较旧或曾出现卡顿：已自动开流畅模式（强力档）。' : '当前是 iPhone / iPad 或弱机：已自动开启流畅模式。')
+if (r.on) txt = (r.max ? '检测到这台设备较旧或曾出现卡顿：已自动开流畅模式（强力档）。' : '当前是 iPhone / iPad 或弱机：已自动开启流畅模式。') + '壁纸与数据照常保留。'
 + '想手动覆盖可选「始终开启」或「关闭」。';
 else txt = '当前设备性能足够：自动模式下不启用流畅模式；如果之后出现卡顿会自动切到流畅并记下原因。';
 } else if (r.on) {
-txt = '已手动开启流畅模式' + (r.max ? '（强力档：壁纸与装饰大层一并收掉）' : '') + '：关闭全站毛玻璃、模糊、装饰大层与大部分动画，功能与数据不受影响。';
+txt = '已手动开启流畅模式' + (r.max ? '（强力档：只收掉装饰粒子，壁纸照常显示）' : '') + '：关闭全站毛玻璃、模糊、装饰大层与大部分动画，功能与数据不受影响。';
 } else {
 txt = '已关闭流畅模式：恢复完整毛玻璃与动效。如果之后觉得卡顿，可以重新开启或切回「自动」。';
 }
@@ -44676,18 +45262,123 @@ showToast(t.id === 'customBubbleCssClear' ? '已清空气泡样式'
 : (v ? '气泡样式已更新' : '已移除自定义气泡样式'));
 }
 document.addEventListener('click', _apCssClick);
+function _fileReadAsText(file) {
+return new Promise(resolve => {
+try {
+const r = new FileReader();
+r.onload = () => resolve(typeof r.result === 'string' ? r.result : '');
+r.onerror = () => resolve('');
+r.readAsText(file);
+} catch (e) { resolve(''); }
+});
+}
+function _fileReadBuf(file) {
+return new Promise(resolve => {
+try {
+const r = new FileReader();
+r.onload = () => resolve(r.result || null);
+r.onerror = () => resolve(null);
+r.readAsArrayBuffer(file);
+} catch (e) { resolve(null); }
+});
+}
+function _xmlCodePoint(n) {
+n = Number(n);
+if (!isFinite(n) || n < 0 || n > 0x10ffff) return '';
+if (n <= 0xffff) return String.fromCharCode(n);
+n -= 0x10000;
+return String.fromCharCode(0xd800 + (n >> 10), 0xdc00 + (n & 0x3ff));
+}
+function _xmlUnesc(s) {
+return String(s || '')
+.replace(/&#x([0-9a-f]+);/gi, (_, h) => _xmlCodePoint(parseInt(h, 16)))
+.replace(/&#(\d+);/g, (_, d) => _xmlCodePoint(parseInt(d, 10)))
+.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+}
+function _docxXmlText(xml) {
+const s = String(xml || '');
+const re = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|<\/w:p>|<w:br\b[^>]*\/>|<w:tab\b[^>]*\/>|<w:cr\b[^>]*\/>/g;
+let out = '', m;
+while ((m = re.exec(s))) {
+if (m[1] !== undefined) out += _xmlUnesc(m[1]);
+else if (m[0] === '</w:p>') out += '\n';
+else if (m[0].indexOf('<w:tab') === 0) out += '\t';
+else out += '\n';
+}
+return out
+.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'")
+.replace(/\u00a0/g, ' ')
+.split(/\r\n|\r|\n/).map(l => l.replace(/[ \t]+$/g, '')).join('\n').trim();
+}
+async function _docxReadText(file) {
+const buf = await _fileReadBuf(file);
+if (!buf || buf.byteLength < 22) throw new Error('bad');
+const dv = new DataView(buf);
+let eocd = -1;
+const min = Math.max(0, buf.byteLength - 65557);
+for (let i = buf.byteLength - 22; i >= min; i--) {
+if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+}
+if (eocd < 0) throw new Error('bad');
+const count = dv.getUint16(eocd + 10, true);
+let p = dv.getUint32(eocd + 16, true);
+const dec = (typeof TextDecoder === 'function') ? new TextDecoder('utf-8') : { decode: u => { let t = ''; for (let i = 0; i < u.length; i++) t += String.fromCharCode(u[i]); return t; } };
+let target = null;
+for (let n = 0; n < count && p + 46 <= buf.byteLength; n++) {
+if (dv.getUint32(p, true) !== 0x02014b50) break;
+const method = dv.getUint16(p + 10, true);
+const csize = dv.getUint32(p + 20, true);
+const fnLen = dv.getUint16(p + 28, true);
+const exLen = dv.getUint16(p + 30, true);
+const cmLen = dv.getUint16(p + 32, true);
+const lho = dv.getUint32(p + 42, true);
+const fn = dec.decode(new Uint8Array(buf, p + 46, fnLen));
+if (fn === 'word/document.xml') { target = { method: method, csize: csize, lho: lho }; break; }
+p += 46 + fnLen + exLen + cmLen;
+}
+if (!target) throw new Error('bad');
+const lho = target.lho;
+if (lho + 30 > buf.byteLength || dv.getUint32(lho, true) !== 0x04034b50) throw new Error('bad');
+const lfnLen = dv.getUint16(lho + 26, true), lexLen = dv.getUint16(lho + 28, true);
+const start = lho + 30 + lfnLen + lexLen;
+if (start + target.csize > buf.byteLength) throw new Error('bad');
+const comp = new Uint8Array(buf, start, target.csize);
+let raw;
+if (target.method === 0) raw = comp;
+else if (target.method === 8) {
+if (typeof DecompressionStream !== 'function') throw new Error('no-inflate');
+const ds = new DecompressionStream('deflate-raw');
+const stream = new Blob([comp]).stream().pipeThrough(ds);
+raw = new Uint8Array(await new Response(stream).arrayBuffer());
+} else throw new Error('bad');
+return _docxXmlText(new TextDecoder('utf-8').decode(raw));
+}
+async function bubbleCssTextFromFile(file) {
+const nm = String((file && file.name) || '').toLowerCase();
+const ty = String((file && file.type) || '').toLowerCase();
+if (/\.docx$/.test(nm) || ty.indexOf('wordprocessingml') >= 0) {
+try { return await _docxReadText(file); }
+catch (e) {
+try {
+showToast(e && e.message === 'no-inflate'
+? '这台浏览器读不了 .docx，请把内容另存为 .css / .txt 再导入'
+: '这个 .docx 读不出来，请把内容另存为 .css / .txt 再导入');
+} catch (e2) {}
+return '';
+}
+}
+if (/\.doc$/.test(nm)) {
+try { showToast('旧版 .doc 读不了，请用 Word 另存为 .docx 或 .txt 再导入'); } catch (e3) {}
+return '';
+}
+return await _fileReadAsText(file);
+}
 async function _importBubbleCss(file) {
 if (file.size > MAX_FILE_SIZE) { showToast('CSS 文件超过 5MB，装不进存档，换一个小的'); return; }
 const t0 = Date.now();
 showProgress('正在载入气泡样式…');
 updateProgress(6, '正在读取文件…');
-const text = await new Promise(resolve => {
-const r = new FileReader();
-r.onprogress = ev => { if (ev.lengthComputable && ev.total) updateProgress(6 + Math.round(48 * ev.loaded / ev.total), '正在读取文件…'); };
-r.onload = () => resolve(typeof r.result === 'string' ? r.result : null);
-r.onerror = () => resolve(null);
-r.readAsText(file);
-});
+const text = await bubbleCssTextFromFile(file);
 if (!text) { hideProgress(); showToast('这个文件读不出来，换一枚再试'); return; }
 updateProgress(56, '正在应用…');
 const ta = $('#customBubbleCssText');
@@ -46221,8 +46912,7 @@ if (!card) return;
 card.classList.add('look-keep');
 if (tab) card.dataset.lookTab = tab;
 }
-const flowCard = document.getElementById('flowModeCard');
-keep(darkCard, 'theme'); keep(flowCard, 'interface'); keep(vibe, 'theme');
+keep(darkCard, 'theme'); keep(vibe, 'theme');
 keep(desk, 'background'); keep(frost, 'background');
 keep(layoutCard, 'interface'); keep(iconCard, 'interface');
 keep(homeWidgetsCard, 'interface');
@@ -46254,7 +46944,7 @@ if (tx) tx.innerHTML = '恢复默认外观<small>把本页改过的全站美化�
 if (darkCard) {
 Array.from(darkCard.querySelectorAll('.data-note')).forEach(function (el) { el.style.display = 'none'; });
 }
-[darkCard, flowCard, vibe,
+[darkCard, vibe,
 desk, frost,
 layoutCard, iconCard, homeWidgetsCard, fullscreenCard, moreDescCard,
 fontCard, soloCard, quoteCard, lookLibCard,
@@ -47231,11 +47921,7 @@ const _t = _mateTarget() || _c;
 const _vt = (typeof _mateVoiceTarget === 'function') ? _mateVoiceTarget() : { obj: _t, following: false, mem: false };
 const _vtx = _vt.obj || {};
 const _vHead = _vt.mem ? (_vt.following ? '跟本人 · ' : '本群单独 · ') : '';
-const _vKey = (typeof mmSettings === 'function') ? String(mmSettings().key || '').trim() : '';
 _set('#mateVoiceSum', _vHead + ((_vtx.mmTimbre) ? ('已绑 ' + _vtx.mmTimbre + (_vtx.mmTtsCards === false ? ' · 文字卡只朗读' : ' · 文字卡也发语音') + (_vtx.mmSpeakBtn === false ? ' · 播放键已隐藏' : '')) : '未绑定 · 不显示播放键'));
-const _mx = (typeof mmSettings === 'function') ? mmSettings() : {};
-_set('#mateMxAccSum', !_mx.on ? '已关闭' : (_vKey ? ('Key 已填 · ' + ((typeof mmCheckTally === 'function') ? mmCheckTally() : '还没测')) : '还缺 API Key'));
-if (typeof mmPaintModelChips === 'function') { try { mmPaintModelChips(); } catch (e) {} }
 if (_mateScopeOn()) {
 const _gs = (typeof _gsndPatch === 'function') ? _gsndPatch(data.activeChat, _mateScope) : null;
 _set('#mateSfxSum', _gs ? '这位在这个群单独一套' : '跟「本群」那份');
@@ -47439,34 +48125,15 @@ if (typeof renderSilentEntry === 'function') renderSilentEntry();
 return true;
 }
 },
-cjcard: {
-dirty() {
-const cid = (typeof _mateCjCid === 'function') ? _mateCjCid() : (data.activeChat || '');
-const en = data.cjian && data.cjian.by && data.cjian.by[cid];
-return !!(en && typeof en.cardProb === 'number' && isFinite(en.cardProb));
-},
-reset() {
-const cid = (typeof _mateCjCid === 'function') ? _mateCjCid() : (data.activeChat || '');
-const en = data.cjian && data.cjian.by && data.cjian.by[cid];
-if (en) { delete en.cardProb; en.cardNext = 0; }
-if (typeof renderMateCjCard === 'function') renderMateCjCard();
-try { if (typeof renderFoldSummaries === 'function') renderFoldSummaries(); } catch (e) {}
-try { if (typeof save === 'function') save(); } catch (e) {}
-try { if (typeof flushSave === 'function') flushSave(); } catch (e) {}
-return true;
-}
-},
 collect: {
 dirty() {
 const cid = (typeof _mateCollectCid === 'function') ? _mateCollectCid() : (data.activeChat || '');
 const own = (data.collectBy && data.collectBy[cid]) || {};
-const mb = (data.momentsBy && data.momentsBy[cid]) || {};
-return Object.keys(own).length > 0 || (typeof mb.taCollectProb === 'number' && isFinite(mb.taCollectProb));
+return Object.keys(own).length > 0;
 },
 reset() {
 const cid = (typeof _mateCollectCid === 'function') ? _mateCollectCid() : (data.activeChat || '');
 if (data.collectBy) delete data.collectBy[cid];
-if (data.momentsBy && data.momentsBy[cid]) delete data.momentsBy[cid].taCollectProb;
 if (typeof renderMateCollect === 'function') renderMateCollect();
 try { if (typeof renderFoldSummaries === 'function') renderFoldSummaries(); } catch (e) {}
 try { if (typeof save === 'function') save(); } catch (e) {}
@@ -47946,12 +48613,6 @@ const _mateApCss = $('#mateApCssBtn');
 if (_mateApCss) _mateApCss.addEventListener('click', () => showView('apcss'));
 const _mateLayout = $('#mateLayoutBtn');
 if (_mateLayout) _mateLayout.addEventListener('click', () => { if (typeof openLayoutPanel === 'function') openLayoutPanel('head'); });
-const _mateFs = $('#mateFsBtn');
-if (_mateFs) _mateFs.addEventListener('click', () => { if (typeof _hubGoFold === 'function') _hubGoFold('desk', 'fullscreen'); });
-const _mateFsTg = $('#mateFsTg');
-if (_mateFsTg) _mateFsTg.addEventListener('click', () => {
-if (typeof fsApply === 'function') fsApply(!(document.fullscreenElement || document.webkitFullscreenElement));
-});
 function renderMateChromeSums() {
 const s = document.getElementById('sumLayout');
 if (!s) return;
@@ -48201,7 +48862,45 @@ if (typeof renderFolds === 'function') renderFolds();
 if (typeof renderApSettings === 'function') renderApSettings();
 if (typeof renderChatBars === 'function') renderChatBars();
 }
+if (t === 'my' && typeof _mySecApply === 'function') _mySecApply();
 }
+const MY_SECS = ['ui', 'look', 'input', 'float', 'msg'];
+const MY_SEC_KEY = 'ordinal-mate-my-tab';
+let _mySec = 'ui';
+function _mySecApply() {
+const grp = document.querySelector('#mateView [data-mate-grp="my"]');
+if (!grp) return;
+if (MY_SECS.indexOf(_mySec) < 0) _mySec = 'ui';
+$$('#mateView [data-mate-grp="my"] .my-sec').forEach(sec => {
+sec.hidden = sec.dataset.mySec !== _mySec;
+});
+$$('#myJump .contact-chip').forEach(b => {
+const on = b.dataset.mySec === _mySec;
+b.classList.toggle('active', on);
+b.setAttribute('aria-selected', on ? 'true' : 'false');
+});
+}
+function _mySecSet(t, noScroll) {
+if (MY_SECS.indexOf(t) < 0) t = 'ui';
+if (t === _mySec) { _mySecApply(); return; }
+_mySec = t;
+try { localStorage.setItem(MY_SEC_KEY, t); } catch {}
+_mySecApply();
+if (noScroll) return;
+const body = document.querySelector('.mate-body');
+if (body) body.scrollTop = 0;
+}
+(function () {
+let v = '';
+try { v = localStorage.getItem(MY_SEC_KEY) || ''; } catch {}
+if (MY_SECS.indexOf(v) >= 0) _mySec = v;
+_mySecApply();
+const row = $('#myJump');
+if (row) row.addEventListener('click', e => {
+const b = e.target.closest('[data-my-sec]');
+if (b) _mySecSet(b.dataset.mySec);
+});
+})();
 const _mateTagRow = $('#mateTags');
 if (_mateTagRow) _mateTagRow.addEventListener('click', e => {
 const b = e.target.closest('[data-matetab]');
@@ -48281,16 +48980,13 @@ apbtns: '栏位与按钮颜色 按钮颜色 顶栏位置 输入栏位置 发送�
 replyentry: '回复设置 回复 回话 快慢 条数 已读不回 表达 打分 卡片 回复速度',
 dnd: '免打扰 勿扰 静音 不主动 不发消息',
 as: '主动找你 主动发送 主动 间隔 条数 主动小签 按状态 群聊主动 主动消息',
-cjcard: '感知卡 世界感知 感知 发卡概率 卡片概率',
 flash: '回忆闪回 闪回 回忆 概率',
 mbpush: '强制拆开未读的信 未读 拆信 信件 信箱 来信',
 collect: '收藏 收藏概率 回收藏 收藏消息 收藏信件 动态 发回',
-voice: '这位 TA 的音色 音色 语音 朗读 播放键 语音模型 文字卡也发语音',
-mxacc: 'MiniMax 账户 API Key 密钥 语音账户 模型',
+voice: '这位 TA 的音色 音色 语音 朗读 播放键 文字卡也发语音',
 sfx: '提示音 音效 铃声 消息提示音 来电声音',
 callentry: '通话设置 通话 语音通话 视频通话 接通 响铃 来电 通话参数',
 chatio: '聊天记录 记录 导出 导入 搜索聊天记录 清空聊天记录 删除这个群',
-myswitch: '我的聊天开关 悬浮小框 通话小框 音乐小框 回车发送 批量发送 发送语音 发送视频 合并气泡 文字和图片合成一条 允许删除消息 删除消息',
 reset: '恢复默认 恢复默认外观 重置外观'
 };
 let _mateSearchHits = [];
@@ -48304,7 +49000,6 @@ if (card.querySelector('#mateApCssBtn')) return 'css';
 if (card.querySelector('#apResetAll')) return 'reset';
 const entry = card.querySelector('.set-entry-row[data-view]');
 if (entry) return entry.dataset.view === 'replyset' ? 'replyentry' : (entry.dataset.view === 'callset' ? 'callentry' : '');
-if (card.dataset.searchTitle === '我的聊天开关') return 'myswitch';
 return '';
 }
 function _mateSearchTitleOf(card) {
@@ -48412,6 +49107,10 @@ if (h.tab === 'look') {
 _apSec = h.card.dataset.apSec || '';
 _apSecApply();
 }
+if (h.tab === 'my' && typeof _mySecSet === 'function') {
+const secEl = h.card.closest('.my-sec');
+if (secEl && secEl.dataset.mySec) _mySecSet(secEl.dataset.mySec, true);
+}
 requestAnimationFrame(() => {
 h.card.classList.add('open');
 _apReveal(h.card, [h.card.querySelector('.fold-hd') || h.card]);
@@ -48459,16 +49158,6 @@ if (typeof data === 'undefined' || !data) return {};
 if (!data.collectBy || typeof data.collectBy !== 'object') data.collectBy = {};
 return data.collectBy[cid] || {};
 }
-function _mateColFeedGet(cid) {
-const s = (typeof _mmCfg === 'function') ? _mmCfg(cid) : {};
-const v = Number(s.taCollectProb);
-return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 0;
-}
-function _mateColFeedSet(cid, v) {
-if (typeof _mmSet !== 'function') return false;
-_mmSet(cid, { taCollectProb: (v === null ? null : v) });
-return true;
-}
 function renderMateCollect() {
 const box = $('#mateCollectCard');
 if (!box) return;
@@ -48483,18 +49172,11 @@ const def = (typeof collectProbOf === 'function') ? collectProbOf('', key) : 0;
 el.value = has ? over : '';
 el.placeholder = '跟随 ' + def + '%';
 });
-const fEl = $('#mateColFeed');
-if (fEl) {
-const by = (data.momentsBy && data.momentsBy[cid]) || {};
-const has = (typeof by.taCollectProb === 'number' && isFinite(by.taCollectProb));
-fEl.value = has ? by.taCollectProb : '';
-fEl.placeholder = '跟随 ' + _mateColFeedGet('__none2009__') + '%';
-}
 const p = (v) => (Number.isFinite(Number(v)) ? Number(v) + '%' : '跟随');
 const msg = (typeof collectProbOf === 'function') ? collectProbOf(cid, 'taMsgProb') : 0;
 const mail = (typeof collectProbOf === 'function') ? collectProbOf(cid, 'taMailProb') : 0;
 const send = (typeof collectProbOf === 'function') ? collectProbOf(cid, 'taSendProb') : 0;
-put('#mateCollectSum', '收 ' + p(msg) + ' · 信 ' + p(mail) + ' · 动态 ' + p(_mateColFeedGet(cid)) + ' · 发回 ' + p(send));
+put('#mateCollectSum', '收 ' + p(msg) + ' · 信 ' + p(mail) + ' · 发回 ' + p(send));
 put('#mateCollectNote', '没填的格子跟随「收藏 → 收藏设置」那一页的全站默认（框里的灰字就是那个数）。');
 }
 function _mateProbRead(raw) {
@@ -48527,15 +49209,6 @@ if (typeof save === 'function') save();
 if (typeof showToast === 'function') showToast(ok ? '收藏概率已存' : '只认 0–100 的数字（刚才那一下没存）');
 });
 });
-const fEl = $('#mateColFeed');
-if (fEl) fEl.addEventListener('change', () => {
-const cid = _mateCollectCid();
-const r = _mateProbRead(fEl.value);
-if (r.ok) _mateColFeedSet(cid, r.empty ? null : r.v);
-renderMateCollect();
-if (typeof save === 'function') save();
-if (typeof showToast === 'function') showToast(r.ok ? '收藏概率已存' : '只认 0–100 的数字（刚才那一下没存）');
-});
 })();
 function _mateDndCid() {
 if (typeof mateAsTarget === 'function') return mateAsTarget().cid || '';
@@ -48566,68 +49239,7 @@ renderMateDnd();
 if (typeof renderSilentEntry === 'function') renderSilentEntry();
 if (typeof showToast === 'function') showToast(want ? '已开启免打扰 · 这一位不再主动发消息' : '已关闭免打扰');
 });
-function _mateCjCid() {
-if (typeof mateAsTarget === 'function') return mateAsTarget().cid || '';
-return (typeof data !== 'undefined' && data && data.activeChat) || '';
-}
-function _mateCjIsGroup(cid) {
-const c = ((typeof data !== 'undefined' && data && data.contacts) || []).find(x => x && x.id === cid);
-return !!(c && c.kind === 'group');
-}
-function _mateCjProb(cid) {
-const en = (typeof data !== 'undefined' && data && data.cjian && data.cjian.by) ? data.cjian.by[cid] : null;
-return (en && typeof en.cardProb === 'number' && isFinite(en.cardProb))
-? Math.min(100, Math.max(0, Math.round(en.cardProb)))
-: ((typeof CJ_CARD_PROB_DEF === 'number') ? CJ_CARD_PROB_DEF : 40);
-}
-function renderMateCjCard() {
-if (!$('#mateCjCardCard')) return;
-const cid = _mateCjCid();
-const isGrp = _mateCjIsGroup(cid);
-const en = (data.cjian && data.cjian.by && data.cjian.by[cid]) || null;
-const has = !!(en && typeof en.cardProb === 'number' && isFinite(en.cardProb));
-const p = _mateCjProb(cid);
-const input = $('#mateCjCardProb'), send = $('#mateCjCardSend');
-if (input) {
-input.disabled = isGrp;
-input.value = has ? String(p) : '';
-input.placeholder = String((typeof CJ_CARD_PROB_DEF === 'number') ? CJ_CARD_PROB_DEF : 40);
-}
-if (send) send.disabled = isGrp;
-const put = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
-put('#mateCjCardSum', isGrp ? '只面向单聊' : (p ? '每次机会 ' + p + '%' : '关'));
-const read = typeof _cjCardProbRead === 'function' ? _cjCardProbRead(en, !has) : '';
-put('#mateCjCardNote', isGrp
-? '世界感知只面向单聊：群没有唯一的 TA。在群里选中某位成员再回来，改的就是他本人的一份。'
-: (read ? '现在：' + read + ' · 连着三次没抽中，第四次必定发一张。' : '现在是关着的：填 1–100 打开。'));
-}
-const _mateCjInput = $('#mateCjCardProb');
-if (_mateCjInput) _mateCjInput.addEventListener('change', () => {
-const cid = _mateCjCid();
-if (!cid || _mateCjIsGroup(cid) || typeof _cjEntry !== 'function') { renderMateCjCard(); return; }
-const en = _cjEntry(cid);
-const r = _mateProbRead(_mateCjInput.value);
-if (!r.ok) {
-renderMateCjCard();
-if (typeof showToast === 'function') showToast('只认 0–100 的数字（刚才那一下没存）');
-return;
-}
-if (r.empty) delete en.cardProb;
-else en.cardProb = r.v;
-en.cardNext = 0;
-renderMateCjCard();
-if (typeof save === 'function') save();
-if (typeof showToast === 'function') {
-const now = _mateCjProb(cid);
-showToast(now ? '感知卡概率已存：每次机会 ' + now + '%' : '感知卡已关');
-}
-});
-const _mateCjSend = $('#mateCjCardSend');
-if (_mateCjSend) _mateCjSend.addEventListener('click', () => {
-const cid = _mateCjCid();
-if (!cid || _mateCjIsGroup(cid)) { renderMateCjCard(); return; }
-if (typeof cjCardSend === 'function' && cjCardSend(cid)) renderMateCjCard();
-});
+
 var _SETPAGE_CHIP_LIMIT = 60;
 function _setPageSingles() {
 return (data.contacts || []).filter(function (c) { return c && c.id && c.kind !== 'group'; });
@@ -48720,7 +49332,7 @@ else open();
 });
 })();
 var _NP_TAB_KEY = 'ordinal-notifypop-tab';
-var _NP_TABS = ['sys', 'desk', 'keep'];
+var _NP_TABS = ['sys', 'desk', 'keep', 'act'];
 var _npTab = (function () {
 try { var v = localStorage.getItem(_NP_TAB_KEY); return _NP_TABS.indexOf(v) >= 0 ? v : 'sys'; } catch (e) { return 'sys'; }
 })();
@@ -52756,7 +53368,11 @@ var rawP = c.prob;
 var p = (rawP === undefined || rawP === null || rawP === '') ? 50 : Number(rawP);
 if (!isFinite(p)) p = 50;
 p = Math.max(0, Math.min(100, Math.round(p)));
-return { on: c.on !== false, word: c.word !== false, dv: c.dv !== false, prob: p };
+var rawM = c.maxPerDay;
+var m = (rawM === undefined || rawM === null || rawM === '') ? 0 : Number(rawM);
+if (!isFinite(m)) m = 0;
+m = Math.max(0, Math.min(99, Math.round(m)));
+return { on: c.on !== false, word: c.word !== false, dv: c.dv !== false, prob: p, maxPerDay: m };
 }
 function _agDvAllowed(cand) {
 if (!_agDrawCfg().dv) return false;
@@ -52770,6 +53386,26 @@ return _agDrawCfg().word && !!(cand && cand.wordOk);
 }
 function _agDrawBail(why) {
 try { console.info('[言字卡] 开屏连接留言：这一趟没放（' + why + '）'); } catch (e) {}
+}
+var AG_DRAW_DAY_KEY = 'ordinal-cd-day';
+function _agDrawDayKey() {
+var d = new Date();
+var m = d.getMonth() + 1, day = d.getDate();
+return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+}
+function _agDrawDayCount() {
+try {
+var o = JSON.parse(localStorage.getItem(AG_DRAW_DAY_KEY) || 'null');
+if (!o || o.d !== _agDrawDayKey()) return 0;
+return Math.max(0, Math.floor(Number(o.n) || 0));
+} catch (e) { return 0; }
+}
+function _agDrawDayBump() {
+try {
+var key = _agDrawDayKey();
+var n = _agDrawDayCount() + 1;
+localStorage.setItem(AG_DRAW_DAY_KEY, JSON.stringify({ d: key, n: n }));
+} catch (e) {}
 }
 function _agDrawToast(msg, ms) {
 try {
@@ -53265,18 +53901,51 @@ if (!st || !g || !box || !deck || !res || !who || !av) return;
 if (_ageGateEntered || g.classList.contains('gone') || document.hidden) return;
 who.textContent = st.name;
 try { av.innerHTML = (typeof avatarHTML === 'function') ? avatarHTML(st.av) : ''; } catch (eA) { av.innerHTML = ''; }
+var wordOk = false, dvOk = false;
 try {
+wordOk = _agWordAllowed(st.cand); dvOk = _agDvAllowed(st.cand);
 var _bw = document.getElementById('agDrawWord'), _bd = document.getElementById('agDrawDv');
-if (_bw) _bw.hidden = !_agWordAllowed(st.cand);
-if (_bd) _bd.hidden = !_agDvAllowed(st.cand);
+if (_bw) _bw.hidden = !wordOk;
+if (_bd) _bd.hidden = !dvOk;
 } catch (eB) {}
-deck.className = 'ag-draw-deck'; deck.innerHTML = '';
-deck.onclick = null; deck.onkeydown = null;
+var offs = [[-104, 12, -9], [-52, 5, -4.5], [0, 0, 0], [52, 5, 4.5], [104, 12, 9]];
+deck.className = 'ag-draw-deck' + (wordOk ? '' : ' is-tarot');
+deck.innerHTML = '';
+for (var k = 0; k < 5; k++) {
+var el = document.createElement('div');
+el.className = 'dl-pcard';
+el.innerHTML = '<span class="dl-lift"><span class="dl-p3d">' +
+'<span class="dl-pface dl-pb"><span class="ag-draw-frame"></span><span class="dl-pem"></span></span>' +
+'<span class="dl-pface dl-pf"><span class="dl-ptx"></span></span>' +
+'</span></span>';
+el.setAttribute('role', 'button');
+el.setAttribute('tabindex', '0');
+el.setAttribute('aria-label', '抽一张');
+el.style.setProperty('--dx', offs[k][0] + 'px');
+el.style.setProperty('--dy', offs[k][1] + 'px');
+el.style.setProperty('--rot', offs[k][2] + 'deg');
+el.style.setProperty('--i', String(k));
+deck.appendChild(el);
+}
+var _tapKind = function () { return wordOk ? 'word' : 'dv'; };
+deck.onclick = function (e) {
+if (!e.target || !e.target.closest || !e.target.closest('.dl-pcard')) return;
+_agDrawManual(_tapKind());
+};
+deck.onkeydown = function (e) {
+if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+if (!e.target || !e.target.closest || !e.target.closest('.dl-pcard')) return;
+e.preventDefault();
+_agDrawManual(_tapKind());
+};
 res.innerHTML = ''; res.removeAttribute('data-n');
 box.classList.remove('is-reveal', 'is-cards', 'is-sent', 'is-out');
 box.classList.add('on');
+requestAnimationFrame(function () {
+if (box.classList.contains('on') && !st.busy) deck.classList.add('is-deal', 'is-picking');
+});
 _agDrawBusy(false);
-_agDrawStatus('这一趟没自动抽 · 点下面按钮手动抽一手');
+_agDrawStatus('这一趟没自动抽 · 点一张牌或下面按钮手动抽一手');
 _agDrawToastOff();
 st.busy = false; st.pack = null; st.html = null;
 var rp = document.getElementById('ageGateReplay');
@@ -53299,11 +53968,13 @@ var g = $('#ageGate'), box = document.getElementById('agDraw');
 if (!g || !box) return _agDrawBail('没有 #agDraw 宿主（打包件不是这一版）');
 if (_ageGateEntered || g.classList.contains('gone')) return _agDrawBail('公告已放行');
 if (document.hidden) return _agDrawBail('页面在后台');
-if (document.documentElement.getAttribute('data-flow') === 'on') return _agDrawBail('流畅模式已开启');
-if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return _agDrawBail('系统开了减少动效');
 var AG_DRAW_P = _cfg0.prob / 100;
 var _autoMiss = !(AG_DRAW_P > 0) || Math.random() >= AG_DRAW_P;
 if (_autoMiss) { try { console.info('[言字卡] 开屏连接留言：这一趟没自动抽（' + _cfg0.prob + '%），只给手动入口'); } catch (eM) {} }
+if (_cfg0.maxPerDay > 0 && _agDrawDayCount() >= _cfg0.maxPerDay) {
+_autoMiss = true;
+try { console.info('[言字卡] 开屏连接留言：今天已达每天上限（' + _cfg0.maxPerDay + ' 次），只给手动入口'); } catch (eM2) {}
+}
 var askYou = Math.random() < AG_ASK_P;
 if (typeof data === 'undefined' || !data || !data.contacts || !data.chats) return _agDrawBail('data 还没就位');
 var go = function () {
@@ -53323,7 +53994,11 @@ var okCands = cands.filter(function (x) {
 return (_cfg0.word && x.wordOk) || (_cfg0.dv && _agDvAllowed(x));
 });
 if (!okCands.length) return _agDrawBail('没有可抽的人（字卡池不足 2 张，且开屏牌类开关关着）');
-var cand = okCands[Math.floor(Math.random() * okCands.length)];
+var fullCands = okCands.filter(function (x) {
+return (!_cfg0.word || x.wordOk) && (!_cfg0.dv || _agDvAllowed(x));
+});
+var pickPool = fullCands.length ? fullCands : okCands;
+var cand = pickPool[Math.floor(Math.random() * pickPool.length)];
 _agDrawState = { cand: cand, name: cand.name, av: cand.av, busy: false,
 delivered: false, lastMsg: '', pack: null, html: null };
 if (_autoMiss) { _agDrawManualOpen(); return; }
@@ -53338,6 +54013,7 @@ if (_ageGateEntered || g.classList.contains('gone') || document.hidden) return _
 if (typeof _deliverToChat !== 'function') return _agDrawBail('投递口不在');
 try { _deliverToChat(pack.msg, pack.cid, { quiet: true }); }
 catch (e) { return _agDrawBail('投递失败：' + (e && e.message)); }
+_agDrawDayBump();
 _agDrawState.delivered = true;
 _agDrawState.lastMsg = '已送进「' + pack.name + '」的聊天';
 _agDrawShow(pack, _agRenderPack(pack), { intro: true, replay: false, manual: askYou });
@@ -55942,8 +56618,108 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v36.1.9';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.1.9' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+(function () {
+if (typeof window.showView !== 'function' || window.__lookSplitWrapped) return;
+window.__lookSplitWrapped = 1;
+var _origShowView = window.showView;
+var LOOK_SOLO = {
+lookdark: { key: 'dark', title: '深色模式' },
+lookvibe: { key: 'vibe', title: '主题颜色' },
+lookbg: { key: 'bg', title: '桌面背景' },
+lookfrost: { key: 'frost', title: '卡片玻璃' },
+lookhomew: { key: 'homew', title: '主页小组件' },
+lookfull: { key: 'full', title: '全屏模式' },
+lookmoredesc: { key: 'moredesc', title: '更多页显示功能说明' }
+};
+function _title(t) {
+var el = document.getElementById('topbarTitleText');
+if (el) el.textContent = t;
+}
+function _cardOf(key) {
+if (key === 'dark') { var d = document.getElementById('darkModeOn'); return d ? d.closest('.setting-card') : null; }
+if (key === 'vibe') return document.getElementById('vibeCard');
+if (key === 'bg') return document.querySelector('#settingsList .setting-card[data-fold="deskbg"]');
+if (key === 'frost') return document.getElementById('frostCard') || document.querySelector('#settingsList .setting-card[data-fold="light"]');
+if (key === 'homew') return document.getElementById('homeWidgetsCard');
+if (key === 'full') return document.querySelector('#settingsList .setting-card[data-fold="fullscreen"]');
+if (key === 'moredesc') return document.getElementById('moreDescCard');
+return null;
+}
+function _clearSolo() {
+delete document.body.dataset.lookSolo;
+delete document.body.dataset.mateSolo;
+delete document.body.dataset.callSetSolo;
+document.querySelectorAll('#settingsList .look-solo-show').forEach(function (el) { el.classList.remove('look-solo-show'); });
+}
+function _applyLookSolo(cfg, tries) {
+var card = _cardOf(cfg.key);
+if (!card) {
+if ((tries || 0) < 6) requestAnimationFrame(function () { _applyLookSolo(cfg, (tries || 0) + 1); });
+return;
+}
+document.body.dataset.lookSolo = cfg.key;
+document.querySelectorAll('#settingsList .look-solo-show').forEach(function (el) { el.classList.remove('look-solo-show'); });
+card.classList.add('look-solo-show', 'open');
+_title(cfg.title);
+}
+function _enterChatLook() {
+document.body.dataset.mateSolo = 'look';
+_title('聊天外观');
+requestAnimationFrame(function () {
+requestAnimationFrame(function () {
+if (document.body.dataset.view !== 'mate') return;
+try {
+if (typeof _mateTabSet === 'function') _mateTabSet('look');
+document.querySelectorAll('#mateView .mate-tag').forEach(function (b) { b.classList.toggle('on', b.dataset.matetab === 'look'); });
+var g = document.querySelector('#mateView .mate-grp[data-mate-grp="look"]');
+if (g) document.querySelectorAll('#mateView .mate-grp').forEach(function (x) { x.hidden = x !== g; });
+if (typeof renderApSettings === 'function') renderApSettings();
+if (typeof renderChatBars === 'function') renderChatBars();
+if (typeof _apSecApply === 'function') _apSecApply();
+if (typeof _apSecSet === 'function') _apSecSet('bubble');
+else if (typeof _apSecApply === 'function') _apSecApply();
+} catch (e0) {}
+_title('聊天外观');
+});
+});
+}
+function _enterCallLook() {
+document.body.dataset.callSetSolo = 'look';
+_title('通话美化');
+requestAnimationFrame(function () {
+requestAnimationFrame(function () {
+if (document.body.dataset.view !== 'callset') return;
+if (typeof renderCallSetPage === 'function') { try { renderCallSetPage(); } catch (e0) {} }
+_title('通话美化');
+});
+});
+}
+window.showView = function (name, quiet) {
+if (LOOK_SOLO[name]) {
+var cfg = LOOK_SOLO[name];
+_clearSolo();
+var ret = _origShowView.call(window, 'look', quiet);
+_applyLookSolo(cfg, 0);
+return ret;
+}
+if (name === 'chatlook') {
+_clearSolo();
+var r1 = _origShowView.call(window, 'mate', quiet);
+_enterChatLook();
+return r1;
+}
+if (name === 'calllook') {
+_clearSolo();
+var r2 = _origShowView.call(window, 'callset', quiet);
+_enterCallLook();
+return r2;
+}
+_clearSolo();
+return _origShowView.call(window, name, quiet);
+};
+})();
+window.APP_VER = 'v36.5.2';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.5.2' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -57267,8 +58043,6 @@ return store.get() === '1' ? '开着' : '关';
 function sync(intentOn) {
 const shown = (typeof intentOn === 'boolean') ? intentOn : fsActive();
 if (fsEl) fsEl.checked = shown;
-const tg = document.getElementById('mateFsTg');
-if (tg) { tg.classList.toggle('off', !shown); tg.setAttribute('aria-pressed', shown ? 'true' : 'false'); }
 const n = $('#fsFormNote'); if (n) n.textContent = formText();
 const s = $('#sumFs'); if (s) s.textContent = sumText();
 const b = $('#fsInstallBtn'); if (b) b.hidden = standalone();
@@ -57337,7 +58111,6 @@ if (typeof showToast === 'function') showToast('进入全屏失败：' + (e && e
 }
 sync(on);
 }
-window.fsApply = fsApply;
 window.fsShowTip = function () { fullTip(true); };
 function fsBindShell() {
 const el = document.getElementById('fsOn');

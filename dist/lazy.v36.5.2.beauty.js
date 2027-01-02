@@ -683,21 +683,31 @@ ca = data.chatAppearance[foreign];
 ca = _caSh();
 }
 const sw = p.sw || {}, bg = p.bg || {};
+const _BUB_SW_KEYS = ['bubcssCards', 'bubcssDivine', 'bubcssListen', 'bubcssLyric', 'bubcssDeal', 'bubcssFav', 'bubcssCjw', 'bubcssCal'];
+const _prevSw = {}, _prevKeep = {};
+_BUB_SW_KEYS.forEach(k => { if (ca && k in ca) _prevSw[k] = ca[k]; });
+['stickerBubble', 'bubcssMotionKeep'].forEach(k => { if (ca && k in ca) _prevKeep[k] = ca[k]; });
 if (p.ta && typeof p.ta === 'object' && !Array.isArray(p.ta)) {
 const clean = {};
 Object.keys(p.ta).forEach(k => { if (AP_PV_TA_SKIP.indexOf(k) < 0) clean[k] = p.ta[k]; });
 data.chatAppearance[foreign || data.activeChat] = clean;
 ca = data.chatAppearance[foreign || data.activeChat];
+Object.assign(ca, _prevKeep);
+if (taOnly) Object.assign(ca, _prevSw);
 }
 ca.customBubbleCss = p.css || '';
-ca.bubcssCards = sw.cards !== false;
-ca.bubcssDivine = sw.divine !== false;
-ca.bubcssListen = sw.listen !== false;
-ca.bubcssLyric = sw.lyric !== false;
-ca.bubcssDeal = sw.deal === true;
-ca.bubcssCjw = sw.cjw !== false;
-ca.bubcssFav = sw.fav !== false;
-ca.bubcssCal = sw.cal !== false;
+if (!taOnly) {
+const _swMap = { bubcssCards: ['cards', false], bubcssDivine: ['divine', false], bubcssListen: ['listen', false],
+bubcssLyric: ['lyric', false], bubcssDeal: ['deal', true], bubcssFav: ['fav', false], bubcssCjw: ['cjw', false], bubcssCal: ['cal', false] };
+_BUB_SW_KEYS.forEach(k => {
+const m = _swMap[k];
+if (p.sw && typeof p.sw === 'object' && Object.prototype.hasOwnProperty.call(p.sw, m[0])) {
+ca[k] = m[1] ? (sw[m[0]] === true) : (sw[m[0]] !== false);
+} else if (k in _prevSw) ca[k] = _prevSw[k];
+});
+} else {
+_BUB_SW_KEYS.forEach(k => { if (k in _prevSw) ca[k] = _prevSw[k]; });
+}
 if (typeof AP_CARD_FAMS === 'object' && Array.isArray(AP_CARD_FAMS)) {
 AP_CARD_FAMS.forEach(f => {
 ca['cardCss' + f.suf] = String((p.cardCss && p.cardCss[f.k]) || '');
@@ -2247,7 +2257,7 @@ let added = 0, lastId = '';
 for (let i = 0; i < arr.length; i++) {
 const f = arr[i];
 if (f.size > MAX_FILE_SIZE) { showToast('「' + (f.name || '文件') + '」超过 5MB，装不进存档'); continue; }
-const text = await _llReadText(f);
+const text = (typeof bubbleCssTextFromFile === 'function') ? await bubbleCssTextFromFile(f) : await _llReadText(f);
 if (!text || !text.trim()) { showToast('「' + (f.name || '文件') + '」是空的，没有可存的内容'); continue; }
 const css = text.trim();
 const existed = !!_llFind(kind, css);

@@ -59,8 +59,7 @@ let list = pool;
 if (avoid && avoid.length) {
 const set = (typeof Set === 'function') ? new Set(avoid) : null;
 const rest = pool.filter(p => set ? !set.has(p.q) : avoid.indexOf(p.q) < 0);
-if (!rest.length) return null;
-list = rest;
+list = rest.length ? rest : pool;
 }
 return list[Math.floor(Math.random() * list.length)];
 }
@@ -119,11 +118,11 @@ const whoChips = `<button type="button" class="av-chip cj-ow${tgt === 'all' ? ' 
 let h = `<div class="taq-hero${on ? '' : ' off'}">
       <button type="button" class="taq-master" data-taq-master="1" aria-pressed="${on ? 'true' : 'false'}">
         <span class="taq-hero-ico" aria-hidden="true">${_TAQ_ICO_ASK}</span>
-        <span class="taq-hero-tx"><b class="taq-hero-t">TA 会主动问你</b><small class="taq-hero-sub">${on ? '隔几小时有一次自己开口的机会，按下面那格概率挑一条发到聊天里' : '现在关着 —— 打开以后 TA 才会挑一条发给你'}</small></span>
+        <span class="taq-hero-tx"><b class="taq-hero-t">TA 会主动问你</b><small class="taq-hero-sub">${on ? '会不定时获得一次自己开口的机会，按下面那格概率挑一条发到聊天里' : '现在关着 —— 打开以后 TA 才会挑一条发给你'}</small></span>
         <span class="hub-tg${on ? '' : ' off'}"></span>
       </button>
       <div class="taq-prob">
-        <span class="taq-prob-tx"><b>触发概率</b><small>每次 TA 自己开口时，发一张问卡的机会（所有 TA 共用这一格；填 0 ＝ 不自动问，「现在问一次」照旧能发）</small></span>
+        <span class="taq-prob-tx"><b>触发概率</b><small>每次机会按这一格概率发一张问卡（所有 TA 共用这一格；填 0 ＝ 不自动问，「现在问一次」照旧能发）</small></span>
         <span class="taq-prob-ctl">
           <button type="button" class="taq-pstep" data-taq-pstep="-1" aria-label="少一点">−</button>
           <input class="taq-pnum" id="taqProb" type="text" inputmode="numeric" maxlength="3" value="${prob}" aria-label="触发概率（%）">
@@ -156,7 +155,7 @@ h += own.length
 : `<div class="taq-empty taq-empty-own"><b>还没有自己加的问题</b><span>出厂的八条之外，你可以加只属于你们的（比如「今天想我了吗」）。公用谁都能抽到，专属只给某一位。</span></div>`;
 h += '<button type="button" class="taq-add" data-taq-add="1">＋ 加一条自己的问题</button></div>';
 }
-h += '<p class="taq-foot">TA 每隔几小时有一次自己开口的机会，上面那一格决定这一次落到问卡上的机会；屏上还挂着一张没答完的，就不会再问第二条。一条问题配两到四个选项，你选完 TA 会接一句。</p>';
+h += '<p class="taq-foot">TA 会不定时获得一次自己开口的机会（约每半小时到一小时半一次），上面那一格决定这一次落到问卡上的机会；上一张 6 小时内没答不会连问第二条。一条问题配两到四个选项，你选完 TA 会接一句。</p>';
 box.innerHTML = h;
 }
 function _taqOffTag(off) { return off ? '<em class="taq-off">已停用</em>' : ''; }

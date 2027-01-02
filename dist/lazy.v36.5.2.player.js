@@ -14,7 +14,7 @@ var PL_COOL_MUL = 3;
 var PL_TA_PAUSE_PCT = 3;
 var PL_TA_PAUSE_HOLD_MAX = 9000;
 var PL_NCM_API = 'https://api.injahow.cn/meting/';
-var PL_NCM_METING = ['https://api.qijieya.cn/meting/', 'https://api.injahow.cn/meting/'];
+var PL_NCM_METING = ['https://api.qijieya.cn/meting/', 'https://api.injahow.cn/meting/', 'https://api.moeyao.cn/meting/'];
 var PL_NCM_URL_BASES = (function () { const l = []; PL_NCM_METING.concat([PL_NCM_API]).forEach(function (b) { const s = String(b || '').trim().replace(/\/+$/, '') + '/'; if (s.length > 1 && l.indexOf(s) < 0) l.push(s); }); return l; })();
 var PL_NCM_SEARCH_API = 'https://api.i-meto.com/meting/api';
 var PL_SEARCH_VKEYS = 'https://api.vkeys.cn/v2/music/netease';
@@ -1025,10 +1025,19 @@ const artist = String(x.singer || x.artist || '').split(/[\/、,，]/).map(s => 
 return { nid, name: String(x.song || x.name || '').trim(), artist, dur: 0, pic: _plPicFix(String(x.cover || x.pic || '')) };
 }).filter(Boolean);
 }
+function _plJsonLoose(txt) {
+const s = String(txt || '').trim();
+if (!s) return null;
+try { return JSON.parse(s); } catch (e) {}
+const i = s.search(/[\[{]/);
+if (i > 0) { try { return JSON.parse(s.slice(i)); } catch (e2) {} }
+return null;
+}
 function _plMetoRows(txt) {
 const s = String(txt || '').trim();
 if (!s) return null;
-let j = null; try { j = JSON.parse(s); } catch (e) { return null; }
+const j = _plJsonLoose(s);
+if (!j) return null;
 if (!Array.isArray(j) && j && typeof j === 'object' && j.error) return null;
 return _plMetingList(s);
 }
@@ -6636,7 +6645,8 @@ fetch(u, controller ? { signal: controller.signal, cache: 'no-store' } : { cache
 });
 }
 function _plMetingList(txt) {
-let j = null; try { j = JSON.parse(String(txt || '')); } catch (e) { return []; }
+let j = _plJsonLoose(txt);
+if (!j) return [];
 if (!Array.isArray(j)) j = (j && typeof j === 'object') ? [j] : [];
 return j.map(t => {
 if (!t || typeof t !== 'object') return null;

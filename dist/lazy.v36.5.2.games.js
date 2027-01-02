@@ -299,29 +299,37 @@ if (mode === 'solo') { const w = $('#gamesWho'); if (w) w.hidden = true; }
 _gEnsureFullBtn(game);
 return mode;
 }
+function _taImgStyle(url) {
+return "background-image:url('" + String(url || '').replace(/'/g, '%27').replace(/"/g, '%22') + "');background-size:cover;background-position:center;background-repeat:no-repeat";
+}
 function _taBoardHTML(game, L) {
 if (!L || !(L.playing || L.done)) return '';
 if (game === 'g2048') {
 const sim = L.sim || _gTaSimNew('g2048');
 const g = sim.grid || [];
+const skins = (data.games && data.games.g2048Skins) || {};
 let h = '<div class="ta-bd"><span class="ta-bd-lab">TA 盘面</span><div class="ta-bd-2048">';
 for (let i = 0; i < 16; i++) {
 const v = Number(g[i]) || 0;
-let lv = 0, x = v;
-while (x > 1) { x /= 2; lv++; }
-const al = v ? Math.min(.84, .10 + lv * .085).toFixed(2) : '';
-h += v ? `<i style="background:rgba(var(--ink-rgb),${al});color:${lv >= 4 ? 'var(--on-ink)' : 'var(--ink)'}">${v}</i>` : '<i></i>';
+if (!v) { h += '<i></i>'; continue; }
+const img = skins[v];
+if (img) h += `<i class="has-img" style="${_taImgStyle(img)}" title="${v}"></i>`;
+else h += `<i style="background:${_g2048Color(v)};color:${v <= 4 ? '#1a1c22' : '#fff'}">${v}</i>`;
 }
 return h + '</div></div>';
 }
 if (game === 'merge') {
 const sim = L.sim || _gTaSimNew('merge');
 const c = sim.counts || [];
+const skins = (data.games && data.games.mergeSkins) || {};
 let h = '<div class="ta-bd"><span class="ta-bd-lab">TA 合成</span><div class="ta-bd-merge">';
 for (let i = 0; i < 11; i++) {
 const n = Number(c[i]) || 0;
 const f = G_FRUITS[i] || G_FRUITS[0];
-h += `<i class="${n ? 'has' : ''}"${n ? ` style="background:${f.c[0]};border-color:${f.c[1]}" title="${f.n} ×${n}"` : ''}>${n > 1 ? n : ''}</i>`;
+if (!n) { h += '<i></i>'; continue; }
+const img = skins[i];
+if (img) h += `<i class="has has-img" style="${_taImgStyle(img)}" title="${f.n} ×${n}">${n > 1 ? n : ''}</i>`;
+else h += `<i class="has" style="background:radial-gradient(circle at 34% 30%,${f.c[0]},${f.c[1]});border-color:${f.c[1]}" title="${f.n} ×${n}">${n > 1 ? n : ''}</i>`;
 }
 return h + '</div></div>';
 }
@@ -342,13 +350,19 @@ return h;
 if (game === 'link') {
 const sim = L.sim || _gTaSimNew('link');
 const tiles = sim.tiles || [];
+const faces = (typeof _linkKinds === 'function') ? _linkKinds() : [];
 const left = Math.max(0, sim.left == null ? LINK_ROWS * LINK_COLS : sim.left);
 const done = Math.max(0, LINK_ROWS * LINK_COLS - left);
 let h = '<div class="ta-bd"><span class="ta-bd-lab">TA 盘面 · 剩 ' + left + ' 张</span><div class="ta-bd-link">';
 for (let i = 0; i < LINK_ROWS * LINK_COLS; i++) {
 const k = tiles[i];
-const t = (k != null && k >= 0) ? G_LINK_TINTS[k % G_LINK_TINTS.length] : null;
-h += t ? `<i style="background:linear-gradient(155deg,${t[0]},${t[1]})"></i>` : '<i class="off"></i>';
+if (k == null || k < 0) { h += '<i class="off"></i>'; continue; }
+const f = faces.length ? faces[k % faces.length] : null;
+if (f && f.img) h += `<i class="has-img" style="${_taImgStyle(f.img)}"></i>`;
+else {
+const t = G_LINK_TINTS[(f && typeof f.icon === 'number' ? f.icon : k) % G_LINK_TINTS.length];
+h += `<i style="background:linear-gradient(155deg,${t[0]},${t[1]})"></i>`;
+}
 }
 h += '</div><em class="ta-bd-num">已连 ' + done + ' 张</em></div>';
 return h;
@@ -673,19 +687,24 @@ function _gSpecBoardHTML(game, L) {
 const sim = (L && L.sim) || _gTaSimNew(game);
 if (game === 'g2048') {
 const g = sim.grid || [];
+const skins = (data.games && data.games.g2048Skins) || {};
 let h = '<div class="gs-2048">';
 for (let i = 0; i < 16; i++) {
 const v = Number(g[i]) || 0;
-let lv = 0, x = v; while (x > 1) { x /= 2; lv++; }
-const al = v ? Math.min(.84, .10 + lv * .085).toFixed(2) : '';
-h += `<i style="background:rgba(var(--ink-rgb),${al});color:${lv >= 4 ? 'var(--on-ink)' : 'var(--ink)'}">${v || ''}</i>`;
+if (!v) { h += '<i></i>'; continue; }
+const img = skins[v];
+if (img) h += `<i class="has-img" style="${_taImgStyle(img)}" title="${v}"></i>`;
+else h += `<i style="background:${_g2048Color(v)};color:${v <= 4 ? '#1a1c22' : '#fff'}">${v}</i>`;
 }
 return h + '</div>';
 }
 if (game === 'merge') {
+const skins = (data.games && data.games.mergeSkins) || {};
 return '<div class="gs-merge">' + (sim.slots || []).map(t => {
 const f = G_FRUITS[t] || G_FRUITS[0];
 const sz = Math.round(24 + t * 4.2);
+const img = skins[t];
+if (img) return `<i class="has-img" style="width:${sz}px;height:${sz}px;${_taImgStyle(img)}" title="${f.n}"></i>`;
 return `<i style="width:${sz}px;height:${sz}px;background:radial-gradient(circle at 34% 30%,${f.c[0]},${f.c[1]});border-color:${f.c[1]}" title="${f.n}">${t >= 3 ? f.n : ''}</i>`;
 }).join('') + '</div>';
 }
@@ -700,12 +719,17 @@ return h + '</div>';
 }
 if (game === 'link') {
 const tiles = sim.tiles || [];
+const faces = (typeof _linkKinds === 'function') ? _linkKinds() : [];
 let h = '<div class="gs-link">';
 for (let i = 0; i < LINK_ROWS * LINK_COLS; i++) {
 const k = tiles[i];
 if (k == null || k < 0) { h += '<i class="off"></i>'; continue; }
-const t = G_LINK_TINTS[k % G_LINK_TINTS.length];
+const f = faces.length ? faces[k % faces.length] : null;
+if (f && f.img) h += `<i class="has-img" style="${_taImgStyle(f.img)}"></i>`;
+else {
+const t = G_LINK_TINTS[(f && typeof f.icon === 'number' ? f.icon : k) % G_LINK_TINTS.length];
 h += `<i style="background:linear-gradient(155deg,${t[0]},${t[1]})">${k + 1}</i>`;
+}
 }
 return h + '</div>';
 }

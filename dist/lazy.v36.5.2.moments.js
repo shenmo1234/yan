@@ -293,16 +293,64 @@ let last = 0;
 (data.moments || []).forEach(m => { if (m && m.author === cid && m.shot) { const t = _mmTs(m); if (t > last) last = t; } });
 return last;
 }
-function composeShotCaption(cid) {
-const base = momentPool(_mmPostCategories(cid), cid);
-let text = '';
-if (base.length) {
-const n = Math.min(base.length, 1 + Math.floor(Math.random() * 3));
-const parts = [];
-for (let i = 0; i < n; i++) parts.push(base[Math.floor(Math.random() * base.length)]);
-text = pyJoinCards(parts, _mmBh(cid));
+var MM_SHOT_CAP_GROUP = '截图配文';
+function _mmShotCapSysPool(cid) {
+const gs = (data.groups || []).filter(g => g && g.preset && String(g.name || '') === MM_SHOT_CAP_GROUP);
+if (!gs.length || !gs.some(g => groupUsableFor(g, cid))) return [];
+const arr = (typeof presetSayList === 'function') ? (presetSayList(MM_SHOT_CAP_GROUP) || []) : [];
+return arr.map(t => String(t || '').trim()).filter(Boolean);
 }
+function _mmShotCapOwnPool(cid) {
+const out = [];
+const cat = (typeof SHOT_CAPTION_CATEGORY !== 'undefined') ? SHOT_CAPTION_CATEGORY : MM_SHOT_CAP_GROUP;
+(data.groups || []).forEach(g => {
+if (!g || g.preset || g.system) return;
+if (String(g.category || '主字卡') !== cat) return;
+if (!groupUsableFor(g, cid)) return;
+(g.cards || []).forEach(c => {
+if (cardIsOff(g, c)) return;
+const t = cardText(c);
+if (t && !voiceCardParts(t)) out.push(String(t).trim());
+});
+});
+return out.filter(Boolean);
+}
+function _mmShotCapChatPool(cid) {
+return momentPool(_mmPostCategories(cid), cid).map(t => String(t || '').trim()).filter(Boolean);
+}
+function composeShotCaption(cid) {
 const s = _mmCfg(cid);
+const pools = [];
+if (s.shotCapSysOn !== false) pools.push(_mmShotCapSysPool(cid));
+if (s.shotCapOwnOn === true) pools.push(_mmShotCapOwnPool(cid));
+if (s.shotCapChatOn !== false) pools.push(_mmShotCapChatPool(cid));
+const live = pools.filter(p => p && p.length);
+let text = '';
+if (live.length) {
+const minN = Math.max(1, Math.floor(Number(s.shotCapMin) || 1));
+const maxN = Math.max(minN, Math.min(9, Math.floor(Number(s.shotCapMax) || 3)));
+const target = minN + Math.floor(Math.random() * (maxN - minN + 1));
+const parts = [];
+const order = live.map((p, i) => i);
+for (let i = order.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+}
+for (let k = 0; k < order.length && parts.length < target; k++) {
+const pool = live[order[k]];
+const cand = pool.filter(t => t && parts.indexOf(t) < 0);
+if (!cand.length) continue;
+parts.push(cand[Math.floor(Math.random() * cand.length)]);
+}
+const all = [];
+live.forEach(p => p.forEach(t => { if (t && all.indexOf(t) < 0) all.push(t); }));
+while (parts.length < target) {
+const cand = all.filter(t => parts.indexOf(t) < 0);
+if (!cand.length) break;
+parts.push(cand[Math.floor(Math.random() * cand.length)]);
+}
+if (parts.length) text = pyJoinCards(parts, _mmBh(cid));
+}
 if (Math.random() * 100 < (Number(s.useKaomojiProb) || 0)) { const k = momentPick(momentPool('颜文字', cid)); if (k) text += ' ' + k; }
 if (Math.random() * 100 < (Number(s.useEmojiProb) || 0)) { const e = momentPick(momentPool('emoji', cid)); if (e) text += ' ' + e; }
 return text;
@@ -2373,7 +2421,8 @@ var MM_SET_NUM = [
 ['commentProbability', 0, 100], ['commentMinSec', 1, 3600], ['commentMaxSec', 1, 3600],
 ['replyProbability', 0, 100], ['replyMinSec', 1, 3600], ['replyMaxSec', 1, 3600],
 ['returnLikeProbability', 0, 100], ['taCollectProb', 0, 100],
-['shotChatProb', 0, 100], ['shotDailyMax', 0, 99], ['shotCooldownMin', 0, 1440]
+['shotChatProb', 0, 100], ['shotDailyMax', 0, 99], ['shotCooldownMin', 0, 1440],
+['shotCapMin', 1, 9], ['shotCapMax', 1, 9]
 ];
 var MM_SET_ID = {
 publishProbability: 'mmPublishProb', dailyMaxMoments: 'mmDailyMax',
@@ -2390,7 +2439,8 @@ likeProbability: 'mmLikeProb', likeMinSec: 'mmLikeMin', likeMaxSec: 'mmLikeMax',
 commentProbability: 'mmCommentProb', commentMinSec: 'mmCommentMin', commentMaxSec: 'mmCommentMax',
 replyProbability: 'mmReplyProb', replyMinSec: 'mmReplyMin', replyMaxSec: 'mmReplyMax',
 returnLikeProbability: 'mmReturnLikeProb', taCollectProb: 'mmTaCollectProb',
-shotChatProb: 'mmShotChatProb', shotDailyMax: 'mmShotDailyMax', shotCooldownMin: 'mmShotCooldown'
+shotChatProb: 'mmShotChatProb', shotDailyMax: 'mmShotDailyMax', shotCooldownMin: 'mmShotCooldown',
+shotCapMin: 'mmShotCapMin', shotCapMax: 'mmShotCapMax'
 };
 function _mmPostCatsShown(cid) {
 const known = (typeof CARD_CATEGORIES !== 'undefined' && Array.isArray(CARD_CATEGORIES)) ? CARD_CATEGORIES : [];
@@ -2442,6 +2492,9 @@ const en = $('#mmPostEnabled');
 if (en) en.checked = s.postEnabled !== false;
 const shEn = $('#mmShotEnabled');
 if (shEn) shEn.checked = s.shotEnabled !== false;
+const scSys = $('#mmShotCapSysOn'); if (scSys) scSys.checked = s.shotCapSysOn !== false;
+const scOwn = $('#mmShotCapOwnOn'); if (scOwn) scOwn.checked = s.shotCapOwnOn === true;
+const scChat = $('#mmShotCapChatOn'); if (scChat) scChat.checked = s.shotCapChatOn !== false;
 const pop = $('#mmPopup');
 if (pop) pop.checked = (data.momentsSettings || {}).momentPopup !== false;
 const own = $('#mmOwnersSet');
@@ -2488,6 +2541,43 @@ if (note) note.textContent = cid
 : taLabel('这一列是所有 TA 的默认值；单独调过的人记在他自己那一格。', '');
 if (typeof renderShapeButtons === 'function') renderShapeButtons();
 renderMmPostCats();
+_mmShotCapPaint();
+}
+function _mmShotCapPaint() {
+const note = $('#mmShotCapNote');
+if (!note) return;
+const cid = _mmScopeCid();
+const s = _mmCfg(cid);
+const nSys = _mmShotCapSysPool(cid).length;
+const nOwn = _mmShotCapOwnPool(cid).length;
+const nChat = _mmShotCapChatPool(cid).length;
+const onSys = s.shotCapSysOn !== false;
+const onOwn = s.shotCapOwnOn === true;
+const onChat = s.shotCapChatOn !== false;
+const sel = (onSys ? nSys : 0) + (onOwn ? nOwn : 0) + (onChat ? nChat : 0);
+let txt = '当前可用：系统预设字卡 ' + nSys + ' 张 · 自行添加字卡 ' + nOwn + ' 张 · 聊天字卡 ' + nChat + ' 张。';
+let warn = false;
+if (!onSys && !onOwn && !onChat) { txt += '一个来源都没勾＝只发截图、不配文案。'; warn = true; }
+else if (sel <= 0) { txt += '勾选的来源里都没有可用字卡——截图会只发图、不配文案；去字卡库补几张，或换一个来源勾。'; warn = true; }
+else if (nOwn <= 0) { txt += (onOwn ? '自行添加字卡还是 0 张，去下面添加自己的句子。' : '自行添加字卡还没有（需要的话勾上并去下面添加）。'); }
+note.textContent = txt;
+note.classList.toggle('mm-cap-warn', warn);
+}
+function _mmOpenShotCapLib() {
+if (typeof data === 'undefined' || !data) return;
+const cat = (typeof SHOT_CAPTION_CATEGORY !== 'undefined') ? SHOT_CAPTION_CATEGORY : MM_SHOT_CAP_GROUP;
+if (typeof currentCardsTab !== 'undefined') currentCardsTab = cat;
+if (typeof saveCardsTab === 'function') saveCardsTab(cat);
+if (typeof groupSearch !== 'undefined' && groupSearch) groupSearch = '';
+if (typeof cardsSelectGroup === 'function') cardsSelectGroup(-1, '');
+if (typeof showView === 'function') showView('cards', true);
+if (typeof renderGroups === 'function') { try { renderGroups(); } catch (e) {} }
+}
+function _mmOpenShotCapSys() {
+if (typeof currentSysCardsTab !== 'undefined') currentSysCardsTab = '朋友圈';
+if (typeof cardsSelectGroup === 'function') cardsSelectGroup(-1, '');
+if (typeof showView === 'function') showView('syscards', true);
+if (typeof renderSysCards === 'function') { try { renderSysCards(); } catch (e) {} }
 }
 function saveMomentsNow() {
 const cid = _mmScopeCid();
@@ -2508,6 +2598,9 @@ const en = $('#mmPostEnabled');
 if (en) patch.postEnabled = en.checked;
 const shEn = $('#mmShotEnabled');
 if (shEn) patch.shotEnabled = !!shEn.checked;
+const scSys = $('#mmShotCapSysOn'); if (scSys) patch.shotCapSysOn = !!scSys.checked;
+const scOwn = $('#mmShotCapOwnOn'); if (scOwn) patch.shotCapOwnOn = !!scOwn.checked;
+const scChat = $('#mmShotCapChatOn'); if (scChat) patch.shotCapChatOn = !!scChat.checked;
 if (patch.minPublishIntervalMin != null && patch.maxPublishIntervalMin == null)
 patch.maxPublishIntervalMin = Math.max(patch.minPublishIntervalMin, Number(src.maxPublishIntervalMin) || defaults.momentsSettings.maxPublishIntervalMin);
 if (patch.maxPublishIntervalMin != null && patch.minPublishIntervalMin == null)
@@ -2520,6 +2613,12 @@ if (patch.maxCardsInMoment != null && patch.minCardsInMoment == null)
 patch.minCardsInMoment = Math.min(patch.maxCardsInMoment, Number(src.minCardsInMoment) || defaults.momentsSettings.minCardsInMoment);
 if (patch.minCardsInMoment != null && patch.maxCardsInMoment != null && patch.maxCardsInMoment < patch.minCardsInMoment)
 patch.maxCardsInMoment = patch.minCardsInMoment;
+if (patch.shotCapMin != null && patch.shotCapMax == null)
+patch.shotCapMax = Math.max(patch.shotCapMin, Number(src.shotCapMax) || defaults.momentsSettings.shotCapMax);
+if (patch.shotCapMax != null && patch.shotCapMin == null)
+patch.shotCapMin = Math.min(patch.shotCapMax, Number(src.shotCapMin) || defaults.momentsSettings.shotCapMin);
+if (patch.shotCapMin != null && patch.shotCapMax != null && patch.shotCapMax < patch.shotCapMin)
+patch.shotCapMax = patch.shotCapMin;
 if (patch.likeMinSec != null && patch.likeMaxSec == null) patch.likeMaxSec = Math.max(patch.likeMinSec, Number(src.likeMaxSec) || 120);
 if (patch.likeMaxSec != null && patch.likeMinSec == null) patch.likeMinSec = Math.min(patch.likeMaxSec, Number(src.likeMinSec) || 2);
 if (patch.likeMinSec != null && patch.likeMaxSec != null && patch.likeMaxSec < patch.likeMinSec) patch.likeMaxSec = patch.likeMinSec;
@@ -2655,6 +2754,18 @@ const i = cur.indexOf(cat);
 if (i >= 0) { if (cur.length > 1) cur.splice(i, 1); } else cur.push(cat);
 _mmSetPostCats(cid, cur);
 renderMmPostCats();
+_mmShotCapPaint();
+});
+}
+if (!window.__mmShotCapEntryBound) {
+window.__mmShotCapEntryBound = true;
+document.addEventListener('click', e => {
+const b = e.target && e.target.closest && e.target.closest('#mmShotCapOwnEntry, #mmShotCapSysEntry');
+if (!b) return;
+e.preventDefault();
+try { closeMomentsSettings(); } catch (err) {}
+if (b.id === 'mmShotCapSysEntry') _mmOpenShotCapSys();
+else _mmOpenShotCapLib();
 });
 }
 const setTabs = $('#mmSetTabs');
