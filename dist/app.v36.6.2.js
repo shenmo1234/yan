@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.5.2.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.5.2.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.5.2.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.5.2.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.5.2.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.5.2.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.5.2.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.5.2.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.5.2.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.5.2.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.5.2.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.5.2.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.5.2.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.5.2.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.5.2.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.5.2.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.5.2.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.5.2.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.5.2.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.5.2.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.5.2.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.5.2.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.5.2.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.5.2.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.5.2.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.5.2.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.5.2.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.6.2.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.6.2.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.6.2.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.6.2.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.6.2.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.6.2.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.6.2.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.6.2.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.6.2.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.6.2.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.6.2.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.6.2.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.6.2.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.6.2.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.6.2.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.6.2.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.6.2.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.6.2.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.6.2.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.6.2.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.6.2.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.6.2.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.6.2.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.6.2.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.6.2.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.6.2.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.6.2.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -1978,7 +1978,7 @@ dvTaBy: {},
 dlTaBy: {},
 dvAutoSend: false,
 dvSendTo: [],
-connectDraw: { on: true, word: true, dv: true, prob: 50 },
+connectDraw: { on: true, word: true, dv: true, prob: 50, sfx: true },
 lyricOn: true,
 emotion: { mode: 'mixed', probMood: 70, probHeart: 40, probIntent: 40, tagGroup: false, tagStyle: 'plain', rcReplaceProb: 0, rcAppendProb: 20 },
 emotionBy: {},
@@ -2023,7 +2023,7 @@ useKaomojiProb: 20, useEmojiProb: 20, useStickerProb: 25, useImageProb: 15,
 multiCardProbability: 80, maxCardsInComment: 5, useStickerInComment: 15,
 useImageInComment: 15, useKaomojiInComment: 15, useEmojiInComment: 15,
 taCommentOnMyPostProbability: 0,
-taStickerProbability: 0, taStickerMinSec: 2, taStickerMaxSec: 120,
+taStickerProbability: 30, taStickerMinSec: 2, taStickerMaxSec: 120,
 stickerReplyProbability: 70, stickerReplyMinSec: 1, stickerReplyMaxSec: 60,
 likeProbability: 70, likeMinSec: 2, likeMaxSec: 120,
 commentProbability: 70, commentMinSec: 1, commentMaxSec: 60,
@@ -8377,7 +8377,8 @@ def._fixedNameSeeded = true;
 '_metalSet',
 '_chatLooksSet',
 '_deskPlain1991',
-'_cardRawMigrated'
+'_cardRawMigrated',
+'_taStickerDefaultOn'
 ].forEach(k => { def[k] = true; });
 def._waitTextAddedLib = true;
 if (!Array.isArray(def.groups)) def.groups = [];
@@ -9771,8 +9772,8 @@ else delete raw.wishBackBy[cid];
 });
 if (!Array.isArray(raw.dvSendTo)) raw.dvSendTo = [];
 raw.dvSendTo = [...new Set(raw.dvSendTo.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()))].slice(0, 50);
-if (!raw.connectDraw || typeof raw.connectDraw !== 'object' || Array.isArray(raw.connectDraw)) raw.connectDraw = { on: true, word: true, dv: true, prob: 50 };
-['on', 'word', 'dv'].forEach(k => { if (typeof raw.connectDraw[k] !== 'boolean') raw.connectDraw[k] = true; });
+if (!raw.connectDraw || typeof raw.connectDraw !== 'object' || Array.isArray(raw.connectDraw)) raw.connectDraw = { on: true, word: true, dv: true, prob: 50, sfx: true };
+['on', 'word', 'dv', 'sfx'].forEach(k => { if (typeof raw.connectDraw[k] !== 'boolean') raw.connectDraw[k] = true; });
 if (typeof raw.connectDraw.prob !== 'number' || !isFinite(raw.connectDraw.prob)) raw.connectDraw.prob = 50;
 raw.connectDraw.prob = Math.max(0, Math.min(100, Math.round(raw.connectDraw.prob)));
 if (!Array.isArray(raw.cardFit && raw.cardFit.slots)) raw.cardFit = { slots: JSON.parse(JSON.stringify(def.cardFit.slots)) };
@@ -10693,6 +10694,7 @@ if (typeof m.video === 'string' && m.video) out.video = m.video;
 if (typeof m.vposter === 'string' && m.vposter) out.vposter = m.vposter;
 if (typeof m.vdur === 'number' && isFinite(m.vdur) && m.vdur > 0) out.vdur = m.vdur;
 if (m.pin === true && (m.author === 'me')) out.pin = true;
+if (m.test === true) out.test = true;
 if (m.shot && typeof m.shot === 'object' && Array.isArray(m.shot.msgs)) {
 const _sms = m.shot.msgs.filter(x => x && typeof x === 'object' && typeof x.text === 'string' && x.text.trim())
 .slice(-6).map(x => ({
@@ -10760,6 +10762,13 @@ const v = Number(ms[k]);
 ms[k] = (typeof ms[k] === 'number' && isFinite(v)) ? v : dm[k];
 }
 ['shotCapSysProb', 'shotCapOwnProb', 'shotCapChatProb'].forEach(k => { if (Object.prototype.hasOwnProperty.call(ms, k)) delete ms[k]; });
+}
+if (!raw._taStickerDefaultOn) {
+raw._taStickerDefaultOn = true;
+if (raw.momentsSettings && raw.momentsSettings.taStickerProbability === 0) {
+raw.momentsSettings.taStickerProbability = def.momentsSettings.taStickerProbability;
+_schemaFixed += 1;
+}
 }
 if (!raw.momentsBy || typeof raw.momentsBy !== 'object') raw.momentsBy = {};
 const _mmPeopleIds = {};
@@ -20257,7 +20266,6 @@ last && last.tx ? '「' + _chomeOneLine(last.tx, 18) + '」' : ''
 ].filter(Boolean).join(' · ');
 }
 }
-const CHOME_HOUSE_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 28 32 10l22 18"/><path d="M15 25v27h34V25"/><path d="M26 52V37h12v15"/><path d="M15 52h34"/></svg>';
 function _chomeRenderHome(cid) {
 const card = document.getElementById('homeHomeCard');
 if (!card) return;
@@ -20271,14 +20279,12 @@ const look = o.look || {};
 const room = CHOME_ROOM_NAMES[look.room] || '客厅';
 const nameEl = document.getElementById('homeHomeName');
 const subEl = document.getElementById('homeHomeSub');
-const phEl = document.getElementById('homeHomePhotos');
 const metaEl = document.getElementById('homeHomeMeta');
 if (nameEl) nameEl.textContent = room + ' · ' + (chatNameOf(c) || 'TA') + ' 的小窝';
 if (subEl) {
 subEl.textContent = look.bg ? '屋里已经铺了壁纸' : '推门进去看看 TA 住的地方';
 subEl.classList.add('is-empty');
 }
-if (phEl) phEl.innerHTML = `<span class="chome-house">${CHOME_HOUSE_SVG}</span>`;
 const plant = look.plant || {};
 const notes = Array.isArray(o.notes) ? o.notes.length : 0;
 if (metaEl) {
@@ -32867,11 +32873,15 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: '设置 → 外观 → 最上面', ico: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>', name: '深色模式', desc: '整站调暗：画布、卡片、气泡、输入框、弹层一起转深，字与图标翻白，影换成黑色，壁纸跟着压暗一档；顶栏底栏与聊天气泡的分层照旧。设置 → 外观最上面那张卡一枚开关，拨一下当场生效、重启仍记得；关掉逐字节回到浅色。它只动颜色——不换版式、不换字族、不动圆角，与主题颜色（主色/画布色）可以叠加，与桌面背景的「压暗/提亮」两根杆也互不冲突（那两根管壁纸本身）', nav: '#lookdark', more: { o: 55.1, tool: true, d: '整站调暗 · 随时切回浅色' } },
 { where: '设置 → 外观 → 主题颜色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '主题颜色', desc: '设置 → 外观 → 主题颜色：主色管原来用墨色做强调的那一批——选中页签、未读角标、日历/统计里的大数字、勾、选中 chip 的字与边；跟随墨色之外有靛蓝/赭石/松绿/玫瑰/天青/琥珀/紫藤七色，也能自己取一枚（选浅色会自动压深到白字对得上 4.5:1）。同一张卡还有画布色，管整页底色；卡顶一帧小聊天页缩影和一行读数边走边看。', nav: '#lookvibe', more: { o: 55.2, tool: true, d: '主色 · 画布色' } },
 { where: '设置 → 外观 → 卡片玻璃', ico: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h5M7 12h8" opacity=".55"/><path d="M16.5 15.5l1.2 1.2 2.3-2.6" opacity=".55"/>', name: '卡片玻璃', desc: '设置 → 外观 → 卡片玻璃：纯全站毛玻璃卡——开关打开＝卡片半透明白玻璃（背后图案透出并被糊开），关掉＝实心白卡；三根杆：磨砂强度、磨砂浓度、卡片浓度（列表磨砂关时用卡片浓度，省电不实时糊）。它不依赖壁纸，动的是全站卡片；恢复默认外观会连它一起交回出厂', nav: '#lookfrost', more: { o: 55.4, tool: true, d: '毛玻璃 · 磨砂强度' } },
-{ where: '设置 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '设置 → 外观那一整格：夜间模式 ∶ 主题颜色（主色 ∶ 画布色）∶ 背景图片（上传/清除，有图时铺到哪几页、压暗/提亮/模糊）∶ 卡片玻璃 ∶ 界面布局 ∶ 图标 ∶ 去独立页改（单人框 ∶ 引用框 ∶ 美化库）∶ 全站字体 ∶ 全屏模式 ∶ 更多页说明。这一格改的是全站，按人的外观在 TA 的设置 → 外观', nav: '#desk' },
+{ where: '更多 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '全站外观已拆成单功能页：深色模式、主题颜色、桌面背景、卡片玻璃、界面布局、全屏模式、更多页说明、全站字体、美化库、自定义图标——都在「更多 → 外观」里各占一行，点哪项只开那一项（旧的四档混合外观页已收掉）；按人的外观在「更多 → 外观 → 聊天气泡／消息时间／聊天背景／聊天两栏／聊天方案」', nav: '#desk' },
 { where: '更多 → 外观 → 界面布局', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M9.5 9v11"/>', name: '界面布局', desc: '底部导航最多 8 枚（「更多」恒在末位）∶ 聊天页顶栏最多 10 枚快捷位；另有聊天页两栏与宽屏比例。点进去只开界面布局这一块。', nav: '#looklayout', more: { o: 55.5, tool: true, d: '底部导航 · 聊天页顶栏' } },
 { where: '更多 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏；同一页也能「添加到主屏幕 / 安装应用」。点进去只开全屏模式这一块。', nav: '#lookfull', more: { o: 55.6, tool: true, d: '铺满整屏 · 切后台自动退出' } },
 { where: '更多 → 外观 → 更多页显示功能说明', ico: '<path d="M4 6h16M4 12h10M4 18h13"/><path d="M17 14l2 2 4-4" opacity=".55"/>', name: '更多页说明', desc: '「更多」两档的每一行下面补一行小字说明，看不懂的名字不用猜；关掉后只留名字，列表更紧凑。点进去只开这一枚开关。', nav: '#lookmoredesc', more: { o: 55.7, tool: true, d: '更多页每行补一句说明' } },
-{ where: '更多 → 外观 → 聊天外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '聊天外观', desc: '这一位 TA 的聊天气泡、消息时间、聊天背景、两栏与方案——独立成一页，只留聊天外观这几类，不再和 TA 的形象／回复／声音混在一起；顶部五枚分类切着看。', nav: '#chatlook', more: { o: 55.8, tool: true, d: '气泡 · 时间 · 背景 · 两栏 · 方案' } },
+{ where: '更多 → 外观 → 聊天气泡', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '聊天气泡', desc: '气泡颜色 ∶ 气泡毛玻璃 ∶ 气泡文字颜色 ∶ 气泡字号 ∶ 引用消息 ∶ 其它文字颜色 ∶ 头像形状 ∶ 自定义气泡 CSS——只改这一位 TA 的聊天气泡那一类，独立成页。', nav: 'chatlookbubble', more: { o: 55.8, tool: true, d: '气泡色 · 字号 · 引用 · CSS' } },
+{ where: '更多 → 外观 → 消息时间', ico: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/><path d="M4 4l3 3M20 4l-3 3" opacity=".55"/>', name: '消息时间', desc: '时间怎么显示 ∶ 系统消息样式 ∶ 时间位置 ∶ 主动小签——只改这一位 TA 的消息时间那一类，独立成页。', nav: 'chatlooktime', more: { o: 55.81, tool: true, d: '时间样式 · 系统消息 · 小签' } },
+{ where: '更多 → 外观 → 聊天背景', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '聊天背景', desc: '聊天背景图（选图／清除）∶ 压暗与提亮 ∶ 壁纸位置与铺满方式——只改这一位 TA 的聊天背景，独立成页。', nav: 'chatlookbg', more: { o: 55.82, tool: true, d: '聊天背景图 · 压暗提亮' } },
+{ where: '更多 → 外观 → 聊天两栏', ico: '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M2.5 8.5h19"/>', name: '聊天两栏', desc: '聊天页顶部栏与输入栏：显示方式 ∶ 材质 ∶ 底色／透出／模糊／圆角／栏高／图标与文字色 ∶ 分割线与栏里透什么——只改这一位 TA 的两栏，独立成页。', nav: 'chatlookbars', more: { o: 55.83, tool: true, d: '顶部栏 · 输入栏的美化' } },
+{ where: '更多 → 外观 → 聊天方案', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8h6M7 11.5h4"/><path d="M15 8.5h2M15 12h2"/><path d="M14 16l1.5 1.5L18.5 14"/>', name: '聊天方案', desc: '把这套聊天外观存成方案 ∶ 我的方案一键换回 ∶ 恢复默认外观——只改这一位 TA 的聊天方案，独立成页。', nav: 'chatlookplan', more: { o: 55.84, tool: true, d: '存方案 · 换方案 · 恢复默认' } },
 { where: '更多 → 外观 → 主页小组件', ico: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', name: '主页小组件', desc: '底栏第二枚「主页」摆哪些卡、按什么顺序摆：独立一页只有这一张配置卡，加减、上移下移都在这里；也能一键去主页边看边调。', nav: '#homelook', more: { o: 58, tool: true, d: '主页卡片增删排序 · 边看边调' } },
 { where: 'TA 的设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '会话外观 · 气泡背景', desc: 'TA 的设置 → 外观 那一档：气泡底色 ∶ 圆角 ∶ 描边阴影 ∶ 聊天背景图，连聊天页顶部栏与输入栏那一整条也归它（材质四款＝液态玻璃 ∶ 清透 ∶ 磨砂 ∶ 素色∶图标色与图标外框∶顶部栏可透出背景或整条收起）；那一档最前那枚黑底条＝「边看边调」，把控件搬进真实聊天页上头拖着看', nav: 'mate' },
 { where: 'TA 的设置 → 外观最前黑底条', ico: '<rect x="3" y="3" width="18" height="10" rx="2"/><rect x="3" y="15" width="18" height="6" rx="2" opacity=".55"/><path d="M7 6h6M7 18h9"/>', name: '边看边调', desc: '外观页最前那枚黑底条：把控件搬进真实聊天页下半屏，上半屏看消息、下半屏改，改哪看哪；按住标题行能整体上移让位。控件本体仍是外观页那几张卡，托盘只是搬来搬去，不是第二套实现（离页即收）', nav: 'mate' },
@@ -33309,7 +33319,8 @@ var MORE_TOOL_ORDER = {
 chat: ['greply', 'replyset', 'callset', 'soundset', '#cjset', '#connectdraw'],
 look: ['#lookdark', '#lookvibe', '#lookbg', '#lookfrost', '#looklayout', '#lookfull', '#lookmoredesc',
 'fontcss', 'looklib', '#icons',
-'#chatlook', '#calllook', 'apcss', 'soloframe', 'quoteframe', '#homelook'],
+'chatlookbubble', 'chatlooktime', 'chatlookbg', 'chatlookbars', 'chatlookplan',
+'#calllook', 'apcss', 'soloframe', 'quoteframe', '#homelook'],
 ai: ['aiset', 'mxset', 'aidvset', '#srwh', 'bangxie', 'bxusage'],
 sys: ['feat', 'update', 'silent', '#night', 'notifypop', '#flow', '#fullscreen', 'shortcuts', '#diag', '#install']
 };
@@ -33317,7 +33328,7 @@ var MORE_SYS_PREF = { silent: 1, '#night': 1, notifypop: 1, '#flow': 1, '#fullsc
 var MORE_SYS_TOOL = { '#diag': 1, '#install': 1 };
 var MORE_LOOK_SECTIONS = [
 ['全站外观', ['#lookdark', '#lookvibe', '#lookbg', '#lookfrost', '#looklayout', '#lookfull', '#lookmoredesc', 'fontcss', 'looklib', '#icons']],
-['聊天与通话', ['#chatlook', '#calllook', 'apcss', 'soloframe', 'quoteframe']],
+['聊天与通话', ['chatlookbubble', 'chatlooktime', 'chatlookbg', 'chatlookbars', 'chatlookplan', '#calllook', 'apcss', 'soloframe', 'quoteframe']],
 ['主页', ['#homelook']]
 ];
 function _moreSplit() {
@@ -33756,6 +33767,7 @@ node.innerHTML = _hubIcoOwn(v, c.svg);
 const cur = document.body.dataset.view;
 const curKey = (cur === 'chat' && typeof soloTargetId === 'function' && soloTargetId()) ? 'chats' : cur;
 if (curKey) node.classList.toggle('active', v === curKey);
+try { node.hidden = false; node.removeAttribute('data-feat-off'); } catch (eTb) {}
 bar.appendChild(node);
 });
 _tbSyncDock();
@@ -41309,7 +41321,7 @@ if (typeof storageViewShown === 'function') storageViewShown();
 }
 const CHAT_SUB_VIEWS = ['settings', 'mate', 'apcss', 'looklib', 'fontcss', 'mailbox', 'cards', 'anniversary', 'stats', 'letterstats', 'avatarlib', 'collect', 'cjian', 'cardfit', 'player', 'moments', 'taask', 'couple', 'home'];
 function topbarName(name) {
-const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', aiset: 'AI 接口', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '后台保活与通知弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额', screenlayout: '屏幕布局', flow: '流畅模式' };
+const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', aiset: 'AI 接口', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '后台保活与通知弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额', screenlayout: '屏幕布局', flow: '流畅模式', lookdark: '深色模式', lookvibe: '主题颜色', lookbg: '桌面背景', lookfrost: '卡片玻璃', lookhomew: '主页小组件', lookfull: '全屏模式', lookmoredesc: '更多页显示功能说明', chatlookbubble: '聊天气泡', chatlooktime: '消息时间', chatlookbg: '聊天背景', chatlookbars: '聊天两栏', chatlookplan: '聊天方案', calllook: '通话美化' };
 return names[name] || '';
 }
 const _navStack = [];
@@ -41453,7 +41465,7 @@ if (typeof _haTabOf === 'function' && _haTabOf() === 'check' && typeof renderChe
 name = 'hub';
 }
 if ((name === 'divine' || name === 'divinedex') && typeof window.divWarmOn === 'function') window.divWarmOn();
-const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', aiset: 'aisetView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView', screenlayout: 'screenLayoutView', flow: 'flowView' };
+const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', aiset: 'aisetView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView', screenlayout: 'screenLayoutView', flow: 'flowView', lookdark: 'settingsView', lookvibe: 'settingsView', lookbg: 'settingsView', lookfrost: 'settingsView', lookhomew: 'settingsView', lookfull: 'settingsView', lookmoredesc: 'settingsView', chatlookbubble: 'mateView', chatlooktime: 'mateView', chatlookbg: 'mateView', chatlookbars: 'mateView', chatlookplan: 'mateView', calllook: 'callSetView' };
 const actual = map[name];
 if (actual && typeof shellEnsure === 'function') shellEnsure(actual);
 if (typeof chunkGate === 'function' && !chunkGate(name)) return;
@@ -42070,9 +42082,9 @@ return v > 0 ? ('最多 ' + v + ' 次') : '不限';
 function _cdCfg() {
 if (typeof data === 'undefined' || !data) return null;
 if (!data.connectDraw || typeof data.connectDraw !== 'object' || Array.isArray(data.connectDraw)) {
-data.connectDraw = { on: true, word: true, dv: true, prob: 50, maxPerDay: 0 };
+data.connectDraw = { on: true, word: true, dv: true, prob: 50, maxPerDay: 0, sfx: true };
 }
-['on', 'word', 'dv'].forEach(k => { if (typeof data.connectDraw[k] !== 'boolean') data.connectDraw[k] = true; });
+['on', 'word', 'dv', 'sfx'].forEach(k => { if (typeof data.connectDraw[k] !== 'boolean') data.connectDraw[k] = true; });
 data.connectDraw.prob = _cdProbClamp(data.connectDraw.prob);
 data.connectDraw.maxPerDay = _cdMaxClamp(data.connectDraw.maxPerDay);
 return data.connectDraw;
@@ -42083,6 +42095,7 @@ if (!c) return;
 const on = $('#cdOn'); if (on) on.checked = c.on !== false;
 const w = $('#cdWord'); if (w) w.checked = c.word !== false;
 const d = $('#cdDv'); if (d) d.checked = c.dv !== false;
+const sf = $('#cdSfx'); if (sf) sf.checked = c.sfx !== false;
 const p = $('#cdProb'); if (p) p.value = String(c.prob);
 const po = $('#cdProbOut'); if (po) po.textContent = c.prob + '%';
 const mx = $('#cdMaxDay'); if (mx) mx.value = String(c.maxPerDay);
@@ -42127,12 +42140,13 @@ try { if (typeof save === 'function') save(); } catch (eCd) {}
 document.addEventListener('change', e => {
 const t = e.target;
 if (!t || !t.id) return;
-if (t.id !== 'cdOn' && t.id !== 'cdWord' && t.id !== 'cdDv' && t.id !== 'cdProb' && t.id !== 'cdMaxDay') return;
+if (t.id !== 'cdOn' && t.id !== 'cdWord' && t.id !== 'cdDv' && t.id !== 'cdSfx' && t.id !== 'cdProb' && t.id !== 'cdMaxDay') return;
 const c = _cdCfg();
 if (!c) return;
 if (t.id === 'cdOn') c.on = !!t.checked;
 else if (t.id === 'cdWord') c.word = !!t.checked;
 else if (t.id === 'cdDv') c.dv = !!t.checked;
+else if (t.id === 'cdSfx') c.sfx = !!t.checked;
 else if (t.id === 'cdMaxDay') c.maxPerDay = _cdMaxClamp(t.value);
 else c.prob = _cdProbClamp(t.value);
 try { if (typeof save === 'function') save(); } catch (eCd) {}
@@ -48863,6 +48877,7 @@ if (typeof renderApSettings === 'function') renderApSettings();
 if (typeof renderChatBars === 'function') renderChatBars();
 }
 if (t === 'my' && typeof _mySecApply === 'function') _mySecApply();
+if (MATE_SUBNAVS[t] && typeof _mateSubApply === 'function') _mateSubApply(t);
 }
 const MY_SECS = ['ui', 'look', 'input', 'float', 'msg'];
 const MY_SEC_KEY = 'ordinal-mate-my-tab';
@@ -48899,6 +48914,56 @@ const row = $('#myJump');
 if (row) row.addEventListener('click', e => {
 const b = e.target.closest('[data-my-sec]');
 if (b) _mySecSet(b.dataset.mySec);
+});
+})();
+const MATE_SUBNAVS = {
+profile: { key: 'ordinal-mate-profile-tab', def: 'basic', secs: ['basic', 'shape'] },
+proactive: { key: 'ordinal-mate-proactive-tab', def: 'talk', secs: ['talk', 'inbox'] },
+sound: { key: 'ordinal-mate-sound-tab', def: 'voice', secs: ['voice', 'sfx'] }
+};
+const _mateSubCur = {};
+function _mateSubApply(tab) {
+const cfg = MATE_SUBNAVS[tab];
+if (!cfg) return;
+const grp = document.querySelector('#mateView [data-mate-grp="' + tab + '"]');
+if (!grp) return;
+let cur = _mateSubCur[tab];
+if (cfg.secs.indexOf(cur) < 0) cur = cfg.def;
+_mateSubCur[tab] = cur;
+grp.querySelectorAll('.mate-subsec').forEach(s => { s.hidden = s.dataset.subSec !== cur; });
+grp.querySelectorAll('.mate-subnav .contact-chip').forEach(b => {
+const on = b.dataset.subSec === cur;
+b.classList.toggle('active', on);
+b.setAttribute('aria-selected', on ? 'true' : 'false');
+});
+}
+function _mateSubSet(tab, sec, noScroll) {
+const cfg = MATE_SUBNAVS[tab];
+if (!cfg) return;
+if (cfg.secs.indexOf(sec) < 0) sec = cfg.def;
+if (_mateSubCur[tab] === sec) { _mateSubApply(tab); return; }
+_mateSubCur[tab] = sec;
+try { localStorage.setItem(cfg.key, sec); } catch {}
+_mateSubApply(tab);
+if (noScroll) return;
+const body = document.querySelector('.mate-body');
+if (body) body.scrollTop = 0;
+}
+(function () {
+Object.keys(MATE_SUBNAVS).forEach(tab => {
+const cfg = MATE_SUBNAVS[tab];
+let v = '';
+try { v = localStorage.getItem(cfg.key) || ''; } catch {}
+_mateSubCur[tab] = cfg.secs.indexOf(v) >= 0 ? v : cfg.def;
+_mateSubApply(tab);
+});
+const view = $('#mateView');
+if (view) view.addEventListener('click', e => {
+const b = e.target.closest('.mate-subnav [data-sub-sec]');
+if (!b) return;
+const nav = b.closest('.mate-subnav');
+const tab = nav && nav.dataset.subnav;
+if (tab && MATE_SUBNAVS[tab]) _mateSubSet(tab, b.dataset.subSec);
 });
 })();
 const _mateTagRow = $('#mateTags');
@@ -49110,6 +49175,9 @@ _apSecApply();
 if (h.tab === 'my' && typeof _mySecSet === 'function') {
 const secEl = h.card.closest('.my-sec');
 if (secEl && secEl.dataset.mySec) _mySecSet(secEl.dataset.mySec, true);
+} else if (MATE_SUBNAVS[h.tab] && typeof _mateSubSet === 'function') {
+const subEl = h.card.closest('.mate-subsec');
+if (subEl && subEl.dataset.subSec) _mateSubSet(h.tab, subEl.dataset.subSec, true);
 }
 requestAnimationFrame(() => {
 h.card.classList.add('open');
@@ -50554,6 +50622,8 @@ rs.setProperty('--desk-ui-slot-a', (_face / 100).toFixed(3));
 const _cleanGlass = !_flow && g.cardStyle === 'glass' && ((data && data.appearance) || {}).deskCleanLook === true;
 rs.setProperty('--desk-ui-face-off-a', (_flow ? _face / 100 : (_cleanGlass ? g.face / 100 : Math.min(1, g.face / 100 + 0.24))).toFixed(3));
 rs.setProperty('--desk-ui-slot-off-a', (_flow ? _face / 100 : (_cleanGlass ? g.face / 100 : Math.min(1, Math.round(g.face * 0.8) / 100 + 0.28))).toFixed(3));
+rs.setProperty('--desk-ui-face-off-a', (_flow ? _face / 100 : (_cleanGlass ? g.face / 100 : Math.min(1, g.face / 100 + 0.12))).toFixed(3));
+rs.setProperty('--desk-ui-slot-off-a', (_flow ? _face / 100 : (_cleanGlass ? g.face / 100 : Math.min(1, Math.round(g.face * 0.8) / 100 + 0.16))).toFixed(3));
 rs.setProperty('--desk-ui-blur', _uiblur + 'px');
 const _cardBlurOk = (function () {
 try {
@@ -50567,7 +50637,8 @@ const _cardA = _cardBlurOk ? g.cardAlpha : Math.max(g.cardAlpha, 82);
 rs.setProperty('--desk-card-a', (_cardA / 100).toFixed(3));
 rs.setProperty('--desk-card-blur', (_cardBlurOk ? g.cardBlur : 0) + 'px');
 const _pageA = Math.min(0.82, Math.max(0.58, g.cardAlpha / 100 - 0.1));
-rs.setProperty('--desk-page-a', (g.face >= 88 ? Math.max(0.58, g.face / 100) : (_cleanGlass ? 0.28 : _pageA)).toFixed(3));
+const _pageA2 = Math.min(0.55, Math.max(0.24, g.cardAlpha / 100 - 0.36));
+rs.setProperty('--desk-page-a', (g.face >= 88 ? Math.max(0.50, g.face / 100) : (_cleanGlass ? 0.28 : _pageA2)).toFixed(3));
 document.body.dataset.apDeskCard = g.cardStyle;
 const a = (data && data.appearance) || {};
 if (g.bg && a.frost !== true && g.cardBlur === 0 && g.uiblur === 0 && g.face >= 88)
@@ -50635,8 +50706,8 @@ const _face = _flow ? Math.max(g.face, 82) : g.face;
 const _uiblur = _flow ? 0 : g.uiblur;
 pv.style.setProperty('--desk-ui-face-a', (_face / 100).toFixed(3));
 pv.style.setProperty('--desk-ui-slot-a', (_flow ? _face / 100 : Math.round(g.face * 0.8) / 100).toFixed(3));
-pv.style.setProperty('--desk-ui-face-off-a', (_flow ? _face / 100 : Math.min(1, g.face / 100 + 0.24)).toFixed(3));
-pv.style.setProperty('--desk-ui-slot-off-a', (_flow ? _face / 100 : Math.min(1, Math.round(g.face * 0.8) / 100 + 0.28)).toFixed(3));
+pv.style.setProperty('--desk-ui-face-off-a', (_flow ? _face / 100 : Math.min(1, g.face / 100 + 0.12)).toFixed(3));
+pv.style.setProperty('--desk-ui-slot-off-a', (_flow ? _face / 100 : Math.min(1, Math.round(g.face * 0.8) / 100 + 0.16)).toFixed(3));
 pv.style.setProperty('--desk-ui-blur', _uiblur + 'px');
 const layer = $('#deskBgPreviewLayer');
 if (!layer) return;
@@ -53372,7 +53443,7 @@ var rawM = c.maxPerDay;
 var m = (rawM === undefined || rawM === null || rawM === '') ? 0 : Number(rawM);
 if (!isFinite(m)) m = 0;
 m = Math.max(0, Math.min(99, Math.round(m)));
-return { on: c.on !== false, word: c.word !== false, dv: c.dv !== false, prob: p, maxPerDay: m };
+return { on: c.on !== false, word: c.word !== false, dv: c.dv !== false, prob: p, maxPerDay: m, sfx: c.sfx !== false };
 }
 function _agDvAllowed(cand) {
 if (!_agDrawCfg().dv) return false;
@@ -53528,12 +53599,29 @@ return b;
 }
 function _agPaperSfx(kind, step) {
 try {
-if (typeof tapSfxCfg !== 'function' || !tapSfxCfg().on) return;
+if (typeof _agDrawCfg === 'function' && !_agDrawCfg().sfx) return;
 if (typeof _soundCtx !== 'function') return;
-var vol = Math.max(0, Math.min(150, Number(tapSfxCfg().vol) || 0)) / 100;
-if (!(vol > 0)) return;
+var vol = 1;
 var ctx = _soundCtx();
 if (!ctx) return;
+if (ctx.state && ctx.state !== 'running') {
+var askedAt = Date.now(), fired = false;
+var fire = function () {
+if (fired) return;
+if (!ctx || ctx.state !== 'running') return;
+if (Date.now() - askedAt > 500) return;
+fired = true;
+_agPaperSfxNow(kind, step, ctx, vol);
+};
+try { var pr = ctx.resume(); if (pr && pr.then) pr.then(fire); } catch (e) {}
+setTimeout(fire, 120);
+return;
+}
+_agPaperSfxNow(kind, step, ctx, vol);
+} catch (e) {}
+}
+function _agPaperSfxNow(kind, step, ctx, vol) {
+try {
 var t0 = ctx.currentTime;
 var boost = (kind === 'shuffle') ? 10 : 4;
 var grain = function (at, f0, f1, q, peak, dur, sweep) {
@@ -53584,6 +53672,7 @@ o.connect(g); g.connect(ctx.destination); o.start(at); o.stop(at + 1.25);
 }
 function _agDrawShow(pack, html, opts) {
 opts = opts || {};
+try { if (typeof _soundCtx === 'function') _soundCtx(); } catch (eSfx) {}
 var st = _agDrawState;
 var g = $('#ageGate'), box = document.getElementById('agDraw');
 var deck = document.getElementById('agDrawDeck'), res = document.getElementById('agDrawResult');
@@ -53908,44 +53997,13 @@ var _bw = document.getElementById('agDrawWord'), _bd = document.getElementById('
 if (_bw) _bw.hidden = !wordOk;
 if (_bd) _bd.hidden = !dvOk;
 } catch (eB) {}
-var offs = [[-104, 12, -9], [-52, 5, -4.5], [0, 0, 0], [52, 5, 4.5], [104, 12, 9]];
-deck.className = 'ag-draw-deck' + (wordOk ? '' : ' is-tarot');
-deck.innerHTML = '';
-for (var k = 0; k < 5; k++) {
-var el = document.createElement('div');
-el.className = 'dl-pcard';
-el.innerHTML = '<span class="dl-lift"><span class="dl-p3d">' +
-'<span class="dl-pface dl-pb"><span class="ag-draw-frame"></span><span class="dl-pem"></span></span>' +
-'<span class="dl-pface dl-pf"><span class="dl-ptx"></span></span>' +
-'</span></span>';
-el.setAttribute('role', 'button');
-el.setAttribute('tabindex', '0');
-el.setAttribute('aria-label', '抽一张');
-el.style.setProperty('--dx', offs[k][0] + 'px');
-el.style.setProperty('--dy', offs[k][1] + 'px');
-el.style.setProperty('--rot', offs[k][2] + 'deg');
-el.style.setProperty('--i', String(k));
-deck.appendChild(el);
-}
-var _tapKind = function () { return wordOk ? 'word' : 'dv'; };
-deck.onclick = function (e) {
-if (!e.target || !e.target.closest || !e.target.closest('.dl-pcard')) return;
-_agDrawManual(_tapKind());
-};
-deck.onkeydown = function (e) {
-if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-if (!e.target || !e.target.closest || !e.target.closest('.dl-pcard')) return;
-e.preventDefault();
-_agDrawManual(_tapKind());
-};
+deck.className = 'ag-draw-deck'; deck.innerHTML = '';
+deck.onclick = null; deck.onkeydown = null;
 res.innerHTML = ''; res.removeAttribute('data-n');
 box.classList.remove('is-reveal', 'is-cards', 'is-sent', 'is-out');
 box.classList.add('on');
-requestAnimationFrame(function () {
-if (box.classList.contains('on') && !st.busy) deck.classList.add('is-deal', 'is-picking');
-});
 _agDrawBusy(false);
-_agDrawStatus('这一趟没自动抽 · 点一张牌或下面按钮手动抽一手');
+_agDrawStatus('这一趟没自动抽 · 点下面按钮手动抽一手');
 _agDrawToastOff();
 st.busy = false; st.pack = null; st.html = null;
 var rp = document.getElementById('ageGateReplay');
@@ -56631,6 +56689,13 @@ lookhomew: { key: 'homew', title: '主页小组件' },
 lookfull: { key: 'full', title: '全屏模式' },
 lookmoredesc: { key: 'moredesc', title: '更多页显示功能说明' }
 };
+var CHAT_SOLO = {
+chatlookbubble: { sec: 'bubble', title: '聊天气泡' },
+chatlooktime: { sec: 'time', title: '消息时间' },
+chatlookbg: { sec: 'bg', title: '聊天背景' },
+chatlookbars: { sec: 'bars', title: '聊天两栏' },
+chatlookplan: { sec: 'plan', title: '聊天方案' }
+};
 function _title(t) {
 var el = document.getElementById('topbarTitleText');
 if (el) el.textContent = t;
@@ -56645,26 +56710,75 @@ if (key === 'full') return document.querySelector('#settingsList .setting-card[d
 if (key === 'moredesc') return document.getElementById('moreDescCard');
 return null;
 }
+function _note(text, parent, beforeEl) {
+var old = document.getElementById('lookSoloNote');
+if (old && old.parentNode) old.parentNode.removeChild(old);
+var n = document.createElement('p');
+n.id = 'lookSoloNote';
+n.className = 'look-solo-note';
+n.textContent = text;
+if (parent) parent.insertBefore(n, beforeEl || parent.firstChild || null);
+return n;
+}
+function _removeNote() {
+var old = document.getElementById('lookSoloNote');
+if (old && old.parentNode) old.parentNode.removeChild(old);
+}
+var _soloTitle = '';
+var _origUpdTitle = window.updateTopbarTitle;
+if (typeof _origUpdTitle === 'function' && !_origUpdTitle.__lksTitle) {
+var _wt = function (name) {
+var r = _origUpdTitle.apply(this, arguments);
+if (_soloTitle) { var el = document.getElementById('topbarTitleText'); if (el) el.textContent = _soloTitle; }
+return r;
+};
+_wt.__lksTitle = 1;
+window.updateTopbarTitle = _wt;
+}
 function _clearSolo() {
+_soloTitle = '';
 delete document.body.dataset.lookSolo;
 delete document.body.dataset.mateSolo;
 delete document.body.dataset.callSetSolo;
+delete document.body.dataset.mateLookSec;
+delete document.body.dataset.panelPage;
 document.querySelectorAll('#settingsList .look-solo-show').forEach(function (el) { el.classList.remove('look-solo-show'); });
+_removeNote();
+}
+function _openMoreLook(quiet) {
+_clearSolo();
+var r = _origShowView.call(window, 'more', quiet);
+requestAnimationFrame(function () {
+try {
+if (typeof _moreTabSet === 'function') _moreTabSet('look');
+else { var b = document.querySelector('#moreTabs .more-tab[data-moretab="look"]'); if (b) b.click(); }
+} catch (e0) {}
+});
+return r;
 }
 function _applyLookSolo(cfg, tries) {
 var card = _cardOf(cfg.key);
 if (!card) {
-if ((tries || 0) < 6) requestAnimationFrame(function () { _applyLookSolo(cfg, (tries || 0) + 1); });
+if ((tries || 0) < 6 && document.body.dataset.view === 'look') {
+requestAnimationFrame(function () { _applyLookSolo(cfg, (tries || 0) + 1); });
+}
 return;
 }
 document.body.dataset.lookSolo = cfg.key;
+_soloTitle = cfg.title;
 document.querySelectorAll('#settingsList .look-solo-show').forEach(function (el) { el.classList.remove('look-solo-show'); });
 card.classList.add('look-solo-show', 'open');
 _title(cfg.title);
+var list = document.getElementById('settingsList');
+if (list && card.parentNode === list) {
+_note('这一页只改全站「' + cfg.title + '」。其它外观项请回「更多 → 外观」里选。', list, card);
 }
-function _enterChatLook() {
+}
+function _enterChatLook(sec, title) {
 document.body.dataset.mateSolo = 'look';
-_title('聊天外观');
+document.body.dataset.mateLookSec = sec || 'bubble';
+_soloTitle = title || '聊天外观';
+_title(title || '聊天外观');
 requestAnimationFrame(function () {
 requestAnimationFrame(function () {
 if (document.body.dataset.view !== 'mate') return;
@@ -56676,50 +56790,130 @@ if (g) document.querySelectorAll('#mateView .mate-grp').forEach(function (x) { x
 if (typeof renderApSettings === 'function') renderApSettings();
 if (typeof renderChatBars === 'function') renderChatBars();
 if (typeof _apSecApply === 'function') _apSecApply();
-if (typeof _apSecSet === 'function') _apSecSet('bubble');
+if (typeof _apSecSet === 'function') _apSecSet(sec || 'bubble');
 else if (typeof _apSecApply === 'function') _apSecApply();
+if (g) _note('这一页只改当前 TA 的「' + (title || '聊天外观') + '」。其它聊天外观分类与外观项请回「更多 → 外观」里选。', g, document.getElementById('apJump') || g.firstChild);
 } catch (e0) {}
-_title('聊天外观');
+_title(title || '聊天外观');
 });
 });
 }
 function _enterCallLook() {
 document.body.dataset.callSetSolo = 'look';
+_soloTitle = '通话美化';
 _title('通话美化');
 requestAnimationFrame(function () {
 requestAnimationFrame(function () {
 if (document.body.dataset.view !== 'callset') return;
 if (typeof renderCallSetPage === 'function') { try { renderCallSetPage(); } catch (e0) {} }
+var host = document.getElementById('callLookView');
+if (host) _note('这一页只改当前 TA 的「通话美化」（视频通话的背景、颜色、版式与气泡 CSS）。通话参数在「更多 → 聊天 → 通话设置」里。', host, host.firstChild);
 _title('通话美化');
 });
 });
 }
+function _panelDecorate(pageKey, maskId, closeId, title, noteText) {
+var m = document.getElementById(maskId);
+if (!m) return;
+var ti = m.querySelector('.fs-sheet-ti');
+if (ti) ti.textContent = title;
+var cl = document.getElementById(closeId);
+if (cl && !cl.__lksArrow) {
+cl.__lksArrow = 1;
+cl.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+}
+var body = m.querySelector('.fs-sheet-body');
+if (body) _note(noteText, body, body.firstChild);
+}
+function _wrapPanel(openName, closeName, pageKey, maskId, closeId, title, noteText) {
+var op = window[openName];
+if (typeof op === 'function' && !op.__lksPanel) {
+var wo = function (sec) {
+document.body.dataset.panelPage = pageKey;
+var r;
+try { r = op.apply(this, arguments); } catch (e0) {}
+try { _panelDecorate(pageKey, maskId, closeId, title, noteText); } catch (e1) {}
+return r;
+};
+wo.__lksPanel = 1;
+window[openName] = wo;
+}
+var cl = window[closeName];
+if (typeof cl === 'function' && !cl.__lksPanel) {
+var wc = function () {
+if (document.body.dataset.panelPage === pageKey) delete document.body.dataset.panelPage;
+var n = document.getElementById('lookSoloNote');
+if (n && n.closest && n.closest('#' + maskId)) n.parentNode.removeChild(n);
+return cl.apply(this, arguments);
+};
+wc.__lksPanel = 1;
+window[closeName] = wc;
+}
+}
+_wrapPanel('openLayoutPanel', 'closeLayoutPanel', 'layout', 'layoutMask', 'layoutClose', '界面布局',
+'这一页只改全局界面布局：全站底栏、全站顶栏、聊天页顶栏与聊天页两栏。');
+_wrapPanel('openIconPanel', 'closeIconPanel', 'icon', 'iconMask', 'iconClose', '自定义图标',
+'这一页只换底部导航、「更多」页与聊天顶栏的图标。');
+document.addEventListener('click', function (e) {
+var t = e.target;
+if (!t || !t.closest) return;
+if (t.closest('#layoutClose') || t.closest('#iconClose') || t.id === 'layoutMask' || t.id === 'iconMask') {
+delete document.body.dataset.panelPage;
+var n = document.getElementById('lookSoloNote');
+if (n && n.closest && n.closest('#layoutMask, #iconMask') && n.parentNode) n.parentNode.removeChild(n);
+}
+}, true);
+(function () {
+var oh = window._hubRoute;
+if (typeof oh !== 'function' || oh.__lksHubWrapped) return;
+var wh = function (nav) {
+if (nav === '#vibe') { showView('lookvibe'); return; }
+if (nav === '#desk') { _openMoreLook(); return; }
+return oh.apply(this, arguments);
+};
+wh.__lksHubWrapped = 1;
+window._hubRoute = wh;
+})();
 window.showView = function (name, quiet) {
 if (LOOK_SOLO[name]) {
 var cfg = LOOK_SOLO[name];
 _clearSolo();
+_soloTitle = cfg.title;
 var ret = _origShowView.call(window, 'look', quiet);
 _applyLookSolo(cfg, 0);
 return ret;
 }
+if (CHAT_SOLO[name]) {
+var cs = CHAT_SOLO[name];
+_clearSolo();
+_soloTitle = cs.title;
+var r0 = _origShowView.call(window, 'mate', quiet);
+_enterChatLook(cs.sec, cs.title);
+return r0;
+}
 if (name === 'chatlook') {
 _clearSolo();
+_soloTitle = '聊天气泡';
 var r1 = _origShowView.call(window, 'mate', quiet);
-_enterChatLook();
+_enterChatLook('bubble', '聊天气泡');
 return r1;
 }
 if (name === 'calllook') {
 _clearSolo();
+_soloTitle = '通话美化';
 var r2 = _origShowView.call(window, 'callset', quiet);
 _enterCallLook();
 return r2;
+}
+if (name === 'look') {
+return _openMoreLook(quiet);
 }
 _clearSolo();
 return _origShowView.call(window, name, quiet);
 };
 })();
-window.APP_VER = 'v36.5.2';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.5.2' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v36.6.2';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.6.2' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

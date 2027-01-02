@@ -286,11 +286,11 @@ return { cid: cid, at: Date.now(), date: new Date().toLocaleDateString('zh-CN'),
 }
 function _mmShotTodayCount(cid) {
 const key = new Date().toLocaleDateString('zh-CN');
-return (data.moments || []).filter(m => m && m.author === cid && m.date === key && m.shot).length;
+return (data.moments || []).filter(m => m && m.author === cid && m.date === key && m.shot && !m.test).length;
 }
 function _mmShotLastAt(cid) {
 let last = 0;
-(data.moments || []).forEach(m => { if (m && m.author === cid && m.shot) { const t = _mmTs(m); if (t > last) last = t; } });
+(data.moments || []).forEach(m => { if (m && m.author === cid && m.shot && !m.test) { const t = _mmTs(m); if (t > last) last = t; } });
 return last;
 }
 var MM_SHOT_CAP_GROUP = '截图配文';
@@ -407,7 +407,7 @@ return c;
 }
 function todayCountMoments(cid) {
 const key = new Date().toLocaleDateString('zh-CN');
-return (data.moments || []).filter(m => m.author === cid && m.date === key && !m.shot).length;
+return (data.moments || []).filter(m => m.author === cid && m.date === key && !m.shot && !m.test).length;
 }
 function nextMomentTimestamp(cid) {
 const s = _mmCfg(cid);
@@ -440,6 +440,7 @@ comments: []
 };
 if (m.video) m.imgs = [];
 if (content && content.shot && typeof content.shot === 'object' && Array.isArray(content.shot.msgs) && content.shot.msgs.length) m.shot = content.shot;
+if (content && content.test === true) m.test = true;
 data.moments.push(m);
 _mmThumbLate(m);
 if (m.author === 'me') {
@@ -514,11 +515,15 @@ if (typeof data !== 'undefined' && data) { go(); return; }
 document.addEventListener('ordinal-data-ready', go, { once: true });
 })();
 var _momentPopupTimer = null;
+var _momentPopupMomentId = '';
+var _momentPopupNoticeId = '';
 function addMomentNotice(kind, by, momentId) {
 if (!Array.isArray(data.momentNotices)) data.momentNotices = [];
-data.momentNotices.push({ id: nextId(), kind, by: by || 'partner', at: Date.now(), momentId: momentId || null, seen: false });
+const rec = { id: nextId(), kind, by: by || 'partner', at: Date.now(), momentId: momentId || null, seen: false };
+data.momentNotices.push(rec);
 while (data.momentNotices.length > MM_NOTICE_MAX) data.momentNotices.shift();
 save();
+return rec;
 }
 function momentNoticesUnread() { return (data.momentNotices || []).filter(n => n && !n.seen).length; }
 function momentsUnreadTotal() { return momentNoticesUnread(); }
@@ -540,7 +545,7 @@ function notifyMomentActivity(type, content, cid) {
 const by = cid || mainChatId();
 updateHomeIndex();
 const s = _mmCfg(by);
-addMomentNotice(type, by, content && content.momentId ? content.momentId : null);
+const notice = addMomentNotice(type, by, content && content.momentId ? content.momentId : null);
 if (s.momentPopup !== false && typeof bgNotifyCheck === 'function') {
 const act = _MOMENT_NOTIFY_MAP[type] || '有了新动静';
 const say = content && content.text ? screenSafeText(String(content.text)) : '';
@@ -553,6 +558,8 @@ if (s.momentPopup === false) return;
 if (typeof deskPopSrcOn === 'function' && !deskPopSrcOn('moment')) return;
 const popup = $('#momentPopup');
 if (!popup) return;
+_momentPopupMomentId = content && content.momentId ? String(content.momentId) : '';
+_momentPopupNoticeId = notice && notice.id ? String(notice.id) : '';
 const avatar = $('#momentPopupAvatar');
 if (avatar) {
 const src = momentAvatar(by);
@@ -575,6 +582,30 @@ if (document.body.dataset.view === 'moments') renderMomentNotices();
 function hideMomentPopup() {
 clearTimeout(_momentPopupTimer);
 const popup = $('#momentPopup'); if (popup) { popup.classList.add('moment-popup-hide'); }
+}
+function _momentPopupJump() {
+const mid = _momentPopupMomentId;
+const nid = _momentPopupNoticeId;
+_momentPopupMomentId = '';
+_momentPopupNoticeId = '';
+hideMomentPopup();
+if (nid) {
+const n = (data.momentNotices || []).find(x => x && String(x.id) === String(nid));
+if (n && !n.seen) { n.seen = true; save(); }
+}
+if (typeof updateHomeIndex === 'function') { try { updateHomeIndex(); } catch (e0) {} }
+try { showView('moments'); } catch (e1) {}
+const go = () => {
+try { if (mid && typeof openMomentById === 'function') openMomentById(mid); } catch (e2) {}
+try { if (typeof renderMomentNotices === 'function') renderMomentNotices(); } catch (e3) {}
+};
+if (mid && typeof ensureChunk === 'function') {
+try {
+const p = ensureChunk('moments');
+if (p && typeof p.then === 'function') { p.then(go, go); return; }
+} catch (e4) {}
+}
+go();
 }
 function _mmToggleLike(momentId, who) {
 const m = _findMoment(momentId);
@@ -2542,6 +2573,54 @@ if (note) note.textContent = cid
 if (typeof renderShapeButtons === 'function') renderShapeButtons();
 renderMmPostCats();
 _mmShotCapPaint();
+_mmTestPaint();
+}
+function _mmTestTargetCid() {
+const people = _mmPeople();
+if (!people.length) return '';
+if (_mmScope && _mmScope !== 'default' && people.some(c => c.id === _mmScope)) return _mmScope;
+return people[0].id;
+}
+function _mmTestPaint() {
+const note = $('#mmTestNote');
+if (!note) return;
+const c = (data.contacts || []).find(x => x && x.id === _mmTestTargetCid() && x.kind !== 'group');
+if (!c) { note.textContent = '还没有联系人——先在通讯录里建一位再来试发。'; return; }
+const msgs = (data.chats && data.chats[c.id] && data.chats[c.id].msgs) || [];
+const n = msgs.filter(m => m && (m.from === 'me' || m.from === 'partner')
+&& String(typeof m.text === 'string' ? m.text : (typeof msgTextOf === 'function' ? msgTextOf(m.text) : '')).trim()).length;
+note.textContent = '当前发给：' + fixedNameOf(c) + '。上面选「默认」时发第一位；想换人先在上面选中那一位。普通朋友圈按现有取词与配图概率拼一条；截图聊天记录取最近 6 句文字（现在有 ' + n + ' 句文字可截）按 TA 视角截图并沿用截图配文来源。两条都会真发进朋友圈。';
+}
+function _mmRunTestPost(kind) {
+const cid = _mmTestTargetCid();
+const c = (data.contacts || []).find(x => x && x.id === cid && x.kind !== 'group');
+if (!cid || !c) { showToast('还没有联系人'); return; }
+if (typeof featOff === 'function' && featOff('moments')) { showToast('朋友圈功能已收起'); return; }
+if (kind === 'shot') {
+const shot = _mmShotCapture(cid);
+if (!shot) { showToast('这位的聊天里还没有文字消息可以截'); return; }
+const content = { text: composeShotCaption(cid), imgs: [], shot: shot, test: true };
+const m = addMoment(cid, content);
+_mmMomentPointer(cid, m);
+closeMomentsSettings();
+_mmFilter = 'all'; _mmBucket = 'all'; _momentsKey = '';
+renderMoments();
+try { save(); } catch (e) {}
+try { notifyMomentActivity('post', Object.assign({ momentId: m.id }, content), cid); } catch (e) {}
+showToast('已让 ' + momentName(cid) + ' 发了一条截图朋友圈');
+return;
+}
+const content = composeMomentText(cid);
+if (!content) { showToast('这位现在没有可用字卡发圈（去字卡库放几张主字卡或换取词分类）'); return; }
+content.test = true;
+const m = addMoment(cid, content);
+_mmMomentPointer(cid, m);
+closeMomentsSettings();
+_mmFilter = 'all'; _mmBucket = 'all'; _momentsKey = '';
+renderMoments();
+try { save(); } catch (e) {}
+try { notifyMomentActivity('post', Object.assign({ momentId: m.id }, content), cid); } catch (e) {}
+showToast('已让 ' + momentName(cid) + ' 发了一条普通朋友圈');
 }
 function _mmShotCapPaint() {
 const note = $('#mmShotCapNote');
@@ -2578,6 +2657,21 @@ if (typeof currentSysCardsTab !== 'undefined') currentSysCardsTab = '朋友圈';
 if (typeof cardsSelectGroup === 'function') cardsSelectGroup(-1, '');
 if (typeof showView === 'function') showView('syscards', true);
 if (typeof renderSysCards === 'function') { try { renderSysCards(); } catch (e) {} }
+}
+function _mmShotOffAll() {
+if (!data.momentsSettings || typeof data.momentsSettings !== 'object') data.momentsSettings = JSON.parse(JSON.stringify(defaults.momentsSettings));
+data.momentsSettings.shotEnabled = false;
+if (data.momentsBy && typeof data.momentsBy === 'object') {
+Object.keys(data.momentsBy).forEach(cid => {
+const one = data.momentsBy[cid];
+if (!one || typeof one !== 'object') return;
+delete one.shotEnabled;
+if (!Object.keys(one).length) delete data.momentsBy[cid];
+});
+}
+save();
+renderMomentsSettings();
+try { showToast('已关闭所有联系人的截图发朋友圈'); } catch (e) {}
 }
 function saveMomentsNow() {
 const cid = _mmScopeCid();
@@ -2721,6 +2815,10 @@ if (sheet) {
 sheet.addEventListener('input', saveMomentsNow);
 sheet.addEventListener('change', saveMomentsNow);
 sheet.addEventListener('click', e => {
+const tb = e.target.closest('#mmTestPost, #mmTestShot');
+if (tb) { e.preventDefault(); _mmRunTestPost(tb.id === 'mmTestShot' ? 'shot' : 'post'); return; }
+const offAll = e.target.closest('#mmShotOffAll');
+if (offAll) { e.preventDefault(); _mmShotOffAll(); return; }
 const lb = e.target.closest('[data-mm-img-layout]');
 const fb = e.target.closest('[data-mm-img-fit]');
 if (!lb && !fb) return;
@@ -2794,6 +2892,10 @@ var _momentPopup = $('#momentPopup');
 if (_momentPopup) {
 const _pc = $('#momentPopupClose');
 if (_pc) _pc.onclick = hideMomentPopup;
+_momentPopup.addEventListener('click', e => {
+if (e.target && e.target.closest && e.target.closest('#momentPopupClose')) return;
+_momentPopupJump();
+});
 _momentPopup.addEventListener('transitionend', () => {
 if (_momentPopup.classList.contains('moment-popup-hide')) _momentPopup.hidden = true;
 });

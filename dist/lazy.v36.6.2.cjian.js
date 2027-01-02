@@ -2839,6 +2839,7 @@ updateCjChip();
 var _cjChipEl = $('#cjChip');
 if (_cjChipEl) _cjChipEl.addEventListener('click', () => cjPopOpen(data.activeChat));
 if (typeof updateCjChip === 'function') { try { updateCjChip(); } catch (e) {} }
+(function () { const q = $('#cjOwnQuick'); if (q && q.parentNode) q.parentNode.removeChild(q); })();
 (function () {
 const list = $('#messageList');
 if (!list) return;

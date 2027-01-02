@@ -160,9 +160,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v36.5.2.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v36.5.2.js" fetchpriority="high"></script>
-  <script>(function(){var C={};try{if(window.CSS&&CSS.supports){C.selq=!!CSS.supports('selector(:not(*))');C.is=!!CSS.supports('selector(:is(*))');C.has=!!CSS.supports('selector(:has(*))');C.inset=!!CSS.supports('inset:0px');C.cm=!!CSS.supports('color','color-mix(in srgb, red 50%, blue)');C.dvh=!!CSS.supports('height','1dvh');C.ar=!!CSS.supports('aspect-ratio','1 / 1');C.cq=!!CSS.supports('container-type','inline-size');}}catch(e){}try{window.__compat=C;}catch(e){}var ok=!!(C.selq&&C.is&&C.has&&C.inset);if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href=C.selq?'dist/legacy.v36.5.2.css':'dist/legacy.v36.5.2.old.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v36.6.2.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v36.6.2.js" fetchpriority="high"></script>
+  <script>(function(){var C={};try{if(window.CSS&&CSS.supports){C.selq=!!CSS.supports('selector(:not(*))');C.is=!!CSS.supports('selector(:is(*))');C.has=!!CSS.supports('selector(:has(*))');C.inset=!!CSS.supports('inset:0px');C.cm=!!CSS.supports('color','color-mix(in srgb, red 50%, blue)');C.dvh=!!CSS.supports('height','1dvh');C.ar=!!CSS.supports('aspect-ratio','1 / 1');C.cq=!!CSS.supports('container-type','inline-size');}}catch(e){}try{window.__compat=C;}catch(e){}var ok=!!(C.selq&&C.is&&C.has&&C.inset);if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href=C.selq?'dist/legacy.v36.6.2.css':'dist/legacy.v36.6.2.old.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -452,7 +452,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v36.5.2.css','dist/app.v36.5.2.js'];
+      var BOOT_FILES = ['dist/app.v36.6.2.css','dist/app.v36.6.2.js'];
 
 
 
@@ -1513,7 +1513,6 @@
         <button type="button" class="chome-card chome-home" id="homeHomeCard">
           <span class="chome-t" id="homeHomeName">情侣小窝</span>
           <span class="chome-sub" id="homeHomeSub"></span>
-          <span class="chome-photos" id="homeHomePhotos"></span>
           <span class="chome-meta" id="homeHomeMeta"></span>
         </button>
 
@@ -1706,6 +1705,7 @@
             </div>
             <div class="ap-row"><span>抽字卡<small class="cd-sub">从主字卡里抽 2~5 张</small></span><input type="checkbox" id="cdWord" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
             <div class="ap-row"><span>抽塔罗牌 / 雷诺曼<small class="cd-sub">按这位 TA 的牌面设置抽，与聊天里的「TA 发牌面」开关互不影响</small></span><input type="checkbox" id="cdDv" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="ap-row"><span>抽牌音效<small class="cd-sub">开屏抽牌时的洗牌、翻牌与揭晓声；独立开关，不受「触点音效」影响</small></span><input type="checkbox" id="cdSfx" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
           </div>
         </div>
       </div>
@@ -2762,6 +2762,15 @@
           <p class="fs-sheet-note" id="mmPendingNote" hidden></p>
           <div class="mm-pane" data-mm-pane="post" role="tabpanel">
             <p class="fs-sheet-note mm-pane-lead">TA 自己发的那一条：多久发、里面放什么、评论区怎么写。</p>
+           
+          <div class="mm-set-sec" id="mmTestSec">
+            <div class="mm-sec-h"><b>马上发一条（测试）</b><span>让联系人立刻发一条，不掷概率、不占每天的条数</span></div>
+            <div class="ap-btnrow" style="margin:4px 0 2px">
+              <button type="button" class="ap-btn" id="mmTestPost">普通朋友圈</button>
+              <button type="button" class="ap-btn" id="mmTestShot">截图聊天记录</button>
+            </div>
+            <p class="fs-sheet-note" id="mmTestNote"></p>
+          </div>
           <div class="mm-set-sec">
             <div class="mm-sec-h"><b>发圈节奏</b><span>TA 多久发一条、一天发几条</span></div>
             <label class="mm-set-row"><span class="mm-fl">会自己发动态</span><input type="checkbox" id="mmPostEnabled"></label>
@@ -2772,12 +2781,15 @@
             <p class="fs-sheet-note">关掉「会自己发动态」＝这位不再出现在你的朋友圈里。</p>
           </div>
           <div class="mm-set-sec">
-            <div class="mm-sec-h"><b>截图发朋友圈</b><span>TA 把你的聊天截成自己的视角发圈</span></div>
-            <label class="mm-set-row"><span class="mm-fl">会截图发朋友圈</span><input type="checkbox" id="mmShotEnabled"></label>
-            <div class="mm-set-row"><span class="mm-fl">你发消息后被截图</span><input type="text" id="mmShotChatProb" min="0" max="100" inputmode="numeric"><span class="mm-fu">%</span></div>
+            <div class="mm-sec-h"><b>联系人截图发朋友圈</b><span>TA 把你的聊天截成自己的视角发圈；不喜欢可以在这里关闭</span></div>
+            <label class="mm-set-row"><span class="mm-fl">允许截图发朋友圈</span><input type="checkbox" id="mmShotEnabled"></label>
+            <div class="mm-set-row"><span class="mm-fl">触发概率（你发消息后）</span><input type="text" id="mmShotChatProb" min="0" max="100" inputmode="numeric"><span class="mm-fu">%</span></div>
             <div class="mm-set-row"><span class="mm-fl">每天最多截图</span><input type="text" id="mmShotDailyMax" min="0" max="99" inputmode="numeric"><span class="mm-fu">条</span></div>
             <div class="mm-set-row"><span class="mm-fl">两次截图至少隔</span><input type="text" id="mmShotCooldown" min="0" max="1440" inputmode="numeric"><span class="mm-fu">分钟</span></div>
-            <p class="fs-sheet-note">你每发出一条文字，TA 按这一格掷一次；命中就把最近几句聊天按 TA 手机里的视角截下来（你发的在左、TA 的在右），配一段字卡发成朋友圈。概率填 0 或关掉开关＝不截图；每天最多填 0＝不限条，间隔填 0＝不设冷却。</p>
+            <div class="ap-btnrow" style="margin:8px 0 2px">
+              <button type="button" class="ap-btn" id="mmShotOffAll">全部关闭截图发朋友圈</button>
+            </div>
+            <p class="fs-sheet-note">你每发出一条文字，TA 按「触发概率」掷一次（0~100% 自由填）；命中就把最近几句聊天按 TA 手机里的视角截下来（你发的在左、TA 的在右），配一段字卡发成朋友圈。关掉「允许截图发朋友圈」或把概率填 0＝不截图；每天最多填 0＝不限条，间隔填 0＝不设冷却。上方选「默认」时这一格对所有未单独调过的联系人生效；想单独关某一位，先在上面选中那一位再取消勾选。点「全部关闭截图发朋友圈」＝全局关闭并清掉所有人单独开启过的记录。</p>
           </div>
            
           <div class="mm-set-sec">
@@ -2827,7 +2839,7 @@
             <div class="mm-set-row"><span class="mm-fl">来贴贴纸</span><input type="text" id="mmTaStickerProb" min="0" max="100" inputmode="numeric"><span class="mm-fu">%</span></div>
             <div class="mm-set-row"><span class="mm-fl">来贴贴纸的间隔</span><input type="text" id="mmTaStickerMin" min="1" max="3600" inputmode="numeric"><span class="mm-fu">–</span><input type="text" id="mmTaStickerMax" min="1" max="3600" inputmode="numeric"><span class="mm-fu">秒</span></div>
             <div class="mm-set-row"><span class="mm-fl">来收藏</span><input type="text" id="mmTaCollectProb" min="0" max="100" inputmode="numeric"><span class="mm-fu">%</span></div>
-            <p class="fs-sheet-note">「来评论」出厂填 0＝TA 不请自来地评论你发的东西这一档是关着的；填上数＝你每发一条，TA 都有这个概率来说一句。「来贴贴纸」同口径，出厂 0＝不主动贴；填上数＝你发带图的圈之后，TA 会按这个概率自己在配图上贴一张（纯文字的动态没有可贴的地方，这一档不生效）。</p>
+            <p class="fs-sheet-note">「来评论」出厂填 0＝TA 不请自来地评论你发的东西这一档是关着的；填上数＝你每发一条，TA 都有这个概率来说一句。「来贴贴纸」出厂 30%＝你发带图的圈之后，TA 会按这个概率自己在配图上贴一张；填 0＝不主动贴（纯文字的动态没有可贴的地方，这一档不生效）。</p>
           </div>
           <div class="mm-set-sec">
             <div class="mm-sec-h"><b>你互动之后</b><span>你评了论、回了楼、点了赞、贴了贴纸，TA 怎么接</span></div>
@@ -3333,21 +3345,22 @@
         <div class="setting-card fold flat" data-tab="desk" id="vibeCard">
           <div class="fold-hd"><span class="fold-ti">主题颜色</span><span class="fold-sum">主色 · 画布色</span></div>
           <div class="fold-bd">
+            <p class="vibe-lead">主色只用在少数强调位：选中的标签与页签、未读角标、主按钮、勾选框和开关、大数字。气泡、白卡、壁纸不变；不选就保持原来的黑白灰。</p>
              
             <div class="vibe-prev" id="vibePrev" aria-hidden="true">
               <div class="vp-card">
-                <div class="vp-row"><span class="vp-av">言</span><span class="vp-tx"><i></i><i></i></span><span class="vp-badge">2</span></div>
-                <div class="vp-row"><span class="vp-av">TA</span><span class="vp-tx"><i></i><i></i></span></div>
+                <div class="vp-row"><span class="vp-av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0115 0z"/></svg></span><span class="vp-tx"><i></i><i></i></span><span class="vp-badge">2</span></div>
+                <div class="vp-row"><span class="vp-av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0115 0z"/></svg></span><span class="vp-tx"><i></i><i></i></span></div>
               </div>
-              <div class="vp-bubs"><span class="vp-b">今天也在。</span><span class="vp-b me">嗯，我在。</span></div>
-              <div class="vp-foot"><span class="vp-chip on">今日</span><span class="vp-chip">全部</span><span class="vp-send">↑</span></div>
+              <div class="vp-bubs"><span class="vp-b">在吗？</span><span class="vp-b me">在的。</span></div>
+              <div class="vp-foot"><span class="vp-chip on">今日</span><span class="vp-chip">全部</span><span class="vp-tg"><i></i></span><span class="vp-send">↑</span></div>
             </div>
             <div class="vibe-read" id="vibeRead"></div>
             <div class="flat-row"><b>主色</b><span class="flat-sum" id="sumAccent"></span></div>
-            <div class="contact-chip-row" style="margin:0" data-ap-set="accent" data-sum="sumAccent"><button type="button" class="contact-chip" data-v="">跟随墨色</button><button type="button" class="contact-chip" data-v="#3b5edb">靛蓝</button><button type="button" class="contact-chip" data-v="#a0562f">赭石</button><button type="button" class="contact-chip" data-v="#2f6f57">松绿</button><button type="button" class="contact-chip" data-v="#a6475c">玫瑰</button><button type="button" class="contact-chip" data-v="#2d6e8c">天青</button><button type="button" class="contact-chip" data-v="#8a5f0e">琥珀</button><button type="button" class="contact-chip" data-v="#6b4a9c">紫藤</button><button type="button" class="contact-chip" id="accentCustomChip">自定义…</button></div>
-            <div class="ap-row"><span>自定义色</span><input type="color" id="accentColor" value="#1c1c1e" style="width:34px;height:26px;padding:0;border:1px solid var(--ctl-hair);border-radius:7px;background:var(--surface);flex:none"><span id="accentOut" style="flex:1;text-align:right;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums"></span></div>
+            <div class="contact-chip-row accent-chips" style="margin:0" data-ap-set="accent" data-sum="sumAccent"><button type="button" class="contact-chip" data-v="">跟随墨色</button><button type="button" class="contact-chip" data-v="#5b6e86" style="--sw:#5b6e86">雾蓝</button><button type="button" class="contact-chip" data-v="#4e7378" style="--sw:#4e7378">黛青</button><button type="button" class="contact-chip" data-v="#58756a" style="--sw:#58756a">松绿</button><button type="button" class="contact-chip" data-v="#8a6a55" style="--sw:#8a6a55">陶土</button><button type="button" class="contact-chip" data-v="#8f6b72" style="--sw:#8f6b72">豆沙</button><button type="button" class="contact-chip" data-v="#87734a" style="--sw:#87734a">琥珀</button><button type="button" class="contact-chip" data-v="#6e6285" style="--sw:#6e6285">灰紫</button><button type="button" class="contact-chip" id="accentCustomChip">自定义…</button></div>
+            <div class="ap-row accent-pick-row"><span>自己取色</span><input type="color" id="accentColor" value="#1c1c1e" aria-label="自定义主色"><span id="accentOut" class="accent-val"></span></div>
             <div class="flat-row"><b>画布色</b><span class="flat-sum" id="canvasOut"></span></div>
-            <div class="ap-row" id="canvasRow"><span>自定义</span><input type="color" id="canvasColor" value="#f7f8fa" style="width:34px;height:26px;padding:0;border:1px solid var(--ctl-hair);border-radius:7px;background:var(--surface);flex:none"><button type="button" class="soft-btn" id="canvasReset" style="margin-left:auto">跟随配色档</button></div>
+            <div class="ap-row accent-pick-row" id="canvasRow"><span>自己取色</span><input type="color" id="canvasColor" value="#fafaf9" aria-label="自定义画布色"><button type="button" class="soft-btn" id="canvasReset" style="margin-left:auto">跟随默认</button></div>
           </div>
         </div>
 
@@ -4419,6 +4432,12 @@
           <p class="mate-hero-p">名字、头像、称呼与「我」在这一位这里的形象；改完立刻生效，只影响当前这一位。</p>
         </div>
          
+         
+        <div class="contact-chip-row mate-subnav" id="profileJump" data-subnav="profile" role="tablist" aria-label="形象设置分类">
+          <button type="button" class="contact-chip active" data-sub-sec="basic" role="tab" aria-selected="true">基本资料</button>
+          <button type="button" class="contact-chip" data-sub-sec="shape" role="tab" aria-selected="false">形象与印象</button>
+        </div>
+        <div class="mate-subsec" data-sub-sec="basic">
         <div class="mate-head">
           <button type="button" class="avatar avatar-picker mate-ava" id="partnerAvatarButton" aria-label="更换对方头像"><span class="initial initial-person"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span></button>
           <div class="mate-head-tx">
@@ -4454,6 +4473,8 @@
             </div>
           </div>
         </div>
+        </div>
+        <div class="mate-subsec" data-sub-sec="shape" hidden>
         <div class="set-sec"><span>形象与印象</span><small>我的形象 · 头像昵称库 · TA 的印象</small></div>
         <div class="mate-sec-profile">
            
@@ -4494,6 +4515,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
         </div>
 
@@ -4864,6 +4886,11 @@
             <h2 class="mate-hero-t">TA 主动找你</h2>
             <p class="mate-hero-p">什么时候开口、多久开口一次、发什么卡片，以及信箱与收藏里 TA 会不会自己动手。</p>
           </div>
+          <div class="contact-chip-row mate-subnav" id="proactiveJump" data-subnav="proactive" role="tablist" aria-label="主动设置分类">
+            <button type="button" class="contact-chip active" data-sub-sec="talk" role="tab" aria-selected="true">主动开口</button>
+            <button type="button" class="contact-chip" data-sub-sec="inbox" role="tab" aria-selected="false">信箱与收藏</button>
+          </div>
+          <div class="mate-subsec" data-sub-sec="talk">
           <div class="mate-group">
          
          
@@ -4905,6 +4932,10 @@
           </div>
         </div>
 
+          </div>
+          </div>
+          <div class="mate-subsec" data-sub-sec="inbox" hidden>
+          <div class="mate-group">
         <div class="set-sec"><span>信箱与收藏</span></div>
          
         <div class="setting-card fold" id="mateMbPushCard" data-fold="mbpush" data-feat="mailbox">
@@ -4931,6 +4962,7 @@
 
          
           </div>
+          </div>
         </div>
 
         <div class="mate-grp" data-mate-grp="sound" hidden>
@@ -4938,6 +4970,11 @@
             <h2 class="mate-hero-t">声音与提示音</h2>
             <p class="mate-hero-p">这一位的音色、全站一份的 MiniMax 账户，以及发消息与来电的提示音。</p>
           </div>
+          <div class="contact-chip-row mate-subnav" id="soundJump" data-subnav="sound" role="tablist" aria-label="声音设置分类">
+            <button type="button" class="contact-chip active" data-sub-sec="voice" role="tab" aria-selected="true">TA 的声音</button>
+            <button type="button" class="contact-chip" data-sub-sec="sfx" role="tab" aria-selected="false">提示音</button>
+          </div>
+          <div class="mate-subsec" data-sub-sec="voice">
           <div class="mate-group">
          
         <div class="set-sec"><span>TA 的声音</span><small>这一位怎么念 · 账户全站一份</small></div>
@@ -4961,12 +4998,17 @@
         <button type="button" class="mate-jump" id="mateMxEntry" data-view="mxset"><span class="fold-tx"><span class="fold-ti">MiniMax 全站账户</span><small class="fold-sum">开关 · API Key · 模型 · 检测</small></span></button>
 
          
+          </div>
+          </div>
+          <div class="mate-subsec" data-sub-sec="sfx" hidden>
+          <div class="mate-group">
         <div class="set-sec"><span>提示音</span><small>这一位发消息与来电的声音</small></div>
         <div class="setting-card fold" data-fold="sfx">
           <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">提示音</span><span class="fold-sum" id="mateSfxSum"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd"><div id="soundCard"></div></div>
         </div>
 
+        </div>
         </div>
         </div>
 
