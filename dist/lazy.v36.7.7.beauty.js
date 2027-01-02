@@ -4557,7 +4557,7 @@ _vc.lastId = 0; _vc.day = '';
 });
 }
 function _clkBindPage() {
-const _clkRoot = document.getElementById('callSetView');
+const _clkRoot = document.getElementById('mateCallCardWrap') || document.getElementById('mateView');
 if (!_clkRoot || _clkRoot.__clkBound) return;
 _clkRoot.__clkBound = true;
 const nav = document.getElementById('clkNav');
@@ -4699,14 +4699,4 @@ rd.readAsText(f);
 }
 }
 _clkBindPage();
-try {
-if (typeof shellBind === 'function') shellBind('callSetView', _clkBindPage);
-else {
-const m = window.__shellBinds = window.__shellBinds || {};
-const cur = m.callSetView;
-if (Array.isArray(cur)) { if (cur.indexOf(_clkBindPage) < 0) cur.push(_clkBindPage); }
-else if (typeof cur === 'function') { if (cur !== _clkBindPage) m.callSetView = [cur, _clkBindPage]; }
-else m.callSetView = [_clkBindPage];
-}
-} catch (eCb) {}
 (window.__CHUNK_OK__ = window.__CHUNK_OK__ || {})['beauty'] = true;

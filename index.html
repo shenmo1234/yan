@@ -160,9 +160,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v36.7.3.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v36.7.3.js" fetchpriority="high"></script>
-  <script>(function(){var C={};try{if(window.CSS&&CSS.supports){C.selq=!!CSS.supports('selector(:not(*))');C.is=!!CSS.supports('selector(:is(*))');C.has=!!CSS.supports('selector(:has(*))');C.inset=!!CSS.supports('inset:0px');C.cm=!!CSS.supports('color','color-mix(in srgb, red 50%, blue)');C.dvh=!!CSS.supports('height','1dvh');C.ar=!!CSS.supports('aspect-ratio','1 / 1');C.cq=!!CSS.supports('container-type','inline-size');}}catch(e){}try{window.__compat=C;}catch(e){}var ok=!!(C.selq&&C.is&&C.has&&C.inset);if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href=C.selq?'dist/legacy.v36.7.3.css':'dist/legacy.v36.7.3.old.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v36.7.7.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v36.7.7.js" fetchpriority="high"></script>
+  <script>(function(){var C={};try{if(window.CSS&&CSS.supports){C.selq=!!CSS.supports('selector(:not(*))');C.is=!!CSS.supports('selector(:is(*))');C.has=!!CSS.supports('selector(:has(*))');C.inset=!!CSS.supports('inset:0px');C.cm=!!CSS.supports('color','color-mix(in srgb, red 50%, blue)');C.dvh=!!CSS.supports('height','1dvh');C.ar=!!CSS.supports('aspect-ratio','1 / 1');C.cq=!!CSS.supports('container-type','inline-size');}}catch(e){}try{window.__compat=C;}catch(e){}var ok=!!(C.selq&&C.is&&C.has&&C.inset);if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href=C.selq?'dist/legacy.v36.7.7.css':'dist/legacy.v36.7.7.old.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -452,7 +452,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v36.7.3.css','dist/app.v36.7.3.js'];
+      var BOOT_FILES = ['dist/app.v36.7.7.css','dist/app.v36.7.7.js'];
 
 
 
@@ -3232,6 +3232,51 @@
         <div class="setting-card set-entry" data-tab="sound">
           <button type="button" class="set-entry-row" data-view="soundset"><span class="set-entry-tx"><strong>音效</strong><small>游戏音效 · 触点音（只记在这台设备上）</small></span></button>
         </div>
+        <div class="set-sec" data-tab="sound"><span>通话 · 全站默认</span><small>所有 TA 共用 · 没单独设过的那位照这份</small></div>
+        <div class="setting-card fold open" id="callCard" data-fold="call" data-tab="sound">
+          <button type="button" class="fold-hd"><span class="fold-ti">通话</span><span class="fold-sum" id="sumCall"></span><i class="fold-ar">›</i></button>
+          <div class="fold-bd">
+             
+            <div class="call-subtabs" id="setCallTabs">
+              <button type="button" class="scope-chip on" data-calltab="base" aria-pressed="true">共用</button>
+              <button type="button" class="scope-chip" data-calltab="voice" aria-pressed="false">语音通话</button>
+              <button type="button" class="scope-chip" data-calltab="video" aria-pressed="false">视频通话</button>
+              <button type="button" class="scope-chip" data-calltab="look" aria-pressed="false">通话美化</button>
+            </div>
+            <div class="call-pane" data-call-pane="base">
+              <div class="setting-subhead">接通结果概率（%）</div>
+              <div class="field-row"><label>接通<input type="text" id="callAnswerProb" min="0" max="100" inputmode="numeric"></label><label>拒绝<input type="text" id="callRejectProb" min="0" max="100" inputmode="numeric"></label></div>
+              <div class="field-row"><label>未接<input type="text" id="callMissProb" min="0" max="100" inputmode="numeric"></label><label>忙线<input type="text" id="callBusyProb" min="0" max="100" inputmode="numeric"></label></div>
+              <div class="setting-subhead">响铃与通话时长</div>
+              <div class="field-row"><label>响铃最快（秒）<input type="text" id="callRingMin" min="1" max="60" inputmode="numeric"></label><label>响铃最慢（秒）<input type="text" id="callRingMax" min="1" max="60" inputmode="numeric"></label></div>
+              <div class="field-row"><label>通话最短（分钟）<input type="text" id="callMinLen" min="1" max="60" inputmode="numeric"></label><label>通话最长（分钟）<input type="text" id="callMaxLen" min="1" max="1440" inputmode="numeric"></label></div>
+              <div class="setting-subhead">通话结束方式</div>
+              <div class="ap-row"><span>禁止联系人主动挂断电话<span style="display:block;font-size:11px;color:var(--muted)">开启后通话接通不会自动结束，联系人不会主动挂断，需你手动挂断</span></span><input type="checkbox" id="callNoAutoHangup" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+              <div class="ap-row"><span>刷新页面不打断通话<span style="display:block;font-size:11px;color:var(--muted)">开着＝这一通正在打的时候刷新页面（含误按刷新、浏览器崩了把这一页恢复回来），回来仍停在通话那一面、计时接着走；半小时内回来才算，更久就按「异常结束」记进通话记录。关掉＝刷新即挂断，那一通也照样记进通话记录（结果写「异常结束」）。这一枚对所有 TA 生效</span></span><input type="checkbox" id="callResumeOnReload" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+              <div class="setting-subhead">对方主动来电</div>
+              <div class="ap-row"><span>允许联系人主动给我来电<span style="display:block;font-size:11px;color:var(--muted)">关闭后对方不会主动打来，来电时需你接听或拒绝</span></span><input type="checkbox" id="callIncomingEnable" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+              <div class="field-row"><label>主动打来的几率（%）<input type="text" id="callIncomingProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
+              <div class="field-row"><label>响铃最快（秒）<input type="text" id="callIncomingRingMin" min="1" max="120" inputmode="numeric"></label><label>响铃最慢（秒）<input type="text" id="callIncomingRingMax" min="1" max="120" inputmode="numeric"></label></div>
+              <div class="field-row"><label>来电间隔最快（分钟）<input type="text" id="callIncomingMin" min="1" max="1440" inputmode="numeric"></label><label>来电间隔最慢（分钟）<input type="text" id="callIncomingMax" min="1" max="1440" inputmode="numeric"></label></div>
+              <p class="data-note" id="callIncCalc"></p>
+              <div class="field-row"><label>来电是视频通话的几率（%）<input type="text" id="callIncomingVideoProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
+            </div>
+            <div class="call-pane" data-call-pane="voice" hidden>
+              <div class="setting-subhead">接通语音</div>
+              <div class="ap-row"><span>接通时播放专属字卡语音<span style="display:block;font-size:11px;color:var(--muted)">接通后按概率随机播放该联系人专属字卡库里的语音字卡（如 MiniMax 合成的语音）；一次念几条在下面「最少～最多」之间随机（1~5；库里语音不够时有几张念几张，同一句不会念两遍）。TA 没有专属语音时不播。这些语音与文字在通话大屏上<b>播完留着</b>（留最后一句），点那枚三角把这一串再听一遍，挂断才清</span></span><input type="checkbox" id="callVoiceGreet" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+              <div class="field-row"><label>播放概率（%）<input type="text" id="callVoiceGreetProb" min="0" max="100" inputmode="numeric"></label><label>最少几条<input type="text" id="callVoiceGreetMin" min="1" max="5" inputmode="numeric"></label></div>
+              <div class="field-row"><label>最多几条<input type="text" id="callVoiceGreetMax" min="1" max="5" inputmode="numeric"></label><div></div></div>
+            </div>
+            <div class="call-pane" data-call-pane="video" hidden>
+              <div class="setting-subhead">收成小框后</div>
+              <div class="ap-row"><span>小框里 TA 会自己出声<span style="display:block;font-size:11px;color:var(--muted)">视频通话收成小框后，TA 会按下面这枚几率偶尔说一句（取 TA 的主字卡），自动用 MiniMax 念出来，字同步贴在小框下方一条小字里。没绑音色／没开 MiniMax 的 TA 这一轮不出声；切到别的页面或页面在后台时不会开口。语音通话收成小框没有这一层</span></span><input type="checkbox" id="callMiniVoice" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+              <div class="field-row"><label>出声的几率（%）<input type="text" id="callMiniVoiceProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
+            </div>
+            <div class="call-pane" data-call-pane="look" hidden>
+              <div class="ap-btnrow" style="margin:0"><button type="button" class="ap-btn pri" id="setCallLookBtn">背景图 · 气泡颜色 · 气泡文字 · 气泡 CSS ›</button></div>
+            </div>
+          </div>
+        </div>
 
          
          
@@ -3778,248 +3823,6 @@
         </details>
       </div>
     </section>
- 
-    <template id="tpl-callSetView">
-    <section class="view" id="callSetView">
-      <div class="settings-list" id="callSetList">
-        <p class="data-lead">这一页管<b>一通电话本身</b>：接不接得通、响多久、说多久，以及这一位 TA 自己的通话参数与美化。群聊没有通话。</p>
-        <div class="av-owners" id="callWhoRow"></div>
-        <p class="data-note" id="callSetGroupNote" hidden>群聊没有通话——这里改的是当前聊天对象；在会话列表里选一位单聊即可。</p>
-        <div class="set-sec"><span>这一位 TA</span><small>按人一份 · 换一位就是另一套</small></div>
-        <div class="setting-card open" id="mateCallCardWrap">
-          <p class="data-note" id="mateCallSum"></p>
-           
-          <div class="call-subtabs" id="mateCallTabs" hidden>
-            <button type="button" class="scope-chip on" data-calltab="base" aria-pressed="true">共用</button>
-            <button type="button" class="scope-chip" data-calltab="voice" aria-pressed="false">语音通话</button>
-            <button type="button" class="scope-chip" data-calltab="video" aria-pressed="false">视频通话</button>
-            <button type="button" class="scope-chip" data-calltab="look" aria-pressed="false">通话美化</button>
-          </div>
-          <div id="mateCallCard">
-            <div class="call-pane" data-call-pane="base">
-              <div class="set-sec"><span>通话 · 共用</span><small>一通电话本身的规格</small></div>
-              <div class="ap-row sound-row" style="margin-top:2px"><span>单独设置通话<span style="display:block;font-size:11px;color:var(--muted)">开启后这位 TA 的通话按下面这几档走（以全局当前值为起点，之后互不影响），关闭即恢复跟随全局。没开也可以直接改下面任意一格——一改就自动变成只对这一位生效（上面那枚勾选框会跟着勾上）。群聊没有通话，这一档在本群与成员档整档收起。</span></span><input type="checkbox" class="mate-call-ind" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            <div class="mate-call-fields">
-             
-            <div class="setting-subhead">接通与时长</div>
-              <div class="field-row"><label>接通<input type="text" id="mcAnswerProb" min="0" max="100" inputmode="numeric"></label><label>拒绝<input type="text" id="mcRejectProb" min="0" max="100" inputmode="numeric"></label></div>
-              <div class="field-row"><label>未接<input type="text" id="mcMissProb" min="0" max="100" inputmode="numeric"></label><label>忙线<input type="text" id="mcBusyProb" min="0" max="100" inputmode="numeric"></label></div>
-              <div class="field-row"><label>响铃最快（秒）<input type="text" id="mcRingMin" min="1" max="60" inputmode="numeric"></label><label>响铃最慢（秒）<input type="text" id="mcRingMax" min="1" max="60" inputmode="numeric"></label></div>
-              <div class="field-row"><label>通话最短（分钟）<input type="text" id="mcMinLen" min="1" max="60" inputmode="numeric"></label><label>通话最长（分钟）<input type="text" id="mcMaxLen" min="1" max="1440" inputmode="numeric"></label></div>
-            <div class="setting-subhead">结束方式</div>
-              <div class="ap-row"><span>禁止这位联系人主动挂断电话<span style="display:block;font-size:11px;color:var(--muted)">开启后他接通不会自己结束，需你手动挂断</span></span><input type="checkbox" id="mcNoAutoHangup" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            <div class="setting-subhead">对方主动来电</div>
-              <div class="ap-row"><span>允许这位 TA 主动给我来电<span style="display:block;font-size:11px;color:var(--muted)">关闭后他不会主动打来；单独设置后各算各的，没单设的 TA 照全局那份</span></span><input type="checkbox" id="mcIncomingEnable" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-              <div class="field-row"><label>主动打来的几率（%）<input type="text" id="mcIncomingProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
-              <div class="field-row"><label>响铃最快（秒）<input type="text" id="mcIncomingRingMin" min="1" max="120" inputmode="numeric"></label><label>响铃最慢（秒）<input type="text" id="mcIncomingRingMax" min="1" max="120" inputmode="numeric"></label></div>
-              <div class="field-row"><label>来电间隔最快（分钟）<input type="text" id="mcIncomingMin" min="1" max="1440" inputmode="numeric"></label><label>来电间隔最慢（分钟）<input type="text" id="mcIncomingMax" min="1" max="1440" inputmode="numeric"></label></div><div class="field-row"><label>来电是视频通话的几率（%）<input type="text" id="mcIncomingVideoProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
-              <p class="data-note" id="mcIncCalc"></p>
-            </div>
-            <div class="call-pane" data-call-pane="voice">
-              <div class="set-sec"><span>语音通话</span><small>接通后先念几句</small></div>
-            <div class="mate-call-fields">
-              <div class="setting-subhead">接通语音</div>
-              <div class="ap-row"><span>接通时播 TA 的语音<span style="display:block;font-size:11px;color:var(--muted)">按概率随机播这位专属字卡库里的语音字卡，一次念几条在下面「最少～最多」之间随机（1~5，库里有几张念几张）；音色在哪绑见上面「声音」档的「TA 的声音」</span></span><input type="checkbox" id="mcVoiceGreet" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-              <div class="field-row"><label>播的几率（%）<input type="text" id="mcVoiceGreetProb" min="0" max="100" inputmode="numeric"></label><label>最少几条<input type="text" id="mcVoiceGreetMin" min="1" max="5" inputmode="numeric"></label></div>
-              <div class="field-row"><label>最多几条<input type="text" id="mcVoiceGreetMax" min="1" max="5" inputmode="numeric"></label></div>
-            </div>
-            </div>
-            <div class="call-pane" data-call-pane="video">
-              <div class="set-sec"><span>视频通话</span><small>小框与视频那一面</small></div>
-              <div class="mate-call-fields">
-                <div class="setting-subhead">收成小框后（按这一位 TA）</div>
-                <div class="ap-row"><span>小框里 TA 会自己出声<span style="display:block;font-size:11px;color:var(--muted)">视频通话收成小框后，这位 TA 按下面的几率偶尔说一句（取他自己的主字卡），自动用 MiniMax 念出来，字贴在小框下方；没绑音色就不出声。语音通话收成小框没有这一层</span></span><input type="checkbox" id="mcMiniVoice" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-                <div class="field-row"><label>出声的几率（%）<input type="text" id="mcMiniVoiceProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
-              </div>
-            <div class="setting-subhead">视频里怎么念与收发 · 不分 TA</div>
-            <div class="ap-row"><span>自动播放语音<span style="display:block;font-size:11px;color:var(--muted)">TA 在视频通话里发来的文字字卡自动念出来（MiniMax 语音，TA 绑了音色才念）。关掉后想听哪句，点气泡上那枚小喇叭</span></span><input type="checkbox" id="vcAutoVoice" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-             
-            <div class="ap-row"><span>我的语音自动转成文字<span style="display:block;font-size:11px;color:var(--muted)">你在视频通话里发完语音，手机会把它听写成一行字压在语音条下；听错了长按那行字就能改。用浏览器自带听写，不用填 Key、不花钱——能不能用看浏览器（iPhone 的 Safari 没有，安卓 Chrome 走谷歌那边、国内常连不上）；转不出来会提示一次并自动关掉这一格。免提那条不转。关掉＝不听写也不显示</span></span><input type="checkbox" id="vcAutoTrans" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            <div class="ap-row"><span>免提（麦克风常开）<span style="display:block;font-size:11px;color:var(--muted)">开着＝不用再点录音：你说话，停下来约一秒就把这一句当语音发出去（只记在通话记录里），TA 照常回你。TA 说话时它会自动让开，不会把他自己的声音录进去。走的是同一条「发语音」的路，回不回、怎么回和手动发完全一样。同一通里的免提语音超过 8 分钟会自动关掉一次</span></span><input type="checkbox" id="vcHandsFree" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            <div class="ap-row"><span>同步聊天气泡 CSS<span style="display:block;font-size:11px;color:var(--muted)">开着＝视频里的气泡跟聊天页一样（含你在「气泡 CSS」里写的那一段）；关掉＝这一面用默认气泡，聊天页不受影响。只影响视频通话这一面</span></span><input type="checkbox" id="vcSyncLook" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            <div class="ap-row"><span>顺口应一声<span style="display:block;font-size:11px;color:var(--muted)">你打进一句话后，TA 有这枚几率先轻轻应一声（「嗯」「等一下」「我在听」），再接着说正文。这些短句也用 MiniMax 念：第一次合成后自动存进 TA 的「语音」字卡组，之后每次都用存好的那一条、不再花额度。填 0＝不这么做</span></span><input type="text" id="vcFillerProb" class="vc-num" inputmode="numeric"></div>
-
-             
-
-            <div class="setting-subhead">联系人表情</div>
-            <div class="contact-chip-row vc-expr-modes" id="vcExprModes">
-              <button type="button" class="contact-chip" data-vc-expr-mode="auto" aria-pressed="true">随机换 · 看心情</button>
-              <button type="button" class="contact-chip" data-vc-expr-mode="event" aria-pressed="false">只在有动静时换</button>
-            </div>
-            <div class="vc-expr-pane" id="vcExprAuto">
-              <div class="vc-expr-cap">换的节奏</div>
-              <div class="contact-chip-row vc-expr-rates" id="vcExprRates">
-                <button type="button" class="contact-chip" data-vc-expr-every="60"><b>安静</b><i>60s</i></button>
-                <button type="button" class="contact-chip" data-vc-expr-every="30"><b>慢</b><i>30s</i></button>
-                <button type="button" class="contact-chip" data-vc-expr-every="16"><b>平常</b><i>16s</i></button>
-                <button type="button" class="contact-chip" data-vc-expr-every="8"><b>活跃</b><i>8s</i></button>
-                <button type="button" class="contact-chip" data-vc-expr-every="3"><b>很活跃</b><i>3s</i></button>
-              </div>
-              <div class="field-row"><label>平均间隔（秒）<input type="text" id="vcExprEvery" class="vc-num" inputmode="numeric" min="2" max="300"></label><label>最短停留（秒）<input type="text" id="vcExprHold" class="vc-num" inputmode="numeric" min="0" max="120"></label></div>
-            </div>
-            <div class="vc-expr-pane" id="vcExprEvent" hidden>
-              <div class="field-row"><label>接通那一刻（%）<input type="text" id="vcExprOnConnect" class="vc-num" inputmode="numeric" min="0" max="100"></label><label>TA 发来消息（%）<input type="text" id="vcExprOnMsg" class="vc-num" inputmode="numeric" min="0" max="100"></label></div>
-              <div class="field-row"><label>TA 回复你（%）<input type="text" id="vcExprOnReply" class="vc-num" inputmode="numeric" min="0" max="100"></label><div></div></div>
-            </div>
-            <p class="data-note vc-expr-hint" id="vcExprHint"></p>
-             
-            <div class="setting-subhead">文字字卡与注脚</div>
-            <div class="ap-row"><span>气泡下方的签与注脚<span style="display:block;font-size:11px;color:var(--muted)">默认关闭。那行就是「这句说谁 · 这句本意」那枚签加上情绪字卡那几个词（聊天页里它是骑在气泡上沿的，通话流里落到了气泡下面）。关着＝TA 在这一通里不挂这行，气泡下面只剩时间；开着＝跟聊天页一样画出来。聊天页不受影响</span></span><input type="checkbox" id="vcFootOn" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            </div>
-             
-            <div class="call-pane" data-call-pane="look">
-            <div class="set-sec"><span>通话美化</span><small>只改视频通话那一面</small></div>
-            <div id="callLookView" class="clk-home">
-              <p class="ac-lead" id="clkLead">只改这一位的视频通话那一面 · 聊天页与别位 TA 都不动</p>
-
-               
-              <div class="mate-subtabs" id="clkNav" role="tablist">
-                <button type="button" class="mate-subtab on" data-clk-tab-btn="bg" role="tab" aria-selected="true">背景</button>
-                <button type="button" class="mate-subtab" data-clk-tab-btn="color" role="tab" aria-selected="false">颜色</button>
-                <button type="button" class="mate-subtab" data-clk-tab-btn="layout" role="tab" aria-selected="false">版式</button>
-                <button type="button" class="mate-subtab" data-clk-tab-btn="css" role="tab" aria-selected="false">气泡CSS</button>
-              </div>
-
-               
-              <div class="setting-card">
-                <div class="setting-subhead">预览</div>
-                <div class="clk-prev chat-area" id="callLookPrev">
-                  <div class="clk-prev-in">
-                    <div class="message">
-                      <span class="mini-avatar"><span class="initial" id="clkPrevAvTa">TA</span></span>
-                      <span class="bubble-wrap">
-                        <span class="bubble">喂，听得到吗？</span>
-                        <span class="message-meta"><span class="ft-time">21:30</span></span>
-                      </span>
-                    </div>
-                    <div class="message mine">
-                      <span class="bubble-wrap">
-                        <span class="bubble">听得到，你说</span>
-                        <span class="message-meta"><span class="ft-time">21:31</span></span>
-                      </span>
-                      <span class="mini-avatar mine"><span class="initial" id="clkPrevAvMe">我</span></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-               
-              <div class="setting-card" id="clkSecBg" data-clk-tab="bg">
-                <div class="setting-subhead">背景图片</div>
-                <div class="clk-bgrow">
-                  <div class="clk-bgthumb" id="clkBgPreview">未设置（沿用原来的雾蓝底）</div>
-                  <label class="ap-knob"><span>雾面</span><input type="range" id="clkCallBgBlur" min="0" max="40" step="1" value="22" aria-label="视频通话背景雾面"><output id="clkCallBgBlurOut">默认 22px</output></label>
-                  <div class="clk-bgbtns">
-                    <input type="file" id="clkBgInput" accept="image/*" hidden>
-                    <button type="button" class="ap-btn pri" id="clkBgUpload">选择图片</button>
-                    <button type="button" class="ap-btn" id="clkBgFullBtn">整屏看一眼</button>
-                    <button type="button" class="ap-btn" id="clkBgClear">清除</button>
-                  </div>
-                </div>
-              </div>
-
-               
-              <div class="setting-card" id="clkSecColor" data-clk-tab="color">
-                <div class="setting-subhead">气泡颜色</div>
-                <div class="ap-dotrow"><span class="ap-dotlab">我的</span><div class="ap-dots ap-dots-tight" id="clkMineColor"></div><span class="ap-dotname"></span></div>
-                <div class="ap-dotrow"><span class="ap-dotlab">对方</span><div class="ap-dots ap-dots-tight" id="clkPartnerColor"></div><span class="ap-dotname"></span></div>
-              </div>
-
-               
-              <div class="setting-card" data-clk-tab="color">
-                <div class="setting-subhead">气泡文字</div>
-                <div class="ap-dotrow"><span class="ap-dotlab">我的</span><div class="ap-dots" id="clkMineText"></div><span class="ap-dotname"></span></div>
-                <div class="ap-dotrow"><span class="ap-dotlab">对方</span><div class="ap-dots" id="clkPartnerText"></div><span class="ap-dotname"></span></div>
-              </div>
-
-               
-              <div class="setting-card" id="clkLayoutCard" data-clk-tab="layout">
-                <div class="setting-subhead">气泡与版式</div>
-                <div class="ap-row"><span>气泡形状</span><div class="contact-chip-row" style="margin:0" data-clk-set="bubShape"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="round">圆角</button><button type="button" class="contact-chip" data-v="tail">带尾</button><button type="button" class="contact-chip" data-v="square">方角</button><button type="button" class="contact-chip" data-v="sharp">直角</button></div></div>
-                <div class="ap-sec"><div class="ap-sec-t">气泡尺寸</div>
-                  <label class="ap-knob4"><span>圆角</span><input type="range" id="clkBubRadius" min="0" max="40" step="1" value="20" aria-label="气泡圆角"><output id="clkBubRadiusOut">跟随形状</output><span class="ap-color-reset" role="button" tabindex="0" id="clkBubRadiusRst" title="跟随气泡形状" aria-label="跟随气泡形状">×</span></label>
-                  <label class="ap-knob"><span>留白</span><input type="range" id="clkBubPad" min="4" max="24" step="1" value="10" aria-label="气泡留白"><output id="clkBubPadOut">跟随聊天</output></label>
-                  <label class="ap-knob"><span>不透明度</span><input type="range" id="clkBubAlpha" min="30" max="100" step="1" value="100" aria-label="气泡不透明度"><output id="clkBubAlphaOut">跟随聊天</output></label>
-                </div>
-                <div class="ap-row"><span>小头像形状</span><div class="contact-chip-row" style="margin:0" data-clk-set="avShape"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="circle">圆形</button><button type="button" class="contact-chip" data-v="rounded">圆角</button><button type="button" class="contact-chip" data-v="square">方形</button></div></div>
-                <div class="ap-row"><span>小头像</span><div class="contact-chip-row" style="margin:0" data-clk-set="avShow"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div>
-                <div class="ap-row"><span>消息时间</span><div class="contact-chip-row" style="margin:0" data-clk-set="timeShow"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div>
-                <div class="ap-row"><span>行距</span><div class="contact-chip-row" style="margin:0" data-clk-set="rowDensity"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="cozy">舒适</button><button type="button" class="contact-chip" data-v="compact">紧凑</button></div></div>
-              </div>
-
-               
-              <div class="setting-card" id="clkSecCss" data-clk-tab="css">
-                <div class="setting-subhead">气泡 CSS</div>
-                <textarea id="clkCss" class="ap-ta ac-ta clk-ta" rows="9" spellcheck="false" placeholder=".bubble{ border-radius:20px; box-shadow:0 4px 14px rgba(0,0,0,.18); }
-          .mine .bubble{ background:#111; color:#fff; }
-          .chat-area{ background:transparent; }"></textarea>
-                <div class="ap-btnrow">
-                  <button type="button" class="ap-btn pri" id="clkCssApply">应用气泡 CSS</button>
-                  <button type="button" class="ap-btn" id="clkCssUpload">选择 .css 文件</button>
-                  <button type="button" class="ap-btn" id="clkCssClear">清空</button>
-                </div>
-                <input type="file" id="clkCssInput" accept=".css,text/css,text/plain,application/octet-stream,*/*" hidden>
-                <div class="ap-frow"><span class="ap-status" id="clkCssStatus">未设置（视频里跟聊天页那段一样）</span></div>
-              </div>
-
-               
-
-              <details class="set-adv"><summary>怎么退回默认 · 这一档只管谁</summary>
-              <p class="clk-note">这几节<b>各存一份</b>（分在顶上四档里），也都随时可以退回默认：颜色、文字、形状、头像、时间与行距点「跟随聊天」，圆角那根杆点 × 交回形状，留白与不透明度拖回原值，气泡 CSS 点「清空」，背景点「清除」。这一档只认<b>当前这位</b>——换一位 TA 就是另一份，互不影响。</p>
-              </details>
-            </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="set-sec"><span>全站默认</span><small>所有 TA 共用 · 没单独设过的那位照这份</small></div>
-        <div class="setting-card fold open" id="callCard" data-fold="call">
-          <button type="button" class="fold-hd"><span class="fold-ti">通话</span><span class="fold-sum" id="sumCall"></span><i class="fold-ar">›</i></button>
-          <div class="fold-bd">
-             
-            <div class="call-subtabs" id="setCallTabs">
-              <button type="button" class="scope-chip on" data-calltab="base" aria-pressed="true">共用</button>
-              <button type="button" class="scope-chip" data-calltab="voice" aria-pressed="false">语音通话</button>
-              <button type="button" class="scope-chip" data-calltab="video" aria-pressed="false">视频通话</button>
-              <button type="button" class="scope-chip" data-calltab="look" aria-pressed="false">通话美化</button>
-            </div>
-            <div class="call-pane" data-call-pane="base">
-              <div class="setting-subhead">接通结果概率（%）</div>
-              <div class="field-row"><label>接通<input type="text" id="callAnswerProb" min="0" max="100" inputmode="numeric"></label><label>拒绝<input type="text" id="callRejectProb" min="0" max="100" inputmode="numeric"></label></div>
-              <div class="field-row"><label>未接<input type="text" id="callMissProb" min="0" max="100" inputmode="numeric"></label><label>忙线<input type="text" id="callBusyProb" min="0" max="100" inputmode="numeric"></label></div>
-              <div class="setting-subhead">响铃与通话时长</div>
-              <div class="field-row"><label>响铃最快（秒）<input type="text" id="callRingMin" min="1" max="60" inputmode="numeric"></label><label>响铃最慢（秒）<input type="text" id="callRingMax" min="1" max="60" inputmode="numeric"></label></div>
-              <div class="field-row"><label>通话最短（分钟）<input type="text" id="callMinLen" min="1" max="60" inputmode="numeric"></label><label>通话最长（分钟）<input type="text" id="callMaxLen" min="1" max="1440" inputmode="numeric"></label></div>
-              <div class="setting-subhead">通话结束方式</div>
-              <div class="ap-row"><span>禁止联系人主动挂断电话<span style="display:block;font-size:11px;color:var(--muted)">开启后通话接通不会自动结束，联系人不会主动挂断，需你手动挂断</span></span><input type="checkbox" id="callNoAutoHangup" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-              <div class="ap-row"><span>刷新页面不打断通话<span style="display:block;font-size:11px;color:var(--muted)">开着＝这一通正在打的时候刷新页面（含误按刷新、浏览器崩了把这一页恢复回来），回来仍停在通话那一面、计时接着走；半小时内回来才算，更久就按「异常结束」记进通话记录。关掉＝刷新即挂断，那一通也照样记进通话记录（结果写「异常结束」）。这一枚对所有 TA 生效</span></span><input type="checkbox" id="callResumeOnReload" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-              <div class="setting-subhead">对方主动来电</div>
-              <div class="ap-row"><span>允许联系人主动给我来电<span style="display:block;font-size:11px;color:var(--muted)">关闭后对方不会主动打来，来电时需你接听或拒绝</span></span><input type="checkbox" id="callIncomingEnable" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-              <div class="field-row"><label>主动打来的几率（%）<input type="text" id="callIncomingProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
-              <div class="field-row"><label>响铃最快（秒）<input type="text" id="callIncomingRingMin" min="1" max="120" inputmode="numeric"></label><label>响铃最慢（秒）<input type="text" id="callIncomingRingMax" min="1" max="120" inputmode="numeric"></label></div>
-              <div class="field-row"><label>来电间隔最快（分钟）<input type="text" id="callIncomingMin" min="1" max="1440" inputmode="numeric"></label><label>来电间隔最慢（分钟）<input type="text" id="callIncomingMax" min="1" max="1440" inputmode="numeric"></label></div>
-              <p class="data-note" id="callIncCalc"></p>
-              <div class="field-row"><label>来电是视频通话的几率（%）<input type="text" id="callIncomingVideoProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
-            </div>
-            <div class="call-pane" data-call-pane="voice" hidden>
-              <div class="setting-subhead">接通语音</div>
-              <div class="ap-row"><span>接通时播放专属字卡语音<span style="display:block;font-size:11px;color:var(--muted)">接通后按概率随机播放该联系人专属字卡库里的语音字卡（如 MiniMax 合成的语音）；一次念几条在下面「最少～最多」之间随机（1~5；库里语音不够时有几张念几张，同一句不会念两遍）。TA 没有专属语音时不播。这些语音与文字在通话大屏上<b>播完留着</b>（留最后一句），点那枚三角把这一串再听一遍，挂断才清</span></span><input type="checkbox" id="callVoiceGreet" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-              <div class="field-row"><label>播放概率（%）<input type="text" id="callVoiceGreetProb" min="0" max="100" inputmode="numeric"></label><label>最少几条<input type="text" id="callVoiceGreetMin" min="1" max="5" inputmode="numeric"></label></div>
-              <div class="field-row"><label>最多几条<input type="text" id="callVoiceGreetMax" min="1" max="5" inputmode="numeric"></label><div></div></div>
-            </div>
-            <div class="call-pane" data-call-pane="video" hidden>
-              <div class="setting-subhead">收成小框后</div>
-              <div class="ap-row"><span>小框里 TA 会自己出声<span style="display:block;font-size:11px;color:var(--muted)">视频通话收成小框后，TA 会按下面这枚几率偶尔说一句（取 TA 的主字卡），自动用 MiniMax 念出来，字同步贴在小框下方一条小字里。没绑音色／没开 MiniMax 的 TA 这一轮不出声；切到别的页面或页面在后台时不会开口。语音通话收成小框没有这一层</span></span><input type="checkbox" id="callMiniVoice" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-              <div class="field-row"><label>出声的几率（%）<input type="text" id="callMiniVoiceProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
-            </div>
-            <div class="call-pane" data-call-pane="look" hidden>
-              <div class="ap-btnrow" style="margin:0"><button type="button" class="ap-btn pri" id="setCallLookBtn">背景图 · 气泡颜色 · 气泡文字 · 气泡 CSS ›</button></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    </template>
  
     <section class="view" id="replySetView">
       <div class="settings-list" id="replySetList">
@@ -5024,9 +4827,191 @@
           </div>
           <div class="mate-group">
          
-         
-        <div class="setting-card set-entry">
-          <button type="button" class="set-entry-row" data-view="callset"><span class="set-entry-tx"><strong>通话设置</strong><small class="set-entry-live" id="callEntrySum"></small><small class="set-entry-sub">全站默认与这一位 TA 的通话参数 · 独立页</small></span></button>
+        <div class="setting-card open" id="mateCallCardWrap">
+          <p class="data-note" id="mateCallSum"></p>
+           
+          <div class="call-subtabs" id="mateCallTabs" role="tablist" aria-label="通话设置分类">
+            <button type="button" class="scope-chip on" data-calltab="base" aria-pressed="true">共用</button>
+            <button type="button" class="scope-chip" data-calltab="voice" aria-pressed="false">语音通话</button>
+            <button type="button" class="scope-chip" data-calltab="video" aria-pressed="false">视频通话</button>
+            <button type="button" class="scope-chip" data-calltab="look" aria-pressed="false">通话美化</button>
+          </div>
+          <div id="mateCallCard">
+            <div class="call-pane" data-call-pane="base">
+              <div class="set-sec"><span>通话 · 共用</span><small>一通电话本身的规格</small></div>
+              <div class="ap-row sound-row" style="margin-top:2px"><span>单独设置通话<span style="display:block;font-size:11px;color:var(--muted)">开启后这位 TA 的通话按下面这几档走（以全局当前值为起点，之后互不影响），关闭即恢复跟随全局。没开也可以直接改下面任意一格——一改就自动变成只对这一位生效（上面那枚勾选框会跟着勾上）。群聊没有通话，这一档在本群与成员档整档收起。</span></span><input type="checkbox" class="mate-call-ind" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="mate-call-fields">
+             
+            <div class="setting-subhead">接通与时长</div>
+              <div class="field-row"><label>接通<input type="text" id="mcAnswerProb" min="0" max="100" inputmode="numeric"></label><label>拒绝<input type="text" id="mcRejectProb" min="0" max="100" inputmode="numeric"></label></div>
+              <div class="field-row"><label>未接<input type="text" id="mcMissProb" min="0" max="100" inputmode="numeric"></label><label>忙线<input type="text" id="mcBusyProb" min="0" max="100" inputmode="numeric"></label></div>
+              <div class="field-row"><label>响铃最快（秒）<input type="text" id="mcRingMin" min="1" max="60" inputmode="numeric"></label><label>响铃最慢（秒）<input type="text" id="mcRingMax" min="1" max="60" inputmode="numeric"></label></div>
+              <div class="field-row"><label>通话最短（分钟）<input type="text" id="mcMinLen" min="1" max="60" inputmode="numeric"></label><label>通话最长（分钟）<input type="text" id="mcMaxLen" min="1" max="1440" inputmode="numeric"></label></div>
+            <div class="setting-subhead">结束方式</div>
+              <div class="ap-row"><span>禁止这位联系人主动挂断电话<span style="display:block;font-size:11px;color:var(--muted)">开启后他接通不会自己结束，需你手动挂断</span></span><input type="checkbox" id="mcNoAutoHangup" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="setting-subhead">对方主动来电</div>
+              <div class="ap-row"><span>允许这位 TA 主动给我来电<span style="display:block;font-size:11px;color:var(--muted)">关闭后他不会主动打来；单独设置后各算各的，没单设的 TA 照全局那份</span></span><input type="checkbox" id="mcIncomingEnable" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+              <div class="field-row"><label>主动打来的几率（%）<input type="text" id="mcIncomingProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
+              <div class="field-row"><label>响铃最快（秒）<input type="text" id="mcIncomingRingMin" min="1" max="120" inputmode="numeric"></label><label>响铃最慢（秒）<input type="text" id="mcIncomingRingMax" min="1" max="120" inputmode="numeric"></label></div>
+              <div class="field-row"><label>来电间隔最快（分钟）<input type="text" id="mcIncomingMin" min="1" max="1440" inputmode="numeric"></label><label>来电间隔最慢（分钟）<input type="text" id="mcIncomingMax" min="1" max="1440" inputmode="numeric"></label></div><div class="field-row"><label>来电是视频通话的几率（%）<input type="text" id="mcIncomingVideoProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
+              <p class="data-note" id="mcIncCalc"></p>
+            </div>
+            </div>
+            <div class="call-pane" data-call-pane="voice" hidden>
+              <div class="set-sec"><span>语音通话</span><small>接通后先念几句</small></div>
+            <div class="mate-call-fields">
+              <div class="setting-subhead">接通语音</div>
+              <div class="ap-row"><span>接通时播 TA 的语音<span style="display:block;font-size:11px;color:var(--muted)">按概率随机播这位专属字卡库里的语音字卡，一次念几条在下面「最少～最多」之间随机（1~5，库里有几张念几张）；音色在哪绑见上面「声音」档的「TA 的声音」</span></span><input type="checkbox" id="mcVoiceGreet" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+              <div class="field-row"><label>播的几率（%）<input type="text" id="mcVoiceGreetProb" min="0" max="100" inputmode="numeric"></label><label>最少几条<input type="text" id="mcVoiceGreetMin" min="1" max="5" inputmode="numeric"></label></div>
+              <div class="field-row"><label>最多几条<input type="text" id="mcVoiceGreetMax" min="1" max="5" inputmode="numeric"></label></div>
+            </div>
+            </div>
+            <div class="call-pane" data-call-pane="video" hidden>
+              <div class="set-sec"><span>视频通话</span><small>小框与视频那一面</small></div>
+              <div class="mate-call-fields">
+                <div class="setting-subhead">收成小框后（按这一位 TA）</div>
+                <div class="ap-row"><span>小框里 TA 会自己出声<span style="display:block;font-size:11px;color:var(--muted)">视频通话收成小框后，这位 TA 按下面的几率偶尔说一句（取他自己的主字卡），自动用 MiniMax 念出来，字贴在小框下方；没绑音色就不出声。语音通话收成小框没有这一层</span></span><input type="checkbox" id="mcMiniVoice" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+                <div class="field-row"><label>出声的几率（%）<input type="text" id="mcMiniVoiceProb" min="0" max="100" inputmode="numeric"></label><div></div></div>
+              </div>
+            <div class="setting-subhead">视频里怎么念与收发 · 不分 TA</div>
+            <div class="ap-row"><span>自动播放语音<span style="display:block;font-size:11px;color:var(--muted)">TA 在视频通话里发来的文字字卡自动念出来（MiniMax 语音，TA 绑了音色才念）。关掉后想听哪句，点气泡上那枚小喇叭</span></span><input type="checkbox" id="vcAutoVoice" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+             
+            <div class="ap-row"><span>我的语音自动转成文字<span style="display:block;font-size:11px;color:var(--muted)">你在视频通话里发完语音，手机会把它听写成一行字压在语音条下；听错了长按那行字就能改。用浏览器自带听写，不用填 Key、不花钱——能不能用看浏览器（iPhone 的 Safari 没有，安卓 Chrome 走谷歌那边、国内常连不上）；转不出来会提示一次并自动关掉这一格。免提那条不转。关掉＝不听写也不显示</span></span><input type="checkbox" id="vcAutoTrans" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="ap-row"><span>免提（麦克风常开）<span style="display:block;font-size:11px;color:var(--muted)">开着＝不用再点录音：你说话，停下来约一秒就把这一句当语音发出去（只记在通话记录里），TA 照常回你。TA 说话时它会自动让开，不会把他自己的声音录进去。走的是同一条「发语音」的路，回不回、怎么回和手动发完全一样。同一通里的免提语音超过 8 分钟会自动关掉一次</span></span><input type="checkbox" id="vcHandsFree" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="ap-row"><span>同步聊天气泡 CSS<span style="display:block;font-size:11px;color:var(--muted)">开着＝视频里的气泡跟聊天页一样（含你在「气泡 CSS」里写的那一段）；关掉＝这一面用默认气泡，聊天页不受影响。只影响视频通话这一面</span></span><input type="checkbox" id="vcSyncLook" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="ap-row"><span>顺口应一声<span style="display:block;font-size:11px;color:var(--muted)">你打进一句话后，TA 有这枚几率先轻轻应一声（「嗯」「等一下」「我在听」），再接着说正文。这些短句也用 MiniMax 念：第一次合成后自动存进 TA 的「语音」字卡组，之后每次都用存好的那一条、不再花额度。填 0＝不这么做</span></span><input type="text" id="vcFillerProb" class="vc-num" inputmode="numeric"></div>
+
+             
+
+            <div class="setting-subhead">联系人表情</div>
+            <div class="contact-chip-row vc-expr-modes" id="vcExprModes">
+              <button type="button" class="contact-chip" data-vc-expr-mode="auto" aria-pressed="true">随机换 · 看心情</button>
+              <button type="button" class="contact-chip" data-vc-expr-mode="event" aria-pressed="false">只在有动静时换</button>
+            </div>
+            <div class="vc-expr-pane" id="vcExprAuto">
+              <div class="vc-expr-cap">换的节奏</div>
+              <div class="contact-chip-row vc-expr-rates" id="vcExprRates">
+                <button type="button" class="contact-chip" data-vc-expr-every="60"><b>安静</b><i>60s</i></button>
+                <button type="button" class="contact-chip" data-vc-expr-every="30"><b>慢</b><i>30s</i></button>
+                <button type="button" class="contact-chip" data-vc-expr-every="16"><b>平常</b><i>16s</i></button>
+                <button type="button" class="contact-chip" data-vc-expr-every="8"><b>活跃</b><i>8s</i></button>
+                <button type="button" class="contact-chip" data-vc-expr-every="3"><b>很活跃</b><i>3s</i></button>
+              </div>
+              <div class="field-row"><label>平均间隔（秒）<input type="text" id="vcExprEvery" class="vc-num" inputmode="numeric" min="2" max="300"></label><label>最短停留（秒）<input type="text" id="vcExprHold" class="vc-num" inputmode="numeric" min="0" max="120"></label></div>
+            </div>
+            <div class="vc-expr-pane" id="vcExprEvent" hidden>
+              <div class="field-row"><label>接通那一刻（%）<input type="text" id="vcExprOnConnect" class="vc-num" inputmode="numeric" min="0" max="100"></label><label>TA 发来消息（%）<input type="text" id="vcExprOnMsg" class="vc-num" inputmode="numeric" min="0" max="100"></label></div>
+              <div class="field-row"><label>TA 回复你（%）<input type="text" id="vcExprOnReply" class="vc-num" inputmode="numeric" min="0" max="100"></label><div></div></div>
+            </div>
+            <p class="data-note vc-expr-hint" id="vcExprHint"></p>
+             
+            <div class="setting-subhead">文字字卡与注脚</div>
+            <div class="ap-row"><span>气泡下方的签与注脚<span style="display:block;font-size:11px;color:var(--muted)">默认关闭。那行就是「这句说谁 · 这句本意」那枚签加上情绪字卡那几个词（聊天页里它是骑在气泡上沿的，通话流里落到了气泡下面）。关着＝TA 在这一通里不挂这行，气泡下面只剩时间；开着＝跟聊天页一样画出来。聊天页不受影响</span></span><input type="checkbox" id="vcFootOn" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            </div>
+             
+            <div class="call-pane" data-call-pane="look" hidden>
+            <div class="set-sec"><span>通话美化</span><small>只改视频通话那一面</small></div>
+            <div id="callLookView" class="clk-home">
+              <p class="ac-lead" id="clkLead">只改这一位的视频通话那一面 · 聊天页与别位 TA 都不动</p>
+
+               
+              <div class="mate-subtabs" id="clkNav" role="tablist">
+                <button type="button" class="mate-subtab on" data-clk-tab-btn="bg" role="tab" aria-selected="true">背景</button>
+                <button type="button" class="mate-subtab" data-clk-tab-btn="color" role="tab" aria-selected="false">颜色</button>
+                <button type="button" class="mate-subtab" data-clk-tab-btn="layout" role="tab" aria-selected="false">版式</button>
+                <button type="button" class="mate-subtab" data-clk-tab-btn="css" role="tab" aria-selected="false">气泡CSS</button>
+              </div>
+
+               
+              <div class="setting-card">
+                <div class="setting-subhead">预览</div>
+                <div class="clk-prev chat-area" id="callLookPrev">
+                  <div class="clk-prev-in">
+                    <div class="message">
+                      <span class="mini-avatar"><span class="initial" id="clkPrevAvTa">TA</span></span>
+                      <span class="bubble-wrap">
+                        <span class="bubble">喂，听得到吗？</span>
+                        <span class="message-meta"><span class="ft-time">21:30</span></span>
+                      </span>
+                    </div>
+                    <div class="message mine">
+                      <span class="bubble-wrap">
+                        <span class="bubble">听得到，你说</span>
+                        <span class="message-meta"><span class="ft-time">21:31</span></span>
+                      </span>
+                      <span class="mini-avatar mine"><span class="initial" id="clkPrevAvMe">我</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+               
+              <div class="setting-card" id="clkSecBg" data-clk-tab="bg">
+                <div class="setting-subhead">背景图片</div>
+                <div class="clk-bgrow">
+                  <div class="clk-bgthumb" id="clkBgPreview">未设置（沿用原来的雾蓝底）</div>
+                  <label class="ap-knob"><span>雾面</span><input type="range" id="clkCallBgBlur" min="0" max="40" step="1" value="22" aria-label="视频通话背景雾面"><output id="clkCallBgBlurOut">默认 22px</output></label>
+                  <div class="clk-bgbtns">
+                    <input type="file" id="clkBgInput" accept="image/*" hidden>
+                    <button type="button" class="ap-btn pri" id="clkBgUpload">选择图片</button>
+                    <button type="button" class="ap-btn" id="clkBgFullBtn">整屏看一眼</button>
+                    <button type="button" class="ap-btn" id="clkBgClear">清除</button>
+                  </div>
+                </div>
+              </div>
+
+               
+              <div class="setting-card" id="clkSecColor" data-clk-tab="color">
+                <div class="setting-subhead">气泡颜色</div>
+                <div class="ap-dotrow"><span class="ap-dotlab">我的</span><div class="ap-dots ap-dots-tight" id="clkMineColor"></div><span class="ap-dotname"></span></div>
+                <div class="ap-dotrow"><span class="ap-dotlab">对方</span><div class="ap-dots ap-dots-tight" id="clkPartnerColor"></div><span class="ap-dotname"></span></div>
+              </div>
+
+               
+              <div class="setting-card" data-clk-tab="color">
+                <div class="setting-subhead">气泡文字</div>
+                <div class="ap-dotrow"><span class="ap-dotlab">我的</span><div class="ap-dots" id="clkMineText"></div><span class="ap-dotname"></span></div>
+                <div class="ap-dotrow"><span class="ap-dotlab">对方</span><div class="ap-dots" id="clkPartnerText"></div><span class="ap-dotname"></span></div>
+              </div>
+
+               
+              <div class="setting-card" id="clkLayoutCard" data-clk-tab="layout">
+                <div class="setting-subhead">气泡与版式</div>
+                <div class="ap-row"><span>气泡形状</span><div class="contact-chip-row" style="margin:0" data-clk-set="bubShape"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="round">圆角</button><button type="button" class="contact-chip" data-v="tail">带尾</button><button type="button" class="contact-chip" data-v="square">方角</button><button type="button" class="contact-chip" data-v="sharp">直角</button></div></div>
+                <div class="ap-sec"><div class="ap-sec-t">气泡尺寸</div>
+                  <label class="ap-knob4"><span>圆角</span><input type="range" id="clkBubRadius" min="0" max="40" step="1" value="20" aria-label="气泡圆角"><output id="clkBubRadiusOut">跟随形状</output><span class="ap-color-reset" role="button" tabindex="0" id="clkBubRadiusRst" title="跟随气泡形状" aria-label="跟随气泡形状">×</span></label>
+                  <label class="ap-knob"><span>留白</span><input type="range" id="clkBubPad" min="4" max="24" step="1" value="10" aria-label="气泡留白"><output id="clkBubPadOut">跟随聊天</output></label>
+                  <label class="ap-knob"><span>不透明度</span><input type="range" id="clkBubAlpha" min="30" max="100" step="1" value="100" aria-label="气泡不透明度"><output id="clkBubAlphaOut">跟随聊天</output></label>
+                </div>
+                <div class="ap-row"><span>小头像形状</span><div class="contact-chip-row" style="margin:0" data-clk-set="avShape"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="circle">圆形</button><button type="button" class="contact-chip" data-v="rounded">圆角</button><button type="button" class="contact-chip" data-v="square">方形</button></div></div>
+                <div class="ap-row"><span>小头像</span><div class="contact-chip-row" style="margin:0" data-clk-set="avShow"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div>
+                <div class="ap-row"><span>消息时间</span><div class="contact-chip-row" style="margin:0" data-clk-set="timeShow"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div>
+                <div class="ap-row"><span>行距</span><div class="contact-chip-row" style="margin:0" data-clk-set="rowDensity"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="cozy">舒适</button><button type="button" class="contact-chip" data-v="compact">紧凑</button></div></div>
+              </div>
+
+               
+              <div class="setting-card" id="clkSecCss" data-clk-tab="css">
+                <div class="setting-subhead">气泡 CSS</div>
+                <textarea id="clkCss" class="ap-ta ac-ta clk-ta" rows="9" spellcheck="false" placeholder=".bubble{ border-radius:20px; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+          .mine .bubble{ background:#111; color:#fff; }
+          .chat-area{ background:transparent; }"></textarea>
+                <div class="ap-btnrow">
+                  <button type="button" class="ap-btn pri" id="clkCssApply">应用气泡 CSS</button>
+                  <button type="button" class="ap-btn" id="clkCssUpload">选择 .css 文件</button>
+                  <button type="button" class="ap-btn" id="clkCssClear">清空</button>
+                </div>
+                <input type="file" id="clkCssInput" accept=".css,text/css,text/plain,application/octet-stream,*/*" hidden>
+                <div class="ap-frow"><span class="ap-status" id="clkCssStatus">未设置（视频里跟聊天页那段一样）</span></div>
+              </div>
+
+               
+
+              <details class="set-adv"><summary>怎么退回默认 · 这一档只管谁</summary>
+              <p class="clk-note">这几节<b>各存一份</b>（分在顶上四档里），也都随时可以退回默认：颜色、文字、形状、头像、时间与行距点「跟随聊天」，圆角那根杆点 × 交回形状，留白与不透明度拖回原值，气泡 CSS 点「清空」，背景点「清除」。这一档只认<b>当前这位</b>——换一位 TA 就是另一份，互不影响。</p>
+              </details>
+            </div>
+            </div>
+          </div>
         </div>
 
           </div>

@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.7.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.7.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.7.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.7.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.7.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.7.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.7.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.7.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.7.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.7.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.7.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.7.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.7.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.7.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.7.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.7.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.7.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.7.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.7.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.7.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.7.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.7.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.7.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.7.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.7.3.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.7.3.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.7.3.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.7.7.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.7.7.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.7.7.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.7.7.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.7.7.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.7.7.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.7.7.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.7.7.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.7.7.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.7.7.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.7.7.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.7.7.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.7.7.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.7.7.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.7.7.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.7.7.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.7.7.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.7.7.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.7.7.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.7.7.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.7.7.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.7.7.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.7.7.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.7.7.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.7.7.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.7.7.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.7.7.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -15115,7 +15115,7 @@ d.speed = (x - d.lastX) / (now - d.lastT);
 d.lastX = x;
 d.lastT = now;
 }
-if (Math.abs(dx) > 4 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
 el.style.transform = 'translateX(' + dx + 'px) scale(' + Math.max(0.92, 1 - Math.abs(dx) / 500) + ')';
 el.style.opacity = String(Math.max(0, 1 - Math.abs(dx) / 140));
 d.moved = true;
@@ -21496,7 +21496,17 @@ avatar: (c && chatAvatarOf(c)) || '',
 avatarHTML: (c && c.kind === 'group') ? contactAvatarHTML(c) : '',
 text: _msgCapLine(msg, cap),
 img: msg.sticker || '',
-onClick: () => { if (typeof switchChat === 'function') switchChat(chatId); }
+onClick: () => {
+if (typeof switchChat === 'function') switchChat(chatId);
+const mid = msg && msg.id != null ? String(msg.id) : '';
+if (!mid || typeof jumpToMessage !== 'function') return;
+let guard = 0;
+const go = () => {
+if ((document.body.dataset.view || '') !== 'chat') { if (guard++ < 100) setTimeout(go, 20); return; }
+try { if (data && String(data.activeChat) === String(chatId)) jumpToMessage(mid); } catch (e0) {}
+};
+setTimeout(go, 0);
+}
 });
 }
 function _bgNotifyForChat(msg, chatId) {
@@ -21511,7 +21521,8 @@ avFixed: true,
 img: msg.sticker || '',
 cid: chatId || '',
 kind: 'msg',
-src: 'chat'
+src: 'chat',
+mid: msg && msg.id != null ? String(msg.id) : ''
 });
 if (c && c.kind === 'group' && typeof groupAvatarImageURL === 'function') { groupAvatarImageURL(c, fire); return; }
 fire((c && chatAvatarOf(c)) || '');
@@ -33056,7 +33067,7 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: '开屏公告页那一行 / 使用大全 → 检测', ico: '<path d="M20 11a8 8 0 10-2.3 6.2"/><path d="M20 5v6h-6"/><path d="M12 8v4l3 2"/>', name: '线上对照 · 一键换新', desc: '开屏公告页那一行会替你比一次线上那份 version.json：已是最新就静默，线上有新版＝当场写清「线上已有新版 vX · 点按刷新进入」，点一下刷新拿新包（带进度）；网络不稳、或刷新回来仍是旧版也会照实改口，不再装作成功。应用里回到前台与每 30 分钟复查一次，命中弹新版提醒；原「更多」页版号底下那行对照 2026-12-12 已撤下。使用大全 → 检测里也能拉线上那一份对一次', nav: 'check' },
 { where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/>', name: '回复设置', desc: 'TA 多久回 ∶ 一次几条 ∶ 已读不回 ∶ 话没挤过来 ∶ 打分与表达——按人一份。2026-12-12 起独立成页：顶部选一位 TA，默认当前聊天对象；聊天设置里的「回话」只留一行入口', nav: 'replyset', more: { o: 30, tool: true, d: '按人一份 · 选人修改' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/><path d="M15 8h3M15 12h3" opacity=".55"/>', name: '全站回复设置', desc: '把回复节奏、打分与理解、表达方式、卡片玩法、主动消息、信箱与收藏、我方输入的全部分类与功能收在一页；改一格同步写到全部 TA（以及对应的全站默认），之后仍可在「回复设置」里单独微调某一位', nav: 'greply', more: { o: 29.5, tool: true, d: '全部分类 · 一次改全部 TA' } },
-{ where: '更多 → 设置与 AI', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话设置', desc: '接通·拒绝·时长与铃声的全站默认，以及这一位 TA 的语音/视频通话参数——2026-12-12 起独立成页：顶部选人，按人那份跟着换；聊天设置里的「通话」只留一行入口', nav: 'callset', more: { o: 31, tool: true, d: '全站默认 · 按人一份' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话设置', desc: '按人一份：TA 的设置 → 通话（四档 tag：共用 ∶ 语音通话 ∶ 视频通话 ∶ 通话美化）；全站默认在 设置 → 音效 → 通话，同样四档。', nav: '#callset', more: { o: 31, tool: true, d: '按人一份 · 四档分类' } },
 { where: '更多 → 系统', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '后台保活与通知弹窗', desc: '四档 tag：系统通知（默认，含手机浏览器怎么开通知权限的指引与一键授权）∶ 前台弹窗（来源·行数·关闭钮）∶ 后台保活 ∶ 免打扰（夜间免打扰/主动消息管理/时讯总闸/单人模式）。全站一份，2026-12-12 起独立成页', nav: 'notifypop', more: { o: 32, tool: true, d: '后台保活 · 通知弹窗' } },
 { where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/>', name: '音效', desc: '游戏音效 ∶ 触点音效——只记在这台设备上，不分联系人、不随备份走。2026-12-12 起独立成页', nav: 'soundset', more: { o: 33, tool: true, d: '游戏触点 · 音效开关' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax 语音', desc: 'MiniMax 语音的全站账户：开不开 ∶ Key ∶ 模型与地址 ∶ 检测 ∶ 去给当前这位 TA 绑音色。2026-12-12 起独立成页；某位 TA 的音色仍在「聊天设置 → 声音」', nav: 'mxset', more: { o: 34, tool: true, d: '账户模型 · 连通检测' } },
@@ -33258,6 +33269,7 @@ _hubRoute(nav);
 function _hubRoute(nav) {
 if (nav === '#icons') { if (typeof openIconPanel === 'function') openIconPanel(); return; }
 if (nav === '#call') { showView('chat'); enterChatAtLatest(); showToast('点聊天页顶栏那枚听筒接通，再点那一排里的「视频通话」'); return; }
+if (nav === '#callset') { showView('mate'); requestAnimationFrame(function () { if (typeof _mateTabSet === 'function') _mateTabSet('call'); }); return; }
 if (nav === '#calllook') { showView('calllook'); return; }
 if (nav === '#layout' || nav === '#looklayout') { if (typeof openLayoutPanel === 'function') openLayoutPanel(); return; }
 if (nav === '#fullscreen' || nav === '#lookfull') { showView('lookfull'); return; }
@@ -33421,7 +33433,7 @@ var MORE_TABS = [
 { key: 'sys', label: '系统' }
 ];
 var MORE_TOOL_ORDER = {
-chat: ['greply', 'replyset', 'callset', 'soundset', '#cjset', '#connectdraw'],
+chat: ['greply', 'replyset', '#callset', 'soundset', '#cjset', '#connectdraw'],
 look: ['#lookdark', '#lookvibe', '#lookbg', '#lookfrost', '#looklayout', '#lookfull', '#lookmoredesc',
 'fontcss', 'looklib', '#icons',
 'chatlookbubble', 'chatlooktime', 'chatlookbg', 'chatlookbars', 'chatlookplan',
@@ -34305,7 +34317,7 @@ _safeTopPaint();
 const HEADBAR_KEY = 'ordinal-headbar';
 const HEADBAR_LEFT_KEY = 'ordinal-headbar-left';
 const HEADBAR_MAX = 10;
-const HEADBAR_DEFAULT = ['ctrl', 'call', 'ap'];
+const HEADBAR_DEFAULT = ['call', 'ap'];
 const HEADBAR_LEFT_DEFAULT = [];
 const HB_QUICK = { xinxun: 1, divine: 1 };
 const HB_NAMEPOS_KEY = 'ordinal-headname-pos';
@@ -39039,7 +39051,7 @@ function notifyLedgerPush(entry) {
 try {
 const list = notifyLedger().filter(function (x) { return x && x.ts > Date.now() - 6 * 3600 * 1000; });
 const hit = list.filter(function (x) { return x && x.tag === entry.tag; }).pop();
-if (hit) { hit.ts = entry.ts; if (entry.momentId) hit.momentId = entry.momentId; if (entry.lid) hit.lid = entry.lid; }
+if (hit) { hit.ts = entry.ts; if (entry.momentId) hit.momentId = entry.momentId; if (entry.lid) hit.lid = entry.lid; if (entry.mid) hit.mid = entry.mid; }
 else list.push(entry);
 while (list.length > 12) list.shift();
 gSet(NOTIFY_LEDGER_KEY, JSON.stringify(list));
@@ -39127,6 +39139,20 @@ return true;
 }
 if (kind === 'srwake') { try { showView('sleeproom'); } catch (eS0) {} return true; }
 if (!kind) return false;
+if (kind === 'msg') {
+const mid = entry && entry.mid ? String(entry.mid) : '';
+try { showView('chat'); } catch (eM0) {}
+if (mid) {
+let guard = 0;
+const go = () => {
+const cur = (document.body && document.body.dataset.view) || '';
+if (cur !== 'chat') { if (guard++ < 100) setTimeout(go, 20); return; }
+try { if (typeof jumpToMessage === 'function' && data && String(data.activeChat) === String(cid)) jumpToMessage(mid); } catch (eM1) {}
+};
+setTimeout(go, 0);
+}
+return true;
+}
 try { showView('chat'); } catch (x1) {} return true;
 } catch (x) {}
 return false;
@@ -39330,7 +39356,7 @@ if (!ntag) {
 ntag = 'nk|' + nk + '|' + ncid + (convTotal > 1 ? '|m' : '|' + Date.now().toString(36));
 try { opts.tag = ntag; } catch (eT) {}
 }
-notifyLedgerPush({ tag: ntag, kind: nk, cid: ncid, ts: Date.now(), momentId: extra.momentId || '', lid: extra.lid || '' });
+notifyLedgerPush({ tag: ntag, kind: nk, cid: ncid, ts: Date.now(), momentId: extra.momentId || '', lid: extra.lid || '', mid: extra.mid || '' });
 showSysNotification(title, opts).then(function (ok) {
 if (ok) {
 try { if (extra.msgTs && window.__mochiMsgNotified) window.__mochiMsgNotified(extra.msgTs, 'in'); } catch (e) {}
@@ -41481,7 +41507,7 @@ if (typeof storageViewShown === 'function') storageViewShown();
 }
 const CHAT_SUB_VIEWS = ['settings', 'mate', 'apcss', 'looklib', 'fontcss', 'mailbox', 'cards', 'anniversary', 'stats', 'letterstats', 'avatarlib', 'collect', 'cjian', 'cardfit', 'player', 'moments', 'taask', 'couple', 'home'];
 function topbarName(name) {
-const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', aiset: 'AI 接口', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '后台保活与通知弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额', screenlayout: '屏幕布局', flow: '流畅模式', lookdark: '深色模式', lookvibe: '主题颜色', lookbg: '桌面背景', lookfrost: '卡片玻璃', lookhomew: '主页小组件', lookfull: '全屏模式', lookmoredesc: '更多页显示功能说明', chatlookbubble: '聊天气泡', chatlooktime: '消息时间', chatlookbg: '聊天背景', chatlookbars: '聊天两栏', chatlookplan: '聊天方案', calllook: '通话美化' };
+const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', aiset: 'AI 接口', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '后台保活与通知弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额', screenlayout: '屏幕布局', flow: '流畅模式', lookdark: '深色模式', lookvibe: '主题颜色', lookbg: '桌面背景', lookfrost: '卡片玻璃', lookhomew: '主页小组件', lookfull: '全屏模式', lookmoredesc: '更多页显示功能说明', chatlookbubble: '聊天气泡', chatlooktime: '消息时间', chatlookbg: '聊天背景', chatlookbars: '聊天两栏', chatlookplan: '聊天方案', calllook: '通话美化' };
 return names[name] || '';
 }
 const _navStack = [];
@@ -41617,6 +41643,10 @@ if (typeof showToast === 'function') showToast('这个功能已经关闭了—�
 return;
 }
 if (name === 'emotion') { currentSysCardsTab = PRESET_EMO_TAB; name = 'syscards'; }
+if (name === 'callset') {
+name = 'mate';
+if (typeof _mateTabSet === 'function') requestAnimationFrame(function () { _mateTabSet('call'); });
+}
 if (name === 'check') {
 if (typeof _haTabPreset === 'function') _haTabPreset('check');
 if (typeof ensureChunk === 'function') ensureChunk('ptools').then(function () {
@@ -41625,7 +41655,7 @@ if (typeof _haTabOf === 'function' && _haTabOf() === 'check' && typeof renderChe
 name = 'hub';
 }
 if ((name === 'divine' || name === 'divinedex') && typeof window.divWarmOn === 'function') window.divWarmOn();
-const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', aiset: 'aisetView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView', screenlayout: 'screenLayoutView', flow: 'flowView', lookdark: 'settingsView', lookvibe: 'settingsView', lookbg: 'settingsView', lookfrost: 'settingsView', lookhomew: 'settingsView', lookfull: 'settingsView', lookmoredesc: 'settingsView', chatlookbubble: 'mateView', chatlooktime: 'mateView', chatlookbg: 'mateView', chatlookbars: 'mateView', chatlookplan: 'mateView', calllook: 'callSetView' };
+const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', aiset: 'aisetView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView', screenlayout: 'screenLayoutView', flow: 'flowView', lookdark: 'settingsView', lookvibe: 'settingsView', lookbg: 'settingsView', lookfrost: 'settingsView', lookhomew: 'settingsView', lookfull: 'settingsView', lookmoredesc: 'settingsView', chatlookbubble: 'mateView', chatlooktime: 'mateView', chatlookbg: 'mateView', chatlookbars: 'mateView', chatlookplan: 'mateView', calllook: 'mateView' };
 const actual = map[name];
 if (actual && typeof shellEnsure === 'function') shellEnsure(actual);
 if (typeof chunkGate === 'function' && !chunkGate(name)) return;
@@ -41646,7 +41676,7 @@ if (prevView === 'collect' && name !== 'collect' && typeof collectScrollSave ===
 if ((prevView === 'cards' || prevView === 'syscards') && name !== prevView && typeof collapseCardsWall === 'function') collapseCardsWall();
 if (prevView === 'update' && name !== 'update' && typeof updReleaseList === 'function') updReleaseList();
 if (prevView === 'syscards' && name !== 'syscards' && typeof emoReleasePanes === 'function') emoReleasePanes();
-const _RL_VIEWS = { mailbox: 1, stats: 1, hub: 1, divinedex: 1, looklib: 1, moments: 1, replyhelp: 1, onboard: 1, settings: 1, askhist: 1, callset: 1 };
+const _RL_VIEWS = { mailbox: 1, stats: 1, hub: 1, divinedex: 1, looklib: 1, moments: 1, replyhelp: 1, onboard: 1, settings: 1, askhist: 1 };
 if (prevView && name !== prevView && _RL_VIEWS[prevView] && map[prevView] && map[prevView] !== actual && typeof shellRelease === 'function') shellRelease(map[prevView]);
 if (prevView && name !== prevView) _releaseViewDom(prevView, true);
 $$('.view').forEach(v => {
@@ -41704,7 +41734,7 @@ if (typeof _lookTabRestore === 'function') { try { _lookTabRestore(); } catch (e
 delete document.body.dataset.settingsSolo;
 if (name === 'settings' && document.body.dataset.settingsTab === 'desk') document.body.dataset.settingsTab = 'notify';
 }
-if (!(typeof _vc !== 'undefined' && _vc) && name !== 'mate' && name !== 'callset' && document.body.dataset.vcPlain === 'on') {
+if (!(typeof _vc !== 'undefined' && _vc) && name !== 'mate' && document.body.dataset.vcPlain === 'on') {
 try { delete document.body.dataset.vcPlain; } catch (e) {}
 }
 if (typeof callSyncMiniView === 'function') callSyncMiniView();
@@ -41814,7 +41844,6 @@ if (name === 'aidvset') {
 if (typeof aidvBindOnce === 'function') aidvBindOnce();
 if (typeof renderAidvPane === 'function') requestAnimationFrame(renderAidvPane);
 }
-if (name === 'callset' && typeof renderCallSetPage === 'function') requestAnimationFrame(renderCallSetPage);
 if (name === 'replyset' && typeof renderReplySetPage === 'function') requestAnimationFrame(renderReplySetPage);
 if (name === 'greply' && typeof renderGlobalReplyPage === 'function') requestAnimationFrame(renderGlobalReplyPage);
 if (name === 'bxusage') requestAnimationFrame(() => {
@@ -42049,10 +42078,14 @@ if (diagFold && shell.contains(diagFold) && typeof ensureChunk === 'function') e
 const nav = target && target.closest ? target.closest('[data-view],#silentEntry,#screenEntry,#setCallLookBtn') : null;
 if (!nav || !shell.contains(nav)) return;
 if (nav.id === 'setCallLookBtn') {
-const lp = document.querySelector('#callSetView #callLookView');
-if (lp && lp.scrollIntoView) { try { lp.scrollIntoView({ block: 'start' }); } catch (eS) {} }
+if (typeof showView === 'function') showView('mate');
+requestAnimationFrame(() => {
+if (typeof _mateTabSet === 'function') _mateTabSet('call');
+const chip = document.querySelector('#mateCallTabs [data-calltab="look"]');
+if (chip) chip.click();
 const runLk = function () { if (typeof renderCallLookPage === 'function') { try { renderCallLookPage(); } catch (eR) {} } };
 if (typeof ensureChunk === 'function') ensureChunk('beauty').then(runLk); else runLk();
+});
 return;
 }
 const view = nav.id === 'silentEntry' ? 'silent' : (nav.id === 'screenEntry' ? 'screen' : nav.dataset.view);
@@ -42977,11 +43010,12 @@ _autoSaveCard('#replySetBody', saveBehaviorNow, '回复设置已保存');
 _autoSaveCard('[data-mate-grp="proactive"]', saveBehaviorNow, '设置已保存');
 _autoSaveCard('[data-mate-grp="my"]', saveBehaviorNow, '设置已保存');
 _autoSaveCard('#callCard', saveCallNow, '通话设置已保存');
-function _callSetShellBind() {
+_autoSaveCard('#mateCallCard', saveMateCallNow, 'TA 的通话设置已保存');
+function _callCardShellBind() {
 _autoSaveCard('#callCard', saveCallNow, '通话设置已保存');
 _autoSaveCard('#mateCallCard', saveMateCallNow, 'TA 的通话设置已保存');
 }
-if (typeof shellBind === 'function') shellBind('callSetView', _callSetShellBind);
+if (typeof shellBind === 'function') shellBind('settingsView', _callCardShellBind);
 let _imprTimer = 0;
 function _imprSave() {
 if (typeof data === 'undefined' || !data) return;
@@ -46048,7 +46082,6 @@ const host = row.parentElement;
 if (!host) return;
 const on = row.querySelector('[data-calltab].on') || row.querySelector('[data-calltab]');
 const t = on ? on.dataset.calltab : 'base';
-if (row.id === 'mateCallTabs') { host.querySelectorAll('.call-pane').forEach(p => { p.hidden = false; }); return; }
 host.querySelectorAll('.call-pane').forEach(p => { p.hidden = p.dataset.callPane !== t; });
 }
 document.addEventListener('click', e => {
@@ -48096,12 +48129,6 @@ _set('#replyEntrySum', (_bT.mem ? '他在本群 · ' : '')
 + _num(bh.replyMin, 1) + '~' + _num(bh.replyMax, 2) + ' 条 · '
 + '已读不回 ' + (bh.rnOn === false ? '关' : _pct(bh.rnProb)) + ' · '
 + '话没挤过来 ' + (bh.strayOn === false ? '关' : _pct(bh.strayProb)));
-{
-const _co = (typeof _mateCallOwn === 'function') ? _mateCallOwn(data.activeChat || '') : null;
-const _cs = Object.assign({}, (typeof defaults === 'object' && defaults.callSettings) || {}, data.callSettings || {}, _co || {});
-_set('#callEntrySum', '接通 ' + _pct(_cs.answerProb) + ' · 响铃 ' + _num(_cs.ringMin, 2) + '~' + _num(_cs.ringMax, 5) + ' 秒'
-+ ' · 主动来电 ' + _pct(_cs.incomingProb != null ? _cs.incomingProb : 30));
-}
 _set('#mateRnSum', bh.rnOn === false ? '关' : ('不回 ' + _pct(bh.rnProb)));
 _set('#mateStraySum', bh.strayOn === false ? '关' : _pct(bh.strayProb));
 _set('#mateMbPushSum', bh.mbOpenOn === false ? '关'
@@ -49042,16 +49069,17 @@ function _mateCallGateSync() {
 const row = document.getElementById('mateCallTabs');
 if (!row) return;
 const onCall = _mateTab === 'call';
-row.querySelectorAll('[data-calltab]').forEach(x => {
-const on = x.dataset.calltab === (onCall ? 'look' : 'base');
-x.classList.toggle('on', on);
-x.setAttribute('aria-pressed', on ? 'true' : 'false');
-});
+if (!row.querySelector('[data-calltab].on')) {
+const b = row.querySelector('[data-calltab="base"]');
+if (b) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+}
 if (typeof _callTabPaint === 'function') _callTabPaint(row);
 if (typeof _vc !== 'undefined' && _vc) return;
+const cur = row.querySelector('[data-calltab].on');
+const tab = cur ? cur.dataset.calltab : 'base';
 const here = document.body.dataset.view === 'mate';
 try {
-if (onCall && here) document.body.dataset.vcPlain = 'on';
+if (onCall && here && tab === 'look') document.body.dataset.vcPlain = 'on';
 else if (document.body.dataset.vcPlain === 'on') delete document.body.dataset.vcPlain;
 } catch (e) {}
 }
@@ -49528,29 +49556,6 @@ host.innerHTML = _setPageChipHTML(hostId);
 var on = host.querySelector('.cj-ow.on');
 if (on) { try { host.scrollLeft = on.offsetLeft - (host.clientWidth - on.offsetWidth) / 2; } catch (e) {} }
 }
-function renderCallSetPage() {
-if (typeof data === 'undefined' || !data) return;
-_setPagePaintWho('callWhoRow');
-var grp = _setPageIsGroup(data.activeChat);
-var note = document.getElementById('callSetGroupNote');
-if (note) note.hidden = !grp;
-var mine = document.getElementById('mateCallCardWrap');
-if (mine) mine.hidden = grp;
-var sec = document.getElementById('callSetMineSec');
-if (sec) sec.hidden = grp;
-if (!grp && typeof renderMateCall === 'function') { try { renderMateCall(); } catch (e) {} }
-if (typeof renderProfile === 'function') { try { renderProfile(); } catch (e) {} }
-if (!grp) {
-var _clkSync = function () {
-if (typeof renderCallLookPage === 'function') { try { renderCallLookPage(); } catch (e0) {} }
-if (typeof applyCallLook === 'function') { try { applyCallLook(); } catch (e1) {} }
-};
-if (typeof ensureChunk === 'function') {
-ensureChunk('call');
-ensureChunk('beauty').then(_clkSync);
-} else _clkSync();
-}
-}
 function renderReplySetPage() {
 if (typeof data === 'undefined' || !data) return;
 _setPagePaintWho('replyWhoRow');
@@ -49570,15 +49575,14 @@ window.__setPageWhoBound = '1';
 document.addEventListener('click', function (e) {
 var b = e.target && e.target.closest && e.target.closest('[data-set-who]');
 if (!b) return;
-var host = b.closest('#callWhoRow,#replyWhoRow');
+var host = b.closest('#replyWhoRow');
 if (!host) return;
 var cid = b.getAttribute('data-set-who');
 if (!cid) return;
 e.preventDefault();
 if (typeof switchChat === 'function') switchChat(cid, true);
 var v = document.body.dataset.view;
-if (v === 'callset') renderCallSetPage();
-else if (v === 'replyset') renderReplySetPage();
+if (v === 'replyset') renderReplySetPage();
 });
 document.addEventListener('click', function (e) {
 var b = e.target && e.target.closest && e.target.closest('#clkBgFullBtn');
@@ -54224,7 +54228,7 @@ res.innerHTML = ''; res.removeAttribute('data-n');
 box.classList.remove('is-reveal', 'is-cards', 'is-sent', 'is-out');
 box.classList.add('on');
 requestAnimationFrame(function () {
-if (box.classList.contains('on') && !st.busy) deck.classList.add('is-deal', 'is-picking');
+if (box.classList.contains('on') && !st.busy) deck.classList.add('is-deal');
 });
 _agDrawBusy(false);
 _agDrawStatus('这一趟没自动抽 · 点一张牌自己抽');
@@ -57023,15 +57027,19 @@ _title(title || '聊天外观');
 });
 }
 function _enterCallLook() {
-document.body.dataset.callSetSolo = 'look';
+document.body.dataset.mateSolo = 'calllook';
 _soloTitle = '通话美化';
 _title('通话美化');
 requestAnimationFrame(function () {
 requestAnimationFrame(function () {
-if (document.body.dataset.view !== 'callset') return;
-if (typeof renderCallSetPage === 'function') { try { renderCallSetPage(); } catch (e0) {} }
+if (document.body.dataset.view !== 'mate') return;
+try {
+if (typeof _mateTabSet === 'function') _mateTabSet('call');
+var chip = document.querySelector('#mateCallTabs [data-calltab="look"]');
+if (chip) chip.click();
+} catch (e0) {}
 var host = document.getElementById('callLookView');
-if (host) _note('这一页只改当前 TA 的「通话美化」（视频通话的背景、颜色、版式与气泡 CSS）。通话参数在「更多 → 聊天 → 通话设置」里。', host, host.firstChild);
+if (host) _note('这一页只改当前 TA 的「通话美化」（视频通话的背景、颜色、版式与气泡 CSS）。通话参数在「TA 的设置 → 通话」的「共用／语音通话／视频通话」里。', host, host.firstChild);
 _title('通话美化');
 });
 });
@@ -57125,7 +57133,7 @@ return r1;
 if (name === 'calllook') {
 _clearSolo();
 _soloTitle = '通话美化';
-var r2 = _origShowView.call(window, 'callset', quiet);
+var r2 = _origShowView.call(window, 'mate', quiet);
 _enterCallLook();
 return r2;
 }
@@ -57136,8 +57144,8 @@ _clearSolo();
 return _origShowView.call(window, name, quiet);
 };
 })();
-window.APP_VER = 'v36.7.3';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.7.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v36.7.7';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.7.7' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -57345,7 +57353,7 @@ _kbHStyle.id = 'kbHStyle';
 (document.head || document.documentElement).appendChild(_kbHStyle);
 }
 _kbHStyle.textContent = px ?
-'.ask-mask,.ann-mask,.cards-modal-mask,.fs-sheet-mask,.poke-mask,#pokeMask,.app-modal-mask,.search-mask,.moment-modal-mask,.chat-form-mask,.xn-qpane,.dl-dqpane,body[data-kb-overlay=on] #chatView,body[data-kb-overlay=on] .view.active:not(#chatView),body[data-kb-overlay=on] .call-full,body[data-kb-overlay=on] .pl-float,body[data-kb-panel=on] .letter-page,body[data-kb-panel=on] #plmPage{--kb-h:' + px + '}' : '';
+'.ask-mask,.ann-mask,.cards-modal-mask,.fs-sheet-mask,.cc-layer,.poke-mask,#pokeMask,.app-modal-mask,.search-mask,.moment-modal-mask,.chat-form-mask,.xn-qpane,.dl-dqpane,body[data-kb-overlay=on] #chatView,body[data-kb-overlay=on] .view.active:not(#chatView),body[data-kb-overlay=on] .call-full,body[data-kb-overlay=on] .pl-float,body[data-kb-panel=on] .letter-page,body[data-kb-panel=on] #plmPage{--kb-h:' + px + '}' : '';
 } catch (e) {}
 }
 function _vpPinSet(v) {

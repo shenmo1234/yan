@@ -2210,7 +2210,7 @@ b.addEventListener('click', () => _vcEmoTimeSet(b.getAttribute('data-vc-emo-time
 });
 $('#vcBackBtn') && $('#vcBackBtn').addEventListener('click', () => { vcLeave(); });
 function _csShellBind() {
-const root = document.getElementById('callSetView');
+const root = document.getElementById('mateCallCardWrap');
 if (!root || root.__csBound) return;
 root.__csBound = true;
 root.addEventListener('change', async e => {
@@ -2283,16 +2283,6 @@ if (r) _vcExprSet('exprEvery', Number(r.getAttribute('data-vc-expr-every')));
 });
 }
 _csShellBind();
-try {
-if (typeof shellBind === 'function') shellBind('callSetView', _csShellBind);
-else {
-const m = window.__shellBinds = window.__shellBinds || {};
-const cur = m.callSetView;
-if (Array.isArray(cur)) { if (cur.indexOf(_csShellBind) < 0) cur.push(_csShellBind); }
-else if (typeof cur === 'function') { if (cur !== _csShellBind) m.callSetView = [cur, _csShellBind]; }
-else m.callSetView = [_csShellBind];
-}
-} catch (eCs) {}
 function _bindCallResumeHosts() {
 CALL_RESUME_HOSTS.forEach(sel => {
 const el = $(sel);
@@ -2312,7 +2302,7 @@ if (Array.isArray(cur)) { if (cur.indexOf(_bindCallResumeHosts) < 0) cur.push(_b
 else if (typeof cur === 'function') { if (cur !== _bindCallResumeHosts) m[sid] = [cur, _bindCallResumeHosts]; }
 else m[sid] = [_bindCallResumeHosts];
 };
-_regCR('callSetView');
+_regCR('settingsView');
 } catch (e) {}
 $('#vcMicBtn') && $('#vcMicBtn').addEventListener('click', () => {
 if (_vcHandsFreeOn()) { setVcHandsFree(false); return; }
