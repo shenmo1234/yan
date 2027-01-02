@@ -2437,6 +2437,32 @@ if (e.target === m || e.target.closest('#hmEvCancel')) m.remove();
 });
 page.appendChild(m);
 }
+function _hmCardOpen(cid, at) {
+const page = document.getElementById('hmPage');
+if (!page) return;
+const hit = _hmEventsOf(cid).find(x => x && x.at === at && x.card);
+if (!hit) { showToast('这张字卡已经不在了。'); return; }
+const old = document.getElementById('hmCardMask');
+if (old) old.remove();
+const tx = String(hit.card);
+const meta = _hmEvWhen(hit.at) + ' · ' + _hmEvRoomName(hit.room)
++ (hit.item ? ' · ' + hit.item : '');
+const m = document.createElement('div');
+m.className = 'sheet-mask';
+m.id = 'hmCardMask';
+m.innerHTML = '<div class="hm-cv" role="dialog" aria-label="TA 留的字卡">'
++ '<span class="hm-cv-tape" aria-hidden="true"></span>'
++ '<span class="hm-cv-seal" aria-hidden="true"><i>' + escapeHTML(tx.slice(0, 2)) + '</i></span>'
++ '<p class="hm-cv-cap">TA 留的字卡</p>'
++ '<p class="hm-cv-text">' + escapeHTML(tx) + '</p>'
++ '<p class="hm-cv-meta">' + escapeHTML(meta) + '</p>'
++ '<button type="button" class="hm-cv-btn" id="hmCardClose">收好</button>'
++ '</div>';
+m.addEventListener('click', e => {
+if (e.target === m || e.target.closest('#hmCardClose')) m.remove();
+});
+page.appendChild(m);
+}
 function _hmLiveHTML(en, cid) {  if (typeof _cjHiding === 'function' && _cjHiding(en)) {
 return '<div class="hm-sec" id="hmLiveSec"><div class="hm-sec-hd">' + _hmSecIcon('live') + '<span class="hm-sec-t">TA 正在…</span></div>'
 + '<p class="hm-away">TA 出门了，屋里没人。等 TA 回来再说吧。</p>' + _hmEvLineHTML(cid) + '</div>';
@@ -2715,9 +2741,8 @@ return;
 }
 else if (a === 'evcard') {
 const at = +du.getAttribute('data-hmev') || 0;
-const hit = at ? _hmEventsOf(cid).find(x => x && x.at === at && x.card) : null;
-if (hit && typeof openModal === 'function') openModal('TA 留的字卡', '', () => {}, { noInput: true, staticText: hit.card, okText: '收下' });
-else showToast('TA 还没留下字卡，等 TA 在屋里走一走。');
+if (!at) { showToast('TA 在屋里做事时偶尔留一张。'); return; }
+_hmCardOpen(cid, at);
 }
 return;
 }

@@ -773,7 +773,11 @@ if (t.length > MAX) t = t.slice(0, MAX);
 const dup = g.cards.some((c, i) => i !== _sysOwnIdx && c && typeof c === 'object'
 && ((typeof c.label === 'string') ? c.label : '') === lab && String(c.t || '') === t);
 if (dup) { showToast('这一档已经有一句一样的了'); return; }
+const prevT = String(ec.t || '').trim();
 ec.t = t; ec.label = lab;
+if (prevT && prevT !== t && g.w && typeof g.w === 'object' && Object.prototype.hasOwnProperty.call(g.w, prevT)) {
+g.w[t] = g.w[prevT]; delete g.w[prevT];
+}
 save(); _sysOwnSheetClose(); renderSysCards(); showToast('改好了');
 return;
 }
@@ -798,6 +802,13 @@ if (_lpFired) { _lpFired = false; return; }
 const root = e.currentTarget;
 const presetOnly = root.id === 'sysCardList';
 const paint = () => renderGroups('#' + root.id, presetOnly ? '#sysCardsSub' : '#cardsSub', presetOnly);
+if (e.target.closest('[data-wait-weight-input], .wait-weight')) return;
+if (e.target.closest('[data-wait-weight-toggle]')) {
+e.preventDefault();
+_waitWeightMode = !_waitWeightMode;
+paint();
+return;
+}
 if (e.target.closest('[data-cards-off-toggle]')) {
 const _turningOn = !cardsOffOnly;
 cardsOffOnly = _turningOn;
@@ -929,6 +940,16 @@ document.querySelectorAll('#sysCatPanel .sys-cat-sec').forEach(sec => { sec.hidd
 }
 return;
 }
+const _ccBtn = e.target.closest('[data-cards-cat-open]');
+if (_ccBtn) {
+const _ccp = document.getElementById('cardsCatPanel');
+if (_ccp) {
+const _show = _ccp.hidden;
+_ccp.hidden = !_show;
+_ccBtn.setAttribute('aria-expanded', _show ? 'true' : 'false');
+}
+return;
+}
 const tab = e.target.closest('[data-cards-tab]');
 if (tab) {
 if (presetOnly) {
@@ -941,8 +962,25 @@ const panel = document.getElementById('sysCatPanel');
 if (panel) panel.hidden = true;
 document.querySelectorAll('[data-sys-cat-open]').forEach(b => b.setAttribute('aria-expanded', 'false'));
 } else {
+const _prevTab = currentCardsTab;
 currentCardsTab = tab.dataset.cardsTab;
 currentEvRoom = '';
+if (_prevTab === WAIT_TEXT_CATEGORY && currentCardsTab !== WAIT_TEXT_CATEGORY && window.__waitTabAutoScope) {
+currentCardsScope = window.__waitTabAutoScope;
+saveCardsScope();
+window.__waitTabAutoScope = '';
+}
+if (currentCardsTab === WAIT_TEXT_CATEGORY) {
+const _hasCur = (data.groups || []).some(g => g && !g.preset && !g.system && String(g.category || '主字卡') === WAIT_TEXT_CATEGORY && cardScope(g) === currentCardsScope);
+if (!_hasCur) {
+const _other = currentCardsScope === 'own' ? 'public' : 'own';
+if ((data.groups || []).some(g => g && !g.preset && !g.system && String(g.category || '主字卡') === WAIT_TEXT_CATEGORY && cardScope(g) === _other)) {
+window.__waitTabAutoScope = currentCardsScope;
+currentCardsScope = _other;
+saveCardsScope();
+}
+}
+}
 const _moreCats = ['表情包', '图片', '拍一拍', '语音', (typeof HOME_EVENT_CATEGORY !== 'undefined' ? HOME_EVENT_CATEGORY : '小窝事件')];
 _cardsMoreOpen = _moreCats.indexOf(currentCardsTab) >= 0;
 }
@@ -1133,6 +1171,7 @@ const wasOff = cardIsOff(g, card);
 const v = voiceCardParts(card);
 const show = String(v ? v.name : card);
 cardOffPrune(g, card);
+if (typeof isWaitTextGroup === 'function' && isWaitTextGroup(g) && g.weights && typeof g.weights === 'object' && typeof card === 'string') delete g.weights[card];
 g.cards.splice(ci, 1);
 await save();
 paint();
@@ -1166,8 +1205,39 @@ return;
 }
 }
 }
+document.addEventListener('click', function (ev) {
+const p = document.getElementById('cardsCatPanel');
+if (!p || p.hidden) return;
+if (ev.target && ev.target.closest && (ev.target.closest('#cardsCatPanel') || ev.target.closest('[data-cards-cat-open]'))) return;
+p.hidden = true;
+const b = document.querySelector('#groupList [data-cards-cat-open]');
+if (b) b.setAttribute('aria-expanded', 'false');
+});
 $('#groupList') && $('#groupList').addEventListener('click', _cardsListClick);
 $('#sysCardList') && $('#sysCardList').addEventListener('click', _cardsListClick);
+document.addEventListener('keydown', function (ev) {
+const t = ev.target;
+if (!t || !t.matches || !t.matches('[data-wait-weight-input]')) return;
+if (ev.key === 'Enter' && !ev.isComposing && ev.keyCode !== 229) { ev.preventDefault(); try { t.blur(); } catch (e) {} }
+});
+document.addEventListener('change', function (ev) {
+const inp = ev.target && ev.target.closest ? ev.target.closest('[data-wait-weight-input]') : null;
+if (!inp) return;
+const gi = Number(inp.dataset.waitWeightGi);
+const g = (typeof data !== 'undefined' && data && data.groups) ? data.groups[gi] : null;
+if (!g || typeof waitCardWeightOf !== 'function' || typeof waitCardSetWeight !== 'function') return;
+const txt = inp.dataset.waitWeightText || '';
+const raw = String(inp.value || '').trim();
+if (raw === '') { inp.value = waitCardWeightOf(g, txt); return; }
+const n = Number(raw);
+if (!isFinite(n)) { inp.value = waitCardWeightOf(g, txt); return; }
+const w = waitCardSetWeight(g, txt, n);
+inp.value = w;
+try { save(); } catch (e) {}
+try { if (typeof flushSave === 'function') flushSave(); } catch (e2) {}
+try { if (typeof _pendPoolPick !== 'undefined' && _pendPoolPick) _pendPoolPick.key = ''; } catch (e3) {}
+try { if (typeof _typingTick === 'function') _typingTick(); } catch (e4) {}
+});
 var _pvKey = null, _pvPreset = false, _pvAudio = null, _pvPaint = null, _pvObjUrl = '', _pvPending = false;
 function _pvStopAudio() {
 if (_pvAudio) { try { _pvAudio.pause(); } catch (e) {} _pvAudio = null; }
@@ -1737,7 +1807,7 @@ const byGroup = {};
 for (const k of cardsBatchSel) { const p = k.split(':'); const gi = +p[0], ci = +p[1]; byGroup[gi] = byGroup[gi] || []; byGroup[gi].push(ci); }
 for (const gi of Object.keys(byGroup).map(Number)) {
 const cis = byGroup[gi].sort((a, b) => b - a);
-for (const ci of cis) { const g = data.groups[gi]; const c = g && g.cards ? g.cards[ci] : null; if (c == null) continue; stash.push({ gi: gi, ci: ci, card: c, off: cardIsOff(g, c) }); cardOffPrune(g, c); g.cards.splice(ci, 1); }
+for (const ci of cis) { const g = data.groups[gi]; const c = g && g.cards ? g.cards[ci] : null; if (c == null) continue; stash.push({ gi: gi, ci: ci, card: c, off: cardIsOff(g, c) }); cardOffPrune(g, c); if (typeof isWaitTextGroup === 'function' && isWaitTextGroup(g) && g.weights && typeof g.weights === 'object' && typeof c === 'string') delete g.weights[c]; g.cards.splice(ci, 1); }
 }
 stash.sort((a, b) => (a.gi - b.gi) || (a.ci - b.ci));
 const n = stash.length;
@@ -1762,6 +1832,9 @@ const next = t;
 if (next === card) return;
 if (g.cards.includes(next)) { showToast('这组里已有这句'); ask(t); return; }
 cardOffPrune(g, card);
+if (typeof isWaitTextGroup === 'function' && isWaitTextGroup(g) && g.weights && typeof g.weights === 'object' && Object.prototype.hasOwnProperty.call(g.weights, card)) {
+g.weights[next] = g.weights[card]; delete g.weights[card];
+}
 g.cards[ci] = next;
 const _sv = await saveThen('');
 if (typeof paint === 'function') paint(); else renderGroups();
@@ -2958,7 +3031,7 @@ _exportVoiceZip(rows, '言字卡-语音-选中.zip', rest ? '（选中的另外 
 };
 if ($('#clearAllCards')) $('#clearAllCards').onclick = async () => {
 const mine = data.groups.filter(g => !g.preset && !g.system);
-const total = mine.reduce((n, g) => n + (g.cards?.length || 0), 0);
+const total = mine.reduce((n, g) => n + ((g.cards && g.cards.length) || 0), 0);
 if (!mine.length) { showToast('字卡库已经是空的'); return; }
 openModal('清空全部字卡', '', () => {
 openModal('最后确认', '', async () => {
@@ -3181,9 +3254,10 @@ tgt.innerHTML = g
 tgt.title = g ? '存到「' + (g.name || '未命名') + '」· 点一下切换目标分组' : '还没有分组：存的时候自动新建一组';
 }
 const inp = document.getElementById('cardsQuickInput');
+const _waitTabQ = cat === WAIT_TEXT_CATEGORY;
 if (inp) inp.placeholder = _evTab
 ? (g ? `写一条事件 · 例：客厅｜沙发｜窝着看手机｜10~40` : `写一条事件 · 回车自动新建「新${cat}组」`)
-: (g ? `写一句，回车存入` : `写一句，回车新建分组`);
+: (_waitTabQ ? (g ? `写一句顶栏等待文案，回车存入` : `写一句等待文案，回车新建分组`) : (g ? `写一句，回车存入` : `写一句，回车新建分组`));
 }
 function _qaFillEvExample(txt) {
 const _evCat = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';

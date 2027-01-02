@@ -23,6 +23,13 @@ return d;
 } catch (e) { return null; }
 }
 function _mmClearDraft() { try { localStorage.removeItem(MM_DRAFT_KEY); } catch (e) {} }
+function _mmDraftAutoBind() {
+if (window.__mmDraftAutoBound) return;
+window.__mmDraftAutoBound = true;
+window.addEventListener('pagehide', _mmSaveDraft);
+document.addEventListener('visibilitychange', function () { if (document.hidden) _mmSaveDraft(); });
+}
+_mmDraftAutoBind();
 var _mmCmtDraft = null;
 var _mmCmtRvSeq = 0, _mmCmtRvRaf = 0;
 var _mmCmtStkItems = [];
@@ -53,6 +60,7 @@ var _mmRows = {};
 var MM_CMT_PREVIEW = 2;
 var MM_MAX_IMGS = 9;
 var MM_NOTICE_MAX = 100;
+var MM_POSTC_OK_CATS = ['主字卡', '帮写字卡', 'TA心里话'];
 var _mmSeenIds = null;
 var _mmLikePop = '';
 function _mmCfg(cid) {
@@ -117,7 +125,7 @@ function momentPool(category, cid) {
 const cats = Array.isArray(category) ? category : [category];
 if (!cats.length) return [];
 const want = new Set(cats);
-return (data.groups || []).filter(g => want.has(g.category) && groupUsableFor(g, cid)).flatMap(g => (g.cards || []).filter(c => !cardIsOff(g, c) && cardText(c))).map(cardText);
+return (data.groups || []).filter(g => want.has(String((g && g.category) || '主字卡')) && groupUsableFor(g, cid)).reduce((a, g) => a.concat((g.cards || []).filter(c => !cardIsOff(g, c) && cardText(c))), []).map(cardText);
 }
 function _mmPostCatsRaw(cid) {
 const one = cid && data && data.momentsPostCats && data.momentsPostCats[cid];
@@ -129,7 +137,10 @@ return ['主字卡'];
 function _mmPostCategories(cid) {
 const known = (typeof CARD_CATEGORIES !== 'undefined' && Array.isArray(CARD_CATEGORIES)) ? CARD_CATEGORIES : ['主字卡'];
 const valid = _mmPostCatsRaw(cid).filter(c => typeof c === 'string' && known.includes(c));
-return valid.length ? valid : ['主字卡'];
+const live = valid.filter(c => momentPool(c, cid).length);
+if (live.length) return live;
+const fallback = MM_POSTC_OK_CATS.filter(c => momentPool(c, cid).length);
+return fallback.length ? fallback : ['主字卡'];
 }
 function _mmSetPostCats(cid, cats) {
 if (!data.momentsPostCats) data.momentsPostCats = {};
@@ -218,13 +229,14 @@ return true;
 function _mmSearchMatch(m, terms, field) {
 if (!terms || !terms.length) return true;
 const txt = String((m && m.text) || '').toLowerCase();
+const shotTx = (m && m.shot && Array.isArray(m.shot.msgs)) ? m.shot.msgs.map(x => String((x && x.text) || '')).join('\n').toLowerCase() : '';
 const cmt = ((m && m.comments) || []).map(c => String((c && c.text) || '')).join('\n').toLowerCase();
 const who = [momentName(m && m.author), String((m && m.author) || '')].join(' ').toLowerCase();
 let hay;
-if (field === 'text') hay = txt;
+if (field === 'text') hay = txt + (shotTx ? '\n' + shotTx : '');
 else if (field === 'comment') hay = cmt;
 else if (field === 'author') hay = who;
-else hay = txt + '\n' + cmt + '\n' + who;
+else hay = txt + (shotTx ? '\n' + shotTx : '') + '\n' + cmt + '\n' + who;
 return typeof _srchHit === 'function' ? _srchHit(hay, terms) : terms.every(t => hay.indexOf(t) >= 0);
 }
 function _mmSearchHl(raw) {
@@ -252,6 +264,71 @@ if (Math.random() * 100 < (Number(s.useStickerProb) || 0) && ps.length) imgs.pus
 const pis = partnerImages(cid);
 if (Math.random() * 100 < (Number(s.useImageProb) || 0) && pis.length) imgs.push(momentPick(pis));
 return { text, imgs };
+}
+var MM_SHOT_MAX_MSGS = 6, MM_SHOT_MIN_MS = 4000, MM_SHOT_MAX_MS = 18000;
+function _mmMomentPointer(cid, m) {
+if (!m || typeof _deliverToChat !== 'function') return;
+try { _deliverToChat({ id: nextId(), from: 'system', text: momentName(cid) + ' 发了一条朋友圈 · 点开看', moment: m.id }, cid); } catch (e) {}
+}
+function _mmShotCapture(cid, stream) {
+const arr = Array.isArray(stream) ? stream : ((data.chats && data.chats[cid] && data.chats[cid].msgs) || []);
+const out = [];
+for (let i = arr.length - 1; i >= 0 && out.length < MM_SHOT_MAX_MSGS; i--) {
+const m = arr[i];
+if (!m || (m.from !== 'me' && m.from !== 'partner')) continue;
+const raw = typeof m.text === 'string' ? m.text : (typeof msgTextOf === 'function' ? msgTextOf(m.text) : '');
+const tx = typeof screenSafeText === 'function' ? screenSafeText(raw) : String(raw || '');
+if (!tx || !tx.trim()) continue;
+out.unshift({ from: m.from === 'me' ? 'me' : 'ta', text: tx.trim().slice(0, 300), time: typeof m.time === 'string' ? m.time.slice(0, 5) : '' });
+}
+if (!out.length) return null;
+return { cid: cid, at: Date.now(), date: new Date().toLocaleDateString('zh-CN'), time: typeof time === 'function' ? time() : '', msgs: out };
+}
+function _mmShotTodayCount(cid) {
+const key = new Date().toLocaleDateString('zh-CN');
+return (data.moments || []).filter(m => m && m.author === cid && m.date === key && m.shot).length;
+}
+function _mmShotLastAt(cid) {
+let last = 0;
+(data.moments || []).forEach(m => { if (m && m.author === cid && m.shot) { const t = _mmTs(m); if (t > last) last = t; } });
+return last;
+}
+function composeShotCaption(cid) {
+const base = momentPool(_mmPostCategories(cid), cid);
+let text = '';
+if (base.length) {
+const n = Math.min(base.length, 1 + Math.floor(Math.random() * 3));
+const parts = [];
+for (let i = 0; i < n; i++) parts.push(base[Math.floor(Math.random() * base.length)]);
+text = pyJoinCards(parts, _mmBh(cid));
+}
+const s = _mmCfg(cid);
+if (Math.random() * 100 < (Number(s.useKaomojiProb) || 0)) { const k = momentPick(momentPool('颜文字', cid)); if (k) text += ' ' + k; }
+if (Math.random() * 100 < (Number(s.useEmojiProb) || 0)) { const e = momentPick(momentPool('emoji', cid)); if (e) text += ' ' + e; }
+return text;
+}
+function mmMaybeShotAfterSend(cid, msg, stream) {
+if (!cid || !msg || msg.from !== 'me') return false;
+if (typeof featOff === 'function' && featOff('moments')) return false;
+const c = (data.contacts || []).find(x => x && x.id === cid && x.kind !== 'group');
+if (!c) return false;
+const txt = typeof msg.text === 'string' ? msg.text.trim() : '';
+if (!txt) return false;
+const s = _mmCfg(cid);
+if (s.shotEnabled === false) return false;
+const prob = Math.max(0, Math.min(100, Number(s.shotChatProb) || 0));
+if (prob <= 0 || Math.random() * 100 >= prob) return false;
+const dailyMax = Math.max(0, Math.floor(Number(s.shotDailyMax) || 0));
+if (dailyMax > 0 && _mmShotTodayCount(cid) >= dailyMax) return false;
+const cool = Math.max(0, Number(s.shotCooldownMin) || 0) * 60000;
+if (cool > 0) { const last = _mmShotLastAt(cid); if (last && Date.now() - last < cool) return false; }
+const shot = _mmShotCapture(cid, stream);
+if (!shot) return false;
+const caption = composeShotCaption(cid);
+const delay = MM_SHOT_MIN_MS + Math.random() * (MM_SHOT_MAX_MS - MM_SHOT_MIN_MS);
+_queueMomentReaction('shot', delay, null, null, caption, cid, { shot: shot });
+try { setTimeout(() => { try { flushMomentReactions(); } catch (e) {} }, delay + 120); } catch (e) {}
+return true;
 }
 function composeComment(cid) {
 const s = _mmCfg(cid);
@@ -282,7 +359,7 @@ return c;
 }
 function todayCountMoments(cid) {
 const key = new Date().toLocaleDateString('zh-CN');
-return (data.moments || []).filter(m => m.author === cid && m.date === key).length;
+return (data.moments || []).filter(m => m.author === cid && m.date === key && !m.shot).length;
 }
 function nextMomentTimestamp(cid) {
 const s = _mmCfg(cid);
@@ -314,6 +391,7 @@ likes: [],
 comments: []
 };
 if (m.video) m.imgs = [];
+if (content && content.shot && typeof content.shot === 'object' && Array.isArray(content.shot.msgs) && content.shot.msgs.length) m.shot = content.shot;
 data.moments.push(m);
 _mmThumbLate(m);
 if (m.author === 'me') {
@@ -352,9 +430,9 @@ if (daily > todayCountMoments(cid) && Math.random() * 100 < Math.max(0, Number(s
 const content = composeMomentText(cid);
 if (content) {
 const m = addMoment(cid, content);
-renderMoments();
-notifyMomentActivity('post', Object.assign({ momentId: m.id }, content), cid);
-_deliverToChat({ id: nextId(), from: 'system', text: momentName(cid) + ' 发了一条朋友圈 · 点开看', moment: m.id }, cid);
+_mmMomentPointer(cid, m);
+try { renderMoments(); } catch (e) {}
+try { notifyMomentActivity('post', Object.assign({ momentId: m.id }, content), cid); } catch (e) {}
 }
 }
 if (daily <= todayCountMoments(cid)) {
@@ -481,9 +559,11 @@ save();
 renderMoments();
 return c;
 }
-function _queueMomentReaction(kind, delayMs, momentId, commentId, text, author) {
+function _queueMomentReaction(kind, delayMs, momentId, commentId, text, author, extra) {
 if (!Array.isArray(data._momentReactions)) data._momentReactions = [];
-data._momentReactions.push({ at: Date.now() + Math.max(0, delayMs), kind, momentId, commentId: commentId || null, text: typeof text === 'string' ? text : undefined, author: author || 'partner' });
+const item = { at: Date.now() + Math.max(0, delayMs), kind, momentId, commentId: commentId || null, text: typeof text === 'string' ? text : undefined, author: author || 'partner' };
+if (extra && typeof extra === 'object') Object.keys(extra).forEach(k => { if (item[k] === undefined) item[k] = extra[k]; });
+data._momentReactions.push(item);
 if (data._momentReactions.length > 50) data._momentReactions.splice(0, data._momentReactions.length - 50);
 save();
 }
@@ -545,6 +625,13 @@ const sv = dress ? Math.round((0.7 + Math.random() * 0.8) * 100) / 100 : 1;
 const rv = dress ? Math.round((Math.random() * 44 - 22) * 10) / 10 : 0;
 m.stickers.push({ src: p.src, emoji: p.emoji, x: 4 + Math.random() * 92, y: 6 + Math.random() * 88, s: sv, r: rv, by: who });
 notifyMomentActivity(item.kind, { momentId: m.id }, who);
+} else if (item.kind === 'shot') {
+const c = (data.contacts || []).find(x => x && x.id === who && x.kind !== 'group');
+if (!c || !item.shot || !Array.isArray(item.shot.msgs) || !item.shot.msgs.length) continue;
+const content = { text: item.text || '', imgs: [], shot: item.shot };
+const m = addMoment(who, content);
+_mmMomentPointer(who, m);
+try { notifyMomentActivity('post', Object.assign({ momentId: m.id }, content), who); } catch (e) {}
 } else if (item.kind === 'selfnote') {
 if (!_findMoment(item.momentId)) continue;
 if (item.text) addComment(item.momentId, who, { text: item.text });
@@ -809,6 +896,28 @@ if (Date.now() < swallowClick) { e.preventDefault(); e.stopPropagation(); }
 }
 _bindMomentsCoverUI();
 var _momentsKey = '';
+function _mmShotHtml(m) {
+const sh = m && m.shot;
+if (!sh || !Array.isArray(sh.msgs) || !sh.msgs.length) return '';
+const cid = String(sh.cid || ((m.author && m.author !== 'me') ? m.author : '') || '');
+const c = cid ? (data.contacts || []).find(x => x && x.id === cid) : null;
+const peerName = c ? (fixedNameOf(c) || 'TA') : momentName(m.author);
+const peerAvatar = c ? chatAvatarOf(c) : momentAvatar(m.author);
+const meName = ((typeof chatMyName === 'function' && chatMyName(cid)) || (data.me && data.me.name) || '我');
+const meAvatar = ((typeof chatMyAvatar === 'function' && chatMyAvatar(cid)) || (data.me && data.me.avatar) || '');
+const ava = (src, who) => `<span class="mm-shot-ava" title="${escapeHTML(who || '')}">${avatarHTML(src)}</span>`;
+const rows = sh.msgs.map(x => {
+const mine = !!(x && x.from === 'me');
+const t = screenSafeText(String((x && x.text) || ''));
+const meta = ((x && x.time) ? escapeHTML(String(x.time)) + ' · ' : '') + (mine ? '已读' : '已送达');
+return `<div class="mm-shot-row${mine ? ' is-left' : ' is-right'}">${ava(mine ? meAvatar : peerAvatar, mine ? meName : peerName)}<div class="mm-shot-body"><div class="mm-shot-bub">${escapeHTML(t)}</div><div class="mm-shot-meta">${meta}</div></div></div>`;
+}).join('');
+const when = [sh.date || '', sh.time || ''].filter(Boolean).join(' ').trim();
+return `<div class="mm-shot" aria-label="与${escapeHTML(meName)}的聊天截图">
+      <div class="mm-shot-top"><span class="mm-shot-peer">${ava(meAvatar, meName)}<span class="mm-shot-pw"><b class="mm-shot-name">${escapeHTML(meName)}</b><span class="mm-shot-st">在线</span></span></span></div>
+      <div class="mm-shot-chat">${when ? `<div class="mm-shot-date">${escapeHTML(when)}</div>` : ''}${rows}</div>
+    </div>`;
+}
 function _mmMediaHtml(m, imgs) {
 const stks = _mmStickersOf(m);
 const cmtN = (m.comments || []).length;
@@ -874,10 +983,10 @@ if (rows.length) gs[k] = (gs[k] || []).concat(rows);
 });
 Object.keys(gs).forEach(k => add(k, gs[k]));
 add('emoji 贴纸', (data.groups || []).filter(g => !g.off && g.category === 'emoji')
-.flatMap(g => (g.cards || []).filter(c => !cardIsOff(g, c)).map(cardText).filter(Boolean))
+.reduce((a, g) => a.concat((g.cards || []).filter(c => !cardIsOff(g, c)).map(cardText).filter(Boolean)), [])
 .map(t => ({ emoji: t })));
 add('我的 emoji', ((data.myText && data.myText.emoji) || [])
-.flatMap(g => (g && g.items) || []).filter(t => typeof t === 'string' && t).map(t => ({ emoji: t })));
+.reduce((a, g) => a.concat((g && g.items) || []), []).filter(t => typeof t === 'string' && t).map(t => ({ emoji: t })));
 return out;
 }
 function _mmStkUniq(items) {
@@ -977,6 +1086,7 @@ const acts = `<div class="mp-acts">
 return `<div class="moment-post" data-mid="${midEsc}">
       <div class="mp-top"><span class="mp-av" data-who="${escapeHTML(m.author)}" role="button" aria-label="看 ${escapeHTML(name)} 的全部">${avatarHTML(momentAvatar(m.author), name)}</span><span class="mp-nm"><b data-who="${escapeHTML(m.author)}">${escapeHTML(name)}</b><span class="mp-when">${escapeHTML(_mmAgo(_mmTs(m)))}</span></span></div>
       ${text ? `<div class="mp-cap"><span class="mp-cap-t">${cap}</span></div>` : ''}
+      ${_mmShotHtml(m)}
       ${picking ? `<div class="mm-pick-bar"><span>点配图上的位置放下这张贴纸</span><button type="button" data-stk-cancel>取消</button></div>` : ''}
       ${_mmMediaHtml(m, imgs)}
       ${acts}
@@ -1127,14 +1237,37 @@ const fr = $('#mmSearchFrom'); if (fr && fr.value !== String(_mmQueryFrom || '')
 const to = $('#mmSearchTo'); if (to && to.value !== String(_mmQueryTo || '')) to.value = String(_mmQueryTo || '');
 _mmSearchAuthorsPaint();
 }
+function _mmNoCardsWhy(c) {
+const nm = fixedNameOf(c) || 'TA';
+let all = 0, off = 0, unbound = 0, other = 0;
+(data.groups || []).forEach(g => {
+if (!g || String(g.category || '主字卡') !== '主字卡') return;
+const n = (g.cards || []).filter(x => { const t = cardText(x); return !!t && !voiceCardParts(t); }).length;
+if (!n) return;
+all += n;
+if (g.off) off += n;
+else if (cardScope(g) === 'own' && !g.contactId) unbound += n;
+else if (!groupUsableFor(g, c.id)) other += n;
+});
+if (all > 0 && all === off + unbound + other) {
+return nm + ' 的「主字卡」有 ' + all + ' 张现在 TA 用不到'
++ (off ? '（' + off + ' 张被停用）' : '')
++ (unbound ? '（' + unbound + ' 张专属分组还没绑给谁）' : '')
++ (other ? '（' + other + ' 张绑给了别人或关掉了取卡）' : '')
++ '，暂时发不了朋友圈';
+}
+return '';
+}
 function renderMmQuiet() {
 const row = $('#mmQuiet');
 if (!row) return;
 const gone = _mmVoiceless();
 if (!gone.length) { row.hidden = true; row.innerHTML = ''; return; }
-const who = gone.length === 1 ? fixedNameOf(gone[0]) : gone.length + ' 个人';
+let msg;
+if (gone.length === 1) msg = _mmNoCardsWhy(gone[0]) || (fixedNameOf(gone[0]) + ' 的「主字卡」还是空的，暂时发不了朋友圈');
+else msg = gone.length + ' 个人的主字卡都用不到或为空，暂时发不了朋友圈';
 row.hidden = false;
-row.innerHTML = '<span class="mm-quiet-tz">' + escapeHTML(who) + ' 的「主字卡」还是空的，暂时发不了朋友圈</span>'
+row.innerHTML = '<span class="mm-quiet-tz">' + escapeHTML(msg) + '</span>'
 + '<button type="button" class="mc-chip" data-mm-cards>去字卡库</button>';
 }
 function _mmGoCards() {
@@ -1316,6 +1449,7 @@ if (oldBtn) oldBtn.textContent = label;
 else bodyWrap.insertAdjacentHTML('beforeend', '<button type="button" class="mp-more-btn" data-more="' + escapeHTML(String(key)) + '">' + label + '</button>');
 } else if (oldBtn) oldBtn.remove();
 if (typeof hydrateVideos === 'function' && html) { try { hydrateVideos(wrap); } catch (e) {} }
+if (html) { try { wrap.querySelectorAll('.mp-cell img[data-imk]').forEach(im => { if (typeof _imkImgPull === 'function') _imkImgPull(im); }); } catch (e) {} }
 }
 function openMomentComposer(mode, momentId, commentId) {
 const editing = mode === 'edit';
@@ -1456,7 +1590,7 @@ grid.hidden = true;
 return;
 }
 const pool = _mmStkPool().filter(g => g.n !== '最近');
-_mmCmtStkItems = _mmStkUniq(pool.flatMap(g => g.items));
+_mmCmtStkItems = _mmStkUniq(pool.reduce((a, g) => a.concat(g.items || []), []));
 if (!_mmCmtStkItems.length) {
 grid.innerHTML = '<span class="mp-cmt-stk-empty">还没有表情包，先到字卡库导入</span>';
 grid.hidden = false;
@@ -1556,7 +1690,7 @@ function buildMomentStickerGrid() {
 const grid = $('#momentStickerGrid');
 if (!grid) return;
 const token = ++_mmGridToken;
-_mmGridSrcs = _mmStkUniq(_mmStkPool().flatMap(g => g.items)).map(it => it.src).filter(Boolean);
+_mmGridSrcs = _mmStkUniq(_mmStkPool().reduce((a, g) => a.concat(g.items || []), [])).map(it => it.src).filter(Boolean);
 if (!_mmGridSrcs.length) {
 grid.innerHTML = '<span class="empty">还没有表情包，先到字卡库导入</span>';
 return;
@@ -1601,10 +1735,10 @@ if (chips) { chips.innerHTML = ''; chips.hidden = true; }
 body.innerHTML = '<span class="mm-stk-empty">还没有能贴的东西——先到字卡库的「表情包」或「图片」里存几张，或在表情包抽屉里建自己的一组</span>';
 return;
 }
-const allItems = _mmStkUniq(pool.flatMap(g => g.items));
+const allItems = _mmStkUniq(pool.reduce((a, g) => a.concat(g.items || []), []));
 const total = allItems.length;
 const rows = pool.filter(g => !_mmStkCur || g.n === _mmStkCur);
-_mmStkItems = _mmStkCur ? rows.flatMap(g => g.items) : allItems;
+_mmStkItems = _mmStkCur ? rows.reduce((a, g) => a.concat(g.items || []), []) : allItems;
 if (chips) {
 chips.hidden = pool.length < 2;
 chips.innerHTML = [{ n: '', t: '全部 ' + total }]
@@ -2238,7 +2372,8 @@ var MM_SET_NUM = [
 ['likeProbability', 0, 100], ['likeMinSec', 1, 3600], ['likeMaxSec', 1, 3600],
 ['commentProbability', 0, 100], ['commentMinSec', 1, 3600], ['commentMaxSec', 1, 3600],
 ['replyProbability', 0, 100], ['replyMinSec', 1, 3600], ['replyMaxSec', 1, 3600],
-['returnLikeProbability', 0, 100], ['taCollectProb', 0, 100]
+['returnLikeProbability', 0, 100], ['taCollectProb', 0, 100],
+['shotChatProb', 0, 100], ['shotDailyMax', 0, 99], ['shotCooldownMin', 0, 1440]
 ];
 var MM_SET_ID = {
 publishProbability: 'mmPublishProb', dailyMaxMoments: 'mmDailyMax',
@@ -2254,9 +2389,9 @@ stickerReplyProbability: 'mmStickerReplyProb', stickerReplyMinSec: 'mmStickerRep
 likeProbability: 'mmLikeProb', likeMinSec: 'mmLikeMin', likeMaxSec: 'mmLikeMax',
 commentProbability: 'mmCommentProb', commentMinSec: 'mmCommentMin', commentMaxSec: 'mmCommentMax',
 replyProbability: 'mmReplyProb', replyMinSec: 'mmReplyMin', replyMaxSec: 'mmReplyMax',
-returnLikeProbability: 'mmReturnLikeProb', taCollectProb: 'mmTaCollectProb'
+returnLikeProbability: 'mmReturnLikeProb', taCollectProb: 'mmTaCollectProb',
+shotChatProb: 'mmShotChatProb', shotDailyMax: 'mmShotDailyMax', shotCooldownMin: 'mmShotCooldown'
 };
-var MM_POSTC_OK_CATS = ['主字卡', '帮写字卡', 'TA心里话'];
 function _mmPostCatsShown(cid) {
 const known = (typeof CARD_CATEGORIES !== 'undefined' && Array.isArray(CARD_CATEGORIES)) ? CARD_CATEGORIES : [];
 const has = new Set();
@@ -2269,7 +2404,10 @@ function renderMmPostCats() {
 const box = $('#mmPostCats');
 if (!box) return;
 const cid = _mmScopeCid();
-const on = new Set(_mmPostCatsRaw(cid));
+const rawCats = _mmPostCatsRaw(cid);
+const eff = _mmPostCategories(cid);
+const fallbackUsed = !eff.some(c => rawCats.indexOf(c) >= 0);
+const on = new Set(fallbackUsed ? eff : rawCats);
 const cats = _mmPostCatsShown(cid);
 box.innerHTML = cats.map(c => {
 const active = on.has(c);
@@ -2278,10 +2416,11 @@ return `<button type="button" class="mc-chip mm-postcat${active ? ' on' : ''}" d
 }).join('');
 const note = $('#mmPostCatsNote');
 if (note) {
-const eff = _mmPostCategories(cid);
 const total = momentPool(eff, cid).length;
 note.textContent = total
-? ('这一面此刻会从「' + eff.join('、') + '」里取词，共 ' + total + ' 张能说出口。只勾「主字卡」＝与旧版一样。')
+? (fallbackUsed
+? ('勾的分类暂时取不到词，先用「' + eff.join('、') + '」里 ' + total + ' 张能说出口；去字卡库或勾回那几本。')
+: ('这一面此刻会从「' + eff.join('、') + '」里取词，共 ' + total + ' 张能说出口。只勾「主字卡」＝与旧版一样。'))
 : '勾的这几本都是空的——TA 发不出圈。去字卡库给它们补几张，或勾回「主字卡」。';
 }
 }
@@ -2301,6 +2440,8 @@ window.setNumSafe(el, isFinite(v) && String(s[k]) !== '' ? v : Number(defaults.m
 });
 const en = $('#mmPostEnabled');
 if (en) en.checked = s.postEnabled !== false;
+const shEn = $('#mmShotEnabled');
+if (shEn) shEn.checked = s.shotEnabled !== false;
 const pop = $('#mmPopup');
 if (pop) pop.checked = (data.momentsSettings || {}).momentPopup !== false;
 const own = $('#mmOwnersSet');
@@ -2365,6 +2506,8 @@ window.setNumSafe(el, v);
 });
 const en = $('#mmPostEnabled');
 if (en) patch.postEnabled = en.checked;
+const shEn = $('#mmShotEnabled');
+if (shEn) patch.shotEnabled = !!shEn.checked;
 if (patch.minPublishIntervalMin != null && patch.maxPublishIntervalMin == null)
 patch.maxPublishIntervalMin = Math.max(patch.minPublishIntervalMin, Number(src.maxPublishIntervalMin) || defaults.momentsSettings.maxPublishIntervalMin);
 if (patch.maxPublishIntervalMin != null && patch.minPublishIntervalMin == null)
@@ -2507,7 +2650,7 @@ const b = e.target && e.target.closest && e.target.closest('#mmPostCats [data-mm
 if (!b) return;
 const cid = _mmScopeCid();
 const cat = b.dataset.mmPostcat;
-const cur = _mmPostCatsRaw(cid).slice();
+const cur = _mmPostCategories(cid).slice();
 const i = cur.indexOf(cat);
 if (i >= 0) { if (cur.length > 1) cur.splice(i, 1); } else cur.push(cat);
 _mmSetPostCats(cid, cur);

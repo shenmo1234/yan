@@ -335,7 +335,7 @@ var DIVINE_SPREADS = [
 { id: 'one', name: '一张', n: 1, use: '就这一张说的' },
 { id: 'three', name: '三张', n: 3, use: '三张并起来读一句' },
 { id: 'five', name: '五张', n: 5, use: '五张并起来读一句' },
-{ id: 'free', name: '自由', n: null, use: '想抽几张抽几张，抽够了自己收' },
+{ id: 'free', name: '自由', n: null, use: '每轮想抽几张抽几张，可再抽一轮，抽够了自己收' },
 ];
 var DIVINE_ART = { lenormand: 'img/leno2x', tarot: 'img/tarot' };
 var DIVINE_ALL = DIVINE_CARDS.map(c => ({ ...c, deck: 'lenormand' })).concat(DIVINE_TAROT);
@@ -434,6 +434,8 @@ var _dvStage = 'form';
 var _dvPile = [];
 var _dvTaken = new Set();
 var _dvPicked = [];
+var _dvRounds = [];
+var _dvRoundInfo = '';
 var _dvAsk = '';
 var _dvRiffleTimers = [];
 var _dvRiffleToken = 0;
@@ -574,10 +576,28 @@ const majors = taro.filter(c => c.card.big).map(c => c.card.cn);
 if (majors.length) out.push({ head: '这一把里的大牌', items: [majors.join('、') + '（大牌讲的是自己没那么能推动的那一半：分量重、影响久）'] });
 return { list: out, tone: tone.card.cn + (tone.card.deck === 'tarot' && !tone.up ? '逆' : '') };
 }
-function dvReading(rec) {
+function _dvSegsOf(rec) {
 const raw = Array.isArray(rec.cards) ? rec.cards : [];
-const sp = divineSpread(rec.sp, raw.length);
-const cards = raw.map(p => {
+const rs = Array.isArray(rec.rounds) ? rec.rounds : [];
+const segs = [];
+let at = 0;
+for (let i = 0; i < rs.length; i++) {
+const r = rs[i];
+if (!r || typeof r !== 'object') continue;
+const n = Math.max(0, Math.min(raw.length - at, Math.round(Number(r.n) || 0)));
+if (!n) continue;
+segs.push({ info: String(r.info || '').trim().slice(0, 120), raw: raw.slice(at, at + n) });
+at += n;
+}
+if (at < raw.length) {
+if (segs.length) segs[segs.length - 1].raw = segs[segs.length - 1].raw.concat(raw.slice(at));
+else segs.push({ info: '', raw: raw.slice() });
+}
+if (!segs.length) segs.push({ info: '', raw: [] });
+return segs;
+}
+function _dvReadHand(raw, rec) {
+const cards = (Array.isArray(raw) ? raw : []).map(p => {
 const card = divineCard(p && p.k);
 return card ? { card, up: card.deck === 'lenormand' ? true : p.u !== false } : null;
 }).filter(Boolean);
@@ -599,7 +619,23 @@ const pairItems = pairs.length && deckId === 'mixed'
 const pairHead = deckId === 'mixed' ? '雷诺曼连读（牌＋牌）' : '连读（相邻两张）';
 const tail = (pairItems.length ? [{ head: pairHead, items: pairItems }] : []).concat(sy.list);
 const deck = deckId === 'mixed' ? DIVINE_MIXED_DECK : (DIVINE_DECKS.filter(d => d.id === deckId)[0] || DIVINE_DECKS[0]);
-return { sp, deck: deck, rows, tail, tone: cards.length ? sy.tone : '' };
+return { rows, tail, tone: cards.length ? sy.tone : '', deck: deck, cards: cards, syn: sy.list };
+}
+function dvReading(rec) {
+const raw = Array.isArray(rec.cards) ? rec.cards : [];
+const sp = divineSpread(rec.sp, raw.length);
+const segs = _dvSegsOf(rec);
+const groups = segs.map(sg => {
+const h = _dvReadHand(sg.raw, rec);
+return { info: sg.info, rows: h.rows, tail: h.tail, tone: h.tone, deck: h.deck, n: h.rows.length };
+});
+const allRaw = segs.reduce((a, sg) => a.concat(sg.raw), []);
+const all = _dvReadHand(allRaw, rec);
+const grouped = groups.length > 1 || groups.some(g => g.info);
+return {
+sp, deck: all.deck, rows: all.rows, tail: all.tail, tone: all.tone,
+groups: groups, grouped: grouped, overall: all.syn,
+};
 }
 function dvStamp(at) {
 const d = new Date(at);
@@ -607,11 +643,31 @@ if (!isFinite(d.getTime())) return '时候记不清';
 const p = v => (v < 10 ? '0' : '') + v;
 return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
+function _dvTotalPicked() {
+let n = _dvPicked.length;
+for (let i = 0; i < _dvRounds.length; i++) n += (_dvRounds[i].cards || []).length;
+return n;
+}
+function _dvAllPickedCards() {
+const out = [];
+_dvRounds.forEach(r => { (r.cards || []).forEach(p => out.push(p)); });
+_dvPicked.forEach(p => out.push(p));
+return out;
+}
+function _dvFreeOn() {
+return !_dvByTa && !divineSpread(_dvSpread).n;
+}
 function dvStart() {
 const inp = document.getElementById('dvQ');
 const sp = divineSpread(_dvSpread);
 _dvAsk = (inp ? String(inp.value || '') : '').trim().slice(0, 120);
 if (inp) inp.value = '';
+_dvRounds = [];
+_dvRoundInfo = '';
+if (_dvDrawer !== 'ta' && !sp.n) {
+const sup = document.getElementById('dvSupp');
+if (sup) { _dvRoundInfo = String(sup.value || '').trim().slice(0, 60); sup.value = ''; }
+}
 if (_dvDrawer === 'ta') { dvTaStart(); return; }
 _dvByTa = false; _dvSpId = '';
 _dvPile = _dvShuffle(DIVINE_PILES[_dvDeck === 'tarot' ? 'tarot' : 'lenormand']).map(divineKeyOf);
@@ -998,8 +1054,28 @@ if (hint) hint.textContent = (_dvAsk ? '所问：' + _dvAsk + ' · ' : '') + '�
 if (_dvCommitTimer) clearTimeout(_dvCommitTimer);
 _dvCommitTimer = setTimeout(() => { _dvCommitTimer = null; dvCommit(); }, DV_PICK_HOLD);
 }
+function dvNextRound() {
+if (_dvStage !== 'pick' || _dvByTa) return;
+const sp = divineSpread(_dvSpread);
+if (sp.n) return;
+if (!_dvPicked.length) return;
+_dvRounds.push({ info: String(_dvRoundInfo || '').trim().slice(0, 60), cards: _dvPicked.slice() });
+const used = new Set(_dvPicked.map(p => p.k));
+_dvPile = _dvPile.filter(k => !used.has(k));
+_dvTaken = new Set();
+_dvPicked = [];
+_dvRoundInfo = '';
+_dvPileIn = true;
+const drawn = document.getElementById('dvDrawn');
+if (drawn) drawn.innerHTML = '';
+renderDivine();
+const hint = document.getElementById('dvPickHint');
+if (hint) hint.textContent = (_dvAsk ? '所问：' + _dvAsk + ' · ' : '') + '第 ' + (_dvRounds.length + 1) + ' 轮 · 写一句这一轮占卜什么，再在下面抽牌';
+const rin = document.getElementById('dvRoundInfo');
+if (rin) { try { rin.focus(); } catch (e) {} }
+}
 function dvFinish() {
-if (_dvStage !== 'pick' || !_dvPicked.length) return;
+if (_dvStage !== 'pick' || !_dvTotalPicked()) return;
 dvCommit();
 }
 function dvCancel() {
@@ -1012,6 +1088,8 @@ _dvStage = 'form';
 _dvPile = [];
 _dvTaken = new Set();
 _dvPicked = [];
+_dvRounds = [];
+_dvRoundInfo = '';
 _dvAsk = '';
 _dvByTa = false;
 _dvSpId = '';
@@ -1025,7 +1103,14 @@ function dvCommit() {
 if (_dvCommitTimer) { clearTimeout(_dvCommitTimer); _dvCommitTimer = null; }
 const byTa = _dvByTa;
 const sp = byTa ? divineSpread(_dvSpId, _dvPicked.length) : divineSpread(_dvSpread);
-const rec = { at: Date.now(), q: _dvAsk, sp: sp.id, cards: _dvPicked.slice() };
+const allCards = _dvAllPickedCards();
+const rec = { at: Date.now(), q: _dvAsk, sp: sp.id, cards: allCards };
+if (!byTa && _dvFreeOn()) {
+const rs = _dvRounds.concat(_dvPicked.length ? [{ info: _dvRoundInfo, cards: _dvPicked }] : []);
+if (rs.length > 1 || rs.some(r => String(r.info || '').trim())) {
+rec.rounds = rs.map(r => ({ info: String(r.info || '').trim().slice(0, 60), n: (r.cards || []).length }));
+}
+}
 if (byTa) rec.by = 'ta';
 if (!data.divine || !Array.isArray(data.divine.history)) data.divine = { history: [] };
 data.divine.history.unshift(rec);
@@ -1037,6 +1122,8 @@ _dvPile = [];
 _dvTaken = new Set();
 _dvAsk = '';
 _dvPicked = [];
+_dvRounds = [];
+_dvRoundInfo = '';
 _dvByTa = false;
 _dvSpId = '';
 _dvPileIn = false;
@@ -1079,6 +1166,8 @@ _dvStage = 'form';
 _dvPile = [];
 _dvTaken = new Set();
 _dvPicked = [];
+_dvRounds = [];
+_dvRoundInfo = '';
 _dvAsk = '';
 _dvByTa = false;
 _dvSpId = '';
@@ -1118,9 +1207,15 @@ const qcls = rec.q ? '' : ' none';
 const qtx = rec.q ? escapeHTML(rec.q) : '（没写要问的事）';
 const byTag = rec.by === 'ta' ? '<span class="dv-by">TA 抽</span>' : '';
 const aiTag = (typeof aidvHasRead === 'function' && aidvHasRead(rec.at)) ? '<span class="dv-ai">AI</span>' : '';
+const rtags = rd.grouped
+? '<span class="dv-rtags">' + rd.groups.map((g, gi) => `<i>第${gi + 1}轮${g.info ? ' · ' + escapeHTML(g.info) : ''}</i>`).join('') + '</span>'
+: '';
+const spTx = escapeHTML(rd.deck.name + ' · ' + rd.sp.name) +
+(rd.sp.n ? '' : ' · ' + rd.rows.length + '张' + (rd.groups.length > 1 ? ' · ' + rd.groups.length + '轮' : ''));
 const head = `<button type="button" class="dv-row" data-dv-full="${rec.at}">` +
-`<span class="dv-l1"><span class="dv-when">${dvStamp(rec.at)}</span>${byTag}${aiTag}<span class="dv-sp">${escapeHTML(rd.deck.name + ' · ' + rd.sp.name)}${rd.sp.n ? '' : ' · ' + rd.rows.length + '张'}</span>${rd.tone ? `<span class="dv-tone">定调 · ${escapeHTML(rd.tone)}</span>` : ''}</span>` +
+`<span class="dv-l1"><span class="dv-when">${dvStamp(rec.at)}</span>${byTag}${aiTag}<span class="dv-sp">${spTx}</span>${rd.tone ? `<span class="dv-tone">定调 · ${escapeHTML(rd.tone)}</span>` : ''}</span>` +
 `<span class="dv-q${qcls}">${qtx}</span>` +
+rtags +
 (rd.rows.length ? `<span class="dv-thumbs">${thumbs}</span>` : '') +
 `<span class="dv-names">${escapeHTML(rd.rows.map(r => r.cn + (r.rev ? '逆' : '')).join(' · '))}</span></button>`;
 return `<div class="dv-item">${head}</div>`;
@@ -1135,11 +1230,21 @@ return '<div class="dv-item dv-item-bad"><div class="dv-row dv-row-bad">' +
 }
 function _dvDetailHTML(rec) {
 const rd = dvReading(rec);
-const cards = `<div class="dv-cards n${rd.rows.length}">${rd.rows.map((r, i) => _dvTileHTML(r, i, rd.rows.length)).join('')}</div>`;
-const rows = rd.rows.map(r => `<div class="dv-line"><div class="dv-lh"><b>${escapeHTML(r.pos)}</b><i>${escapeHTML(r.cn)}</i>${r.orient ? '<em>' + escapeHTML(r.orient) + '</em>' : ''}</div>` +
-r.lines.map(l => `<div class="dv-p"><span class="dv-k">${escapeHTML(l[0])}</span><span class="dv-v">${escapeHTML(l[1] || '')}</span></div>`).join('') + '</div>').join('');
-const tail = rd.tail.map(t => `<div class="dv-tail${t.strong ? ' strong' : ''}"><b>${escapeHTML(t.head)}</b>${t.items.map(s => `<p>${escapeHTML(s)}</p>`).join('')}</div>`).join('');
-return cards + `<div class="dv-lines">${rows}</div>` + tail;
+const _cardsHTML = rows => `<div class="dv-cards n${rows.length}">${rows.map((r, i) => _dvTileHTML(r, i, rows.length)).join('')}</div>`;
+const _linesHTML = rows => `<div class="dv-lines">${rows.map(r => `<div class="dv-line"><div class="dv-lh"><b>${escapeHTML(r.pos)}</b><i>${escapeHTML(r.cn)}</i>${r.orient ? '<em>' + escapeHTML(r.orient) + '</em>' : ''}</div>` +
+    r.lines.map(l => `<div class="dv-p"><span class="dv-k">${escapeHTML(l[0])}</span><span class="dv-v">${escapeHTML(l[1] || '')}</span></div>`).join('') + '</div>').join('')}</div>`;
+const _tailHTML = list => list.map(t => `<div class="dv-tail${t.strong ? ' strong' : ''}"><b>${escapeHTML(t.head)}</b>${t.items.map(s => `<p>${escapeHTML(s)}</p>`).join('')}</div>`).join('');
+if (!rd.grouped) return _cardsHTML(rd.rows) + _linesHTML(rd.rows) + _tailHTML(rd.tail);
+let out = '';
+rd.groups.forEach((g, gi) => {
+out += `<div class="dv-round-sec"><div class="dv-round-hd"><b>第 ${gi + 1} 轮</b>${g.info ? `<span>${escapeHTML(g.info)}</span>` : ''}<em>${g.n} 张</em></div>` +
+(g.rows.length ? _cardsHTML(g.rows) + _linesHTML(g.rows) : '') + _tailHTML(g.tail) + '</div>';
+});
+if (rd.groups.length > 1) {
+out += `<div class="dv-round-sec dv-round-all"><div class="dv-round-hd"><b>整把一起看</b><em>共 ${rd.rows.length} 张</em></div>` +
+_tailHTML(rd.overall) + '</div>';
+}
+return out;
 }
 function _dvSyncPile() {
 const sp = divineSpread(_dvSpread);
@@ -1177,22 +1282,44 @@ el.style.setProperty('--iny', (mid.cy - (r.top + r.height / 2 - mid.tr.top)).toF
 _dvPileIn = false;
 _dvPourOrigin = null;
 const hint = document.getElementById('dvPickHint');
+const totalN = _dvTotalPicked();
 if (hint) {
 const q = _dvAsk ? '所问：' + _dvAsk + ' · ' : '';
-hint.textContent = q + '桌上 ' + n + ' 张 · 已抽 ' + _dvPicked.length +
-(free ? ' 张' + (dead ? '（到 ' + DV_FREE_MAX + ' 张了）' : ' · 想收就点下面') : ' ∕ ' + cap + ' 张') +
+const rn = _dvRounds.length;
+const curTx = free
+? (' 张' + (rn ? '（第 ' + (rn + 1) + ' 轮 · 共 ' + totalN + ' 张）' : '') + (dead ? '（到 ' + DV_FREE_MAX + ' 张了）' : ' · 想收就点下面，或再抽一轮'))
+: ' ∕ ' + cap + ' 张';
+hint.textContent = q + '桌上 ' + n + ' 张 · 本轮已抽 ' + _dvPicked.length + curTx +
 (dead ? '' : ' · 按「洗牌」再洗一遍');
 }
 const shb = document.getElementById('dvShuffleBtn');
 if (shb) shb.hidden = dead || _dvByTa;
 const fin = document.getElementById('dvFinish');
-if (fin) { fin.hidden = !free; fin.textContent = '抽够了（' + _dvPicked.length + ' 张）'; fin.disabled = !_dvPicked.length; }
+if (fin) { fin.hidden = !free; fin.textContent = '抽够了（' + totalN + ' 张）'; fin.disabled = !totalN; }
+const nr = document.getElementById('dvNextRound');
+if (nr) {
+nr.hidden = !free || _dvByTa;
+nr.disabled = !_dvPicked.length || (_dvPile.length - _dvPicked.length) <= 0;
+}
+_dvSyncRoundBar();
+}
+function _dvSyncRoundBar() {
+const bar = document.getElementById('dvRoundBar');
+if (!bar) return;
+const show = _dvStage === 'pick' && _dvFreeOn();
+bar.hidden = !show;
+if (!show) return;
+const no = document.getElementById('dvRoundNo');
+if (no) no.textContent = '第 ' + (_dvRounds.length + 1) + ' 轮';
+const inp = document.getElementById('dvRoundInfo');
+if (inp && document.activeElement !== inp) inp.value = _dvRoundInfo;
 }
 function renderDivine() {
 const view = document.getElementById('divineView');
 const list = document.getElementById('dvLog');
 if (!view || !list) return;
 view.dataset.dvStage = _dvStage;
+_dvSyncRoundBar();
 const asEl = document.getElementById('dvAutoSend');
 if (asEl) asEl.checked = data.dvAutoSend === true;
 _dvSyncSendRow();
@@ -1206,7 +1333,10 @@ const chips = document.getElementById('dvSpreads');
 if (chips) chips.innerHTML = divineSpreadsOf(_dvDeck).map(s =>
 `<button type="button" class="dv-chip${s.id === _dvSpread ? ' on' : ''}" data-dv-sp="${s.id}">${escapeHTML(s.name)}</button>`).join('');
 const ask = view.querySelector('.dv-ask');
-if (ask) ask.dataset.dvDrawmode = _dvDrawer === 'ta' ? 'ta' : 'me';
+if (ask) {
+ask.dataset.dvDrawmode = _dvDrawer === 'ta' ? 'ta' : 'me';
+ask.dataset.dvSpread = _dvSpread;
+}
 const drawer = document.getElementById('dvDrawer');
 if (drawer) drawer.innerHTML = DV_DRAWERS.map(d =>
 `<button type="button" class="dv-dchip${d.id === _dvDrawer ? ' on' : ''}" data-dv-drawer="${d.id}">${escapeHTML(d.name)}</button>`).join('');
@@ -1233,7 +1363,7 @@ else tip.innerHTML = 'AI 解读：没开 <button type="button" data-aidv-setting
 const use = document.getElementById('dvModeUse');
 if (use) {
 const cur = divineSpread(_dvSpread);
-use.textContent = cur.n ? `抽 ${cur.n} 张 · ${cur.use}` : `最多抽 ${DV_FREE_MAX} 张 · ${cur.use}`;
+use.textContent = cur.n ? `抽 ${cur.n} 张 · ${cur.use}` : `每轮最多 ${DV_FREE_MAX} 张 · ${cur.use}`;
 }
 if (_dvStage === 'shuffle') {
 const t = document.getElementById('dvTable');
@@ -1303,6 +1433,7 @@ if (e.target.closest('#dvSendToBtn')) { dvSendSheet(null); return; }
 if (e.target.closest('#dvDexBtn')) { if (typeof showView === 'function') showView('divinedex'); return; }
 if (e.target.closest('#dvCancelBtn')) { dvCancel(); return; }
 if (e.target.closest('#dvShuffleBtn')) { dvTableShuffle(); return; }
+if (e.target.closest('#dvNextRound')) { dvNextRound(); return; }
 if (e.target.closest('#dvFinish')) { dvFinish(); return; }
 const bk = e.target.closest('[data-dv-pick]');
 if (bk) { dvPickAt(Number(bk.dataset.dvPick)); return; }
@@ -1316,6 +1447,9 @@ const q = document.getElementById('dvQ');
 if (q) { q.value = sm.dataset.dvSample; q.focus(); }
 return;
 }
+});
+_dvViewEl.addEventListener('input', e => {
+if (e.target && e.target.id === 'dvRoundInfo') _dvRoundInfo = String(e.target.value || '').slice(0, 60);
 });
 (function () {
 const deck = document.getElementById('dvDeck');
@@ -1427,16 +1561,32 @@ if (!rec) return '';
 const rd = dvReading(rec);
 const out = ['【' + rd.deck.name + ' · ' + rd.sp.name + '】' + (rec.by === 'ta' ? 'TA 抽的 · ' : '') + dvStamp(rec.at)];
 if (rec.q) out.push('所问：' + rec.q);
-rd.rows.forEach(r => {
+const _rowsTx = rows => rows.forEach(r => {
 out.push('');
 out.push(r.pos + ' · ' + r.cn + (r.en ? '（' + r.en + '）' : '') + (r.orient ? ' · ' + r.orient : ''));
 r.lines.forEach(l => { if (l[1]) out.push('  ' + l[0] + '：' + l[1]); });
 });
-rd.tail.forEach(t => {
+const _tailTx = list => list.forEach(t => {
 out.push('');
 out.push('· ' + t.head);
 t.items.forEach(s => out.push('  ' + s));
 });
+if (!rd.grouped) {
+_rowsTx(rd.rows);
+_tailTx(rd.tail);
+} else {
+rd.groups.forEach((g, gi) => {
+out.push('');
+out.push('── 第 ' + (gi + 1) + ' 轮' + (g.info ? ' · ' + g.info : '') + ' · ' + g.n + ' 张');
+_rowsTx(g.rows);
+_tailTx(g.tail);
+});
+if (rd.groups.length > 1) {
+out.push('');
+out.push('· 整把一起看');
+_tailTx(rd.overall);
+}
+}
 return out.join('\n');
 }
 function _dvRecOf(at) { return dvLog().find(r => r && r.at === at) || null; }
@@ -1582,9 +1732,13 @@ cardW = Math.max(cardW, Math.ceil(n * fs) + 28);
 const whoName = (opts && opts.cid && typeof chatPartnerNameOf === 'function')
 ? chatPartnerNameOf(opts.cid)
 : ((typeof chatPartnerName === 'function') ? chatPartnerName() : 'TA');
+const rtags = rd.grouped
+? `<div class="dv-card-rts">${rd.groups.map((g, gi) => escapeHTML('第' + (gi + 1) + '轮' + (g.info ? ' · ' + g.info : ''))).join(' ／ ')}</div>`
+: '';
 return `<div class="bubble dv-card" style="--dv-cw:${cardW}px">` +
-`<div class="dv-card-hd"><b>${mine ? '占卜' : escapeHTML(whoName + ' 抽的牌')}</b><span>${escapeHTML(rd.deck.name + ' · ' + rd.sp.name + (rd.sp.n ? '' : ' · ' + rd.rows.length + '张'))}</span></div>` +
+`<div class="dv-card-hd"><b>${mine ? '占卜' : escapeHTML(whoName + ' 抽的牌')}</b><span>${escapeHTML(rd.deck.name + ' · ' + rd.sp.name + (rd.sp.n ? '' : ' · ' + rd.rows.length + '张' + (rd.groups.length > 1 ? ' · ' + rd.groups.length + '轮' : '')))}</span></div>` +
 (qtx ? `<div class="dv-card-q">${qtx}</div>` : '') +
+rtags +
 `<div class="dv-card-thumbs">${thumbs}</div>` +
 `<div class="dv-card-names">${rd.rows.map(r => '<span class="dv-nm">' + escapeHTML(r.cn + (r.rev ? '逆' : '')) + '</span>').join(' · ')}${rd.tone ? '<span class="dv-tone-keep">定调 · ' + escapeHTML(rd.tone) + '</span>' : ''}</div>` +
 (says.length ? `<div class="dv-card-say">` + says.map(s => `<p>${escapeHTML(_dvSayLines(s).join('\n'))}</p>`).join('') + `</div>` : '') +

@@ -7,6 +7,7 @@ if (acts && topbar) topbar.appendChild(acts);
 var PL_MODE_NAME = { order: '顺序', loopOne: '单曲循环', shuffle: '随机' };
 var PL_FILE_MAX = 25 * 1024 * 1024;
 var PL_KEEP_INV = 30;
+var PL_INV_KEEP = 200;
 var PL_FILE_KEY = 'player-file:';
 var PL_PIC_KEY = 'player-pic:';
 var PL_COOL_MUL = 3;
@@ -2256,6 +2257,7 @@ if (ev && ev.target !== plAudio) return;
 if (plRoting) { plRoting = false; _plStatePub(); return; }
 _plClearTaTimers(); plPauseOn = false; _plScheduleTa(plCur()); _plPaint();
 try { if (typeof plLyricArm === 'function') plLyricArm(plCur()); } catch (e) {}
+try { _plSleepArm(); } catch (eS) {}
 _plWantSet(true); _plBgResumeClear(); _plStatePub();
 plStallCt = -1; plStallAt = 0; plStallHealAt = 0;
 _plMediaPos();
@@ -2270,6 +2272,17 @@ _plMediaPos();
 });
 el.addEventListener('playing', ev => {
 if (ev && ev.target !== plAudio) return;
+{ const stc = plStartCur;
+if (stc) {
+plOkAt[stc.id] = Date.now();
+if (plLyrFollowPend && Date.now() - plLyrFollowPend.at > 900000) plLyrFollowPend = null;
+if (plLyrFollowPend && plLyrFollowPend.tid === stc.id) {
+const fp = plLyrFollowPend; plLyrFollowPend = null;
+const st = plById(stc.id);
+setTimeout(() => { try { if (st && !plLyrBlocked(fp.cid, st)) plLyrSend(fp.cid, st); } catch (e) {} }, 1200 + Math.random() * 1200);
+}
+}
+}
 if (plNcmUrlPend >= 0 && plNcmUrlPend !== plNcmUrlIdx) {
 const better = plTrialPrev == null
 || (Number.isFinite(el.duration) && el.duration > plTrialPrev + 15);
@@ -2291,6 +2304,7 @@ return el;
 var plPos = {};
 var plBackStack = [];
 var plPrevTargetId = '';
+var plStartCur = null;
 var plOkAt = {};
 var plUrlAt = {};
 var plSrcTrackId = '';
@@ -2856,14 +2870,7 @@ _plMediaSync(t, true);
 if (_plFloatLrcOn()) { try { plLrcEnsure(); } catch (e) {} }
 _plPosRecall(t);
 _plSeekBack(a, t);
-if (a) a.addEventListener('playing', () => {
-plOkAt[t.id] = Date.now();
-if (plLyrFollowPend && Date.now() - plLyrFollowPend.at > 900000) plLyrFollowPend = null;
-if (plLyrFollowPend && plLyrFollowPend.tid === t.id) {
-const fp = plLyrFollowPend; plLyrFollowPend = null;
-setTimeout(() => { try { if (!plLyrBlocked(fp.cid, t)) plLyrSend(fp.cid, t); } catch (e) {} }, 1200 + Math.random() * 1200);
-}
-}, { once: true });
+plStartCur = t ? { id: t.id } : null;
 if (a && a.play) {
 const r = a.play();
 if (r && r.catch) r.catch(err => {
@@ -3278,6 +3285,7 @@ return '<div class="pl-search"><span class="pl-search-box"><input type="text" cl
 var PL_ROWS_FIRST = 40, PL_ROWS_STEP = 40;
 var _plChunkToken = 0;
 var _plPageViewKey = '', _plPageScroll = null, _plPageScrollOnce = false;
+var _plBodyReleased = false;
 function _plChunkAbort() { _plChunkToken++; }
 function _plPageScrollKey() {
 return [plState.mtab || 'home', plState.sub || '', plState.tab, plState.favWho || 'mine', plState.listWho || 'mine', plState.list || '',
@@ -3804,7 +3812,7 @@ const text = mine ? raw : ((typeof taFitFor === 'function') ? taFitFor(m, raw, c
 const body = (typeof kaomojiHTML === 'function') ? kaomojiHTML(typeof screenSafeText === 'function' ? screenSafeText(text) : text) : escapeHTML(text);
 const c = (data.contacts || []).find(x => x && x.id === cid) || null;
 const av = mine ? _plmMyFaceHTML(cid) : _plmFaceHTML(c);
-return '<div class="plm-row' + (mine ? ' me' : '') + '">' +
+return '<div class="plm-row' + (mine ? ' me' : '') + '" data-plm-id="' + escapeHTML(String(m.id == null ? '' : m.id)) + '">' +
 (mine ? '' : '<span class="plm-av">' + av + '</span>') +
 '<span class="plm-bub">' + body + '</span>' +
 (mine ? '<span class="plm-av">' + av + '</span>' : '') + '</div>';
@@ -3882,7 +3890,9 @@ return;
 const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 56;
 const arr = (data.player && data.player.mChat && Array.isArray(data.player.mChat[cid])) ? data.player.mChat[cid] : [];
 const pending = (typeof chatMusicPending === 'function') && chatMusicPending(cid);
-let html = arr.map(m => _plmRowHTML(m, cid)).join('');
+let html = '';
+if (arr.length >= PL_MCHAT_MAX) html += '<div class="plm-sys">更早的消息只保留最近 ' + PL_MCHAT_MAX + ' 条</div>';
+html += arr.map(m => _plmRowHTML(m, cid)).join('');
 if (pending) html += '<div class="plm-typing" aria-live="polite">TA 正在想</div>';
 if (!arr.length && !pending) html = '<div class="plm-empty"><p>边听边聊 · 说点什么</p>' +
 '<div class="plm-sugs">' +
@@ -4519,14 +4529,31 @@ const qm = document.getElementById('plQueueMask');
 if (qm && !qm.hidden) renderPlayerQueue();
 try { renderPlmPage(); } catch (e) {}
 }
+function plBodyRelease() {
+const body = document.getElementById('plBody');
+if (!body || !body.firstChild) return 0;
+try { _plPageScrollSave(); } catch (e0) {}
+try { _plChunkAbort(); } catch (e1) {}
+const n = body.getElementsByTagName('*').length + 1;
+_plBodyReleased = true;
+body.innerHTML = '';
+return n;
+}
 function renderPlayerPage() {
 const body = document.getElementById('plBody'), tabs = document.getElementById('plTabs');
 if (!body) return;
+const _wasReleased = _plBodyReleased;
+if (_wasReleased) {
+if (((document.body && document.body.dataset && document.body.dataset.view) || '') !== 'player') return;
+_plBodyReleased = false;
+}
 if (['lib', 'list', 'fav', 'rec'].indexOf(plState.tab) >= 0) { plState.mtab = 'home'; plState.sub = plState.tab; }
 else if (plState.tab === 'find' && plState.sub) { plState.mtab = 'find'; plState.sub = ''; }
 if (plState.mtab === 'home' && plState.sub) plState.tab = plState.sub;
 const viewKey = _plPageScrollKey();
-if (_plPageScrollOnce && viewKey === _plPageViewKey) _plPageScrollSave();
+if (_wasReleased) {
+if (viewKey !== _plPageViewKey) _plPageScroll = null;
+} else if (_plPageScrollOnce && viewKey === _plPageViewKey) _plPageScrollSave();
 else { _plPageScroll = null; if (viewKey !== _plPageViewKey) body.scrollTop = 0; }
 _plPageScrollOnce = false;
 _plPageViewKey = viewKey;
@@ -4535,6 +4562,8 @@ _plChunkAbort();
 _plAutoRelay();
 _plLazy();
 const p = _plRoot();
+_plRestoreInvTimers();
+try { _plSleepArm(); } catch (eS) {}
 plCoAutoBind();
 _plTaInviteArm();
 _plSubPaint();
@@ -4958,8 +4987,20 @@ let v = 0; try { v = Number(localStorage.getItem(PL_LRC_SZ_KEY)); } catch (e) {}
 return PL_LRC_SIZES.indexOf(v) >= 0 ? v : 14;
 }
 function _plLrcTrOn() { try { return localStorage.getItem(PL_LRC_TR_KEY) !== '0'; } catch (e) { return true; } }
+function _plLrcOffMap() {
+try {
+const raw = localStorage.getItem(PL_LRC_OFF_KEY);
+if (!raw) return {};
+if (/^-?\d+(?:\.\d+)?$/.test(raw.trim())) return { '*': Number(raw) };
+const o = JSON.parse(raw);
+return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+} catch (e) { return {}; }
+}
 function _plLrcOff() {
-let v = 0; try { v = Number(localStorage.getItem(PL_LRC_OFF_KEY)); } catch (e) {}
+const map = _plLrcOffMap();
+const t = (typeof plCur === 'function') ? plCur() : null;
+const has = (t && t.id && Object.prototype.hasOwnProperty.call(map, t.id)) ? map[t.id] : map['*'];
+let v = Number(has);
 if (!isFinite(v)) v = 0;
 v = Math.max(PL_LRC_OFF_MIN, Math.min(PL_LRC_OFF_MAX, Math.round(v * 2) / 2));
 return v || 0;
@@ -4976,7 +5017,15 @@ return cur + _plLrcOff() + 0.25;
 function _plLrcSetOff(v) {
 let n = Number(v); if (!isFinite(n)) n = 0;
 n = Math.max(PL_LRC_OFF_MIN, Math.min(PL_LRC_OFF_MAX, Math.round(n * 2) / 2));
-try { if (n === 0) localStorage.removeItem(PL_LRC_OFF_KEY); else localStorage.setItem(PL_LRC_OFF_KEY, String(n)); } catch (e) {}
+try {
+const map = _plLrcOffMap();
+const t = (typeof plCur === 'function') ? plCur() : null;
+if (t && t.id) {
+if (n === 0 && !Object.prototype.hasOwnProperty.call(map, '*')) delete map[t.id]; else map[t.id] = n;
+} else if (n === 0) delete map['*']; else map['*'] = n;
+if (Object.keys(map).length) localStorage.setItem(PL_LRC_OFF_KEY, JSON.stringify(map));
+else localStorage.removeItem(PL_LRC_OFF_KEY);
+} catch (e) {}
 _plLrcPaint();
 try { _plLrcFollow(); } catch (e) {}
 try { if (plState.words) _plmWordsFollow(true); } catch (e) {}
@@ -4997,15 +5046,19 @@ try { _plLrcFollow(); } catch (e) {}
 }
 function _plLrcParse(txt) {
 const out = [];
-String(txt || '').split(/\r?\n/).forEach(line => {
+const src = String(txt || '');
+let shift = 0;
+const om = src.match(/\[offset:\s*([+-]?\d+)\s*\]/i);
+if (om) shift = Math.max(-60000, Math.min(60000, Number(om[1]) || 0)) / 1000;
+src.split(/\r?\n/).forEach(line => {
 const stamps = line.match(/\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]/g);
 if (!stamps) return;
-const body = line.replace(/\[[^\]]*\]/g, '').trim();
+const body = line.replace(/\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]/g, '').trim();
 stamps.forEach(m => {
 const q = m.match(/\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]/);
 if (!q) return;
-const t = Number(q[1]) * 60 + Number(q[2]) + (q[3] ? Number((q[3] + '00').slice(0, 3)) / 1000 : 0);
-out.push({ t, txt: body });
+const rawT = Number(q[1]) * 60 + Number(q[2]) + (q[3] ? Number((q[3] + '00').slice(0, 3)) / 1000 : 0);
+out.push({ t: Math.max(0, rawT - shift), txt: body });
 });
 });
 out.sort((a, b) => a.t - b.t);
@@ -5998,7 +6051,7 @@ return true;
 const inv = { id: 'iv' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
 cid, trackId: t ? t.id : '', at: Date.now(), status: 'waiting', manual: !!manual };
 if (!manual && t) inv.mood = _plPickSayRand(_plSayPool(PL_MOOD_NAME));
-p.invites = (Array.isArray(p.invites) ? p.invites : []).concat([inv]).slice(-PL_KEEP_INV * 2);
+p.invites = (Array.isArray(p.invites) ? p.invites : []).concat([inv]).slice(-PL_INV_KEEP);
 save();
 const coMsg = { id: nextId(), from: 'system', text: _plInvText(cid, t, !!manual), player: inv.id, co: inv.id };
 if (!manual) {
@@ -6077,9 +6130,9 @@ _plPatchCo(v);
 renderPlayerAll();
 showToast(t ? _plName(v.cid) + ' 答应了·一起听《' + t.name + '》' : _plName(v.cid) + ' 答应了·陪你一起听');
 }
-function _plScheduleInviteAnswer(cid, id) {
+function _plScheduleInviteAnswer(cid, id, delay) {
 if (plInvAnswerTimers[id]) { clearTimeout(plInvAnswerTimers[id]); delete plInvAnswerTimers[id]; }
-const wait = 6000 + Math.floor(Math.random() * 9000);
+const wait = (Number(delay) > 0) ? delay : (6000 + Math.floor(Math.random() * 9000));
 plInvAnswerTimers[id] = setTimeout(() => {
 delete plInvAnswerTimers[id];
 const p = _plRoot();
@@ -6099,15 +6152,7 @@ if (sayLater) _plDeliverMusic(v.cid, { id: nextId(), from: 'partner', text: sayL
 _plPatchCo(v);
 renderPlayerAll();
 showToast(_plName(v.cid) + ' 说等一会儿·过阵子再来');
-if (plInvLaterTimers[id]) { clearTimeout(plInvLaterTimers[id]); delete plInvLaterTimers[id]; }
-plInvLaterTimers[id] = setTimeout(() => {
-delete plInvLaterTimers[id];
-const v2 = (_plRoot().invites || []).find(x => x && x.id === id);
-if (!v2 || v2.status !== 'later' || !v2.manual) return;
-const t2 = v2.trackId ? plById(v2.trackId) : null;
-if (v2.trackId && !t2) return;
-_plInviteAnswerYes(v2, t2, t2 ? '好啦·来听《' + t2.name + '》啦' : '好啦·来陪你听啦');
-}, 40000 + Math.floor(Math.random() * 40000));
+_plScheduleInviteLater(id);
 } else {
 v.status = 'no';
 save();
@@ -6118,6 +6163,44 @@ renderPlayerAll();
 showToast(v.trackId ? _plName(v.cid) + ' 没答应这首·歌还在你手上' : _plName(v.cid) + ' 这回没答应一起听');
 }
 }, wait);
+}
+function _plScheduleInviteLater(id, delay) {
+if (plInvLaterTimers[id]) { clearTimeout(plInvLaterTimers[id]); delete plInvLaterTimers[id]; }
+plInvLaterTimers[id] = setTimeout(() => {
+delete plInvLaterTimers[id];
+const v2 = (_plRoot().invites || []).find(x => x && x.id === id);
+if (!v2 || v2.status !== 'later' || !v2.manual) return;
+const t2 = v2.trackId ? plById(v2.trackId) : null;
+if (v2.trackId && !t2) return;
+_plInviteAnswerYes(v2, t2, t2 ? '好啦·来听《' + t2.name + '》啦' : '好啦·来陪你听啦');
+}, (Number(delay) > 0) ? delay : (40000 + Math.floor(Math.random() * 40000)));
+}
+var PL_INV_RESUME_MS = 30 * 60 * 1000;
+function _plInvWaitLeft(v, min, span, lead) {
+const at = Number(v && v.at) || 0;
+const elapsed = at ? Math.max(0, Date.now() - at - (Number(lead) || 0)) : 0;
+const total = min + Math.floor(Math.random() * span);
+return elapsed >= total ? (900 + Math.floor(Math.random() * 700)) : (total - elapsed);
+}
+function _plRestoreInvTimers() {
+try {
+if (typeof data === 'undefined' || !data || !data.player) return;
+const list = Array.isArray(_plRoot().invites) ? _plRoot().invites : [];
+let dirty = false;
+list.forEach(v => {
+if (!v || !v.manual) return;
+if (v.status !== 'waiting' && v.status !== 'later') return;
+if (plInvAnswerTimers[v.id] || plInvLaterTimers[v.id]) return;
+if (v.at && Date.now() - Number(v.at) > PL_INV_RESUME_MS) {
+v.status = 'no'; dirty = true;
+_plPatchCo(v);
+return;
+}
+if (v.status === 'waiting') _plScheduleInviteAnswer(v.cid, v.id, _plInvWaitLeft(v, 6000, 9000, 0));
+else _plScheduleInviteLater(v.id, _plInvWaitLeft(v, 40000, 40000, 6000));
+});
+if (dirty) save();
+} catch (e) {}
 }
 function _plReserve(cid, t) {
 const p = _plRoot();
@@ -6165,6 +6248,7 @@ if (!on && (id === 'plLrcMask' || id === '')) plLrcSheetId = '';
 if (!on && (id === 'plMetaMask' || id === '')) plMetaId = '';
 }
 function openPlayerInvite(id) {
+_plRestoreInvTimers();
 const v = plInviteOf(id);
 if (!v) { showToast('这条邀请已经不在了'); return; }
 plInvite = v.id;
@@ -6303,31 +6387,47 @@ _plRoot().sleepAt = Date.now() + mins * 60000;
 _plRoot().sleepEnd = false; _plRoot().sleepEndQ = false;
 save(); renderPlayerFull(); renderPlayerSleep();
 try { showToast('定时 ' + mins + ' 分钟 · 到点自动暂停'); } catch (e) {}
+_plSleepArm();
 }
 function _plSleepEndSong() {
 _plRoot().sleepAt = 0; _plRoot().sleepEnd = true; _plRoot().sleepEndQ = false;
 save(); renderPlayerFull(); renderPlayerSleep();
 try { showToast('播完这首就停 · 不再往下切'); } catch (e) {}
+_plSleepArm();
 }
 function _plSleepEndQueue() {
 _plRoot().sleepAt = 0; _plRoot().sleepEnd = false; _plRoot().sleepEndQ = true;
 save(); renderPlayerFull(); renderPlayerSleep();
 try { showToast('播完整个队列就停'); } catch (e) {}
+_plSleepArm();
 }
 function _plSleepCancel() {
 _plRoot().sleepAt = 0; _plRoot().sleepEnd = false; _plRoot().sleepEndQ = false;
 save(); renderPlayerFull(); renderPlayerSleep();
 try { showToast('定时已取消'); } catch (e) {}
+_plSleepArm();
 }
 function _plSleepTick() {
 const at = _plSleepGet(); if (!at || Date.now() < at) return;
 _plRoot().sleepAt = 0; save();
+_plSleepArm();
 const a = plAudio;
 _plWantSet(false);
-if (a && !a.paused) { try { a.pause(); } catch (e) {} }
+if (a && !a.paused) { try { a.pause(); } catch (e) {} try { showToast('定时停止到了 · 已暂停'); } catch (e) {} }
 _plMediaSync(plCur(), false);
 _plPaint();
-try { showToast('定时停止到了 · 已暂停'); } catch (e) {}
+}
+var plSleepTimer = 0, plSleepArmAt = 0;
+function _plSleepArm() {
+const at = _plSleepGet();
+if (plSleepTimer && plSleepArmAt === at) return;
+if (plSleepTimer) { clearTimeout(plSleepTimer); plSleepTimer = 0; plSleepArmAt = 0; }
+plSleepArmAt = at;
+if (!at) return;
+plSleepTimer = setTimeout(() => {
+plSleepTimer = 0; plSleepArmAt = 0;
+try { _plSleepTick(); } catch (e) {}
+}, Math.max(1000, at - Date.now() + 60));
 }
 function openPlayerSleep() { renderPlayerSleep(); _plMask('plSleepMask', true); }
 function closePlayerSleep() { _plMask('plSleepMask', false); }
@@ -8287,6 +8387,7 @@ el.addEventListener('pointerup', end);
 el.addEventListener('pointercancel', () => { if (_plSeekActive === id) { _plSeekActive = ''; try { _plPaint(); } catch (e) {} } });
 }
 bindPlayerOnce();
+setTimeout(_plRestoreInvTimers, 0);
 plBindSeek('plProgFull');
 plBindSeek('plmpProg');
 document.addEventListener('pause', function (e) { if (e.target === plAudio) _plPosSave(true); }, true);

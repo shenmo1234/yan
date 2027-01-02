@@ -620,26 +620,26 @@ const languages = (navigator.languages || [language]).join(', ');
 const uaParsed = (() => {
 const r = { device: '未知', os: '未知', browser: '未知', version: '', webview: false };
 if (/iPhone|iPad|iPod/.test(ua)) {
-r.os = 'iOS ' + (ua.match(/OS (\d+[_\.]\d+(?:[_\.]\d+)?)/)?.[1]?.replace(/_/g, '.') || '');
+r.os = 'iOS ' + ((ua.match(/OS (\d+[_\.]\d+(?:[_\.]\d+)?)/) || [])[1] || '').replace(/_/g, '.');
 r.device = /iPad/.test(ua) ? 'iPad' : /iPod/.test(ua) ? 'iPod' : 'iPhone';
 } else if (/Android/.test(ua)) {
-r.os = 'Android ' + (ua.match(/Android (\d+(?:\.\d+)?)/)?.[1] || '');
-r.device = (ua.match(/;\s*([^;)]+?)\s*Build\//)?.[1] || 'Android设备').trim();
+r.os = 'Android ' + ((ua.match(/Android (\d+(?:\.\d+)?)/) || [])[1] || '');
+r.device = ((ua.match(/;\s*([^;)]+?)\s*Build\//) || [])[1] || 'Android设备').trim();
 } else if (/Windows NT/.test(ua)) {
-const v = ua.match(/Windows NT (\d+\.\d+)/)?.[1];
+const v = (ua.match(/Windows NT (\d+\.\d+)/) || [])[1];
 r.os = 'Windows ' + (v === '10.0' ? '10/11' : v || '');
 } else if (/Mac OS X/.test(ua)) {
-r.os = 'macOS ' + (ua.match(/Mac OS X (\d+_\d+(?:_\d+)?)/)?.[1]?.replace(/_/g, '.') || '');
+r.os = 'macOS ' + ((ua.match(/Mac OS X (\d+_\d+(?:_\d+)?)/) || [])[1] || '').replace(/_/g, '.');
 } else if (/Linux/.test(ua)) {
 r.os = 'Linux';
 }
-if (/CriOS\/(\d+)/.test(ua)) { r.browser = 'Chrome iOS'; r.version = ua.match(/CriOS\/(\d+(?:\.\d+)?)/)?.[1] || ''; }
-else if (/FxiOS\/(\d+)/.test(ua)) { r.browser = 'Firefox iOS'; r.version = ua.match(/FxiOS\/(\d+(?:\.\d+)?)/)?.[1] || ''; }
-else if (/EdgiOS\/(\d+)/.test(ua)) { r.browser = 'Edge iOS'; r.version = ua.match(/EdgiOS\/(\d+(?:\.\d+)?)/)?.[1] || ''; }
-else if (/Edg\/(\d+)/.test(ua)) { r.browser = 'Edge'; r.version = ua.match(/Edg\/(\d+(?:\.\d+)?)/)?.[1] || ''; }
-else if (/Firefox\/(\d+)/.test(ua)) { r.browser = 'Firefox'; r.version = ua.match(/Firefox\/(\d+(?:\.\d+)?)/)?.[1] || ''; }
-else if (/Chrome\/(\d+)/.test(ua)) { r.browser = 'Chrome'; r.version = ua.match(/Chrome\/(\d+(?:\.\d+)?)/)?.[1] || ''; }
-else if (/Safari\/(\d+)/.test(ua)) { r.browser = 'Safari'; r.version = ua.match(/Version\/(\d+(?:\.\d+)?)/)?.[1] || ua.match(/Safari\/(\d+)/)?.[1] || ''; }
+if (/CriOS\/(\d+)/.test(ua)) { r.browser = 'Chrome iOS'; r.version = (ua.match(/CriOS\/(\d+(?:\.\d+)?)/) || [])[1] || ''; }
+else if (/FxiOS\/(\d+)/.test(ua)) { r.browser = 'Firefox iOS'; r.version = (ua.match(/FxiOS\/(\d+(?:\.\d+)?)/) || [])[1] || ''; }
+else if (/EdgiOS\/(\d+)/.test(ua)) { r.browser = 'Edge iOS'; r.version = (ua.match(/EdgiOS\/(\d+(?:\.\d+)?)/) || [])[1] || ''; }
+else if (/Edg\/(\d+)/.test(ua)) { r.browser = 'Edge'; r.version = (ua.match(/Edg\/(\d+(?:\.\d+)?)/) || [])[1] || ''; }
+else if (/Firefox\/(\d+)/.test(ua)) { r.browser = 'Firefox'; r.version = (ua.match(/Firefox\/(\d+(?:\.\d+)?)/) || [])[1] || ''; }
+else if (/Chrome\/(\d+)/.test(ua)) { r.browser = 'Chrome'; r.version = (ua.match(/Chrome\/(\d+(?:\.\d+)?)/) || [])[1] || ''; }
+else if (/Safari\/(\d+)/.test(ua)) { r.browser = 'Safari'; r.version = (ua.match(/Version\/(\d+(?:\.\d+)?)/) || [])[1] || (ua.match(/Safari\/(\d+)/) || [])[1] || ''; }
 r.webview = /; wv\)/.test(ua) || /WebView/.test(ua) || (r.browser === 'Chrome' && !/Safari\//.test(ua));
 return r;
 })();
@@ -694,7 +694,7 @@ const isMinimalUI = !!window.matchMedia('(display-mode: minimal-ui)').matches;
 const referrer = document.referrer || '(直接访问)';
 const currentUrl = location.href;
 const iosStandalone = navigator.standalone === true ? '是(主屏)' : '否';
-const appleMeta = document.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content || '未设置';
+const appleMeta = (document.querySelector('meta[name="apple-mobile-web-app-capable"]') || {}).content || '未设置';
 const hardwareConcurrency = navigator.hardwareConcurrency || '未知';
 const touchPoints = navigator.maxTouchPoints;
 const errorList = diagReadErrs().slice(-5);
@@ -724,10 +724,10 @@ const apiTests = {
 'Wake Lock API': 'wakeLock' in navigator,
 'Barcode API': 'BarcodeDetector' in window,
 'Face/Touch ID': 'PublicKeyCredential' in window,
-'Clipboard read': !!navigator.clipboard?.readText,
+'Clipboard read': !!(navigator.clipboard && navigator.clipboard.readText),
 'structuredClone': typeof structuredClone === 'function',
-'crypto.randomUUID': !!crypto?.randomUUID,
-'scheduler.postTask': !!navigator.scheduler?.postTask,
+'crypto.randomUUID': !!(typeof crypto !== 'undefined' && crypto.randomUUID),
+'scheduler.postTask': !!(navigator.scheduler && navigator.scheduler.postTask),
 'requestIdleCallback': typeof requestIdleCallback === 'function',
 'inputmode attr': (() => { const i = document.createElement('input'); i.setAttribute('inputmode', 'numeric'); return i.inputMode === 'numeric'; })(),
 'enterkeyhint attr': (() => { const i = document.createElement('input'); i.setAttribute('enterkeyhint', 'go'); return i.enterKeyHint === 'go'; })(),
@@ -780,7 +780,7 @@ return meta.getAttribute('content') || '(空)';
 const viewportFit = viewportMeta.includes('viewport-fit=cover') ? 'viewport-fit=cover ✓'
 : viewportMeta.includes('viewport-fit=contain') ? 'viewport-fit=contain'
 : 'viewport-fit 未设置（安全区域可能无效）';
-const themeColor = document.querySelector('meta[name="theme-color"]')?.content || '未设置';
+const themeColor = (document.querySelector('meta[name="theme-color"]') || {}).content || '未设置';
 const safeArea = (() => {
 const el = document.createElement('div');
 el.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);visibility:hidden;';
@@ -1008,12 +1008,12 @@ return line;
 `朋友圈头像形状: ${d.momentsAvatarShape || 'circle'}`,
 `联系人: ${(d.contacts || []).length}（群 ${(d.contacts || []).filter(c => c && c.kind === 'group').length}）`,
 `活跃会话: ${d.activeChat ? d.activeChat : '（空·没有归属）'}`,
-`消息数: ${d.messages?.length || 0}`,
-`字卡分组: ${d.groups?.length || 0}`,
-`总字卡数: ${d.groups?.reduce((s, g) => s + (g.cards?.length || 0), 0) || 0}`,
-`表情包数: ${d.stickers?.length || 0}`,
-`收到信件: ${d.receivedLetters?.length || 0}`,
-`寄出信件: ${d.sentLetters?.length || 0}`,
+`消息数: ${(d.messages && d.messages.length) || 0}`,
+`字卡分组: ${(d.groups && d.groups.length) || 0}`,
+`总字卡数: ${(d.groups || []).reduce((s, g) => s + ((g.cards && g.cards.length) || 0), 0)}`,
+`表情包数: ${(d.stickers && d.stickers.length) || 0}`,
+`收到信件: ${(d.receivedLetters && d.receivedLetters.length) || 0}`,
+`寄出信件: ${(d.sentLetters && d.sentLetters.length) || 0}`,
 `纪念日: ${d.anniversary || '未设置'}`,
 `存储与体积: 见「更多 → 数据 → 存储」折叠卡（占用读数与清理只有那一处宿主，这里不再各印一份）`,
 ``,
@@ -1029,7 +1029,7 @@ return line;
 ...diagKaLines(),
 ``,
 `--- 功能检测 ---`,
-`clipboard.writeText: ${!!navigator.clipboard?.writeText ? '支持' : '不支持'}`,
+`clipboard.writeText: ${!!(navigator.clipboard && navigator.clipboard.writeText) ? '支持' : '不支持'}`,
 `IntersectionObserver: ${!!IntersectionObserver ? '支持' : '不支持'}`,
 `CSS env(safe-area-inset-*): 支持`,
 `pointer events: ${'ontouchstart' in window ? '触摸屏' : '鼠标'}`,
@@ -1292,11 +1292,77 @@ out.push('· 「键盘沿」的每一发都带时刻：判定器只对 <b>30 分
 try { _deviceCheckLines().forEach(l => out.push(l)); } catch (e) {}
 return out.join('\n');
 }
+function compatCheckLines() {
+const out = ['=== 兼容体检 ==='];
+try {
+const c = window.__compat;
+if (c && typeof c === 'object') {
+const mark = v => v ? '支持' : '不支持';
+out.push('CSS 能力: selector()=' + mark(c.selq) + ' · :is()=' + mark(c.is) + ' · :has()=' + mark(c.has)
++ ' · inset=' + mark(c.inset) + ' · color-mix=' + mark(c.cm) + ' · dvh=' + mark(c.dvh)
++ ' · aspect-ratio=' + mark(c.ar) + ' · container=' + mark(c.cq));
+} else out.push('CSS 能力: 未读到（旧版入口或探针关闭）');
+} catch (e) { out.push('CSS 能力: 读取失败'); }
+try {
+const mode = (typeof _apFlowMode === 'function') ? _apFlowMode() : '';
+const r = (typeof _apFlowResolve === 'function') ? _apFlowResolve() : null;
+const attr = document.documentElement.getAttribute('data-flow') || '';
+const lv = document.documentElement.getAttribute('data-flow-lv') || '';
+const modeCN = mode === 'auto' ? '自动' : mode === 'on' ? '始终开启' : mode === 'off' ? '关闭' : '(未知)';
+let line = '流畅模式: 模式=' + modeCN + ' · 当前=' + (attr === 'on' ? '开启' : '关闭') + ' · 档位=' + (lv === 'max' ? '强力' : '标准');
+if (r) line += ' · 判定=' + (r.on ? '降级' : '完整效果');
+out.push(line);
+} catch (e) { out.push('流畅模式: 读取失败'); }
+try {
+const de = document.documentElement;
+const hit = [];
+[['mo-lite', '弱机常驻降级'], ['mo-bublite', '气泡省电档'], ['ios-pin', 'iOS 常驻不糊'], ['no-cv', 'content-visibility 兜底'], ['frost-lite', '雾面省电档']]
+.forEach(function (x) { if (de.classList.contains(x[0])) hit.push(x[1]); });
+const pm = window.__moPerf || {};
+out.push('降级状态: 已触发=' + (hit.length ? hit.join('、') : '无') +
+' · 看门狗=' + (pm.liteByWatchdog ? '曾命中' : '未命中') +
+' · 气泡账=' + (pm.bubLite ? '已命中' : '未命中') +
+' · 采样中=' + (pm.watchdogLive ? '是' : '否') +
+' · 当前档=' + (pm.off ? '已关闭(?moperf=off)' : (pm.lite ? '在降级' : '完整效果')));
+} catch (e) { out.push('降级状态: 读取失败'); }
+try {
+const vm = window.__viewMemory;
+if (vm) {
+const cnt = vm.count || 0, bud = vm.budget || 0;
+out.push('节点预算: 当前 ' + cnt + ' 节点 / 预算 ' + bud + (bud && cnt > bud ? '（已超，下次切页会收隐藏视图）' : '（正常）'));
+} else out.push('节点预算: 未初始化');
+} catch (e) { out.push('节点预算: 读取失败'); }
+try {
+let flowJank = '无';
+try { if (localStorage.getItem('ordinal-flow-jank') === '1') flowJank = '有'; } catch (e0) {}
+let autoN = -1, autoLast = '';
+try {
+const ja = window.__jankAuto;
+if (ja && typeof ja.read === 'function') {
+const arr = ja.read() || [];
+autoN = arr.length;
+if (arr.length) { const r = arr[arr.length - 1]; autoLast = (r.view || '?') + ' ' + Math.round(r.dur || 0) + 'ms'; }
+}
+} catch (e1) {}
+let errN = 0;
+try { errN = (typeof diagReadErrs === 'function') ? (diagReadErrs() || []).length : 0; } catch (e2) {}
+out.push('卡顿证据: 流畅模式曾命中=' + flowJank + ' · 自动卡顿记录=' + (autoN >= 0 ? (autoN + ' 条' + (autoLast ? '（最近 ' + autoLast + '）' : '')) : '读不到') + ' · 页面错误=' + errN + ' 条');
+} catch (e) { out.push('卡顿证据: 读取失败'); }
+try {
+const links = [].slice.call(document.querySelectorAll('link[href*="legacy."]')).map(function (l) { return l.getAttribute('href') || ''; });
+out.push('旧内核兼容样式: ' + (links.length ? links[0] : '未加载（现代内核或无需降级）'));
+} catch (e) {}
+return out;
+}
 function renderScreenInfo() {
 const out = document.getElementById('screenOut');
 if (!out) return;
 try { out.textContent = screenInfoText(); }
 catch (e) { out.textContent = '屏幕信息生成失败：' + String((e && e.message) || e); }
+try {
+const co = document.getElementById('compatOut');
+if (co) co.textContent = compatCheckLines().join('\n');
+} catch (eC) {}
 try { renderJankInfo(); } catch (e) {}
 }
 function renderJankInfo() {
@@ -1329,8 +1395,9 @@ return t || (o ? (o.textContent || '') : '');
 };
 var _diagScreenText = () => {
 try { if (typeof renderScreenInfo === 'function') renderScreenInfo(); } catch (e) {}
+const c = document.getElementById('compatOut');
 const o = document.getElementById('screenOut');
-return o ? (o.textContent || '') : '';
+return (c && c.textContent ? c.textContent + '\n\n' : '') + (o ? (o.textContent || '') : '');
 };
 var _diagStamp = () => {
 const d = new Date(), p = (n) => String(n).length < 2 ? '0' + n : '' + n;
