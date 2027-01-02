@@ -2259,10 +2259,20 @@ const hideRows = on ? `
     <div class="sx-sec">
       <p class="sx-rng">现在已经关掉：TA 不会再主动收起状态或时间，当前若有暂停也已经结束。重新打开就照出厂节奏继续。</p>
     </div>`;
-return `<p class="sx-pane-lead">这一页管六件事：<b>这一位 TA 那边的时间要不要显示</b>、<b>TA 开口时会不会顺手换一档状态</b>、<b>TA 会不会请你改自己的心情</b>、<b>TA 会不会偶尔收起状态／时间</b>（收起范围可多选）、<b>感知卡发不发、多勤地发</b>（档位按人各记各的），还有<b>各处概率是钉死的还是会活起来</b>。都只改「怎么读／怎么显示」，不新增功能入口；关掉就回到最安静的样子。</p>
+return `<div class="cj-pane" data-cj-set-pane="time">
+    <p class="sx-pane-lead">这一位 TA 那边的时间要不要显示——按联系人各记各的，关掉只收起显示，不改 TA 的作息。</p>
     ${timeSec}
+  </div>
+  <div class="cj-pane" data-cj-set-pane="talk">
+    <p class="sx-pane-lead">TA 开口（主动发消息或回复你）时，会不会顺手换一档「此刻在做」。</p>
     ${talkSec}
+  </div>
+  <div class="cj-pane" data-cj-set-pane="mood">
+    <p class="sx-pane-lead">TA 开口时会不会请你重新说说「你」现在的心情。</p>
     ${moodAskSec}
+  </div>
+  <div class="cj-pane" data-cj-set-pane="hide">
+    <p class="sx-pane-lead">TA 会不会偶尔把自己那一侧收起来；收什么、多容易收、暂停中怎么叫回来都在这一档。</p>
     <div class="sx-sec">
       <div class="cj-set-row">
         <span class="cj-set-k"><b>TA 会偶尔收起</b><i>出厂开启 · 状态与时间共用一条机会钟</i></span>
@@ -2271,8 +2281,17 @@ return `<p class="sx-pane-lead">这一页管六件事：<b>这一位 TA 那边�
       <p class="sx-rng">收起后屏上不显示假读数、也不留暂停前的旧读数；TA 的作息与「已读不回／多久来找你」的概率照旧，只是不给你看。</p>
     </div>
     ${hideRows}
+  </div>
+  <div class="cj-pane" data-cj-set-pane="card">
+    <p class="sx-pane-lead">TA 偶尔把「此刻」发成一张卡落进聊天；档位按联系人各记各的。</p>
     ${_cjSetCardHTML()}
+  </div>
+  <div class="cj-pane" data-cj-set-pane="luck">
+    <p class="sx-pane-lead">各处概率是钉死的百分数，还是会按这一位的性子与当天的气氛浮动。</p>
     ${_cjLuckHTML()}
+  </div>
+  <div class="cj-pane" data-cj-set-pane="pool">
+    <p class="sx-pane-lead">出厂十七池只能停用不能加词；你自己写的台词住在独立一页。</p>
     ${(typeof featOff === 'function' && featOff('cjown')) ? '' : `<div class="sx-sec">
       <div class="cj-set-row">
         <span class="cj-set-k"><b>TA 心里话 · 自设池</b><i>17 池 · 你自己填的台词</i></span>
@@ -2280,14 +2299,36 @@ return `<p class="sx-pane-lead">这一页管六件事：<b>这一位 TA 那边�
       </div>
       <p class="sx-rng">出厂那十七池（情绪 ∶ 示软 ∶ 心动 ∶ 说明白 ∶ 干扰 ∶ 距离 ∶ 方位 ∶ 时辰 ∶ 在做 ∶ 感知 ∶ 读你 ＋ 状态签名 ∶ 天气 ∶ 体感 ∶ 梦境 ∶ 回忆引子 ∶ 触感）只能停用不能加词；你自己填的台词另有独立一页——填进去的和出厂一起抽，也能整池只用你的。出厂池一个字不动。</p>
     </div>`}
-    <div class="sx-sec">
-      <button type="button" class="cj-btn cj-btn-sec" id="cjHideReset">恢复这一页的出厂</button>
-    </div>`;
+  </div>
+  <div class="sx-sec">
+    <button type="button" class="cj-btn cj-btn-sec" id="cjHideReset">恢复这一页的出厂</button>
+  </div>`;
+}
+var CJ_SET_TABS = ['time', 'talk', 'mood', 'hide', 'card', 'luck', 'pool'];
+var _cjSetTab = 'time';
+function _cjSetTabPaint() {
+Array.prototype.forEach.call(document.querySelectorAll('#cjSetBody [data-cj-set-pane]'), p => {
+p.hidden = p.dataset.cjSetPane !== _cjSetTab;
+});
+}
+function _cjSetTabSet(k) {
+const key = CJ_SET_TABS.indexOf(k) >= 0 ? k : 'time';
+_cjSetTab = key;
+const tabs = document.getElementById('cjSetTabs');
+if (tabs) {
+Array.prototype.forEach.call(tabs.querySelectorAll('[data-cj-set]'), b => {
+b.setAttribute('aria-selected', b.dataset.cjSet === key ? 'true' : 'false');
+});
+}
+_cjSetTabPaint();
+const body = document.querySelector('#cjSetMask .fs-sheet-body');
+if (body) body.scrollTop = 0;
 }
 function _cjPaintSet() {
 const host = $('#cjSetBody');
 if (!host) return;
 host.innerHTML = _cjSetHTML();
+_cjSetTabPaint();
 }
 function _cjEnsureSel() {
 if (_cjSel && _cjContact(_cjSel) && !_cjIsGroup(_cjSel)) return _cjSel;
@@ -2299,6 +2340,7 @@ return _cjSel;
 function _cjOpenSet() {
 _cjEnsureSel();
 _cjPaintSet();
+_cjSetTabSet(_cjSetTab);
 const m = $('#cjSetMask');
 if (m) m.hidden = false;
 }
@@ -2560,6 +2602,11 @@ const setClose = $('#cjSetClose');
 if (setClose) setClose.addEventListener('click', _cjCloseSet);
 const setMask = $('#cjSetMask');
 if (setMask) setMask.addEventListener('click', e => { if (e.target === setMask) _cjCloseSet(); });
+const setTabs = $('#cjSetTabs');
+if (setTabs) setTabs.addEventListener('click', e => {
+const b = e.target.closest('[data-cj-set]');
+if (b) _cjSetTabSet(b.dataset.cjSet);
+});
 const setBody = $('#cjSetBody');
 if (setBody) {
 setBody.addEventListener('click', e => {

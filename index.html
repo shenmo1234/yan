@@ -160,9 +160,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v36.8.1.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v36.8.1.js" fetchpriority="high"></script>
-  <script>(function(){var C={};try{if(window.CSS&&CSS.supports){C.selq=!!CSS.supports('selector(:not(*))');C.is=!!CSS.supports('selector(:is(*))');C.has=!!CSS.supports('selector(:has(*))');C.inset=!!CSS.supports('inset:0px');C.cm=!!CSS.supports('color','color-mix(in srgb, red 50%, blue)');C.dvh=!!CSS.supports('height','1dvh');C.ar=!!CSS.supports('aspect-ratio','1 / 1');C.cq=!!CSS.supports('container-type','inline-size');}}catch(e){}try{window.__compat=C;}catch(e){}var ok=!!(C.selq&&C.is&&C.has&&C.inset);if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href=C.selq?'dist/legacy.v36.8.1.css':'dist/legacy.v36.8.1.old.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v36.8.3.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v36.8.3.js" fetchpriority="high"></script>
+  <script>(function(){var C={};try{if(window.CSS&&CSS.supports){C.selq=!!CSS.supports('selector(:not(*))');C.is=!!CSS.supports('selector(:is(*))');C.has=!!CSS.supports('selector(:has(*))');C.inset=!!CSS.supports('inset:0px');C.cm=!!CSS.supports('color','color-mix(in srgb, red 50%, blue)');C.dvh=!!CSS.supports('height','1dvh');C.ar=!!CSS.supports('aspect-ratio','1 / 1');C.cq=!!CSS.supports('container-type','inline-size');}}catch(e){}try{window.__compat=C;}catch(e){}var ok=!!(C.selq&&C.is&&C.has&&C.inset);if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href=C.selq?'dist/legacy.v36.8.3.css':'dist/legacy.v36.8.3.old.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -452,7 +452,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v36.8.1.css','dist/app.v36.8.1.js'];
+      var BOOT_FILES = ['dist/app.v36.8.3.css','dist/app.v36.8.3.js'];
 
 
 
@@ -6289,6 +6289,16 @@
         <div class="fs-sheet-bar">
           <div class="fs-sheet-t"><span class="fs-sheet-ti">世界感知设置</span></div>
           <button type="button" class="fs-sheet-close" id="cjSetClose" aria-label="关闭世界感知设置">×</button>
+        </div>
+         
+        <div class="cj-settabs" id="cjSetTabs" role="tablist" aria-label="世界感知设置分类">
+          <button type="button" class="cj-settab" data-cj-set="time" role="tab" aria-selected="true">时间</button>
+          <button type="button" class="cj-settab" data-cj-set="talk" role="tab" aria-selected="false">状态</button>
+          <button type="button" class="cj-settab" data-cj-set="mood" role="tab" aria-selected="false">心情</button>
+          <button type="button" class="cj-settab" data-cj-set="hide" role="tab" aria-selected="false">收起</button>
+          <button type="button" class="cj-settab" data-cj-set="card" role="tab" aria-selected="false">感知卡</button>
+          <button type="button" class="cj-settab" data-cj-set="luck" role="tab" aria-selected="false">概率</button>
+          <button type="button" class="cj-settab" data-cj-set="pool" role="tab" aria-selected="false">自设池</button>
         </div>
         <div class="fs-sheet-body"><div class="cj-set-host" id="cjSetBody"></div></div>
       </div>

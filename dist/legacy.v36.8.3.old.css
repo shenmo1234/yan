@@ -1,5 +1,4 @@
-/* 本件由 tools/assemble.py 生成·勿手改：旧内核降级样式（@supports 条件块） */
-@supports not selector(:is(*)) {
+/* 本件由 tools/assemble.py 生成·勿手改：旧内核降级样式（纯规则版·不依赖 selector() 查询） */
 #settingsView input:not([type=checkbox]){display:block;flex:1;min-width:0;max-width:58%;width:auto;padding:8px 12px;border:1px solid var(--ctl-hair);border-radius:var(--r-s);background:transparent;color:var(--ink);outline:none;margin:0;font-size:var(--fs-md);text-align:right}
 #settingsView select{display:block;flex:1;min-width:0;max-width:58%;width:auto;padding:8px 12px;border:1px solid var(--ctl-hair);border-radius:var(--r-s);background:transparent;color:var(--ink);outline:none;margin:0;font-size:var(--fs-md);text-align:right}
 #mateView input:not([type=checkbox]){display:block;flex:1;min-width:0;max-width:58%;width:auto;padding:8px 12px;border:1px solid var(--ctl-hair);border-radius:var(--r-s);background:transparent;color:var(--ink);outline:none;margin:0;font-size:var(--fs-md);text-align:right}
@@ -1510,6 +1509,14 @@ html[data-flow="on"] body[data-ap-tabbarskin=liquid] #mainTabbar{background:var(
 html[data-flow="on"] body[data-ap-tabbarskin=glass] #mainTabbar{background:var(--panel)}
 html[data-flow="on"] body[data-ap-tabbarskin=frost] #mainTabbar{background:var(--panel)}
 html[data-flow="on"] body[data-ap-tabbarskin=solid] #mainTabbar{background:var(--panel)}
+html[data-flow="on"] body[data-ap-topbarskin=on] .topbar{box-shadow:none !important;}
+html[data-flow="on"] body[data-ap-headskin=on] .chat-bars-scope .chat-head{box-shadow:none !important;}
+html[data-flow="on"] body[data-ap-compskin=on] #chatView.chat-bars-scope .composer{box-shadow:none !important;}
+html[data-flow="on"] body[data-ap-compskin=on] .chat-bars-scope .composer{box-shadow:none !important;}
+html[data-flow="on"] body[data-ap-tabbarskin=liquid] #mainTabbar{box-shadow:none !important;}
+html[data-flow="on"] body[data-ap-tabbarskin=glass] #mainTabbar{box-shadow:none !important;}
+html[data-flow="on"] body[data-ap-tabbarskin=frost] #mainTabbar{box-shadow:none !important;}
+html[data-flow="on"] body[data-ap-tabbarskin=solid] #mainTabbar{box-shadow:none !important;}
 @media(max-width:360px){
 body[data-sx-fine-fs] #shixunView.sx-letter .sx-b{font-size:calc(14.5px * var(--sx-fsk,1))}
 body[data-sx-fine-lh] #shixunView.sx-letter .sx-b{line-height:calc(1.85 * var(--sx-lhk,1))}
@@ -1615,8 +1622,6 @@ html[data-dark=on] #hmShotMask{--hm-ui-paper:var(--panel);--hm-ui-paper-2:var(--
 html[data-dark=on] #hmWhoMask{--hm-ui-paper:var(--panel);--hm-ui-paper-2:var(--panel);
 --hm-ui-card:var(--panel);--hm-ui-card-2:var(--panel)}
 }
-}
-@supports not selector(:has(*)) {
 .message .bubble-wrap.has-quote > .reply-quote{align-self:var(--quote-self,stretch)}
 body[data-ap-stickerbubble=off] .bubble-wrap.has-quote > .reply-quote{border-radius:var(--quote-r,var(--r-m));margin-bottom:6px}
 body[data-ap-stickerbubble=off] .message.mine .bubble-wrap.has-quote{display:flex;flex-direction:column;align-items:flex-end}
@@ -1643,8 +1648,6 @@ body[data-view=cards] #groupList .cards:not(.category-grid) > .card-item.has-bin
 body[data-view=cards] #groupList .cards:not(.category-grid) > .card-item.has-check{padding-left:40px;padding-top:12px;min-height:54px;}
 body[data-view=cards] .cards-filterbar:not(.has-who){display:none}
 body[data-view=cards] .cards-filterbar.has-select{display:flex}
-}
-@supports not selector(:has(*)) {
 @media (max-width:480px){
 .composer-row.cr-2{flex-wrap:wrap;row-gap:4px;border-radius:22px}
 .composer-row.cr-2 input,.composer-row.cr-2 textarea,.composer-row.cr-2 .ce-box{flex:1 1 100%;order:-1;width:100%;min-width:0;max-height:88px}
@@ -1655,7 +1658,4 @@ body[data-view=cards] .cards-filterbar.has-select{display:flex}
 .composer-row.cr-1 input,.composer-row.cr-1 textarea,.composer-row.cr-1 .ce-box{flex:1 1 100%;order:-1;width:100%;min-width:0;max-height:88px}
 .composer-row.cr-1 #chatImageBtn{margin-left:auto}
 }
-}
-@supports not selector(:has(*)) {
 .favc-card{width:min(var(--msg-fit,320px),320px);max-width:100%}
-}

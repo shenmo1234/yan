@@ -6138,8 +6138,22 @@ font-size:var(--fs-sm);line-height:1.7;color:var(--muted)}
 .cj-mood-none{font-size:var(--fs-sm);color:var(--muted)}
 .cj-mood-sheet .fs-sheet-ti{font-size:var(--fs-lg)}
 #cjSetMask .fs-sheet-bar,
+#cjSetMask .cj-settabs,
 #cjSetMask .fs-sheet-body{width:100%;max-width:560px;margin-left:auto;margin-right:auto;
 box-sizing:border-box;padding-left:20px;padding-right:20px}
+#cjSetMask .fs-sheet-bar{padding-bottom:12px;border-bottom:0}
+.cj-settabs{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
+padding:6px 20px 0;border-bottom:1px solid var(--hair)}
+.cj-settab{padding:11px 0;border:0;border-radius:0;background:transparent;font-family:inherit;
+font-size:var(--fs-md);line-height:1.25;letter-spacing:.2px;color:var(--muted);text-align:center;
+cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s ease;white-space:nowrap}
+.cj-settab:active{opacity:.72}
+.cj-settab[aria-selected=true]{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px 0 var(--ink)}
+.cj-pane{padding:4px 0 16px}
+.cj-pane[hidden]{display:none}
+@media(max-width:360px){
+.cj-settab{font-size:var(--fs-sm);letter-spacing:0;padding:10px 0}
+}
 .cj-set-host{display:flex;flex-direction:column;padding-bottom:8px}
 .cj-set-row{display:flex;align-items:center;gap:12px;min-height:44px}
 .cj-set-k{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -6769,7 +6783,9 @@ border-radius:calc(var(--r-card) + 8px);
 background:rgba(var(--surface-rgb),0.46);background:color-mix(in srgb,var(--surface) 46%,transparent);
 box-shadow:0 1px 2px rgba(var(--shadow-rgb),.03)}
 .ag-draw-mat .dl-card,.ag-draw-mat .dv-card{max-width:100%;margin:0}
-.ag-draw-mat{position:relative;overflow:hidden;background-image:var(--shell-noise)}
+.ag-draw-mat{position:relative;overflow:hidden;background-image:none}
+.ag-draw-result .dl-card::before,.ag-draw-result .dl-card::after{content:none}
+.ag-draw-result .dl-card{background-color:var(--surface)}
 .ag-draw-mat::before{content:'';position:absolute;top:5px;right:5px;bottom:5px;left:5px;inset:5px;z-index:0;pointer-events:none;
 border:1px solid rgba(var(--ink-rgb),0.08);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);
 border-radius:calc(var(--r-card) + 4px);opacity:0;transform:scale(.97);
@@ -19586,6 +19602,40 @@ html[data-flow="on"] body[data-ap-compskin=on] #chatView.chat-bars-scope .compos
 html[data-flow="on"] body[data-ap-compskin=on] .chat-bars-scope .composer{background:var(--panel)}
 html[data-flow="on"] body[data-ap-headhide=on] .chat-bars-scope #chatSwitchBtn,
 html[data-flow="on"] body[data-ap-headhide=on] #bcPv .bc-pv-back{background:var(--panel)}
+html[data-flow="on"] body[data-ap-topbarskin=on] .topbar,
+html[data-flow="on"] body[data-ap-headskin=on] .chat-bars-scope .chat-head,
+html[data-flow="on"] body[data-ap-compskin=on] #chatView.chat-bars-scope .composer,
+html[data-flow="on"] body[data-ap-compskin=on] .chat-bars-scope .composer,
+html[data-flow="on"] body:is([data-ap-tabbarskin=liquid],[data-ap-tabbarskin=glass],[data-ap-tabbarskin=frost],[data-ap-tabbarskin=solid]) #mainTabbar{
+box-shadow:none !important;
+}
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskrest=on] .topbar,
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskpages~="chats"][data-view=chats] .topbar,
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskpages~="cards"][data-view=cards] .topbar,
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskpages~="cjian"][data-view=cjian] .topbar,
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskpages~="more"][data-view=more] .topbar{
+overflow:hidden;
+background:transparent !important;
+}
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskrest=on] .topbar::before,
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskpages~="chats"][data-view=chats] .topbar::before,
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskpages~="cards"][data-view=cards] .topbar::before,
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskpages~="cjian"][data-view=cjian] .topbar::before,
+html[data-flow="on"] body[data-ap-desk=on][data-ap-deskpages~="more"][data-view=more] .topbar::before{
+content:"" !important;display:block !important;position:absolute !important;
+top:0 !important;left:0 !important;right:auto !important;bottom:auto !important;
+width:100% !important;height:100dvh !important;min-height:var(--vp-pin-h,100dvh) !important;
+background-color:var(--shell-bg) !important;
+background-image:
+linear-gradient(rgba(var(--topbar-veil-rgb,252,252,252),var(--tabbar-veil-a,.45)),rgba(var(--topbar-veil-rgb,252,252,252),var(--tabbar-veil-a,.45))),
+linear-gradient(rgba(var(--face-rgb),var(--desk-wash-a,0)),rgba(var(--face-rgb),var(--desk-wash-a,0))),
+linear-gradient(rgba(var(--ink-rgb),var(--desk-veil-a,.44)),rgba(var(--ink-rgb),var(--desk-veil-a,.44))),
+var(--desk-bg) !important;
+background-size:var(--desk-size,cover) !important;background-position:center !important;background-repeat:no-repeat !important;
+transform:scale(var(--desk-zoom,1)) !important;
+-webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+pointer-events:none;
+}
 html[data-flow="on"] body *,
 html[data-flow="on"] body *::before,
 html[data-flow="on"] body *::after{

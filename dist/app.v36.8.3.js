@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.8.1.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.8.1.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.8.1.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.8.1.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.8.1.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.8.1.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.8.1.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.8.1.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.8.1.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.8.1.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.8.1.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.8.1.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.8.1.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.8.1.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.8.1.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.8.1.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.8.1.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.8.1.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.8.1.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.8.1.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.8.1.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.8.1.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.8.1.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.8.1.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.8.1.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.8.1.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.8.1.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.8.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.8.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.8.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.8.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.8.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.8.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.8.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.8.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.8.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.8.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.8.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.8.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.8.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.8.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.8.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.8.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.8.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.8.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.8.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.8.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.8.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.8.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.8.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.8.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.8.3.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.8.3.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.8.3.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -53788,7 +53788,7 @@ return '<p>' + escapeHTML(t) + '</p>';
 var _agNoiseBuf = null, _agNoiseCtx = null;
 function _agNoise(ctx) {
 if (_agNoiseBuf && _agNoiseCtx === ctx) return _agNoiseBuf;
-var sr = ctx.sampleRate, n = (sr * 2) | 0;
+var sr = ctx.sampleRate, n = Math.max(1024, (sr * 0.25) | 0);
 var b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
 for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
 _agNoiseBuf = b; _agNoiseCtx = ctx;
@@ -53830,7 +53830,7 @@ g.gain.setValueAtTime(0.0001, at);
 g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * vol), at + 0.006);
 g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
 s.connect(f); f.connect(g); g.connect(ctx.destination);
-s.start(at, Math.random() * 1.5, dur + 0.02); s.stop(at + dur + 0.03);
+s.start(at, Math.random() * 0.12, dur + 0.02); s.stop(at + dur + 0.03);
 };
 if (kind === 'shuffle') {
 var n = 7;
@@ -53901,17 +53901,31 @@ if (im.getAttribute('data-src')) im.src = im.getAttribute('data-src');
 im.removeAttribute('data-src');
 im.removeAttribute('data-lazy-img');
 });
-deck.className = 'ag-draw-deck' + (pack.kind === 'word' ? ' is-word' : ' is-tarot');
-deck.innerHTML = '';
 deck.onclick = null;
+deck.onkeydown = null;
 var offs = [[-104, 12, -9], [-52, 5, -4.5], [0, 0, 0], [52, 5, 4.5], [104, 12, 9]];
 var nVis = Math.max(1, Math.min(5, pack.n || 1));
 var rowsDv = null;
 if (pack.kind !== 'word') {
 try { rowsDv = (typeof dvReading === 'function') ? dvReading(pack.rec).rows : null; } catch (e) { rowsDv = null; }
 }
-if (rowsDv && rowsDv[0] && rowsDv[0].deck === 'tarot') deck.classList.add('is-tarotface');
+var _tarotface = !!(rowsDv && rowsDv[0] && rowsDv[0].deck === 'tarot');
+var _existing = deck.children ? Array.prototype.slice.call(deck.children) : [];
+var _reuse = !!opts.reuseDeck && _existing.length === 5 && !_existing.some(function (x) { return x.classList.contains('is-pick') || x.classList.contains('is-face') || x.classList.contains('is-out'); });
 var cards = [];
+if (_reuse) {
+cards = _existing;
+cards.forEach(function (el2) {
+el2.className = 'dl-pcard';
+el2.style.removeProperty('--pickx');
+el2.style.removeProperty('--pickscale');
+var tx = el2.querySelector('.dl-ptx');
+if (tx) { tx.className = 'dl-ptx'; tx.textContent = ''; tx.style.backgroundImage = ''; }
+});
+deck.className = 'ag-draw-deck' + (pack.kind === 'word' ? ' is-word' : ' is-tarot') + (_tarotface ? ' is-tarotface' : '') + ' is-deal';
+} else {
+deck.className = 'ag-draw-deck' + (pack.kind === 'word' ? ' is-word' : ' is-tarot') + (_tarotface ? ' is-tarotface' : '');
+deck.innerHTML = '';
 for (var k = 0; k < 5; k++) {
 var el = document.createElement('div');
 el.className = 'dl-pcard';
@@ -53930,6 +53944,7 @@ el.style.setProperty('--rot', offs[k][2] + 'deg');
 el.style.setProperty('--i', String(k));
 deck.appendChild(el);
 cards.push(el);
+}
 }
 box.classList.remove('is-reveal', 'is-cards', 'is-sent');
 var mk0 = document.querySelector('.ag-draw-mark'); if (mk0) mk0.classList.remove('is-stamp');
@@ -54098,7 +54113,7 @@ return;
 }
 st.delivered = true;
 st.lastMsg = '已送进「' + pack.name + '」的聊天';
-_agDrawShow(pack, _agRenderPack(pack), { intro: false, replay: false, manual: !!selfPick });
+_agDrawShow(pack, _agRenderPack(pack), { intro: false, replay: false, manual: !!selfPick, reuseDeck: true });
 };
 if (kind === 'word') done(_agBuildWord(st.cand));
 else _agPrepareDv(st.cand, done);
@@ -57144,8 +57159,8 @@ _clearSolo();
 return _origShowView.call(window, name, quiet);
 };
 })();
-window.APP_VER = 'v36.8.1';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.8.1' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v36.8.3';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.8.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
