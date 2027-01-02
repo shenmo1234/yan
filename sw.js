@@ -1417,18 +1417,23 @@ function bgIdbSet(key, val) {
 }
 
 self.addEventListener('notificationclick', (e) => {
-  e.notification.close();
+  try { e.notification.close(); } catch (x) {}
   const tag = (e.notification && e.notification.tag) || '';
   e.waitUntil((async () => {
     const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     if (cs && cs.length) {
       /* 优先交给顶层站内页面；活着时只走 postMessage，不再写 IDB 待取——旧写法无条件落账，
-         页面活着也留下一枚 3 分钟内有效的点击标记，刷新/重开后被当冷启动点击再路由一次 */
-      const c = cs.find((x) => x && x.url && x.url.indexOf(location.origin) === 0) || cs[0];
-      let sent = false;
-      try { await c.focus(); } catch (x) {}
-      try { c.postMessage({ type: 'MOCHI_NOTIFY_CLICK', tag: tag }); sent = true; } catch (x) {}
-      if (sent) return;
+         页面活着也留下一枚 3 分钟内有效的点击标记，刷新/重开后被当冷启动点击再路由一次。
+         2027-01-02：认 scope 而不是整条 origin——GitHub Pages 上同一 origin 挂着多个仓库，
+         别的仓库的标签页排在前面时旧写法会把点击塞给它（那边没有监听＝点了没反应还不开新窗）。 */
+      const scope = (self.registration && self.registration.scope) ? String(self.registration.scope) : (location.origin + '/');
+      const c = cs.find((x) => x && x.url && x.url.indexOf(scope) === 0);
+      if (c) {
+        let sent = false;
+        try { await c.focus(); } catch (x) {}
+        try { c.postMessage({ type: 'MOCHI_NOTIFY_CLICK', tag: tag }); sent = true; } catch (x) {}
+        if (sent) return;
+      }
     }
     /* 站内没有活页面：先落待取点击标记再开新窗，开机后由 notifyPendingClick 取走一次即删 */
     if (tag) { try { await bgIdbSet('__notify-click', JSON.stringify({ tag: tag, ts: Date.now() })); } catch (x0) {} }

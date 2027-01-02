@@ -639,7 +639,10 @@ text: text, onClick: function () { calJumpToDay(calTodayKey()); }
 });
 }
 if (cfg.sys && typeof window.sysNotifySend === 'function') {
-try { window.sysNotifySend(name, { body: text, tag: 'calrem-' + it.id, icon: (typeof chatAvatarOf === 'function') ? chatAvatarOf(who) : '' }); } catch (e) {}
+try {
+const _dk = (typeof calTodayKey === 'function') ? calTodayKey() : '';
+window.sysNotifySend(name, { body: text, tag: 'nk|cal|' + _dk + '|' + Date.now().toString(36), icon: (typeof chatAvatarOf === 'function') ? chatAvatarOf(who) : '' });
+} catch (e) {}
 }
 }
 function calRemindTick() {

@@ -2913,7 +2913,7 @@ if (!playing || _srWakeRound > 0) return;
 _srWakeRound = 1;
 _srSys('到点了——开始叫你起床');
 if (document.hidden && typeof window.sysNotifySend === 'function') {
-try { window.sysNotifySend('该起床了', { body: '明早叫醒到点了——慢慢来。', tag: 'srwake' }); } catch (e) {}
+try { window.sysNotifySend('该起床了', { body: '明早叫醒到点了——慢慢来。', tag: 'nk|srwake||' + Date.now().toString(36) }); } catch (e) {}
 }
 whStop();
 _srWakeAt = Date.now();

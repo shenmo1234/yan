@@ -265,7 +265,7 @@ const pis = partnerImages(cid);
 if (Math.random() * 100 < (Number(s.useImageProb) || 0) && pis.length) imgs.push(momentPick(pis));
 return { text, imgs };
 }
-var MM_SHOT_MAX_MSGS = 6, MM_SHOT_MIN_MS = 4000, MM_SHOT_MAX_MS = 18000;
+var MM_SHOT_MAX_MSGS = 6, MM_SHOT_MAX_SYS = 4, MM_SHOT_MIN_MS = 4000, MM_SHOT_MAX_MS = 18000;
 function _mmMomentPointer(cid, m) {
 if (!m || typeof _deliverToChat !== 'function') return;
 try { _deliverToChat({ id: nextId(), from: 'system', text: momentName(cid) + ' 发了一条朋友圈 · 点开看', moment: m.id }, cid); } catch (e) {}
@@ -372,6 +372,22 @@ const from = m.from === 'me' ? 'me' : (m.from === 'system' ? 'system' : (m.from 
 if (!from) return null;
 const it = { from: from, time: typeof m.time === 'string' ? m.time.slice(0, 5) : '' };
 if (m.id != null) it.mid = String(m.id).slice(0, 60);
+if (m.co) {
+const v = (typeof plInviteOf === 'function') ? plInviteOf(m.co) : null;
+const invitedByMe = !!(v && v.manual);
+it.from = invitedByMe ? 'me' : 'ta';
+it.kind = 'co';
+let title = '一起听', sub = '这条邀请已经不在了', mood = '';
+if (v) {
+let t = null;
+try { t = (typeof plById === 'function') ? plById(v.trackId) : null; } catch (e) {}
+title = t ? ('一起听《' + String(t.name || '') + '》') : (v.trackId ? '一起听' : '一起听 · 不限歌');
+sub = (typeof _coStateText === 'function') ? _coStateText(v) : (v.status === 'yes' ? '一起听了' : '等你回话 · 点开');
+if (typeof v.mood === 'string' && v.mood) mood = v.mood;
+}
+it.co = { title: _mmShotClip(title, 60), sub: _mmShotClip(sub, 60), mood: _mmShotClip(mood, 120) };
+return it;
+}
 if (from === 'system') {
 const tx = _mmShotClip(typeof m.text === 'string' ? m.text : (typeof msgTextOf === 'function' ? msgTextOf(m.text) : ''), 300);
 if (!tx) return null;
@@ -380,7 +396,7 @@ return it;
 }
 if (m.recalled) {
 it.kind = 'recalled';
-it.text = (from === 'me' ? '你' : '对方') + '撤回了一条消息';
+it.text = (from === 'me' ? '对方' : '你') + '撤回了一条消息';
 return it;
 }
 if (m.quote && m.quote !== '[表情包]' && !(typeof imageSrcOf === 'function' && imageSrcOf(m.quote))) {
@@ -514,12 +530,149 @@ if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') look.bgColo
 } catch (e) {}
 return look;
 }
+function _mmShotIsContentMsg(m) {
+if (!m || typeof m !== 'object') return false;
+if (m.co) return true;
+return m.from === 'me' || m.from === 'partner';
+}
+function _mmShotThumbOf(src) {
+if (typeof src !== 'string' || !src) return Promise.resolve('');
+if (/^data:image\//i.test(src)) {
+if (src.length <= 60000) return Promise.resolve(src);
+if (typeof msgThumbMake === 'function') {
+try {
+return Promise.resolve(msgThumbMake(src, 320)).then(t => (t && t.length <= 60000) ? t : '').catch(() => '');
+} catch (e) { return Promise.resolve(''); }
+}
+return Promise.resolve('');
+}
+if (/^https?:\/\//i.test(src)) return Promise.resolve(src.length <= 500 ? src : '');
+if (/^(img\/|assets\/)/i.test(src)) return Promise.resolve(src.slice(0, 500));
+return Promise.resolve('');
+}
+function _mmShotEnrich(cid, shot) {
+if (!shot || !Array.isArray(shot.msgs) || shot._enriched) return;
+shot._enriched = 1;
+const jobs = [];
+const addJob = (src, set) => {
+if (typeof src !== 'string' || !src) return;
+jobs.push(_mmShotThumbOf(src).then(t => { if (t) set(t); }).catch(() => {}));
+};
+const applyAsk = (dst, srcAsk) => {
+if (!dst || !srcAsk || typeof dst !== 'object' || typeof srcAsk !== 'object') return;
+const oi = Array.isArray(srcAsk.optImgs) ? srcAsk.optImgs : null;
+if (oi) {
+const arr = Array.isArray(dst.optImgs) ? dst.optImgs.slice() : [];
+let any = false;
+for (let i = 0; i < oi.length && i < 30; i++) {
+const src = oi[i];
+if (typeof src !== 'string' || !src) continue;
+arr[i] = arr[i] || '';
+const idx = i;
+addJob(src, t => { arr[idx] = t; any = true; });
+any = true;
+}
+if (any) dst.optImgs = arr;
+}
+const im = Array.isArray(srcAsk.imgs) ? srcAsk.imgs : null;
+if (im && im.length) {
+const out = [];
+im.slice(0, 6).forEach(src => {
+if (typeof src !== 'string' || !src) return;
+const idx = out.length;
+out.push('');
+addJob(src, t => { out[idx] = t; });
+});
+if (out.length) dst.imgs = out;
+}
+};
+shot.msgs.forEach(it => {
+if (!it || typeof it !== 'object') return;
+const live = _mmShotLiveMsg(cid, it);
+if (it.kind === 'sticker' || it.kind === 'image') {
+const srcs = [];
+if (live && typeof msgImgsOf === 'function') {
+try {
+(msgImgsOf(live) || []).forEach(x => {
+if (x && x.src) srcs.push(x.src);
+else if (x && x.tok && typeof imkTokGet === 'function') { const u = imkTokGet(x.tok); if (u) srcs.push(u); }
+});
+} catch (e) {}
+}
+if (!srcs.length && typeof it.src === 'string' && it.src) srcs.push(it.src);
+if (!srcs.length) return;
+if (srcs.length === 1) addJob(srcs[0], t => { it.img = t; });
+else {
+it.imgs = srcs.slice(0, 9).map(() => '');
+srcs.slice(0, 9).forEach((src, i) => addJob(src, t => { it.imgs[i] = t; }));
+}
+} else if (it.kind === 'ask') {
+const liveAsk = live && live.ask;
+if (!liveAsk || !it.ask || typeof it.ask !== 'object') return;
+applyAsk(it.ask, liveAsk);
+if (it.ask.kind === 'batch' && Array.isArray(it.ask.items)) {
+const liveItems = Array.isArray(liveAsk.items) ? liveAsk.items : [];
+it.ask.items.forEach((itm, i) => applyAsk(itm, liveItems[i]));
+}
+} else if (it.kind === 'deal') {
+const liveCards = live && live.deal && Array.isArray(live.deal.cards) ? live.deal.cards : [];
+const snapCards = it.deal && Array.isArray(it.deal.cards) ? it.deal.cards : [];
+snapCards.forEach((c, i) => {
+const src = liveCards[i] && liveCards[i].img;
+if (typeof src === 'string' && src) addJob(src, t => { c.img = t; });
+});
+} else if (it.kind === 'fav') {
+const liveFav = live && live.fav;
+if (!liveFav) return;
+const face = (typeof favFaceOf === 'function') ? favFaceOf(liveFav) : ((liveFav.items && liveFav.items[0]) || liveFav);
+const srcs = face && Array.isArray(face.imgs) ? face.imgs.filter(x => typeof x === 'string' && x).slice(0, 4) : [];
+if (!srcs.length) return;
+const dst = (it.fav && Array.isArray(it.fav.items) && it.fav.items[0]) ? it.fav.items[0] : it.fav;
+if (!dst || typeof dst !== 'object') return;
+dst.imgs = srcs.map(() => '');
+srcs.forEach((src, i) => addJob(src, t => { dst.imgs[i] = t; }));
+}
+});
+if (!jobs.length) return;
+Promise.all(jobs).then(() => {
+try { if (typeof save === 'function') save(); } catch (e) {}
+try {
+if (document.body && document.body.dataset.view === 'moments' && typeof renderMoments === 'function') {
+_momentsKey = ''; renderMoments();
+}
+} catch (e) {}
+}).catch(() => {});
+}
 function _mmShotCapture(cid, stream) {
 const arr = Array.isArray(stream) ? stream : ((data.chats && data.chats[cid] && data.chats[cid].msgs) || []);
+const idx = [];
+let contentN = 0, sysN = 0;
+for (let i = arr.length - 1; i >= 0 && contentN < MM_SHOT_MAX_MSGS; i--) {
+const m = arr[i];
+if (!m || typeof m !== 'object') continue;
+if (_mmShotIsContentMsg(m)) {
+if (!_mmShotSnapItem(cid, m)) continue;
+idx.push(i); contentN++;
+} else if (m.from === 'system') {
+if (sysN >= MM_SHOT_MAX_SYS) continue;
+if (!_mmShotSnapItem(cid, m)) continue;
+idx.push(i); sysN++;
+}
+}
+if (!contentN) {
+idx.length = 0;
+for (let i = arr.length - 1; i >= 0 && idx.length < MM_SHOT_MAX_MSGS; i--) {
+const m = arr[i];
+if (!m || m.from !== 'system' || _mmShotIsContentMsg(m)) continue;
+if (!_mmShotSnapItem(cid, m)) continue;
+idx.push(i);
+}
+}
+idx.sort((a, b) => a - b);
 const out = [];
-for (let i = arr.length - 1; i >= 0 && out.length < MM_SHOT_MAX_MSGS; i--) {
-const it = _mmShotSnapItem(cid, arr[i]);
-if (it) out.unshift(it);
+for (let k = 0; k < idx.length; k++) {
+const it = _mmShotSnapItem(cid, arr[idx[k]]);
+if (it) out.push(it);
 }
 if (!out.length) return null;
 return {
@@ -618,6 +771,7 @@ if (!shot) return false;
 const caption = composeShotCaption(cid);
 const delay = MM_SHOT_MIN_MS + Math.random() * (MM_SHOT_MAX_MS - MM_SHOT_MIN_MS);
 _queueMomentReaction('shot', delay, null, null, caption, cid, { shot: shot });
+_mmShotEnrich(cid, shot);
 try { setTimeout(() => { try { flushMomentReactions(); } catch (e) {} }, delay + 120); } catch (e) {}
 return true;
 }
@@ -1254,8 +1408,12 @@ return null;
 }
 function _mmShotImgList(cid, it) {
 const out = [];
+if (it && Array.isArray(it.imgs)) {
+it.imgs.forEach(s => { if (typeof s === 'string' && s) out.push(s); });
+}
+if (!out.length && it && typeof it.img === 'string' && it.img) out.push(it.img);
 const live = _mmShotLiveMsg(cid, it);
-if (live && typeof msgImgsOf === 'function') {
+if (!out.length && live && typeof msgImgsOf === 'function') {
 try {
 (msgImgsOf(live) || []).forEach(x => { if (x && x.src) out.push(x.src); });
 } catch (e) {}
@@ -1290,7 +1448,9 @@ const hand = cards.map(c => c && c.img
 ? '<div class="dl-mini dl-mini-img"><img class="dl-img" src="' + escapeHTML(String(c.img)) + '" alt="' + escapeHTML(String(c.cat || '图片')) + '"></div>'
 : '<div class="dl-mini"><p class="dl-mtx">' + escapeHTML(screenSafeText(String((c && c.text) || ''))) + '</p></div>').join('');
 const says = Array.isArray(d.says) ? d.says : [];
-const title = d.title || (fromMe ? '你抽到的牌' : 'TA抽到的牌');
+let title = d.title || (fromMe ? 'TA抽到的牌' : '你抽到的牌');
+if (title === '你抽到的牌') title = 'TA抽到的牌';
+else if (title === 'TA抽到的牌') title = '你抽到的牌';
 return '<div class="bubble dl-card' + (d.multi ? ' is-multi' : '') + '">'
 + '<div class="dl-hd"><b>' + escapeHTML(String(title)) + '</b><span>' + escapeHTML(String(d.hd || '')) + '</span></div>'
 + '<div class="dl-hand' + (d.multi ? ' is-strip' : '') + '">' + hand + '</div>'
@@ -1368,6 +1528,18 @@ const cap = it.text ? '<div class="voice-cap">' + escapeHTML(screenSafeText(Stri
 if (it.video) return '<div class="bubble sticker-message video-message"><video class="chat-video" src="' + escapeHTML(String(it.video)) + '" muted playsinline preload="metadata"></video></div>';
 return '<div class="bubble video-message mm-shot-bub"' + _mmShotStyleAttr(st) + '><span class="voice-play"><span class="voice-tri" aria-hidden="true"></span><span class="voice-dur voice-dur-none">视频</span></span>' + cap + '</div>';
 }
+function _mmShotCoCardHtml(it, ctx) {
+const d = it.co || {};
+const av = (src, name) => {
+const t = escapeHTML(String(name || '我').trim().slice(0, 1) || '我');
+if (src) return '<i class="cl-av"><img src="' + escapeHTML(src) + '" alt=""></i>';
+return '<i class="cl-av">' + t + '</i>';
+};
+return '<div class="bubble cl-card"><span class="cl-avs">'
++ av(ctx.peerAvatar, ctx.peerName) + av(ctx.meAvatar, ctx.meName) + '</span>'
++ '<span class="cl-tx"><b>' + escapeHTML(String(d.title || '一起听')) + '</b><small>' + escapeHTML(String(d.sub || '')) + '</small>'
++ (d.mood ? '<small class="cl-mood">' + escapeHTML(String(d.mood)) + '</small>' : '') + '</span></div>';
+}
 function _mmShotTextHtml(it, fromMe, ctx) {
 const st = ctx.look ? (fromMe ? ctx.look.me : ctx.look.ta) : null;
 const style = _mmShotStyleAttr(st);
@@ -1385,6 +1557,7 @@ if (k === 'recalled') {
 const st = ctx.look ? (fromMe ? ctx.look.me : ctx.look.ta) : null;
 return '<div class="bubble recalled mm-shot-bub"' + _mmShotStyleAttr(st) + '>' + escapeHTML(it.text || '撤回了一条消息') + '</div>';
 }
+if (k === 'co') return _mmShotCoCardHtml(it, ctx);
 if (k === 'dv') return _mmShotDvCardHtml(it, fromMe, ctx);
 if (k === 'deal') return _mmShotDealCardHtml(it, fromMe);
 if (k === 'ask' && typeof _askCardHTML === 'function') {
@@ -1443,7 +1616,7 @@ const tagHtml = tags.length ? '<div class="mm-shot-tags">' + tags.join('') + '</
 const meta = '<div class="message-meta mm-shot-meta"><span class="ft-time">' + escapeHTML(String(it.time || '')) + '</span><span class="mm-shot-read"> · ' + (fromMe ? '已读' : '已送达') + '</span></div>';
 const wrap = '<div class="bubble-wrap' + ((it.kind === 'ask' || it.kind === 'taAsk') ? ' ask-wrap' : '') + '">' + quote + body + tagHtml + meta + '</div>';
 const inner = fromMe ? (avaHtml + wrap) : (wrap + avaHtml);
-return '<div class="message mm-shot-row ' + side + mineCls + '">' + inner + '</div>';
+return '<div class="message mm-shot-row ' + side + mineCls + (it.kind === 'co' ? ' message-co' : '') + '">' + inner + '</div>';
 }
 function _mmShotHtml(m) {
 const sh = m && m.shot;
@@ -3081,6 +3254,7 @@ const shot = _mmShotCapture(cid);
 if (!shot) { showToast('这位的聊天里还没有文字消息可以截'); return; }
 const content = { text: composeShotCaption(cid), imgs: [], shot: shot, test: true };
 const m = addMoment(cid, content);
+_mmShotEnrich(cid, shot);
 _mmMomentPointer(cid, m);
 closeMomentsSettings();
 _mmFilter = 'all'; _mmBucket = 'all'; _momentsKey = '';

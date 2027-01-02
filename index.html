@@ -160,9 +160,9 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v36.6.6.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v36.6.6.js" fetchpriority="high"></script>
-  <script>(function(){var C={};try{if(window.CSS&&CSS.supports){C.selq=!!CSS.supports('selector(:not(*))');C.is=!!CSS.supports('selector(:is(*))');C.has=!!CSS.supports('selector(:has(*))');C.inset=!!CSS.supports('inset:0px');C.cm=!!CSS.supports('color','color-mix(in srgb, red 50%, blue)');C.dvh=!!CSS.supports('height','1dvh');C.ar=!!CSS.supports('aspect-ratio','1 / 1');C.cq=!!CSS.supports('container-type','inline-size');}}catch(e){}try{window.__compat=C;}catch(e){}var ok=!!(C.selq&&C.is&&C.has&&C.inset);if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href=C.selq?'dist/legacy.v36.6.6.css':'dist/legacy.v36.6.6.old.css';document.head.appendChild(l);}catch(e2){}}})();</script>
+  <link rel="stylesheet" href="dist/app.v36.7.3.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v36.7.3.js" fetchpriority="high"></script>
+  <script>(function(){var C={};try{if(window.CSS&&CSS.supports){C.selq=!!CSS.supports('selector(:not(*))');C.is=!!CSS.supports('selector(:is(*))');C.has=!!CSS.supports('selector(:has(*))');C.inset=!!CSS.supports('inset:0px');C.cm=!!CSS.supports('color','color-mix(in srgb, red 50%, blue)');C.dvh=!!CSS.supports('height','1dvh');C.ar=!!CSS.supports('aspect-ratio','1 / 1');C.cq=!!CSS.supports('container-type','inline-size');}}catch(e){}try{window.__compat=C;}catch(e){}var ok=!!(C.selq&&C.is&&C.has&&C.inset);if(!ok){try{var l=document.createElement('link');l.rel='stylesheet';l.href=C.selq?'dist/legacy.v36.7.3.css':'dist/legacy.v36.7.3.old.css';document.head.appendChild(l);}catch(e2){}}})();</script>
 
    
   <script>
@@ -452,7 +452,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v36.6.6.css','dist/app.v36.6.6.js'];
+      var BOOT_FILES = ['dist/app.v36.7.3.css','dist/app.v36.7.3.js'];
 
 
 
@@ -3361,10 +3361,11 @@
             </div>
             <div class="vibe-read" id="vibeRead"></div>
             <div class="flat-row"><b>主色</b><span class="flat-sum" id="sumAccent"></span></div>
-            <div class="contact-chip-row accent-chips" style="margin:0" data-ap-set="accent" data-sum="sumAccent"><button type="button" class="contact-chip" data-v="">跟随墨色</button><button type="button" class="contact-chip" data-v="#5b6e86" style="--sw:#5b6e86">雾蓝</button><button type="button" class="contact-chip" data-v="#4e7378" style="--sw:#4e7378">黛青</button><button type="button" class="contact-chip" data-v="#58756a" style="--sw:#58756a">松绿</button><button type="button" class="contact-chip" data-v="#8a6a55" style="--sw:#8a6a55">陶土</button><button type="button" class="contact-chip" data-v="#8f6b72" style="--sw:#8f6b72">豆沙</button><button type="button" class="contact-chip" data-v="#87734a" style="--sw:#87734a">琥珀</button><button type="button" class="contact-chip" data-v="#6e6285" style="--sw:#6e6285">灰紫</button><button type="button" class="contact-chip" id="accentCustomChip">自定义…</button></div>
+            <div class="contact-chip-row accent-chips" style="margin:0" data-ap-set="accent" data-sum="sumAccent"><button type="button" class="contact-chip" data-v="">跟随墨色</button><button type="button" class="contact-chip" data-v="#5b6e86" style="--sw:#5b6e86">雾蓝</button><button type="button" class="contact-chip" data-v="#4e7378" style="--sw:#4e7378">黛青</button><button type="button" class="contact-chip" data-v="#58756a" style="--sw:#58756a">松绿</button><button type="button" class="contact-chip" data-v="#85644f" style="--sw:#85644f">陶土</button><button type="button" class="contact-chip" data-v="#866169" style="--sw:#866169">豆沙</button><button type="button" class="contact-chip" data-v="#806c48" style="--sw:#806c48">琥珀</button><button type="button" class="contact-chip" data-v="#6e6285" style="--sw:#6e6285">灰紫</button><button type="button" class="contact-chip" id="accentCustomChip">自定义…</button></div>
             <div class="ap-row accent-pick-row"><span>自己取色</span><input type="color" id="accentColor" value="#1c1c1e" aria-label="自定义主色"><span id="accentOut" class="accent-val"></span></div>
             <div class="flat-row"><b>画布色</b><span class="flat-sum" id="canvasOut"></span></div>
             <div class="ap-row accent-pick-row" id="canvasRow"><span>自己取色</span><input type="color" id="canvasColor" value="#fafaf9" aria-label="自定义画布色"><button type="button" class="soft-btn" id="canvasReset" style="margin-left:auto">跟随默认</button></div>
+            <p class="vibe-tip">自定义主色若太浅会自动压深到看得清；画布色只改整页底色，深色模式下不生效。</p>
           </div>
         </div>
 
@@ -8701,13 +8702,16 @@
     <div class="cc-layer" id="ctrlLayer" hidden>
       <div class="cc-scrim" id="ctrlScrim"></div>
       <section class="cc-panel" id="ctrlPanel" role="dialog" aria-modal="true" aria-label="控制中心">
-        <div class="cc-grip" aria-hidden="true"></div>
         <header class="cc-head">
           <div class="cc-head-tx"><b>控制中心</b><span id="ctrlSub"></span></div>
-          <button type="button" class="cc-done" id="ctrlDone">完成</button>
+          <button type="button" class="cc-close" id="ctrlDone" aria-label="关闭控制中心">×</button>
         </header>
-        <div class="cc-grid" id="ctrlGrid"></div>
-        <div class="cc-foot"><span class="cc-dot" aria-hidden="true"></span><span>点按切换或打开 · 顶部下滑打开 · 上滑收起</span></div>
+        <div class="cc-body" id="ctrlGrid">
+          <div class="cc-sec"><span>快捷开关</span><small>点按整行就切换</small></div>
+          <div class="cc-list" id="ctrlSwitches"></div>
+          <div class="cc-sec"><span>前往设置</span><small>进对应页面继续调</small></div>
+          <div class="cc-list" id="ctrlLinks"></div>
+        </div>
       </section>
     </div>
      
