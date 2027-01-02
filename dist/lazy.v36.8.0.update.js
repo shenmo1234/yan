@@ -37,7 +37,7 @@ body: `
       </ol>
       <p class="upd-note"><b>聊天设置</b></p>
       <ol class="upd-ol">
-        <li data-cat="improve">聊天设置各档整理得更好找：「我的」档拆成五节（界面与快捷方式、聊天外观、输入与发送、悬浮小框、消息操作），并在顶部加了五枚子分类 tag；「形象」「主动」「声音」三档顶部也各加两枚子分类 tag（基本资料／形象与印象、主动开口／信箱与收藏、TA 的声音／提示音），一次只摊一节，不用整页往下翻；「全屏模式」入口从聊天设置撤下，改在 更多 → 系统 → 全屏模式（或 更多 → 外观 → 界面）进；设置顶部搜索照样能直达对应卡片。</li>
+        <li data-cat="improve">聊天设置各档整理得更好找：「我的」档拆成五节（界面与快捷方式、聊天外观、输入与发送、悬浮小框、消息操作），并在顶部加了五枚子分类 tag；「形象」「主动」「声音」三档顶部也各加两枚子分类 tag（基本资料／形象与印象、主动开口／信箱与收藏、TA 的声音／提示音），一次只摊一节，不用整页往下翻；「全屏模式」入口从聊天设置撤下，改在 更多 → 系统 → 全屏模式（或 更多 → 外观 → 界面）进；设置顶部搜索照样能直达对应卡片；有顶部子分类的节不再在下面重复显示节标题，页面更短一截。</li>
         <li data-cat="improve">通话设置不再单独成页：全站默认通话卡回到 设置 → 音效 → 通话，按人一份回到 TA 的设置 → 通话，四档「共用／语音通话／视频通话／通话美化」一屏一档；更多 → 聊天 里的「通话设置」和「通话美化」入口会直接跳到对应位置。</li>
       </ol>
       <p class="upd-note"><b>更多页与全屏</b></p>
@@ -50,6 +50,7 @@ body: `
         <li data-cat="improve">更多 → 系统里的「通知与弹窗」改名「后台保活与通知弹窗」，页内改成四档：系统通知／前台弹窗／后台保活／免打扰；原来的夜间免打扰、主动消息管理、时讯、单人模式收进「免打扰」档，一次只展开一档。</li>
         <li data-cat="improve">流畅模式从 外观 → 界面 里独立成一页：入口在 更多 → 系统 → 流畅模式，三档与机型建议照旧。</li>
         <li data-cat="improve">首页搜索条上的「布局」钮和 更多 → 外观 里的「屏幕布局」行撤下，统一在 更多 → 系统 → 屏幕适配 选手机端／平板／PC。</li>
+        <li data-cat="improve">全站拖动条（音量、字号、概率等滑杆）改轻：轨道变细，滑块从又黑又大的圆点换成白色小块加淡边；更新公告折起时不再显示字数，只留日期与标题，一眼扫完。</li>
       </ol>
       <p class="upd-note"><b>流畅模式与页面回收</b></p>
       <ol class="upd-ol">
@@ -84,16 +85,16 @@ body: `
         <li data-cat="fix">音乐聊天记录也跟着清空：清空某位联系人的聊天记录时，会把这一位的音乐聊天记录一并清掉（以前只清普通聊天，只有音乐聊天记录时甚至清不掉），提示里会写明含音乐聊天几条。睡眠定时到点后即使正在暂停也会安静收好，不会等你恢复播放时突然暂停并弹提示；快速切歌不再出现上一首的歌词跟随或状态错乱。</li>
         <li data-cat="fix">部分机型在流畅模式自动降档后，之前设的壁纸、聊天背景和情侣小窝背景不显示、清除后再设也不显示：现在自动降档只收装饰粒子，壁纸和背景照常保留。</li>
         <li data-cat="fix">电脑上选「手机端适配」后，背景图只在中间 480 手机壳内显示（圆角裁切），不再铺满整个桌面；通话页的背景图与视频通话铺底也一起收进这枚手机框里（上下留边、圆角裁切），切回平板／PC 档时两侧氛围底照旧。</li>
-        <li data-cat="fix">聊天里联系人发来的递牌卡片（连接留言、抽牌）外缘的细线补回来了：浅色壁纸或流畅模式下也能看清卡片边界。</li>
+        <li data-cat="fix">聊天里联系人发来的递牌卡片（连接留言、抽牌）外缘的细线补回来了：浅色壁纸或流畅模式下也能看清卡片边界；用了自定义／内置气泡 CSS 时，九族卡片的外框也补回一圈细描边，不再被拨成透明。</li>
         <li data-cat="improve">点系统通知或前台横幅现在直达具体那一条：聊天消息会定位到那一条并高亮；信箱来信直接拆开那一封；日历到点提醒跳到日历那一天；朋友圈提醒等页面切过去后再滚到那条动态；助眠叫醒回到助眠页。</li>
       </ol>
       <p class="upd-note"><b>控制中心与深色模式</b></p>
       <ol class="upd-ol">
-        <li data-cat="new">新增控制中心：点顶栏右上角的滑杆图标、首页搜索条旁的圆钮、「言字卡」字标、更多页的「控制中心」按钮，都会从页面底部升起一张快捷面板（聊天页顶栏默认不显示控制中心按钮；想在聊天页顶栏放一枚，到「界面布局 → 顶栏」里开启即可）。快捷开关区七行：深色模式、全屏模式、静音、切换动画、夜间免打扰、点按音、卡片玻璃，点一下当场开关，不用再跳进设置页；前往设置区五行：主题颜色、桌面背景、美化库、音效、设置，点一下直接进对应页面。</li>
+        <li data-cat="new">新增控制中心：点顶栏右上角的滑杆图标、首页搜索条旁的圆钮、「言字卡」字标、更多页的「控制中心」按钮，都会从页面底部升起一张快捷面板（聊天页顶栏默认不显示控制中心按钮；想在聊天页顶栏放一枚，到「界面布局 → 顶栏」里开启即可）。快捷开关区七行：深色模式、全屏模式、静音、切换动画、夜间免打扰、点按音、卡片玻璃，点一下当场开关，不用再跳进设置页；前往设置区五行：主题颜色、桌面背景、美化库、音效、设置，点一下直接进对应页面。面板升起时会让开键盘，日期旁的星期也修正了。</li>
         <li data-cat="new">静音键：控制中心的「静音」一行会一次性静掉消息提示音、来电铃声、点按音效和游戏音效，再点一下恢复；按一次只记在这台设备上，不会随备份把别处的手机一起静音。</li>
         <li data-cat="fix">深色模式独立页的开关不再贴在卡片右上角像飞出去一样：卡片上下补回内距，勾选框回到标题右侧的居中位置。</li>
       </ol>
-      <p class="upd-tail">本次补齐占卜自由连抽（可预排多轮、三档牌副）与每轮补充信息、世界感知请你换心情、主动消息单聊频率与批量管理、等待文案搬进字卡库并支持权重、聊天设置与更多页外观重新整理、流畅模式三档与页面自动回收、开屏更新检查与一键关闭、控制中心快捷开关、主题颜色低饱和重做、通知点击直达具体那一条、通话设置收回 TA 设置与音效页、音乐与朋友圈一批修复（截图改为原生聊天样式、系统小字不挤正文、图片缩略图），以及字卡库分类网格、停用管理、美化库六项和旧浏览器兼容。</p>
+      <p class="upd-tail">本次补齐占卜自由连抽（可预排多轮、三档牌副）与每轮补充信息、世界感知请你换心情、主动消息单聊频率与批量管理、等待文案搬进字卡库并支持权重、聊天设置与更多页外观重新整理、流畅模式三档与页面自动回收、开屏更新检查与一键关闭、控制中心快捷开关、主题颜色低饱和重做、全站滑杆轻量、公告去掉字数统计、卡片边线补全、通知点击直达具体那一条、通话设置收回 TA 设置与音效页、音乐与朋友圈一批修复（截图改为原生聊天样式、系统小字不挤正文、图片缩略图），以及字卡库分类网格、停用管理、美化库六项和旧浏览器兼容。</p>
     `
 },
 {
@@ -2573,12 +2574,6 @@ const year = m ? m[1] : '';
 const md = (u && u.label) || (m ? (+m[2]) + '.' + (+m[3]) : String((u && u.date) || ''));
 return { year, md };
 }
-function _updLenText(u) {
-const html = String((u && u.body) || '');
-if (!html.trim()) return '';
-const n = html.replace(/<[^>]*>/g, '').replace(/&[a-z]+;|&#\d+;/gi, ' ').replace(/\s+/g, '').length;
-return n ? n + '字' : '';
-}
 function _updStats(u) {
 const html = String((u && u.body) || '');
 if (!html.trim()) return { items: 0, secs: 0, text: '' };
@@ -2595,7 +2590,6 @@ return latest && v ? v : '';
 }
 function _updCardHTML(u, latest, idx, idp) {
 const when = _updWhen(u);
-const lenText = _updLenText(u);
 const stats = _updStats(u);
 const title = escapeHTML((u && u.title) || '更新');
 const kicker = escapeHTML((u && u.kicker) || '');
@@ -2606,7 +2600,7 @@ const open = mustLocked || latest;
 const bodyId = (idp || 'updBd') + idx;
 return `<article class="upd-card${open ? ' is-open' : ''}${must ? ' is-must' : ''}${latest ? ' is-latest' : ''}" data-upd-card data-upd-idx="${idx}">
     <button type="button" class="upd-hd" data-upd-toggle aria-expanded="${open ? 'true' : 'false'}" aria-controls="${bodyId}">
-      <span class="upd-when"><b>${escapeHTML(when.md)}</b><small>${escapeHTML(when.year)}</small>${lenText ? `<i class="upd-len">${lenText}</i>` : ''}${stats.text ? `<i class="upd-cnt">${escapeHTML(stats.text)}</i>` : ''}${verText ? `<i class="upd-ver">${escapeHTML(verText)}</i>` : ''}</span>
+      <span class="upd-when"><b>${escapeHTML(when.md)}</b><small>${escapeHTML(when.year)}</small>${stats.text ? `<i class="upd-cnt">${escapeHTML(stats.text)}</i>` : ''}${verText ? `<i class="upd-ver">${escapeHTML(verText)}</i>` : ''}</span>
       <span class="upd-tx">
         <span class="upd-ti">${latest ? '<span class="upd-new">最新</span>' : ''}${must ? '<span class="upd-must">首次使用必读</span>' : ''}${title}</span>
         ${kicker ? `<span class="upd-kicker">${kicker}</span>` : ''}

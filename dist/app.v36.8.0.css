@@ -3542,7 +3542,6 @@ font: inherit; font-size:var(--fs-md);
 .upd-when{grid-area:when;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;min-width:0;width:auto;padding:0;text-align:left}
 .upd-when b{display:inline;font-size:var(--fs-lg);font-weight:800;letter-spacing:-.2px;line-height:1.25;font-variant-numeric:tabular-nums}
 .upd-when small{display:inline;font-size:var(--fs-2xs);color:var(--muted);letter-spacing:.4px;line-height:1.4;font-variant-numeric:tabular-nums}
-.upd-len{display:block;margin:0;font-size:var(--fs-2xs);line-height:1.35;color:var(--muted);letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
 .upd-cnt{display:block;margin:0;font-size:var(--fs-2xs);line-height:1.35;color:var(--muted);letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
 .upd-ver{display:block;margin:0;font-size:var(--fs-2xs);line-height:1.35;color:var(--muted);letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
 .upd-tx{grid-area:tx;min-width:0}
@@ -3554,7 +3553,7 @@ font: inherit; font-size:var(--fs-md);
 .upd-ar{grid-area:ar;align-self:center;width:18px;height:18px;margin:0;display:grid;place-items:center;color:var(--muted);transition:transform .18s var(--mo-ease,cubic-bezier(.22,1,.36,1))}
 .upd-ar svg{width:8px;height:14px}
 .upd-card.is-open .upd-ar{transform:rotate(90deg)}
-.upd-card.is-open .upd-sum,.upd-card.is-open .upd-len{display:none}
+.upd-card.is-open .upd-sum{display:none}
 .upd-card:not(.is-open) .upd-kicker,.upd-card:not(.is-open) .upd-sum{display:none}
 .upd-bd{position:relative;padding:12px 14px 16px;border-top:1px solid var(--hair)}
 .upd-read-end{position:absolute;left:0;bottom:0;width:1px;height:1px;pointer-events:none}
@@ -6719,20 +6718,22 @@ transition:transform .5s var(--mo-ease,cubic-bezier(.22,1,.36,1)),opacity .4s ea
 .ag-draw-deck.is-tarotface .dl-pcard{--dl-cw:67px}
 .ag-draw-frame{position:absolute;top:7px;right:7px;bottom:7px;left:7px;inset:7px;border-radius:4px;pointer-events:none;
 border:1px solid rgba(var(--ink-rgb),0.09);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.ag-draw-deck .dl-pface::before,
+.ag-draw-deck .dl-pface::after{content:none}
+.ag-draw-deck .dl-pface{background-color:var(--surface)}
+.ag-draw-result .dl-mini::before,
+.ag-draw-result .dl-mini::after{content:none}
+.ag-draw-result .dl-mini{background-color:var(--surface)}
 .ag-draw-deck .dl-lift{opacity:0}
 .ag-draw-deck.is-deal .dl-lift{animation:agDrawWordIn .62s var(--mo-ease,cubic-bezier(.22,1,.36,1)) both;
 animation-delay:calc(var(--i,0) * 70ms)}
 .ag-draw-deck.is-shuffle{animation:agDrawDeckShake .62s ease-in-out 2}
 .ag-draw-deck.is-pick .dl-pcard:not(.is-pick){opacity:.35;
 transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.9)}
-.ag-draw-deck.is-picking .dl-pcard:not(.is-pick){opacity:.7;cursor:pointer;
-transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.94);
-animation:agPickBreathe 2.2s ease-in-out infinite;
-animation-delay:calc(var(--i,0) * 120ms)}
+.ag-draw-deck.is-picking .dl-pcard:not(.is-pick){opacity:.78;cursor:pointer;
+transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.94)}
 .ag-draw-deck.is-picking .dl-pcard:not(.is-pick):active{
 transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.99)}
-@keyframes agPickBreathe{0%,100%{opacity:.55}50%{opacity:.85}}
-@media(prefers-reduced-motion:reduce){.ag-draw-deck.is-picking .dl-pcard:not(.is-pick){animation:none}}
 .ag-draw-deck .dl-pcard.is-pick{z-index:20;
 transform:translate(-50%,-50%) translateX(var(--pickx,0px)) translateY(calc(-1 * var(--ag-pickup)))
 rotate(var(--rot,0deg)) scale(var(--pickscale,1.02));
@@ -17533,7 +17534,7 @@ box-shadow:0 1px 2px rgba(var(--ink-rgb),.07),inset 0 0 0 1px rgba(var(--ink-rgb
 @media (max-width:350px){
 body[data-view=mate] #mateView #apJump .contact-chip,
 body[data-view=mate] #mateView #myJump .contact-chip,
-body[data-view=mate] #mateView .mate-subnav .contact-chip{font-size:11px;letter-spacing:0;padding:0 1px}
+body[data-view=mate] #mateView .mate-subnav .contact-chip{font-size:var(--fs-xs);letter-spacing:0;padding:0 1px}
 }
 body[data-view=mate] #mateView .mate-fixed-row{margin-top:8px}
 body[data-view=mate] #mateView .mate-fixed-cap{font-size:var(--fs-sm);letter-spacing:.04em}
