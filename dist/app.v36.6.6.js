@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.6.2.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.6.2.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.6.2.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.6.2.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.6.2.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.6.2.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.6.2.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.6.2.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.6.2.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.6.2.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.6.2.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.6.2.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.6.2.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.6.2.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.6.2.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.6.2.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.6.2.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.6.2.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.6.2.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.6.2.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.6.2.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.6.2.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.6.2.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.6.2.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.6.2.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.6.2.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.6.2.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": ["aiset"], "url": "dist/lazy.v36.6.6.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v36.6.6.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v36.6.6.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v36.6.6.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v36.6.6.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v36.6.6.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v36.6.6.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v36.6.6.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v36.6.6.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v36.6.6.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v36.6.6.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v36.6.6.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v36.6.6.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v36.6.6.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v36.6.6.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v36.6.6.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v36.6.6.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v36.6.6.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v36.6.6.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v36.6.6.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v36.6.6.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v36.6.6.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v36.6.6.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v36.6.6.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v36.6.6.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v36.6.6.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v36.6.6.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -7512,7 +7512,17 @@ ringPulse: [[440, 0, .14, 'triangle', .30], [440, .26, .14, 'triangle', .30],
 ringBell:  [[392, 0, 1.10, 'sine', .38], [392, 1.30, 1.10, 'sine', .32]],
 doorChime: [[784, 0, .34, 'sine', .20], [1046, .16, .42, 'sine', .14]]
 };
+function appSoundMuted() {
+try { return localStorage.getItem('ordinal-sound-muted') === '1'; } catch (e) { return false; }
+}
+function setAppSoundMuted(on) {
+try { localStorage.setItem('ordinal-sound-muted', on ? '1' : '0'); } catch (e) {}
+if (on) { try { if (typeof stopRing === 'function') stopRing(); } catch (e) {} }
+try { window.dispatchEvent(new CustomEvent('app-sound-muted', { detail: { muted: !!on } })); } catch (e) {}
+return !!on;
+}
 function playTone(preset) {
+if (appSoundMuted()) return;
 const ctx = _soundCtx(); if (!ctx) return;
 const seq = TONE_SEQ[preset] || TONE_SEQ.ding;
 const t0 = ctx.currentTime;
@@ -7552,6 +7562,7 @@ for (const k of keys) { const hit = _soundHit(sc, k); if (hit) return hit; }
 return { on: false, preset: key === 'incomingCallVideo' ? 'ringChime' : (key === 'myMsg' ? 'note' : 'ding'), custom: '' };
 }
 function playSound(key, chatId, member) {
+if (appSoundMuted()) return;
 const s = _soundCfg(key, chatId, member);
 if (!s.on) return;
 if (s.custom) { try { const a = new Audio(s.custom); a.volume = 1; a.play().catch(() => {}); } catch {} return; }
@@ -7562,6 +7573,7 @@ function notifyMyMessage(chatId) { playSound('myMsg', chatId); }
 let _ringTimer = null, _ringAudio = null;
 function startRing(chatId, video) {
 stopRing();
+if (appSoundMuted()) return;
 const s = _soundCfg(video ? 'incomingCallVideo' : 'incomingCall', chatId);
 if (!s.on) return;
 if (s.custom) {
@@ -7639,6 +7651,7 @@ const _sfxLastAt = {};
 let _sfxVoices = 0;
 const SFX_MAX_VOICES = 6;
 function playSfx(name, opts) {
+if (appSoundMuted()) return;
 const spec = SFX_SPECS[name];
 if (!spec) {
 if (!_sfxUnknown[name]) { _sfxUnknown[name] = 1; try { console.warn('[sfx] 未知音效名：' + name); } catch {} }
@@ -10696,20 +10709,91 @@ if (typeof m.vdur === 'number' && isFinite(m.vdur) && m.vdur > 0) out.vdur = m.v
 if (m.pin === true && (m.author === 'me')) out.pin = true;
 if (m.test === true) out.test = true;
 if (m.shot && typeof m.shot === 'object' && Array.isArray(m.shot.msgs)) {
-const _sms = m.shot.msgs.filter(x => x && typeof x === 'object' && typeof x.text === 'string' && x.text.trim())
-.slice(-6).map(x => ({
-from: x.from === 'me' ? 'me' : 'ta',
-text: x.text.slice(0, 300),
+const _shClean = (v, d) => {
+if (v == null) return undefined;
+if (typeof v === 'string') return (v.length <= 500 && v.indexOf('data:') !== 0 && v.indexOf('javascript:') !== 0) ? v : undefined;
+if (typeof v === 'number') return isFinite(v) ? v : undefined;
+if (typeof v === 'boolean') return v;
+if (Array.isArray(v)) {
+if (d <= 0) return undefined;
+const a = [];
+for (let i = 0; i < v.length && a.length < 20; i++) { const x = _shClean(v[i], d - 1); if (x !== undefined) a.push(x); }
+return a;
+}
+if (typeof v === 'object') {
+if (d <= 0) return undefined;
+const o = {};
+const ks = Object.keys(v).slice(0, 40);
+for (let i = 0; i < ks.length; i++) {
+const k = ks[i];
+if (k === 'innerHTML' || k === 'outerHTML' || k === '__proto__' || k === 'constructor') continue;
+const x = _shClean(v[k], d - 1);
+if (x !== undefined) o[k] = x;
+}
+return Object.keys(o).length ? o : undefined;
+}
+return undefined;
+};
+const _shKinds = { text: 1, system: 1, recalled: 1, sticker: 1, image: 1, voice: 1, video: 1, dv: 1, deal: 1, ask: 1, taAsk: 1, wcard: 1, lyr: 1, fav: 1, cal: 1, wishBack: 1, game: 1 };
+const _sms = m.shot.msgs.filter(x => x && typeof x === 'object' && !Array.isArray(x)).slice(-6).map(x => {
+const kind = (typeof x.kind === 'string' && _shKinds[x.kind]) ? x.kind : 'text';
+const o = {
+from: x.from === 'me' ? 'me' : (x.from === 'system' ? 'system' : 'ta'),
+kind: kind,
 time: typeof x.time === 'string' ? x.time.slice(0, 12) : ''
-}));
+};
+const tx = typeof x.text === 'string' ? x.text.trim() : '';
+if (tx) o.text = tx.slice(0, 600);
+if (typeof x.mid === 'string' && x.mid) o.mid = x.mid.slice(0, 60);
+if (typeof x.quote === 'string' && x.quote) o.quote = x.quote.slice(0, 300);
+if (typeof x.badge === 'string' && x.badge) o.badge = x.badge.slice(0, 80);
+if (Array.isArray(x.emo)) {
+const em = x.emo.filter(t => typeof t === 'string' && t.trim()).slice(0, 8).map(t => t.slice(0, 40));
+if (em.length) o.emo = em;
+}
+if (typeof x.src === 'string' && x.src && x.src.length <= 400 && x.src.indexOf('data:') !== 0 && x.src.indexOf('javascript:') !== 0) o.src = x.src;
+if (x.imgKind === 'image' || x.imgKind === 'sticker') o.imgKind = x.imgKind;
+if (typeof x.dur === 'number' && isFinite(x.dur)) o.dur = Math.round(x.dur);
+if (x.emojiBig) o.emojiBig = 1; else if (x.emojiOnly) o.emojiOnly = 1;
+if (Array.isArray(x.parts)) {
+const ps = x.parts.filter(t => typeof t === 'string' && t.trim()).slice(0, 24).map(t => t.slice(0, 120));
+if (ps.length) o.parts = ps;
+}
+if (['dv', 'deal', 'ask', 'taAsk', 'wcard', 'lyr', 'fav', 'cal', 'wishBack', 'game'].indexOf(kind) >= 0) {
+const card = _shClean(x[kind], 4);
+if (card) o[kind] = card;
+}
+if (kind === 'system' && !o.text) return null;
+if (!o.text && !o.mid && !o.parts && !o.quote && !o[kind]) return null;
+return o;
+}).filter(Boolean);
 if (_sms.length) {
-out.shot = {
+const shOut = {
 msgs: _sms,
 at: (typeof m.shot.at === 'number' && isFinite(m.shot.at)) ? m.shot.at : 0,
 cid: (typeof m.shot.cid === 'string' && (raw.contacts || []).some(c => c && c.id === m.shot.cid)) ? m.shot.cid : (out.author !== 'me' ? out.author : ''),
 date: typeof m.shot.date === 'string' ? m.shot.date.slice(0, 32) : '',
 time: typeof m.shot.time === 'string' ? m.shot.time.slice(0, 12) : ''
 };
+if (m.shot.v === 2) shOut.v = 2;
+if (m.shot.look && typeof m.shot.look === 'object' && !Array.isArray(m.shot.look)) {
+const lk = m.shot.look, lo = {};
+if (typeof lk.status === 'string' && lk.status) lo.status = lk.status.slice(0, 40);
+if (typeof lk.bg === 'string' && lk.bg && lk.bg.length <= 20000) lo.bg = lk.bg;
+if (lk.hasBg) lo.hasBg = 1;
+['me', 'ta'].forEach(k => {
+const st = lk[k];
+if (!st || typeof st !== 'object' || Array.isArray(st)) return;
+const so = {};
+['bg', 'fg', 'radius', 'pad', 'fs', 'fw', 'ff', 'lh', 'bd'].forEach(f => {
+if (typeof st[f] === 'string' && st[f] && st[f].length <= 200) so[f] = st[f];
+});
+if (Object.keys(so).length) lo[k] = so;
+});
+if (typeof lk.bgColor === 'string' && lk.bgColor.length <= 80) lo.bgColor = lk.bgColor;
+if (Object.keys(lo).length) shOut.look = lo;
+}
+out.shot = shOut;
 }
 }
 if (Array.isArray(m.thumbs)) {
@@ -23471,7 +23555,17 @@ if (mnote) {
 closeMsgActions();
 if (typeof featOff === 'function' && featOff('moments')) { if (typeof showView === 'function') showView('moments'); return; }
 if (typeof showView === 'function') showView('moments');
-_chatViaChunk(() => typeof openMomentById === 'function' && (openMomentById(mnote.dataset.moment), true), '动态这会儿开不了，网络好了再点一次');
+_chatViaChunk(() => {
+if (typeof openMomentById !== 'function') return false;
+if ((document.body.dataset.view || '') === 'moments') { try { openMomentById(mnote.dataset.moment); } catch (e0) {} return true; }
+let guard = 0;
+const go = () => {
+if ((document.body.dataset.view || '') !== 'moments') { if (guard++ < 100) setTimeout(go, 20); return; }
+try { if (typeof openMomentById === 'function') openMomentById(mnote.dataset.moment); } catch (e1) {}
+};
+setTimeout(go, 0);
+return true;
+}, '动态这会儿开不了，网络好了再点一次');
 return;
 }
 if (e.target.closest('.message:not(.mine) .mini-avatar')) {
@@ -32871,7 +32965,7 @@ name: '记录', sub: '都留着', rows: [
 {
 name: '外观', sub: '长得怎么样', rows: [
 { where: '设置 → 外观 → 最上面', ico: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>', name: '深色模式', desc: '整站调暗：画布、卡片、气泡、输入框、弹层一起转深，字与图标翻白，影换成黑色，壁纸跟着压暗一档；顶栏底栏与聊天气泡的分层照旧。设置 → 外观最上面那张卡一枚开关，拨一下当场生效、重启仍记得；关掉逐字节回到浅色。它只动颜色——不换版式、不换字族、不动圆角，与主题颜色（主色/画布色）可以叠加，与桌面背景的「压暗/提亮」两根杆也互不冲突（那两根管壁纸本身）', nav: '#lookdark', more: { o: 55.1, tool: true, d: '整站调暗 · 随时切回浅色' } },
-{ where: '设置 → 外观 → 主题颜色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '主题颜色', desc: '设置 → 外观 → 主题颜色：主色管原来用墨色做强调的那一批——选中页签、未读角标、日历/统计里的大数字、勾、选中 chip 的字与边；跟随墨色之外有靛蓝/赭石/松绿/玫瑰/天青/琥珀/紫藤七色，也能自己取一枚（选浅色会自动压深到白字对得上 4.5:1）。同一张卡还有画布色，管整页底色；卡顶一帧小聊天页缩影和一行读数边走边看。', nav: '#lookvibe', more: { o: 55.2, tool: true, d: '主色 · 画布色' } },
+{ where: '设置 → 外观 → 主题颜色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '主题颜色', desc: '主色只用在少数强调位：选中的标签与页签、未读角标、主按钮、勾选框和开关、大数字；气泡、白卡、壁纸不变。低饱和七色（雾蓝/黛青/松绿/陶土/豆沙/琥珀/灰紫）各带色块，也能自己取色（浅色会自动压深到白字对得上 4.5:1）。同一页还有画布色管整页底色；顶部小预览与一行读数当场看效果。', nav: '#lookvibe', more: { o: 55.2, tool: true, d: '主色 · 画布色' } },
 { where: '设置 → 外观 → 卡片玻璃', ico: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h5M7 12h8" opacity=".55"/><path d="M16.5 15.5l1.2 1.2 2.3-2.6" opacity=".55"/>', name: '卡片玻璃', desc: '设置 → 外观 → 卡片玻璃：纯全站毛玻璃卡——开关打开＝卡片半透明白玻璃（背后图案透出并被糊开），关掉＝实心白卡；三根杆：磨砂强度、磨砂浓度、卡片浓度（列表磨砂关时用卡片浓度，省电不实时糊）。它不依赖壁纸，动的是全站卡片；恢复默认外观会连它一起交回出厂', nav: '#lookfrost', more: { o: 55.4, tool: true, d: '毛玻璃 · 磨砂强度' } },
 { where: '更多 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '全站外观已拆成单功能页：深色模式、主题颜色、桌面背景、卡片玻璃、界面布局、全屏模式、更多页说明、全站字体、美化库、自定义图标——都在「更多 → 外观」里各占一行，点哪项只开那一项（旧的四档混合外观页已收掉）；按人的外观在「更多 → 外观 → 聊天气泡／消息时间／聊天背景／聊天两栏／聊天方案」', nav: '#desk' },
 { where: '更多 → 外观 → 界面布局', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M9.5 9v11"/>', name: '界面布局', desc: '底部导航最多 8 枚（「更多」恒在末位）∶ 聊天页顶栏最多 10 枚快捷位；另有聊天页两栏与宽屏比例。点进去只开界面布局这一块。', nav: '#looklayout', more: { o: 55.5, tool: true, d: '底部导航 · 聊天页顶栏' } },
@@ -34200,7 +34294,7 @@ _safeTopPaint();
 const HEADBAR_KEY = 'ordinal-headbar';
 const HEADBAR_LEFT_KEY = 'ordinal-headbar-left';
 const HEADBAR_MAX = 10;
-const HEADBAR_DEFAULT = ['call', 'ap'];
+const HEADBAR_DEFAULT = ['ctrl', 'call', 'ap'];
 const HEADBAR_LEFT_DEFAULT = [];
 const HB_QUICK = { xinxun: 1, divine: 1 };
 const HB_NAMEPOS_KEY = 'ordinal-headname-pos';
@@ -34229,6 +34323,7 @@ if (!el) return;
 el.dataset.hbKey = pair[0];
 _hbBuiltin.push({ key: pair[0], name: pair[2], svg: (el.querySelector('svg') || {}).outerHTML || '' });
 });
+_hbBuiltin.push({ key: 'ctrl', name: '控制中心', svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>' });
 return _hbBuiltin;
 }
 function _hbCandidates() {
@@ -35133,6 +35228,7 @@ box.addEventListener('click', e => {
 const b = e.target.closest('.hb-custom');
 if (!b || !b.dataset.hbKey) return;
 const k = b.dataset.hbKey;
+if (k === 'ctrl') { if (typeof window.openControlCenter === 'function') window.openControlCenter(); return; }
 if (k.charAt(0) === '#' && typeof _hubRoute === 'function') { _hubRoute(k); return; }
 if (typeof showView === 'function') showView(k);
 });
@@ -38953,7 +39049,7 @@ else if (kind === 'feed') bgNotifyClear('feed', '', Date.now());
 else if (kind === 'sx') bgNotifyClear('sx', cid || '', Date.now());
 else if (cid) bgNotifyClear(kind || 'msg', cid, Date.now());
 } catch (eC0) {}
-const goesToChat = kind !== 'mail';
+const goesToChat = kind !== 'mail' && kind !== 'feed';
 try {
 if (goesToChat && cid && cid !== 'default' && typeof switchChat === 'function' && data.chats && data.chats[cid]) {
 switchChat(cid, kind === 'sx');
@@ -38966,7 +39062,12 @@ if (kind === 'feed') {
 const mid = entry && entry.momentId ? String(entry.momentId) : '';
 try { showView('moments'); } catch (eM0) {}
 try {
-const go = () => { try { if (mid && typeof openMomentById === 'function') openMomentById(mid); } catch (eM1) {} };
+let guard = 0;
+const go = () => {
+const cur = (document.body && document.body.dataset.view) || '';
+if (cur !== 'moments') { if (guard++ < 100) setTimeout(go, 20); return; }
+try { if (mid && typeof openMomentById === 'function') openMomentById(mid); } catch (eM1) {}
+};
 if (mid && typeof ensureChunk === 'function') { ensureChunk('moments').then(go, go); } else { go(); }
 } catch (eM2) {}
 return true;
@@ -39566,6 +39667,7 @@ _tapPlayTone(c.preset);
 return true;
 }
 function tapSfxPlay() {
+if (typeof appSoundMuted === 'function' && appSoundMuted()) return false;
 var c = tapSfxCfg();
 if (!c.on || c.vol <= 0) return false;
 if (typeof document !== 'undefined' && document.hidden) return false;
@@ -41345,7 +41447,7 @@ el.setAttribute('aria-label', label);
 const bar = document.querySelector('.topbar');
 if (!bar) return;
 bar.addEventListener('click', e => {
-if (e.target.closest('#backChatsBtn, #topbarTitle, .mm-acts, .pl-head-btns, .mb-head-btns, .fav-head-acts, .lo-setbtn, #calSetBtn, #hmSetBtn, #cardsTbActs')) return;
+if (e.target.closest('#backChatsBtn, #topbarTitle, .mm-acts, .pl-head-btns, .mb-head-btns, .fav-head-acts, .lo-setbtn, #calSetBtn, #hmSetBtn, #cardsTbActs, #ctrlTopBtn')) return;
 const bb = document.getElementById('backChatsBtn');
 const to = bb && bb.dataset.view;
 if (to) showView(to);
@@ -44414,7 +44516,7 @@ const cv = _apCanvas();
 const ccol = $('#canvasColor');
 if (ccol) ccol.value = cv || '#f7f8fa';
 const cout = $('#canvasOut');
-if (cout) cout.textContent = _apDark() ? '深色档不生效' : (cv ? cv.toUpperCase() : '跟随配色档');
+if (cout) cout.textContent = _apDark() ? '深色模式不生效' : (cv ? cv.toUpperCase() : '跟随默认');
 const crow = $('#canvasRow');
 if (crow) crow.hidden = _apDark();
 const crs = $('#canvasReset');
@@ -44442,11 +44544,8 @@ const akrow = $('#accentKRow');
 if (akrow) akrow.hidden = !_apAccent();
 const rd = $('#vibeRead');
 if (rd) {
-const cs = getComputedStyle(document.body);
-const g = function (k) { return cs.getPropertyValue(k).trim() || '—'; };
-rd.textContent = '画布 ' + g('--page') + ' · 卡片 ' + g('--surface')
-+ ' · 主色 ' + (_apAccent() ? _accentEnsure(_apAccent()).toUpperCase() : '跟随墨色')
-+ ' · 影 ' + g('--shadow-rgb');
+rd.textContent = '主色：' + (acc ? _accentLabel(acc) : '跟随墨色')
++ ' · 画布：' + (_apDark() ? '深色模式不生效' : (cv ? cv.toUpperCase() : '跟随默认'));
 }
 }
 document.addEventListener('change', function (e) {
@@ -44581,6 +44680,20 @@ echoApSets();
 if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
 setTimeout(function () { flushSave(); }, 0);
 });
+const ACCENT_PALETTE = [
+['', '跟随墨色'],
+['#5b6e86', '雾蓝'],
+['#4e7378', '黛青'],
+['#58756a', '松绿'],
+['#8a6a55', '陶土'],
+['#8f6b72', '豆沙'],
+['#87734a', '琥珀'],
+['#6e6285', '灰紫']
+];
+const ACCENT_ALIAS = {
+'#3b5edb': '#5b6e86', '#a0562f': '#8a6a55', '#2f6f57': '#58756a',
+'#a6475c': '#8f6b72', '#2d6e8c': '#4e7378', '#8a5f0e': '#87734a', '#6b4a9c': '#6e6285'
+};
 const AP_SETS = {
 light: ['airy', 'balanced', 'deep'],
 frost: ['on', 'off'],
@@ -44588,7 +44701,7 @@ frostList: ['on', 'off'],
 frostBubble: ['on', 'off'],
 corner: ['small', 'medium', 'large'],
 skin: ['', 'stone', 'porcelain', 'paperwhite', 'oat', 'winter'],
-accent: ['', '#3b5edb', '#a0562f', '#2f6f57', '#a6475c', '#2d6e8c', '#8a5f0e', '#6b4a9c'],
+accent: ACCENT_PALETTE.map(function (x) { return x[0]; }),
 shadowDir: ['', 'tl', 't', 'tr', 'spread'],
 lightTemp: ['neutral', 'warm', 'cool'],
 bubbleLink: ['', 'accent', 'canvas'],
@@ -44626,7 +44739,18 @@ return v === 'stone' || v === 'porcelain' || v === 'paperwhite' || v === 'oat' |
 }
 function _apAccent() {
 const v = (data.appearance || {}).accent;
-return (typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v.toLowerCase() : '';
+if (typeof v !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(v)) return '';
+const lv = v.toLowerCase();
+return ACCENT_ALIAS[lv] || lv;
+}
+function _accentLabel(hex) {
+if (!hex) return '跟随墨色';
+let name = '';
+for (let i = 0; i < ACCENT_PALETTE.length; i++) {
+if (ACCENT_PALETTE[i][0] === hex) { name = ACCENT_PALETTE[i][1]; break; }
+}
+const shown = _accentEnsure(hex).toUpperCase();
+return name ? (name + ' ' + shown) : shown;
 }
 function _apShadowDir() {
 const v = (data.appearance || {}).shadowDir;
@@ -56912,8 +57036,8 @@ _clearSolo();
 return _origShowView.call(window, name, quiet);
 };
 })();
-window.APP_VER = 'v36.6.2';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.6.2' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v36.6.6';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v36.6.6' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -58305,6 +58429,15 @@ if (typeof showToast === 'function') showToast('进入全屏失败：' + (e && e
 }
 sync(on);
 }
+window.appFsActive = fsActive;
+window.appFsSet = fsApply;
+window.appFsShort = function () {
+try {
+if (standalone()) return '桌面图标';
+if (isIOS()) return '受系统限制';
+} catch (e) {}
+return fsActive() ? '已全屏' : '窗口';
+};
 window.fsShowTip = function () { fullTip(true); };
 function fsBindShell() {
 const el = document.getElementById('fsOn');
@@ -58750,6 +58883,373 @@ if (document.body) boot();
 else document.addEventListener('DOMContentLoaded', boot, { once: true });
 window._a11ySync = sync;
 window._a11ySyncTabs = syncTabs;
+})();
+(function () {
+if (window.__ccInit) return;
+window.__ccInit = 1;
+var _open = false, _built = false, _hideT = 0, _lastFocus = null;
+var _pull = null, _touchPull = null, _pulledAt = 0, _swallow = false, _swallowT = 0;
+var TILES = [
+{ id: 'dark', name: '深色模式', toggle: true, icon: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>' },
+{ id: 'full', name: '全屏模式', toggle: true, icon: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>' },
+{ id: 'mute', name: '静音', toggle: true, icon: '<path d="M4.5 9.5h3l4-3.2v11.4l-4-3.2h-3z"/><path d="M16 9l5 6M21 9l-5 6"/>' },
+{ id: 'anim', name: '切换动画', toggle: true, icon: '<path d="M4 7h9l-2.4-2.4M20 17h-9l2.4 2.4"/><path d="M4 17h5M15 7h5" opacity=".55"/>' },
+{ id: 'night', name: '夜间免打扰', toggle: true, icon: '<path d="M6.2 16.5h11.6c-1.1-1.3-1.6-3-1.6-5.2a4.2 4.2 0 00-8.4 0c0 2.2-.5 3.9-1.6 5.2z"/><path d="M10.4 19a1.8 1.8 0 003.2 0"/>' },
+{ id: 'tap', name: '点按音', toggle: true, icon: '<path d="M9 11V6.2a1.4 1.4 0 012.8 0V11"/><path d="M11.8 10.6V8.4a1.4 1.4 0 012.8 0v2.8"/><path d="M14.6 11V9.6a1.4 1.4 0 012.8 0v4.1a6 6 0 01-6 6h-.6a5 5 0 01-4.1-2.1l-2.2-3a1.4 1.4 0 012.2-1.8L9 15.2"/>' },
+{ id: 'vibe', name: '主题颜色', goto: 'lookvibe', icon: '<path d="M12 3a9 9 0 100 18c1.2 0 2-.8 2-2v-.5c0-.8.6-1.5 1.4-1.5H17a4 4 0 004-4c0-5.5-4.5-10-9-10z"/><circle cx="7.8" cy="11.2" r="1"/><circle cx="10.4" cy="7.4" r="1"/><circle cx="14.8" cy="7.6" r="1"/>' },
+{ id: 'bg', name: '桌面背景', goto: 'lookbg', icon: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-9 9"/>' },
+{ id: 'frost', name: '卡片玻璃', toggle: true, icon: '<rect x="3" y="4" width="13" height="13" rx="2.5"/><rect x="8" y="8" width="13" height="13" rx="2.5" opacity=".55"/>' },
+{ id: 'looklib', name: '美化库', goto: 'looklib', icon: '<path d="M5 4h14v16l-7-4-7 4z"/><path d="M9 8h6" opacity=".55"/>' },
+{ id: 'sound', name: '音效', goto: 'soundset', icon: '<path d="M4.5 9.5h3l4-3.2v11.4l-4-3.2h-3z"/><path d="M15 9.2a4 4 0 010 5.6"/><path d="M17.7 6.7a7.6 7.6 0 010 10.6"/>' },
+{ id: 'settings', name: '设置', goto: 'settings', icon: '<path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2"/><circle cx="9.5" cy="17" r="2"/>' }
+];
+var TILE_BY = {};
+TILES.forEach(function (t) { TILE_BY[t.id] = t; });
+function _el(id) { return document.getElementById(id); }
+function _app() {
+return (typeof data !== 'undefined' && data && data.appearance) ? data.appearance : null;
+}
+function _isDark() { var a = _app(); return !!(a && a.dark === true); }
+function _animOn() { var a = _app(); return !(a && a.pageAnim === 'off'); }
+function _frostOn() { var a = _app(); return !!(a && a.frost); }
+function _nightOn() { return !!(typeof data !== 'undefined' && data && data.night && data.night.on === true); }
+function _tapOn() { return (typeof tapSfxCfg === 'function') ? !!tapSfxCfg().on : false; }
+function _muteOn() { return (typeof appSoundMuted === 'function') ? appSoundMuted() : false; }
+function _fullOn() { return (typeof window.appFsActive === 'function') ? !!window.appFsActive() : !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function _bgSet() { var a = _app(); return !!(a && a.deskBg); }
+function _tileOn(id) {
+if (id === 'dark') return _isDark();
+if (id === 'full') return _fullOn();
+if (id === 'mute') return _muteOn();
+if (id === 'anim') return _animOn();
+if (id === 'night') return _nightOn();
+if (id === 'tap') return _tapOn();
+if (id === 'frost') return _frostOn();
+return false;
+}
+function _tileText(id) {
+if (id === 'dark') return _isDark() ? '已开启' : '未开启';
+if (id === 'full') return (typeof window.appFsShort === 'function') ? window.appFsShort() : (_fullOn() ? '已全屏' : '窗口');
+if (id === 'mute') return _muteOn() ? '已静音' : '正常';
+if (id === 'anim') return _animOn() ? '已开启' : '已关闭';
+if (id === 'night') return _nightOn() ? '已开启' : '未开启';
+if (id === 'tap') return _tapOn() ? '已开启' : '已关闭';
+if (id === 'frost') return _frostOn() ? '已开启' : '未开启';
+if (id === 'vibe') return '主色 · 画布色';
+if (id === 'bg') return _bgSet() ? '已设背景图' : '未设背景图';
+if (id === 'looklib') return '方案 · 素材';
+if (id === 'sound') return '提示音 · 点按';
+if (id === 'settings') return '全部设置';
+return '';
+}
+function _toast(msg) { if (typeof showToast === 'function') { try { showToast(msg); } catch (e) {} } }
+function _persist() {
+setTimeout(function () {
+try { if (typeof flushSave === 'function') flushSave(); } catch (e) {}
+}, 0);
+}
+function _appearanceChanged(extra) {
+try { if (typeof applyAppearance === 'function') applyAppearance(); } catch (e) {}
+try { if (typeof echoApSets === 'function') echoApSets(); } catch (e) {}
+try { if (typeof renderFoldSummaries === 'function') renderFoldSummaries(); } catch (e) {}
+if (extra) { try { extra(); } catch (e) {} }
+_persist();
+}
+function _toggleDark() {
+if (typeof data === 'undefined' || !data) return;
+data.appearance = data.appearance || {};
+var next = !(data.appearance.dark === true);
+data.appearance.dark = next;
+_appearanceChanged();
+_toast(next ? '深色模式已开启' : '已回到浅色');
+}
+function _toggleFull() {
+var next = !_fullOn();
+if (typeof window.appFsSet === 'function') { try { window.appFsSet(next); } catch (e) {} }
+_paintAll();
+if (next) _closeCC();
+}
+function _toggleMute() {
+if (typeof setAppSoundMuted !== 'function') return;
+var next = !_muteOn();
+setAppSoundMuted(next);
+_toast(next ? '已静音：提示音 · 铃声 · 点按' : '已取消静音');
+}
+function _toggleAnim() {
+if (typeof data === 'undefined' || !data) return;
+data.appearance = data.appearance || {};
+var next = !_animOn();
+data.appearance.pageAnim = next ? 'on' : 'off';
+_appearanceChanged();
+_toast(next ? '切换动画已开启' : '切换动画已关闭');
+}
+function _toggleNight() {
+if (typeof nightCfg !== 'function' || typeof setNightNow !== 'function') return;
+var s = nightCfg();
+if (!s) return;
+var next = !(s.on === true);
+setNightNow(next);
+try { if (typeof renderNightSettings === 'function') renderNightSettings(); } catch (e) {}
+_persist();
+_toast(next ? '夜间免打扰已开启' : '夜间免打扰已关闭');
+}
+function _toggleTap() {
+if (typeof tapSfxCfg !== 'function' || typeof setTapSfx !== 'function') return;
+var next = !tapSfxCfg().on;
+setTapSfx({ on: next });
+try { if (typeof renderTapSfx === 'function') renderTapSfx(); } catch (e) {}
+_toast(next ? '点按音效已开启' : '点按音效已关闭');
+}
+function _toggleFrost() {
+if (typeof data === 'undefined' || !data) return;
+data.appearance = data.appearance || {};
+var next = !_frostOn();
+data.appearance.frost = next;
+_appearanceChanged();
+_toast(next ? '卡片玻璃已开启' : '卡片玻璃已关闭');
+}
+function _goto(view) {
+_closeCC();
+setTimeout(function () {
+if (typeof showView === 'function') { try { showView(view); } catch (e) {} }
+}, 170);
+}
+function _tileTap(id) {
+if (!TILE_BY[id]) return;
+if (id === 'dark') { _toggleDark(); _paintAll(); return; }
+if (id === 'full') { _toggleFull(); return; }
+if (id === 'mute') { _toggleMute(); _paintAll(); return; }
+if (id === 'anim') { _toggleAnim(); _paintAll(); return; }
+if (id === 'night') { _toggleNight(); _paintAll(); return; }
+if (id === 'tap') { _toggleTap(); _paintAll(); return; }
+if (id === 'frost') { _toggleFrost(); _paintAll(); return; }
+_goto(TILE_BY[id].goto);
+}
+function _build() {
+var grid = _el('ctrlGrid');
+if (!grid) return;
+if (!_built) {
+_built = true;
+grid.innerHTML = TILES.map(function (t) {
+return '<button class="cc-tile' + (t.toggle ? ' is-toggle' : '') + '" type="button" data-cc-tile="' + t.id + '"'
++ (t.toggle ? ' role="switch" aria-checked="false"' : '') + '>'
++ '<span class="cc-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + t.icon + '</svg></span>'
++ '<span class="cc-tile-tx"><b>' + t.name + '</b><em></em></span>'
++ '</button>';
+}).join('');
+}
+_paintAll();
+}
+function _paintTile(id) {
+var t = TILE_BY[id], grid = _el('ctrlGrid');
+if (!t || !grid) return;
+var btn = grid.querySelector('[data-cc-tile="' + id + '"]');
+if (!btn) return;
+var on = _tileOn(id), st = _tileText(id);
+if (t.toggle) {
+btn.classList.toggle('is-on', !!on);
+btn.setAttribute('aria-checked', on ? 'true' : 'false');
+}
+var em = btn.querySelector('.cc-tile-tx em');
+if (em && em.textContent !== st) em.textContent = st;
+var label = t.name + '，' + st + (t.toggle ? '，点按切换' : '，点按打开');
+if (btn.getAttribute('aria-label') !== label) btn.setAttribute('aria-label', label);
+btn.title = label;
+}
+function _paintAll() { TILES.forEach(function (t) { _paintTile(t.id); }); }
+function _subText() {
+var d = new Date(), wd = '一二三四五六日'[Math.max(0, d.getDay())];
+return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 · 周' + wd;
+}
+function _openCC() {
+var layer = _el('ctrlLayer');
+if (!layer || _open) return;
+_build();
+_open = true;
+clearTimeout(_hideT);
+_lastFocus = (document.activeElement && document.activeElement !== document.body) ? document.activeElement : null;
+_paintAll();
+var sub = _el('ctrlSub');
+if (sub) sub.textContent = _subText();
+layer.hidden = false;
+void layer.offsetWidth;
+layer.classList.add('on');
+try { document.body.dataset.ccOpen = '1'; } catch (e) {}
+setTimeout(function () {
+if (!_open) return;
+var d = _el('ctrlDone');
+if (d) { try { d.focus({ preventScroll: true }); } catch (e) {} }
+}, 40);
+}
+function _closeCC() {
+if (!_open) return;
+_open = false;
+var layer = _el('ctrlLayer');
+if (layer) layer.classList.remove('on');
+try { delete document.body.dataset.ccOpen; } catch (e) {}
+clearTimeout(_hideT);
+_hideT = setTimeout(function () { if (!_open && layer) layer.hidden = true; }, 360);
+if (_lastFocus && document.contains(_lastFocus)) {
+try { _lastFocus.focus({ preventScroll: true }); } catch (e) {}
+}
+_lastFocus = null;
+}
+function _toggleCC() { if (_open) _closeCC(); else _openCC(); }
+window.openControlCenter = _openCC;
+window.closeControlCenter = _closeCC;
+window.toggleControlCenter = _toggleCC;
+var PULL_TOP = 170, PULL_DIST = 56;
+function _anyScrolled() {
+try {
+var se = document.scrollingElement;
+if (se && se.scrollTop > 2) return true;
+var act = document.querySelector('.view.active');
+if (!act) return false;
+var all = act.querySelectorAll('*');
+for (var i = 0; i < all.length; i++) {
+var el = all[i];
+if (el.scrollTop > 2 && el.scrollHeight > el.clientHeight + 2) return true;
+}
+} catch (e) {}
+return false;
+}
+function _canPull(target, y) {
+if (_open) return false;
+if (!(y <= PULL_TOP)) return false;
+var view = (typeof document.body.dataset.view !== 'undefined') ? document.body.dataset.view : '';
+if (!view) return false;
+if (document.body.dataset.kb === 'on') return false;
+if (target && target.closest && target.closest('input,textarea,select,[contenteditable="true"],.cc-layer,.fs-sheet-mask,.sheet-mask,.app-modal-mask,.search-mask,.ask-mask,.poke-mask,.moment-modal-mask,.cards-modal-mask,.bk-mask,.upd-mask,.up-mask,.call-full,.deal-layer')) return false;
+if (document.querySelector('.fs-sheet-mask:not([hidden]), .sheet-mask:not([hidden]), .app-modal-mask:not([hidden])')) return false;
+var ae = document.activeElement;
+if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
+if (_anyScrolled()) return false;
+return true;
+}
+function _firePull() {
+if (_open) return;
+_pull = null; _touchPull = null;
+_pulledAt = Date.now(); _swallow = true;
+clearTimeout(_swallowT);
+_swallowT = setTimeout(function () { _swallow = false; }, 480);
+_openCC();
+}
+function _bindGesture() {
+document.addEventListener('pointerdown', function (e) {
+_swallow = false;
+if (e.isPrimary === false || e.button === 2) return;
+if (!_canPull(e.target, e.clientY)) return;
+_pull = { x: e.clientX, y: e.clientY };
+}, true);
+document.addEventListener('pointermove', function (e) {
+if (!_pull) return;
+var dy = e.clientY - _pull.y, dx = e.clientX - _pull.x;
+if (dy > PULL_DIST && dy > Math.abs(dx) * 1.25) _firePull();
+}, { passive: true });
+document.addEventListener('pointerup', function () { _pull = null; }, { passive: true });
+document.addEventListener('pointercancel', function () { _pull = null; }, { passive: true });
+document.addEventListener('touchstart', function (e) {
+if (_touchPull) return;
+if (!e.touches || e.touches.length !== 1) return;
+var t = e.touches[0];
+if (!_canPull(e.target, t.clientY)) return;
+_touchPull = { x: t.clientX, y: t.clientY };
+}, { passive: true });
+document.addEventListener('touchmove', function (e) {
+if (!_touchPull) return;
+var t = e.touches && e.touches[0];
+if (!t) return;
+var dy = t.clientY - _touchPull.y, dx = t.clientX - _touchPull.x;
+if (dy > 10 && dy > Math.abs(dx) * 1.1) {
+if (e.cancelable) { try { e.preventDefault(); } catch (err) {} }
+if (dy > PULL_DIST && dy > Math.abs(dx) * 1.25) _firePull();
+}
+}, { passive: false });
+document.addEventListener('touchend', function () { _touchPull = null; }, { passive: true });
+document.addEventListener('touchcancel', function () { _touchPull = null; }, { passive: true });
+document.addEventListener('click', function (e) {
+if (_swallow && Date.now() - _pulledAt < 480) {
+_swallow = false;
+if (e.cancelable) { try { e.preventDefault(); } catch (err) {} }
+try { e.stopPropagation(); } catch (err) {}
+try { e.stopImmediatePropagation(); } catch (err) {}
+}
+}, true);
+var panel = _el('ctrlPanel');
+if (panel) {
+var pid = null, sy = 0, sx = 0, moved = false;
+panel.addEventListener('pointerdown', function (e) {
+if (e.isPrimary === false) return;
+pid = e.pointerId; sy = e.clientY; sx = e.clientX; moved = false;
+}, { passive: true });
+panel.addEventListener('pointermove', function (e) {
+if (pid == null || e.pointerId !== pid) return;
+if (Math.abs(e.clientY - sy) > 8 || Math.abs(e.clientX - sx) > 8) moved = true;
+}, { passive: true });
+panel.addEventListener('pointerup', function (e) {
+if (pid == null) { return; }
+if (e.pointerId != null && e.pointerId !== pid) { pid = null; return; }
+var dy = sy - e.clientY, dx = Math.abs(e.clientX - sx);
+if (moved && dy > 40 && dy > dx) _closeCC();
+pid = null;
+}, { passive: true });
+panel.addEventListener('pointercancel', function () { pid = null; }, { passive: true });
+}
+}
+function _bindTriggers() {
+var tops = [
+['ctrlDone', _closeCC],
+['ctrlScrim', _closeCC],
+['ctrlTopBtn', _toggleCC],
+['ctrlHomeBtn', _toggleCC],
+['moreCtrlBtn', _toggleCC]
+];
+tops.forEach(function (pair) {
+var el = _el(pair[0]);
+if (!el || el.dataset.ccBound === '1') return;
+el.dataset.ccBound = '1';
+el.addEventListener('click', function (e) {
+try { e.stopPropagation(); } catch (e0) {}
+pair[1]();
+});
+});
+var grid = _el('ctrlGrid');
+if (grid && grid.dataset.ccBound !== '1') {
+grid.dataset.ccBound = '1';
+grid.addEventListener('click', function (e) {
+var b = e.target.closest ? e.target.closest('[data-cc-tile]') : null;
+if (!b) return;
+_tileTap(b.dataset.ccTile);
+});
+}
+var brand = document.querySelector('#chatsView .home-brand');
+if (brand && brand.dataset.ccBound !== '1') {
+brand.dataset.ccBound = '1';
+brand.title = '打开控制中心';
+brand.setAttribute('role', 'button');
+brand.setAttribute('tabindex', '0');
+brand.setAttribute('aria-label', '打开控制中心');
+brand.addEventListener('click', function () { _openCC(); });
+brand.addEventListener('keydown', function (e) {
+if (e.key === 'Enter' || e.key === ' ') { try { e.preventDefault(); } catch (e0) {} _openCC(); }
+});
+}
+}
+function _init() {
+_build();
+_bindTriggers();
+_bindGesture();
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && _open) _closeCC();
+});
+['fullscreenchange', 'webkitfullscreenchange', 'app-sound-muted'].forEach(function (ev) {
+document.addEventListener(ev, function () { if (_open) _paintAll(); });
+});
+window.addEventListener('app-sound-muted', function () { if (_open) _paintAll(); });
+document.addEventListener('visibilitychange', function () { if (_open && !document.hidden) _paintAll(); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _init);
+else _init();
 })();
 (function backStack() {
 try {

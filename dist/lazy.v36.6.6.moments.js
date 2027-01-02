@@ -270,19 +270,262 @@ function _mmMomentPointer(cid, m) {
 if (!m || typeof _deliverToChat !== 'function') return;
 try { _deliverToChat({ id: nextId(), from: 'system', text: momentName(cid) + ' 发了一条朋友圈 · 点开看', moment: m.id }, cid); } catch (e) {}
 }
+function _mmShotClip(v, max) {
+let s = typeof v === 'string' ? v : (v == null ? '' : String(v));
+if (typeof screenSafeText === 'function') s = screenSafeText(s);
+return s.trim().slice(0, max || 300);
+}
+function _mmShotVal(v, depth) {
+if (v == null) return undefined;
+if (typeof v === 'string') return v.length <= 500 && v.indexOf('data:') !== 0 ? v : undefined;
+if (typeof v === 'number') return isFinite(v) ? v : undefined;
+if (typeof v === 'boolean') return v;
+if (Array.isArray(v)) {
+if (depth <= 0) return undefined;
+const out = [];
+for (let i = 0; i < v.length && out.length < 20; i++) {
+const x = _mmShotVal(v[i], depth - 1);
+if (x !== undefined) out.push(x);
+}
+return out;
+}
+if (typeof v === 'object') {
+if (depth <= 0) return undefined;
+const o = {};
+const ks = Object.keys(v).slice(0, 40);
+for (let i = 0; i < ks.length; i++) {
+const k = ks[i];
+if (k === 'innerHTML' || k === 'outerHTML') continue;
+const x = _mmShotVal(v[k], depth - 1);
+if (x !== undefined) o[k] = x;
+}
+return Object.keys(o).length ? o : undefined;
+}
+return undefined;
+}
+function _mmShotDvSnap(m) {
+const dv = (m && m.dv) || {};
+try {
+if (typeof dvReading === 'function') {
+const rd = dvReading(dv);
+const rows = (rd.rows || []).slice(0, 12).map(r => ({
+cn: _mmShotClip(r.cn, 40), rev: !!r.rev, deck: r.deck === 'tarot' ? 'tarot' : 'lenormand',
+art: typeof r.art === 'string' ? r.art.slice(0, 160) : ''
+}));
+let says = [];
+const synth = (rd.tail || []).find(t => t && t.head === 'TA 在表达什么');
+if (synth && Array.isArray(synth.items)) {
+if (typeof _dvSayOf === 'function') says = _dvSayOf(synth.items);
+else {
+const mm = /^定调的是「[^」]*」——(.*)$/.exec(String(synth.items[1] || ''));
+if (mm && mm[1]) says.push(mm[1]);
+if (synth.items.length > 2) says.push(synth.items[2]);
+}
+}
+const deckName = (rd.deck && rd.deck.name) || '';
+const sp = rd.sp || {};
+const sub = deckName + ' · ' + (sp.name || '') + (sp.n ? '' : (' · ' + rows.length + '张' + (rd.groups && rd.groups.length > 1 ? ' · ' + rd.groups.length + '轮' : '')));
+const rtags = (rd.grouped && Array.isArray(rd.groups))
+? rd.groups.map((g, gi) => '第' + (gi + 1) + '轮' + (g.info ? ' · ' + g.info : '')).join(' ／ ') : '';
+return {
+q: _mmShotClip(dv.q, 120), sub: _mmShotClip(sub, 80), rtags: _mmShotClip(rtags, 160), rows,
+tone: _mmShotClip(rd.tone || '', 40),
+says: says.slice(0, 4).map(x => _mmShotClip(x, 160)).filter(Boolean)
+};
+}
+} catch (e) {}
+const cards = Array.isArray(dv.cards) ? dv.cards.slice(0, 12) : [];
+return { q: _mmShotClip(dv.q, 120), sub: ('占卜 · ' + cards.length + '张'), rtags: '', rows: [], tone: '', says: [] };
+}
+function _mmShotDealSnap(m) {
+const d = (m && m.deal) || {};
+let cards = [];
+if (Array.isArray(d.cards) && d.cards.length) cards = d.cards.slice(0, 24);
+else if (Array.isArray(d.rounds)) d.rounds.forEach(r => { if (r && Array.isArray(r.cards)) r.cards.forEach(c => { if (c) cards.push(c); }); });
+if (!cards.length) cards = [{ cat: d.cat || '主字卡', text: d.text || '' }];
+const out = cards.slice(0, 24).map(c => {
+const o = { cat: _mmShotClip((c && c.cat) || '主字卡', 20), text: _mmShotClip((c && c.text) || '', 300) };
+if (c && typeof c.img === 'string' && c.img && c.img.length <= 2000 && c.img.indexOf('data:') !== 0) o.img = c.img;
+return o;
+});
+const cats = [];
+out.forEach(c => { if (c.cat && cats.indexOf(c.cat) < 0) cats.push(c.cat); });
+const rounds = Array.isArray(d.rounds) ? d.rounds.filter(r => r && Array.isArray(r.cards) && r.cards.length) : null;
+let hd;
+if (rounds && rounds.length > 1) hd = '第 ' + rounds[0].round + '–' + rounds[rounds.length - 1].round + ' 轮 · ' + out.length + ' 张 · ' + cats.join('·');
+else if (d.round) hd = '第 ' + d.round + ' 轮 · ' + out.length + ' 张 · ' + cats.join('·');
+else hd = out.length > 1 ? (out.length + ' 张 · ' + cats.join('·')) : (cats[0] || '主字卡');
+let says = [];
+if (Array.isArray(d.says)) says = d.says.slice(0, 12);
+else {
+if (Array.isArray(d.preSays)) says = says.concat(d.preSays);
+if (Array.isArray(d.rounds)) d.rounds.forEach(r => { if (r && Array.isArray(r.says)) says = says.concat(r.says); });
+}
+return {
+title: _mmShotClip(d.title || '', 40), hd: _mmShotClip(hd, 80), multi: !!(rounds && rounds.length > 1),
+cards: out, says: says.slice(0, 12).map(x => _mmShotClip(x, 200)).filter(Boolean)
+};
+}
+function _mmShotSnapItem(cid, m) {
+if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
+const from = m.from === 'me' ? 'me' : (m.from === 'system' ? 'system' : (m.from === 'partner' ? 'ta' : ''));
+if (!from) return null;
+const it = { from: from, time: typeof m.time === 'string' ? m.time.slice(0, 5) : '' };
+if (m.id != null) it.mid = String(m.id).slice(0, 60);
+if (from === 'system') {
+const tx = _mmShotClip(typeof m.text === 'string' ? m.text : (typeof msgTextOf === 'function' ? msgTextOf(m.text) : ''), 300);
+if (!tx) return null;
+it.kind = 'system'; it.text = tx;
+return it;
+}
+if (m.recalled) {
+it.kind = 'recalled';
+it.text = (from === 'me' ? '你' : '对方') + '撤回了一条消息';
+return it;
+}
+if (m.quote && m.quote !== '[表情包]' && !(typeof imageSrcOf === 'function' && imageSrcOf(m.quote))) {
+it.quote = _mmShotClip(m.quote, 240);
+}
+const badgeParts = [];
+if (from !== 'me') {
+if (m.asBadge) badgeParts.push(String(m.asBadgeMark || '主动'));
+if (m.src === 'cjian') badgeParts.push(typeof cjLineLabel === 'function' ? cjLineLabel(m.cjLine) : '世界感知');
+else if (m.src === 'impress') badgeParts.push('印象');
+if (m.bx) badgeParts.push('帮写');
+}
+if (badgeParts.length) it.badge = _mmShotClip(badgeParts.join(' · '), 80);
+try {
+if (typeof _emoLiveIdx === 'function') {
+const gone = Array.isArray(m.emoRetracted) ? m.emoRetracted : [];
+const arr = _emoLiveIdx(m).filter(o => !o || gone.indexOf(o.i) < 0)
+.map(o => o && o.x && typeof o.x.t === 'string' ? o.x.t.trim() : '').filter(Boolean).slice(0, 8);
+if (arr.length) it.emo = arr.map(t => _mmShotClip(t, 40));
+}
+} catch (e) {}
+if (m.taAsk) {
+it.kind = 'taAsk'; it.text = _mmShotClip(typeof msgTextOf === 'function' ? msgTextOf(m.text) : m.text, 300);
+const o = _mmShotVal(m.taAsk, 4); if (o) it.taAsk = o;
+return it;
+}
+if (m.ask) {
+it.kind = 'ask'; it.text = _mmShotClip(typeof msgTextOf === 'function' ? msgTextOf(m.text) : m.text, 300);
+const o = _mmShotVal(m.ask, 5); if (o) it.ask = o;
+return it;
+}
+if (m.dv) {
+it.kind = 'dv'; it.text = _mmShotClip(typeof msgTextOf === 'function' ? msgTextOf(m.text) : m.text, 200);
+it.dv = _mmShotDvSnap(m);
+return it;
+}
+if (m.deal) {
+it.kind = 'deal'; it.text = _mmShotClip(typeof msgTextOf === 'function' ? msgTextOf(m.text) : m.text, 200);
+it.deal = _mmShotDealSnap(m);
+return it;
+}
+if (m.wcard) { it.kind = 'wcard'; const o = _mmShotVal(m.wcard, 4); if (o) it.wcard = o; else return null; return it; }
+if (m.lyr) { it.kind = 'lyr'; const o = _mmShotVal(m.lyr, 4); if (o) it.lyr = o; else return null; return it; }
+if (m.fav) { it.kind = 'fav'; const o = _mmShotVal(m.fav, 4); if (o) it.fav = o; else return null; return it; }
+if (m.cal) { it.kind = 'cal'; const o = _mmShotVal(m.cal, 4); if (o) it.cal = o; else return null; return it; }
+if (m.wishBack) { it.kind = 'wishBack'; const o = _mmShotVal(m.wishBack, 4); if (o) it.wishBack = o; else return null; return it; }
+if (m.game) { it.kind = 'game'; const o = _mmShotVal(m.game, 4); if (o) it.game = o; else return null; return it; }
+if (m.voice || m.tts) {
+it.kind = 'voice'; it.text = _mmShotClip(typeof msgTextOf === 'function' ? msgTextOf(m.text) : m.text, 300);
+if (typeof m.dur === 'number' && isFinite(m.dur)) it.dur = Math.round(m.dur);
+if (m.tts) it.tts = 1;
+return it;
+}
+if (m.video) {
+it.kind = 'video'; it.text = _mmShotClip(typeof msgTextOf === 'function' ? msgTextOf(m.text) : m.text, 200);
+if (typeof m.video === 'string' && m.video.length <= 500) it.video = m.video;
+return it;
+}
+if (m.sticker || (typeof imageSrcOf === 'function' && imageSrcOf(m.text))) {
+it.kind = 'sticker'; it.imgKind = m.imgKind === 'image' ? 'image' : 'sticker';
+it.text = _mmShotClip(typeof msgTextOf === 'function' ? msgTextOf(m.text) : m.text, 200);
+if (typeof m.sticker === 'string' && m.sticker && m.sticker.length <= 400 && m.sticker.indexOf('data:') !== 0) it.src = m.sticker;
+return it;
+}
+const rawTx = typeof msgLiveText === 'function' ? msgLiveText(m) : (typeof m.text === 'string' ? m.text : (typeof msgTextOf === 'function' ? msgTextOf(m.text) : ''));
+const tx = _mmShotClip(rawTx, 500);
+if (Array.isArray(m.cardParts) && m.cardParts.length) it.parts = m.cardParts.slice(0, 24).map(p => _mmShotClip(p, 120)).filter(Boolean);
+if (m.emojiBig) it.emojiBig = 1; else if (m.emojiOnly) it.emojiOnly = 1;
+if (!tx && !(it.parts && it.parts.length)) {
+const fb = (typeof _msgLineText === 'function') ? _mmShotClip(_msgLineText(m), 300) : '';
+if (!fb) return null;
+it.text = fb;
+} else it.text = tx;
+it.kind = 'text';
+return it;
+}
+function _mmShotBubbleStyle(el) {
+if (!el) return null;
+try {
+const cs = getComputedStyle(el);
+const out = {};
+if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') out.bg = cs.backgroundColor;
+if (cs.color) out.fg = cs.color;
+if (cs.borderRadius) out.radius = cs.borderRadius;
+if (cs.padding) out.pad = cs.padding;
+if (cs.fontSize) out.fs = cs.fontSize;
+if (cs.fontWeight) out.fw = cs.fontWeight;
+if (cs.fontFamily) out.ff = cs.fontFamily;
+if (cs.lineHeight) out.lh = cs.lineHeight;
+if (cs.borderTopWidth && parseFloat(cs.borderTopWidth) > 0) out.bd = cs.borderTopWidth + ' ' + cs.borderTopStyle + ' ' + cs.borderTopColor;
+return Object.keys(out).length ? out : null;
+} catch (e) { return null; }
+}
+function _mmShotLookSnap(cid) {
+const look = {};
+try {
+const list = document.querySelectorAll('#messageList .message');
+let mineEl = null, peerEl = null;
+const skip = ['sticker-message', 'voice-message', 'dv-card', 'dl-card', 'ask-card', 'taask-card', 'cjw-card', 'lc-card', 'favc-card', 'cal-card', 'wishb-card', 'cl-card', 'recalled'];
+for (let i = list.length - 1; i >= 0; i--) {
+const msg = list[i];
+const b = msg.querySelector('.bubble-wrap > .bubble');
+if (!b) continue;
+let isCard = false;
+skip.forEach(k => { if (b.classList.contains(k)) isCard = true; });
+if (isCard) continue;
+const isMine = msg.classList.contains('mine');
+if (isMine && !mineEl) mineEl = b;
+if (!isMine && !peerEl) peerEl = b;
+if (mineEl && peerEl) break;
+}
+if (mineEl) look.me = _mmShotBubbleStyle(mineEl);
+if (peerEl) look.ta = _mmShotBubbleStyle(peerEl);
+const chip = document.getElementById('cjChip');
+if (chip && !chip.hidden) {
+const cs = getComputedStyle(chip);
+const t = (chip.textContent || '').trim();
+if (t && cs.display !== 'none' && cs.visibility !== 'hidden') look.status = t.slice(0, 40);
+}
+const ca = (data.chatAppearance && data.chatAppearance[cid]) || {};
+if (typeof ca.chatBg === 'string' && ca.chatBg) {
+if (ca.chatBg.length <= 20000) look.bg = ca.chatBg;
+look.hasBg = 1;
+}
+if (typeof ca.bgVeil === 'number' && isFinite(ca.bgVeil)) look.bgVeil = ca.bgVeil;
+const area = document.getElementById('messageList');
+if (area) {
+const cs = getComputedStyle(area);
+if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') look.bgColor = cs.backgroundColor;
+}
+} catch (e) {}
+return look;
+}
 function _mmShotCapture(cid, stream) {
 const arr = Array.isArray(stream) ? stream : ((data.chats && data.chats[cid] && data.chats[cid].msgs) || []);
 const out = [];
 for (let i = arr.length - 1; i >= 0 && out.length < MM_SHOT_MAX_MSGS; i--) {
-const m = arr[i];
-if (!m || (m.from !== 'me' && m.from !== 'partner')) continue;
-const raw = typeof m.text === 'string' ? m.text : (typeof msgTextOf === 'function' ? msgTextOf(m.text) : '');
-const tx = typeof screenSafeText === 'function' ? screenSafeText(raw) : String(raw || '');
-if (!tx || !tx.trim()) continue;
-out.unshift({ from: m.from === 'me' ? 'me' : 'ta', text: tx.trim().slice(0, 300), time: typeof m.time === 'string' ? m.time.slice(0, 5) : '' });
+const it = _mmShotSnapItem(cid, arr[i]);
+if (it) out.unshift(it);
 }
 if (!out.length) return null;
-return { cid: cid, at: Date.now(), date: new Date().toLocaleDateString('zh-CN'), time: typeof time === 'function' ? time() : '', msgs: out };
+return {
+v: 2, cid: cid, at: Date.now(), date: new Date().toLocaleDateString('zh-CN'),
+time: typeof time === 'function' ? time() : '', look: _mmShotLookSnap(cid), msgs: out
+};
 }
 function _mmShotTodayCount(cid) {
 const key = new Date().toLocaleDateString('zh-CN');
@@ -975,6 +1218,233 @@ if (Date.now() < swallowClick) { e.preventDefault(); e.stopPropagation(); }
 }
 _bindMomentsCoverUI();
 var _momentsKey = '';
+function _mmShotFmt(t) {
+const s = screenSafeText(String(t == null ? '' : t));
+return (typeof kaomojiHTML === 'function') ? kaomojiHTML(s) : escapeHTML(s);
+}
+function _mmShotStyleAttr(st) {
+if (!st || typeof st !== 'object') return '';
+const P = [];
+if (st.bg) P.push('background:' + st.bg);
+if (st.fg) P.push('color:' + st.fg);
+if (st.radius) P.push('border-radius:' + st.radius);
+if (st.pad) P.push('padding:' + st.pad);
+if (st.fs) P.push('font-size:' + st.fs);
+if (st.fw) P.push('font-weight:' + st.fw);
+if (st.ff) P.push('font-family:' + st.ff);
+if (st.lh) P.push('line-height:' + st.lh);
+if (st.bd) P.push('border:' + st.bd);
+return P.length ? (' style="' + escapeHTML(P.join(';')) + '"') : '';
+}
+function _mmShotClock(ts) {
+const d = new Date(Number(ts) || 0);
+if (!isFinite(d.getTime())) return '';
+const p2 = n => (n < 10 ? '0' : '') + n;
+return p2(d.getHours()) + ':' + p2(d.getMinutes());
+}
+function _mmShotQuoteHtml(it) {
+if (!it || !it.quote) return '';
+return `<div class="reply-quote"><span class="reply-lead">引用：</span>${escapeHTML(screenSafeText(String(it.quote)))}</div>`;
+}
+function _mmShotLiveMsg(cid, it) {
+if (!it || !it.mid) return null;
+const arr = (data.chats && data.chats[cid] && data.chats[cid].msgs) || [];
+for (let i = arr.length - 1; i >= 0; i--) if (arr[i] && String(arr[i].id) === String(it.mid)) return arr[i];
+return null;
+}
+function _mmShotImgList(cid, it) {
+const out = [];
+const live = _mmShotLiveMsg(cid, it);
+if (live && typeof msgImgsOf === 'function') {
+try {
+(msgImgsOf(live) || []).forEach(x => { if (x && x.src) out.push(x.src); });
+} catch (e) {}
+}
+if (!out.length && it && typeof it.src === 'string' && it.src) out.push(it.src);
+return out;
+}
+function _mmShotDvCardHtml(it, fromMe, ctx) {
+const d = it.dv || {};
+const rows = Array.isArray(d.rows) ? d.rows : [];
+const title = fromMe ? ((ctx.meName || '我') + ' 抽的牌') : '占卜';
+const sub = d.sub || ('占卜 · ' + rows.length + '张');
+const thumbs = rows.map(r => `<img src="${escapeHTML(String(r.art || ''))}" alt="${escapeHTML(String(r.cn || '牌'))}" loading="lazy" decoding="async"${r.rev ? ' class="rev"' : ''}${r.deck === 'tarot' ? ' data-deck="tarot"' : ''}>`).join('');
+const names = rows.map(r => '<span class="dv-nm">' + escapeHTML(String(r.cn || '') + (r.rev ? '逆' : '')) + '</span>').join(' · ')
++ (d.tone ? '<span class="dv-tone-keep">定调 · ' + escapeHTML(d.tone) + '</span>' : '');
+const says = Array.isArray(d.says) ? d.says : [];
+const nCards = rows.length || 1;
+const cw = Math.max(168, nCards * 48 + (nCards - 1) * 6 + 32);
+return '<div class="bubble dv-card" style="--dv-cw:' + cw + 'px">'
++ '<div class="dv-card-hd"><b>' + escapeHTML(title) + '</b><span>' + escapeHTML(sub) + '</span></div>'
++ (d.q ? '<div class="dv-card-q">' + escapeHTML(String(d.q)) + '</div>' : '')
++ (d.rtags ? '<div class="dv-card-rts">' + escapeHTML(String(d.rtags)) + '</div>' : '')
++ (thumbs ? '<div class="dv-card-thumbs">' + thumbs + '</div>' : '')
++ (names ? '<div class="dv-card-names">' + names + '</div>' : '')
++ (says.length ? '<div class="dv-card-say">' + says.map(x => '<p>' + escapeHTML(String(x)) + '</p>').join('') + '</div>' : '')
++ '<div class="dv-card-btn">查看完整解析</div></div>';
+}
+function _mmShotDealCardHtml(it, fromMe) {
+const d = it.deal || {};
+const cards = Array.isArray(d.cards) ? d.cards : [];
+const hand = cards.map(c => c && c.img
+? '<div class="dl-mini dl-mini-img"><img class="dl-img" src="' + escapeHTML(String(c.img)) + '" alt="' + escapeHTML(String(c.cat || '图片')) + '"></div>'
+: '<div class="dl-mini"><p class="dl-mtx">' + escapeHTML(screenSafeText(String((c && c.text) || ''))) + '</p></div>').join('');
+const says = Array.isArray(d.says) ? d.says : [];
+const title = d.title || (fromMe ? '你抽到的牌' : 'TA抽到的牌');
+return '<div class="bubble dl-card' + (d.multi ? ' is-multi' : '') + '">'
++ '<div class="dl-hd"><b>' + escapeHTML(String(title)) + '</b><span>' + escapeHTML(String(d.hd || '')) + '</span></div>'
++ '<div class="dl-hand' + (d.multi ? ' is-strip' : '') + '">' + hand + '</div>'
++ (says.length ? '<div class="dl-says">' + says.map(t => '<p class="dl-say"><i>你</i>' + escapeHTML(screenSafeText(String(t))) + '</p>').join('') + '</div>' : '')
++ '<button type="button" class="dl-all" tabindex="-1">全部纸牌</button></div>';
+}
+function _mmShotWcardHtml(it) {
+const d = it.wcard || {};
+const ta = Array.isArray(d.ta) ? d.ta : [];
+const you = Array.isArray(d.you) ? d.you : [];
+if (!ta.length && !you.length) return '';
+const row = r => '<div class="cjw-row"><span class="cjw-k">' + escapeHTML(String((r && r.k) || '')) + '</span><span class="cjw-v">' + escapeHTML(String((r && r.v) || '')) + '</span></div>';
+let html = '<div class="bubble cjw-card"><div class="cjw-hd"><span class="cjw-t">世界感知</span><span class="cjw-who">' + escapeHTML(String(d.who || '')) + '</span>'
++ '<span class="cjw-at">' + escapeHTML(_mmShotClock(d.at)) + '</span></div>'
++ '<div class="cjw-ta">' + ta.map(row).join('') + '</div>';
+if (you.length) html += '<div class="cjw-you"><div class="cjw-shd"><b>你</b><i>TA 读到的你</i></div>' + you.map(row).join('') + '</div>';
+if (d.say) html += '<div class="cjw-say"><p class="cjw-say-t">' + escapeHTML(String(d.say)) + '</p><p class="cjw-say-at">TA 读你时说的 · ' + escapeHTML(_mmShotClock(d.sayAt)) + '</p></div>';
+return html + '</div>';
+}
+function _mmShotLyrHtml(it) {
+const l = it.lyr || {};
+const lines = Array.isArray(l.lines) ? l.lines : [];
+const melody = l.mode === 'melody';
+const seg = Array.isArray(l.seg) ? l.seg : null;
+let body = '';
+if (!melody && lines.length) {
+body = '<div class="lc-quote">' + lines.map(x => '<div class="lc-line"><b>' + escapeHTML(screenSafeText(String((x && x.txt) || ''))) + '</b>'
++ (x && x.tr ? '<small>' + escapeHTML(screenSafeText(String(x.tr))) + '</small>' : '') + '</div>').join('') + '</div>';
+} else if (seg) {
+const dur = Number(l.dur) || 0;
+const a = Number(seg[0]) || 0, b = Number(seg[1]) || 0;
+const left = dur > 0 ? Math.max(0, Math.min(100, a / dur * 100)) : 0;
+const wide = dur > 0 ? Math.max(6, Math.min(100 - left, (b - a) / dur * 100)) : 26;
+body = '<div class="lc-seg"><span class="lc-seg-track"><i style="left:' + left.toFixed(1) + '%;width:' + wide.toFixed(1) + '%"></i></span><span class="lc-seg-t">' + _mmShotClock(a * 1000) + ' – ' + _mmShotClock(b * 1000) + '</span></div>';
+}
+const src = l.name ? '《' + escapeHTML(String(l.name)) + '》' + (l.artist ? ' · ' + escapeHTML(String(l.artist)) : '') : '';
+return '<div class="bubble lc-card' + (melody ? ' lc-melody' : '') + '">'
++ '<div class="lc-hd"><span>' + (melody ? '这一段' : '摘一句') + '</span><span class="lc-at">听这一首 ›</span></div>'
++ body + (src ? '<div class="lc-src">' + src + '</div>' : '') + '</div>';
+}
+function _mmShotCalHtml(it) {
+const d = it.cal || {};
+let html = '<div class="bubble cal-card"><div class="calc-hd"><span class="calc-t">日历留言</span>'
++ (d.at ? '<span class="calc-at">' + escapeHTML(_mmShotClock(d.at)) + '</span>' : '') + '</div><div class="calc-bd">';
+if (d.t) html += '<div class="calc-mood"><span class="calc-emj">' + escapeHTML(String(d.e || '')) + '</span><span class="calc-mword">今天的心情是「' + escapeHTML(String(d.t)) + '」</span></div>';
+if (d.note) html += '<p class="calc-note">' + escapeHTML(String(d.note)) + '</p>';
+(Array.isArray(d.cards) ? d.cards : []).forEach(c => { html += '<p class="calc-note calc-cardline">' + escapeHTML(String(c)) + '</p>'; });
+return html + '</div></div>';
+}
+function _mmShotImageHtml(cid, it, fromMe, ctx) {
+const imgs = _mmShotImgList(cid, it);
+const isImg = it.imgKind === 'image';
+if (!imgs.length) {
+const ph = Object.assign({}, it, { text: (it.text && it.text !== '[表情包]') ? it.text : (isImg ? '[图片]' : '[表情包]') });
+return _mmShotTextHtml(ph, fromMe, ctx);
+}
+const hasText = !!(it.text && it.text !== '[表情包]' && it.text !== '[图片]');
+const alt = isImg ? '图片' : '表情包';
+const imgHtml = imgs.length > 1
+? '<div class="sticker-imgs">' + imgs.map(s => '<img src="' + escapeHTML(s) + '" alt="' + alt + '" loading="lazy" decoding="async">').join('') + '</div>'
+: '<img src="' + escapeHTML(imgs[0]) + '" alt="' + alt + '" loading="lazy" decoding="async">';
+return '<div class="bubble sticker-message' + (hasText ? ' has-text' : '') + (isImg ? ' sticker-photo' : '') + (imgs.length > 1 ? ' has-imgs' : '') + '">'
++ (hasText ? '<div class="sticker-text">' + _mmShotFmt(it.text) + '</div>' : '') + imgHtml + '</div>';
+}
+function _mmShotVoiceHtml(it, fromMe, ctx) {
+const st = ctx.look ? (fromMe ? ctx.look.me : ctx.look.ta) : null;
+const hasDur = typeof it.dur === 'number' && isFinite(it.dur);
+const dur = hasDur ? ('<span class="voice-dur">' + Math.round(it.dur) + '"</span>') : '<span class="voice-dur voice-dur-none">语音</span>';
+const cap = it.text ? '<div class="voice-cap">' + escapeHTML(screenSafeText(String(it.text))) + '</div>' : '';
+return '<div class="bubble voice-message mm-shot-bub"' + _mmShotStyleAttr(st) + '><span class="voice-play"><span class="voice-tri" aria-hidden="true"></span>' + dur + '</span>' + cap + '</div>';
+}
+function _mmShotVideoHtml(it, fromMe, ctx) {
+const st = ctx.look ? (fromMe ? ctx.look.me : ctx.look.ta) : null;
+const cap = it.text ? '<div class="voice-cap">' + escapeHTML(screenSafeText(String(it.text))) + '</div>' : '';
+if (it.video) return '<div class="bubble sticker-message video-message"><video class="chat-video" src="' + escapeHTML(String(it.video)) + '" muted playsinline preload="metadata"></video></div>';
+return '<div class="bubble video-message mm-shot-bub"' + _mmShotStyleAttr(st) + '><span class="voice-play"><span class="voice-tri" aria-hidden="true"></span><span class="voice-dur voice-dur-none">视频</span></span>' + cap + '</div>';
+}
+function _mmShotTextHtml(it, fromMe, ctx) {
+const st = ctx.look ? (fromMe ? ctx.look.me : ctx.look.ta) : null;
+const style = _mmShotStyleAttr(st);
+if (Array.isArray(it.parts) && it.parts.length) {
+return '<div class="bubble ask-parts mm-shot-bub"' + style + '>' + it.parts.map(p => '<span class="ask-part">' + escapeHTML(screenSafeText(String(p))) + '</span>').join(' ') + '</div>';
+}
+const cls = 'bubble mm-shot-bub' + (it.emojiBig ? ' emoji-big' : (it.emojiOnly ? ' emoji-only' : ''));
+return '<div class="' + cls + '"' + style + '>' + _mmShotFmt(it.text) + '</div>';
+}
+function _mmShotContentHtml(cid, it, ctx, fromMe) {
+const k = it.kind || 'text';
+const mock = { id: it.mid || '', from: fromMe ? 'me' : 'partner', text: it.text || '' };
+try {
+if (k === 'recalled') {
+const st = ctx.look ? (fromMe ? ctx.look.me : ctx.look.ta) : null;
+return '<div class="bubble recalled mm-shot-bub"' + _mmShotStyleAttr(st) + '>' + escapeHTML(it.text || '撤回了一条消息') + '</div>';
+}
+if (k === 'dv') return _mmShotDvCardHtml(it, fromMe, ctx);
+if (k === 'deal') return _mmShotDealCardHtml(it, fromMe);
+if (k === 'ask' && typeof _askCardHTML === 'function') {
+mock.ask = it.ask || {};
+return _askCardHTML(mock, { name: ctx.peerName });
+}
+if (k === 'taAsk' && typeof _taAskCardHTML === 'function') {
+mock.taAsk = it.taAsk || {};
+return _taAskCardHTML(mock, { name: ctx.peerName });
+}
+if (k === 'wcard') { const h = _mmShotWcardHtml(it); return h || _mmShotTextHtml(it, fromMe, ctx); }
+if (k === 'lyr') { const h = _mmShotLyrHtml(it); return h || _mmShotTextHtml(it, fromMe, ctx); }
+if (k === 'cal') { const h = _mmShotCalHtml(it); return h || _mmShotTextHtml(it, fromMe, ctx); }
+if (k === 'fav' && typeof _favChatCardHTML === 'function') {
+mock.fav = it.fav || {};
+const h = _favChatCardHTML(mock);
+if (h) return h;
+}
+if (k === 'wishBack' && typeof _wishBackCardHTML === 'function') {
+mock.wishBack = it.wishBack || {};
+const h = _wishBackCardHTML(mock);
+if (h) return h;
+}
+if (k === 'game' && typeof _gameCardHTML === 'function') {
+mock.game = it.game || {};
+const h = _gameCardHTML(mock);
+if (h) return h;
+}
+if (k === 'sticker' || k === 'image') return _mmShotImageHtml(cid, it, fromMe, ctx);
+if (k === 'voice') return _mmShotVoiceHtml(it, fromMe, ctx);
+if (k === 'video') return _mmShotVideoHtml(it, fromMe, ctx);
+} catch (e) {}
+return _mmShotTextHtml(it, fromMe, ctx);
+}
+function _mmShotRowHtml(cid, it, ctx) {
+if (!it || typeof it !== 'object') return '';
+if (it.from === 'system' || it.kind === 'system') {
+const t = screenSafeText(String(it.text || '')).trim();
+if (!t) return '';
+return '<div class="mm-shot-row mm-shot-sys"><span>' + escapeHTML(t) + '</span></div>';
+}
+const fromMe = it.from === 'me';
+const side = fromMe ? 'is-left' : 'is-right';
+const mineCls = fromMe ? '' : ' mine';
+const avaSrc = fromMe ? ctx.meAvatar : ctx.peerAvatar;
+const avaWho = fromMe ? ctx.meName : ctx.peerName;
+const ini = (typeof firstChar === 'function') ? firstChar(avaWho) : String(avaWho || '').slice(0, 1);
+const avaHtml = '<div class="mini-avatar mm-shot-ava' + mineCls + '">' + avatarHTML(avaSrc, ini) + '</div>';
+const quote = _mmShotQuoteHtml(it);
+const body = _mmShotContentHtml(cid, it, ctx, fromMe);
+if (!body) return '';
+const tags = [];
+if (it.badge) tags.push('<span class="as-badge">' + escapeHTML(String(it.badge)) + '</span>');
+if (Array.isArray(it.emo)) it.emo.slice(0, 6).forEach(t => tags.push('<span class="as-badge">' + escapeHTML(String(t)) + '</span>'));
+const tagHtml = tags.length ? '<div class="mm-shot-tags">' + tags.join('') + '</div>' : '';
+const meta = '<div class="message-meta mm-shot-meta"><span class="ft-time">' + escapeHTML(String(it.time || '')) + '</span><span class="mm-shot-read"> · ' + (fromMe ? '已读' : '已送达') + '</span></div>';
+const wrap = '<div class="bubble-wrap' + ((it.kind === 'ask' || it.kind === 'taAsk') ? ' ask-wrap' : '') + '">' + quote + body + tagHtml + meta + '</div>';
+const inner = fromMe ? (avaHtml + wrap) : (wrap + avaHtml);
+return '<div class="message mm-shot-row ' + side + mineCls + '">' + inner + '</div>';
+}
 function _mmShotHtml(m) {
 const sh = m && m.shot;
 if (!sh || !Array.isArray(sh.msgs) || !sh.msgs.length) return '';
@@ -984,18 +1454,28 @@ const peerName = c ? (fixedNameOf(c) || 'TA') : momentName(m.author);
 const peerAvatar = c ? chatAvatarOf(c) : momentAvatar(m.author);
 const meName = ((typeof chatMyName === 'function' && chatMyName(cid)) || (data.me && data.me.name) || '我');
 const meAvatar = ((typeof chatMyAvatar === 'function' && chatMyAvatar(cid)) || (data.me && data.me.avatar) || '');
-const ava = (src, who) => `<span class="mm-shot-ava" title="${escapeHTML(who || '')}">${avatarHTML(src)}</span>`;
-const rows = sh.msgs.map(x => {
-const mine = !!(x && x.from === 'me');
-const t = screenSafeText(String((x && x.text) || ''));
-const meta = ((x && x.time) ? escapeHTML(String(x.time)) + ' · ' : '') + (mine ? '已读' : '已送达');
-return `<div class="mm-shot-row${mine ? ' is-left' : ' is-right'}">${ava(mine ? meAvatar : peerAvatar, mine ? meName : peerName)}<div class="mm-shot-body"><div class="mm-shot-bub">${escapeHTML(t)}</div><div class="mm-shot-meta">${meta}</div></div></div>`;
-}).join('');
+const look = (sh.look && typeof sh.look === 'object' && !Array.isArray(sh.look)) ? sh.look : {};
+const ctx = { cid: cid, meName: meName, meAvatar: meAvatar, peerName: peerName, peerAvatar: peerAvatar, look: look };
+const rows = sh.msgs.map(x => _mmShotRowHtml(cid, x, ctx)).join('');
 const when = [sh.date || '', sh.time || ''].filter(Boolean).join(' ').trim();
-return `<div class="mm-shot" aria-label="与${escapeHTML(meName)}的聊天截图">
-      <div class="mm-shot-top"><span class="mm-shot-peer">${ava(meAvatar, meName)}<span class="mm-shot-pw"><b class="mm-shot-name">${escapeHTML(meName)}</b><span class="mm-shot-st">在线</span></span></span></div>
-      <div class="mm-shot-chat">${when ? `<div class="mm-shot-date">${escapeHTML(when)}</div>` : ''}${rows}</div>
-    </div>`;
+let chatStyle = '';
+try {
+let bg = (typeof look.bg === 'string' && look.bg) ? look.bg : '';
+if (!bg && typeof data !== 'undefined' && data && data.chatAppearance) {
+const ca = data.chatAppearance[cid] || {};
+if (typeof ca.chatBg === 'string' && ca.chatBg) bg = ca.chatBg;
+}
+if (bg) chatStyle = ' style="background-image:url(\'' + escapeHTML(String(bg).replace(/'/g, '%27')) + '\');background-size:cover;background-position:center"';
+} catch (e) {}
+const status = (typeof look.status === 'string' && look.status) ? look.status : '在线';
+const icoPhone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const icoVid = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></svg>';
+return '<div class="mm-shot" aria-label="与' + escapeHTML(meName) + '的聊天截图">'
++ '<div class="mm-shot-top"><span class="mm-shot-back" aria-hidden="true">‹</span>'
++ '<span class="mm-shot-pw"><b class="mm-shot-name">' + escapeHTML(meName) + '</b><span class="mm-shot-st">' + escapeHTML(status) + '</span></span>'
++ '<span class="mm-shot-tools" aria-hidden="true">' + icoPhone + icoVid + '</span></div>'
++ '<div class="mm-shot-chat"' + chatStyle + '>' + (when ? '<div class="mm-shot-date">' + escapeHTML(when) + '</div>' : '') + rows + '</div>'
++ '</div>';
 }
 function _mmMediaHtml(m, imgs) {
 const stks = _mmStickersOf(m);
